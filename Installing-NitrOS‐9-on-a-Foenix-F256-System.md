@@ -22,6 +22,8 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 	- https://www.amazon.com/gp/product/B07BZMSZ3G
 	- https://earthpeopletechnology.com/?wpsc-product=ept-2232h-sp-s1
 
+> Personal Note here: I got the $9 "Altera Blaster" and wasted 4 hours reflashing it to no avail. Just get the EarthPeopleTech blaster and don't waste time on anything with a CH55x chip in it. The nice foenix wiki page does also make this warning and I consciously ignored it and wasted the time. Maybe you won't!
+
 - Buy 6809 chip (FNX6809)
 	https://c256foenix.com/product/fnx6809/?v=7516fd43adaa
 
