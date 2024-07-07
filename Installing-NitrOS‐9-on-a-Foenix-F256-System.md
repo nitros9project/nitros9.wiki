@@ -52,9 +52,12 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 
 - download FPFA flash for 6809
 	- F256K_WBh_FNX6809_RC9_4B20_April19th.jic
+        - this is located in the Discord, the #fnx6809-fpga-release channel
 
 - download nitos9 SD Card Image
 	- NOS9_6809_L2_v030300_f256k_sd.dsk
+
+On the Mac, use brew to install these as you may need them (to unarchive some files and balena will flash the disk image to a SD card)
 
 - brew install --cask the-unarchiver
 - brew install --cask balenaetcher
