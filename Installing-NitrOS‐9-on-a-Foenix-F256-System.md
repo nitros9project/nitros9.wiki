@@ -38,7 +38,9 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 # Gather Software
 
 - download FPGA flasher DLL
-	 https://earthpeopletechnology.com/wp-content/uploads/2016/09/jtag_hw_mbftdi_blaster64.dll
+  - https://earthpeopletechnology.com/wp-content/uploads/2016/09/jtag_hw_mbftdi_blaster64.dll
+  - backup link:
+    - http://fujinet.diller.org/z_other/nitros9/jtag_hw_mbftdi_blaster64.dll
 
 - download Quartus 18
 	- https://www.intel.com/content/www/us/en/software-kit/665990/intel-quartus-prime-lite-edition-design-software-version-18-1-for-windows.html
@@ -48,14 +50,20 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 	- git clone https://github.com/pweingar/FoenixMgr.git
 
 - download FEU tar
-	- os9-FEU-June.zip
+  - os9-FEU-June.zip
+  - http://fujinet.diller.org/z_other/nitros9/os9-FEU-June.zip
 
 - download FPFA flash for 6809
 	- F256K_WBh_FNX6809_RC9_4B20_April19th.jic
         - this is located in the Discord, the #fnx6809-fpga-release channel
+  - backup link
+    - http://fujinet.diller.org/z_other/nitros9/F256K_WBh_FNX6809_RC9_4B20_April19th.jic
 
 - download nitos9 SD Card Image
-	- NOS9_6809_L2_v030300_f256k_sd.dsk
+  - NOS9_6809_L2_v030300_f256k_sd.dsk
+  - Backup Link:
+    - http://fujinet.diller.org/z_other/nitros9/NOS9_6809_L2_v030300_f256k_sd.dsk
+
 
 On the Mac, use brew to install these as you may need them (to unarchive some files and balena will flash the disk image to a SD card)
 
