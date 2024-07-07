@@ -5,14 +5,12 @@ Current as of July 2024
 
 ***
 
-Information Taken from the YT: https://www.youtube.com/watch?v=U7bq7t_qjxg&t=302s
-[F256K] How to update the FPGA
-
+Information leveraged from the nice youtube video: [F256K-  How to update the FPGA](https://www.youtube.com/watch?v=U7bq7t_qjxg)
+You should watch this video as it has a good visual overview of most of the steps below.
 
 # Requirements And Process
 
 - Windows Workstation - to install Quartus, connect to FPGA port and re-program FPGA for 6809
-
 - Macintosh workstation - connect via USB port (mini, NOT Micro) run fnxmgr to flash RAM with boot-loader, create SD card for OS9
 
 You can use a Windows or Linux for this as well, I have not done that. I used a Windows10 laptop and a Macintosh M3 running Sonoma to perform the follow steps to a Foenix F256k system.
