@@ -4,5 +4,5 @@ Welcome to the nitros9 wiki!
 - [256Foenix Wiki OS9 Page](http://wiki.f256foenix.com/index.php?title=OS-9)
 
 # How To Documents
-- [[Installing NOS9 on a Foenix 256x System]]
+- [[Installing NitrOS-9 on a Foenix 256x System]]
 - [[Writing your first C Program for NOS9]]
