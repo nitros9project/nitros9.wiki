@@ -1,11 +1,11 @@
-**Foenix OS9 Installation**
+**Foenix OS-9 Installation**
 
 Current as of July 2024
 
 
 ***
 
-Information leveraged from the nice youtube video: [F256K-  How to update the FPGA](https://www.youtube.com/watch?v=U7bq7t_qjxg)
+Information leveraged from the nice YouTube video: [F256K-  How to update the FPGA](https://www.youtube.com/watch?v=U7bq7t_qjxg)
 You should watch this video as it has a good visual overview of most of the steps below.
 
 # Requirements And Process
@@ -13,9 +13,7 @@ You should watch this video as it has a good visual overview of most of the step
 - Windows Workstation - to install Quartus, connect to FPGA port and re-program FPGA for 6809
 - Macintosh workstation - connect via USB port (mini, NOT Micro) run fnxmgr to flash RAM with boot-loader, create SD card for OS9
 
-You can use a Windows or Linux for this as well, I have not done that. I used a Windows10 laptop and a Macintosh M3 running Sonoma to perform the follow steps to a Foenix F256k system.
-
-
+You can use a Windows or Linux for this as well, I have not done that. I used a Windows 10 laptop and a Mac M3 running Sonoma to perform the follow steps to a Foenix F256K system.
 
 # Purchases
 
@@ -30,10 +28,10 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 
 # Installation
 
-- Open 256
-- remove 6502
-- install 6809 - note pin 1 and orient pro 
-- install battery - CR2032
+- Open the F256
+- Remove the 6502
+- Install FNX6809 - note pin 1 and orient properly 
+- install a battery - CR2032
 
 
 
@@ -62,7 +60,7 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 - brew install --cask balenaetcher
 
 
-# Flashing F256k
+# Flashing F256K
 
 - Win10 boot
 - install Quartus 18
@@ -80,7 +78,7 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 - Foenix will have a black screen with green border - this is expected
 
 
-# Installing OS9 Bootstrap (Level 1)
+# Installing OS-9 Bootstrap (Level 1)
 
 - Boot Macintosh
 - connect USB cable from Mac to Foenix
@@ -176,7 +174,7 @@ Flash sector programmed...
 
 
 
-# Install NitrOS9 Level2 on SD Card
+# Install NitrOS-9 Level2 on SD Card
 
 - Get SD Card, insert into Macintosh
 - flash DSK image to SD using balenaetcher (you installed with Brew)
@@ -188,7 +186,7 @@ Flash sector programmed...
 
 ## On Foenix FEU screen:
 
-- type 'o' to boot OS9
+- type 'o' to boot OS-9
 - type 's' to boot from SD card
 
 - NitrOS-9 will load, bootscreen will appear and a shell is spawned.
