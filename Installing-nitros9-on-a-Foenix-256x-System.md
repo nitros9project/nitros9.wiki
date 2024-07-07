@@ -28,10 +28,12 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 	https://c256foenix.com/product/fnx6809/?v=7516fd43adaa
 
 
-
 # Installation
 
-- Open 256, remove 6502, install 6809, install battery
+- Open 256
+- remove 6502
+- install 6809 - note pin 1 and orient pro 
+- install battery - CR2032
 
 
 
