@@ -11,7 +11,7 @@ You should watch this video as it has a good visual overview of most of the step
 # Requirements And Process
 
 - Windows Workstation - to install Quartus, connect to FPGA port and re-program FPGA for 6809
-- Macintosh workstation - connect via USB port (mini, NOT Micro) run fnxmgr to flash RAM with boot-loader, create SD card for OS9
+- Macintosh workstation - connect via USB port (mini, NOT Micro) run fnxmgr to flash RAM with boot-loader, create SD card for OS-9
 
 You can use a Windows or Linux for this as well, I have not done that. I used a Windows 10 laptop and a Mac M3 running Sonoma to perform the follow steps to a Foenix F256K system.
 
