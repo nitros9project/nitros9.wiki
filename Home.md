@@ -1,6 +1,7 @@
 Welcome to the nitros9 wiki!
 
 # Links to Information
+- [256Foenix Wiki OS9 Page](http://wiki.f256foenix.com/index.php?title=OS-9)
 
 # How To Documents
 - [[Installing NOS9 on a Foenix 256x System]]
