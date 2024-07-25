@@ -9,11 +9,11 @@ coordinating the scheduling of processes.
 
 NitrOS-9 is an operating system for 6809-based computers. It brings
 order to the chaos of multiple devices, managing memory, and routing
-application service requests. While it\'s inspired by UNIX[^1] and has
+application service requests. While it\'s inspired by UNIX and has
 similar features, NitrOS-9 is an operating system with its own design
 principles and philosophy.
 
-Here are some of the advanced NitrOS-9 features you\'ll learn about:
+Here are some of the advanced NitrOS-9 features you'll learn about:
 
 * Multi-user and multi-tasking
 * Extensive support for structured, modular programming
