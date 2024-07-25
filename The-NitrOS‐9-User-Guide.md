@@ -1,7 +1,7 @@
 # Welcome to NitrOS-9!
 
 The foundation of any modern computer system is the *operating system*,
-a software package that interfaces to the computer's hardware, and
+a software package that interfaces to the computer\'s hardware, and
 provides a consistent interface for applications to access devices and
 services. Its responsibilities include performing input and output
 operations on behalf of programs, managing memory usage, and
@@ -9,7 +9,7 @@ coordinating the scheduling of processes.
 
 NitrOS-9 is an operating system for 6809-based computers. It brings
 order to the chaos of multiple devices, managing memory, and routing
-application service requests. While it's inspired by UNIX and has
+application service requests. While it\'s inspired by UNIX and has
 similar features, NitrOS-9 is an operating system with its own design
 principles and philosophy.
 
@@ -21,32 +21,32 @@ Here are some of the advanced NitrOS-9 features you'll learn about:
 * fast, random access, multi-level directory file system
 * expandable and adaptable design
 
-If you don't know what some of these thing mean yet, don't worry. As
-you explore NitrOS-9 you'll soon learn how they enhance the capability
+If you don\'t know what some of these thing mean yet, don\'t worry. As
+you explore NitrOS-9 you\'ll soon learn how they enhance the capability
 of your 6809-based computer, and make it so much easier to use in almost
 any application.
 
 NitrOS-9 has many commands and functions. The best way to become an
 NitrOS-9 expert is to study this manual carefully, section-by-section,
 and take time to try out each command or function. Because many
-functions affect others, you'll find this guide extensively
+functions affect others, you\'ll find this guide extensively
 cross-referenced so you can skip ahead to help you understand a new
 topic. Taking the time to study will certainly increase your knowledge
 and enjoyment of NitrOS-9.
 
-But if you can't wait, at least read the next chapter, scan the command
-descriptions in later chapters, and have fun experimenting!
+But if you can\'t wait, at least read the next section, scan the command
+descriptions in later sections, and have fun experimenting!
 
 # Getting started
 
 ## What you need to run NitrOS-9
 
-To use NitrOS-9 Level 1, you'll need the following:
+To use NitrOS-9 Level 1, you\'ll need the following:
 
 * TRS-80/Tandy Color Computer or Color Computer 2 with 64K of RAM
 * disk drive with controller cartridge
 
-To use NitrOS-9 Level 2, you'll need the following:
+To use NitrOS-9 Level 2, you\'ll need the following:
 
 * Tandy Color Computer 3 with 128K of RAM (512K recommended)
 * disk drive with controller cartridge
@@ -81,7 +81,7 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
     repeatedly fails, your NitrOS-9 diskette may be corrupt.
 * Did you remember to turn the disk drive power switch on?
 * Does your Color Computer meet the minimum RAM requirements?
-* If your Color Computer doesn't seem to understand `DOS`, your
+* If your Color Computer doesn\'t seem to understand `DOS`, your
     controller has DOS 1.0 and you'll need to upgrade to DOS 1.1.
 * If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
@@ -93,9 +93,9 @@ a typewriter shift key; the ENTER key which you use after typing a
 command or response to NitrOS-9; and the &larr; key which you
 use to erase typing mistakes.
 
-Your first floppy disk drive is known to NitrOS-9 as `/D0` and is
+Your first floppy disk drive is known to NitrOS-9 as `/d0` and is
 often called drive zero. If you have a second disk drive (drive
-one), NitrOS-9 recognizes it as /D1`. All input and output devices
+one), NitrOS-9 recognizes it as /d1`. All input and output devices
 have names like files, and names that start with \"/\" are considered
 device names.
 
@@ -111,10 +111,10 @@ and time in the following manner:
 
 In the example above, the date entered is January 1, 2004. NitrOS-9 uses
 24-hour time, so the date entered is 1420 hours or 2:20 PM. Next,
-NitrOS-9 prints the shell prompt to let you know it's ready for you to
+NitrOS-9 prints the shell prompt to let you know it\'s ready for you to
 type in a command.
 
-Now you're ready to try some commands. A good first command is `dir`
+Now you\'re ready to try some commands. A good first command is `dir`
 (for *dir*ectory). This displays a list of the files on the System
 Disk. Type:
 
@@ -131,7 +131,7 @@ The file `OS9Boot` contains the NitrOS-9 program in 6809 machine
 language that was loaded into memory during boot.
 
 The file `sysgo` is only located on the NitrOS-9 Level 2 System Disk.
-It's the first program run on the system, and kick-starts the initial
+It\'s the first program run on the system, and kick-starts the initial
 application (usually, the shell).
 
 The file `startup` is a command file which automatically runs when
@@ -148,13 +148,13 @@ called binary files, and attempts to list them results in a
 jumbled, meaningless display.
 
 As you may have surmised by now, the way you ask NitrOS-9 to run a
-program or command (they're really the same thing) is to simply type
+program or command (they\'re really the same thing) is to simply type
 its name. Some commands like `list` require one or more names of files
 or options. If so, type them on the same line using spaces to separate
 each item.
 
 Where did the `list` and `dir` programs come from? There are more files
-on the disk than may be obvious. `dir` displayed the disk's
+on the disk than may be obvious. `dir` displayed the disk\'s
 *root directory* - so named because the NitrOS-9 file system resembles a
 tree. Growing out of the root directory are three branches - files
 which are additional directories of file names instead of programs or
@@ -212,14 +212,14 @@ one and type:
     format /d1
 
 With the blank disk inserted, type \"Y\", then ENTER. This initiates
-the formatting process. IF THE CORRECT DEVICE NAME (/D1) IS NOT
+the formatting process. IF THE CORRECT DEVICE NAME (/d1) IS NOT
 DISPLAYED: TYPE N RIGHT NOW and start over, OR YOU MAY ERASE your system
 disk.
 
 When prompted for a disk name, type any letter, then press ENTER. The
-name you give isn't important. If you have only one drive, replace the
+name you give isn\'t important. If you have only one drive, replace the
 system disk after `format` finishes. If any errors occur, try again.
-Backup disks can't have any errors. You're now ready to run the
+Backup disks can\'t have any errors. You\'re now ready to run the
 `backup` program.
 
 It takes several minutes for `format` to run. During its second phase,
@@ -291,7 +291,7 @@ The command line always begins with a name of a program, such as:
     such as Basic09, Pascal, Cobol, etc.
 * a procedure file
 
-If you're a beginner, you'll almost always use the first case, in which
+If you\'re a beginner, you'll almost always use the first case, in which
 causes the program automatically loads from the `CMDS` directory
 and runs.
 
@@ -301,7 +301,7 @@ having the name specified in the following sequence:
 1. If the program named is already in memory, it's run.
 2. The execution directory, usually `CMDS`, is searched. If a file
     having the name given is found, it's loaded and run.
-3. The user's data directory is searched. If a file having the
+3. The user\'s data directory is searched. If a file having the
     name given is found, it's processed as a procedure file which
     means that the file is assumed to contain one or more command lines
     which are processed by the shell in the same manner as if they had
@@ -323,7 +323,7 @@ For example, in the command line:
 the program name is `list`, and the parameter passed to it is `file1`.
 
 A command line may also include one or more modifiers which are
-specifications that the shell uses to alter the program's standard
+specifications that the shell uses to alter the program\'s standard
 input/output files or memory assignments.
 
 ### Sending output to the printer
@@ -342,8 +342,8 @@ to redirect the output of `dir` to the printer, enter:
 
     dir >/p
 
-`xmode` can be used to set the printer port's operating
-mode such as auto line feed, etc. For example, to examine the printer's
+`xmode` can be used to set the printer port\'s operating
+mode such as auto line feed, etc. For example, to examine the printer\'s
 current settings, type:
 
     xmode /p
@@ -383,7 +383,7 @@ Other commands have parameters that select options.
 
     dir
 
-`dir` shows the names of the files in the user's data directory. Normally it
+`dir` shows the names of the files in the user\'s data directory. Normally it
 lists only the file names, but if the `-e` (for *e*ntire)
 option is given, `dir` displays complete statistics for each file
 such as the date and time created, size, and attributes.
@@ -494,8 +494,8 @@ meaning. The SHIFT KEY selects between upper case and lower case letters
 or punctuation, and the CLEAR key can be used to generate control
 characters.
 
-The keyboard has a shift lock function similar to a typewriter's, which
-is normally locked. The keyboard's shift lock may be reversed by
+The keyboard has a shift lock function similar to a typewriter\'s, which
+is normally locked. The keyboard\'s shift lock may be reversed by
 depressing the control key and 0 keys simultaneously. The shift lock
 only affects the letter (A-Z) keys. When the keyboard is locked, these
 keys generate upper case letters, and lower case only if the SHIFT key
@@ -572,7 +572,7 @@ by making all I/O devices conform to these conventions, using software
 routines to eliminate hardware dependencies wherever possible. This
 produces a much simpler and more versatile input/output system.
 
-NitrOS-9's unified I/O system is based upon logical entities called
+NitrOS-9\'s unified I/O system is based upon logical entities called
 I/O paths. Paths are analogous to software I/O channels which
 can be routed from a program to a mass-storage file, any other I/O
 device, or even another program. Another way to say the same thing is
@@ -683,17 +683,17 @@ device name is the only name allowed. This is true for devices such as
 terminals, printers, etc. Some examples of of pathlists that refer to
 I/O devices are:
 
-/term
+    /term
 
-/p
+    /p
 
-/d1
+    /d1
 
 I/O device names are actually the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
-module directory (See the NitrOS-9 System Programmer's Guide for
+module directory (See the NitrOS-9 System Programmer\'s Guide for
 more information about device driver and descriptor modules). This
-directory is automatically set up during NitrOS-9's system start up
+directory is automatically set up during NitrOS-9\'s system start up
 sequence, and updated as modules are added or deleted while the system
 is running.
 
@@ -813,7 +813,7 @@ entered, as shown below:
 `dir` now shows three file names:
 
     OS9: dir /d1
-       Directory of /D1  15:52:29
+       Directory of /d1  15:52:29
     file1           file2           file3
 
 To make a new directory in this directory, `makdir` is used.
@@ -824,14 +824,14 @@ requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-pa
 allows easy identification of directory files at all times (assuming all
 other file names use lower-case letters).
 
-    OS9: makdir /D1/NEWDIR
+    OS9: makdir /d1/NEWDIR
 
-The directory file `NEWDIR` is now a file listed in D1's root
+The directory file `NEWDIR` is now a file listed in D1\'s root
 directory:
 
-    OS9: dir /D1
+    OS9: dir /d1
 
-       Directory of /D1  16:04:31
+       Directory of /d1  16:04:31
     file1           file2           file3          NEWDIR
 
 Now create a new file and put in the new directory, using `copy` to duplicate `file1`:
@@ -840,7 +840,7 @@ Now create a new file and put in the new directory, using `copy` to duplicate `f
 
 Observe that the second pathlist now has three names: the name of the
 root directory (`D1`), the name of the next lower directory
-(`NEWDIR`), then the actual file name (`file1.copy`). Here's what the
+(`NEWDIR`), then the actual file name (`file1.copy`). Here\'s what the
 directories look like now:
 
               D1 Root Directory
@@ -853,9 +853,9 @@ directories look like now:
 
 `dir` can now show the files in the new directory:
 
-    OS9: dir /D1/NEWDIR
+    OS9: dir /d1/NEWDIR
 
-       Directory of /D1/NEWDIR
+       Directory of /d1/NEWDIR
     file1.copy
 
 It's possible to use `makdir` to create additional new directories
@@ -882,11 +882,11 @@ perform all these steps for you.
 
 The NitrOS-9 directory system is very useful because it allows each user
 to privately organize files as desired (by project, function, etc.),
-without affecting other files or other user's files. Another advantage
+without affecting other files or other user\'s files. Another advantage
 of the hierarchical directory system is that files with identical names
 can be kept on the same device as long as the names are in different
 directories. For example, you can have a set of test files to check out
-a program using the same file names as the program's actual working
+a program using the same file names as the program\'s actual working
 files. You can then run the program with test data or actual data simply
 by switching directories.
 
@@ -928,14 +928,14 @@ On the other hand, use of the current working directory allows all names
 in the file hierarchy tree to be implied instead of explicitly given.
 This not only makes pathlists shorter, but allows NitrOS-9 to locate
 files faster because (typically) fewer directories need be searched. For
-example, if the current working directory is `/D1/PETE/GAMES` and a
+example, if the current working directory is `/d1/PETE/GAMES` and a
 pathlist is given such as:
 
     baseball
 
 the actual pathlist *implied* is:
 
-    /D1/PETE/GAMES/baseball
+    /d1/PETE/GAMES/baseball
 
 Pathlists using working directories can also specify additional
 lower-level directories. Referring to the example above, the pathlist:
@@ -944,7 +944,7 @@ lower-level directories. Referring to the example above, the pathlist:
 
 implies the complete pathlist:
 
-    /D1/PETE/GAMES/ACTION/racing
+    /d1/PETE/GAMES/ACTION/racing
 
 ### Automatic selection of working directories
 
@@ -964,11 +964,11 @@ current execution directory.
 as text files, etc.)
 
 Immediately after startup, NitrOS-9 sets the data directory to be
-(the root directory of) the system disk drive (usually `D0`), and the
-working directory to be a directory called `cmds` on the same drive
-(`/D0/cmds`). On timesharing systems, `login` selects the
+(the root directory of) the system disk drive (usually `d0`), and the
+working directory to be a directory called `CMDS` on the same drive
+(`/d0/CMDS`). On timesharing systems, `login` selects the
 initial execution and data directories to the file names specified in
-each user's information record stored in the system password file(ref.
+each user\'s information record stored in the system password file(ref.
 [Loading multiple programs](#loading-multiple-programs)).
 
 Here is an example of a `shell` statement using the default
@@ -976,11 +976,11 @@ working directory notation, and its equivalent expansion:
 
     copy file1 file2
 
-If the current execution directory is `/D0/CMDS` and the current data
-directory is `/D0/JONES`, the same command, fully expanded to show
+If the current execution directory is `/d0/CMDS` and the current data
+directory is `/d0/JONES`, the same command, fully expanded to show
 complete pathlists implied is:
 
-    OS9: /D0/CMDS/copy /D0/JONES/filel /D0/JONES/file2
+    OS9: /d0/CMDS/copy /d0/JONES/filel /d0/JONES/file2
 
 Notice that the first pathlist `copy` expands to the current working
 directory pathlist because it's assumed to be an executable program but
@@ -995,9 +995,9 @@ These command names must be followed by a pathlist that describes the
 new directory file. You must have permission to access the directory
 according to normal file security rules. Here are some examples:
 
-    OS9: chd /D1/MY.DATAFILES
+    OS9: chd /d1/MY.DATAFILES
 
-    OS9: chx /D0/TESTPROGRAMS
+    OS9: chx /d0/TESTPROGRAMS
 
 When using `chd` or `chx`, pathlists work the same as they
 do for regular files, except for the last name in the pathlist must be a
@@ -1007,10 +1007,10 @@ otherwise searching begins with the present directory. For example,
 the following sequence of commands set the working directory to the same
 file:
 
-    OS9: CHD /D1/SARAH
-    OS9: CHD PROJECT1
+    OS9: chd /d1/SARAH
+    OS9: chd PROJECT1
 
-    OS9: CHD /D1/SARAH/PROJECT1    (same effect as above)
+    OS9: chd /d1/SARAH/PROJECT1    (same effect as above)
 
 ### Anonymous directory names
 
@@ -1032,18 +1032,18 @@ pathlist. Here are some examples:
   ----------------------- -----------------------------------------------
   OS9: dir .              lists file names in the working data directory
 
-  OS9: dir ..             lists names in the working data directory's
+  OS9: dir ..             lists names in the working data directory\'s
                           parent directory.
 
   OS9: del ../temp        deletes the file `temp` from the working data
-                          directory's parent directory.
+                          directory\'s parent directory.
   ----------------------- -----------------------------------------------
 
 The substitute names refer to either the execution or data directories,
 depending on the context in which they are used. For example, if `..` is
 used in a pathlist of a file which is loaded and/or executed, it
 will represent the parent directory of the execution directory.
-Likewise, if `.` is used in a pathlist describing a program's input
+Likewise, if `.` is used in a pathlist describing a program\'s input
 file, it represents the current data directory.
 
 ## The file security system
@@ -1078,7 +1078,7 @@ valid NitrOS-9 format memory modules in order to actually load
 
 The following public permissions work the same way as the owner
 permissions above but are applied to processes having DIFFERENT user
-numbers than the file's owner.
+numbers than the file\'s owner.
 
 WRITE PERMISSION FOR PUBLIC: If on, any other user may write to or
 delete the file.
@@ -1119,14 +1119,14 @@ dsewrewr
 The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
 owner write; owner read. `attr` is used to examine or change
-a file's attributes. Typing `attr` followed by a file name results
+a file\'s attributes. Typing `attr` followed by a file name results
 in the present attributes to be displayed:
 
     OS9: attr file2
     -s-wr-ewr
 
 If the command is used with a list of one or more attribute
-abbreviations, the file's attributes is changed accordingly (if
+abbreviations, the file\'s attributes is changed accordingly (if
 legal). For example, the command:
 
     OS9: attr file2 pw pr -e -pe
@@ -1208,8 +1208,8 @@ and Pascal, GET, PUT, and SEEK functions operate on
 random-access files.
 
 The file is organized as an ordered sequence of records. Each record
-has exactly the same length, so given a record's numerical index, the
-record's beginning address within the file can be computed by
+has exactly the same length, so given a record\'s numerical index, the
+record\'s beginning address within the file can be computed by
 multiplying the record number by the number of bytes used for each
 record. Thus, records can be directly accessed in any order.
 
@@ -1282,7 +1282,7 @@ directory files](#deleting-directory-files)).
 
 ### Miscellaneous file usage
 
-NitrOS-9's basic file functions are so versatile it's possible to
+NitrOS-9\'s basic file functions are so versatile it's possible to
 devise an almost unlimited number of special-purpose file formats for
 particular applications, which do not fit into any of the three
 previously discussed categories.
@@ -1295,11 +1295,11 @@ unusually formatted files.
 
 ## Physical file organization
 
-NitrOS-9's file system implements a universal logical organization for
+NitrOS-9\'s file system implements a universal logical organization for
 all I/O devices that effectively eliminates most hardware-related
 considerations for most applications. This section gives basic
 information about the physical file structure NitrOS-9 uses. For more
-information, see the NitrOS-9 System Programmer's Manual.
+information, see the NitrOS-9 System Programmer\'s Manual.
 
 Each NitrOS-9 file is comprised of one or more sectors which are the
 physical storage units of the disk systems. Each sector holds exactly
@@ -1325,7 +1325,7 @@ The Color Computer disk system uses the following format:
 * one sector per cluster
 
 Each file has a directory entry (see [Directory files](#directory-files)) which
-includes the file name and the logical sector number of the file's
+includes the file name and the logical sector number of the file\'s
 file descriptor sector, which contains a complete description of the
 file including:
 
@@ -1341,7 +1341,7 @@ one or more contiguous blocks called segments.
 
 # Advanced features of the shell
 
-The basic shell functions were introduced in a prior chapter in order to
+The basic shell functions were introduced in a prior section in order to
 provide an understanding of how basic NitrOS-9 commands work. In this
 section the more advanced capabilities of the shell are discussed. In
 addition to basic command line processing, the shell has functions that
@@ -1379,7 +1379,7 @@ Unless the verb is a built-in command, the shell runs the
 program named as a new process (task). It then deactivates itself until
 the program called eventually terminates, at which time it gets another
 input line, then the process is repeated. This happens over and over
-until an end-of-file condition is detected on the shell's input path
+until an end-of-file condition is detected on the shell\'s input path
 which causes the shell to terminate its own execution.
 
 Here is a sample shell line which calls the assembler:
@@ -1393,7 +1393,7 @@ In this example:
   `sourcefile l -o` are parameters passed to `asm`.
 
   `\>/p` is a modifier which redirects the output
-                               (listing) to the system's printer.
+                               (listing) to the system\'s printer.
 
   `#12K` is a modifier that requests the
                                process be assigned 12K bytes of memory
@@ -1417,9 +1417,9 @@ or after the parameters.
 ### Alternate memory size modifier
 
 When command programs are invoked by the shell, they are allocated the
-minimum amount of working RAM memory specified in the program's module
+minimum amount of working RAM memory specified in the program\'s module
 header. A module header is part of all executable programs and holds the
-program's name, size, memory requirements, etc. Sometimes it's
+program\'s name, size, memory requirements, etc. Sometimes it's
 desirable to increase this default memory size. Memory can be assigned
 in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
@@ -1430,7 +1430,7 @@ The two examples below behave identically:
 
 ### I/O redirection modifiers
 
-The second kind of modifier is used to redirect the program's
+The second kind of modifier is used to redirect the program\'s
 standard I/O paths to alternate files or devices. Well-written
 NitrOS-9 programs use these paths for routine I/O. Because the programs
 do not use specific file or device names, it's fairly simple to
@@ -1439,14 +1439,14 @@ itself. Programs which normally receive input from a terminal or send
 output to a terminal use one or more of the standard I/O paths as
 defined below:
 
-STANDARD INPUT: This path normally passes data from the terminal's
+STANDARD INPUT: This path normally passes data from the terminal\'s
 keyboard to the program.
 
 STANDARD OUTPUT PATH: This path is normally used to output data from the
-program to the terminal's display.
+program to the terminal\'s display.
 
 STANDARD ERROR OUTPUT PATH: This path is used to output routine status
-messages such as prompts and errors to the terminal's display (defaults
+messages such as prompts and errors to the terminal\'s display (defaults
 to the same device as the standard output path).
 
 > [!NOTE]  
@@ -1454,11 +1454,11 @@ to the same device as the standard output path).
 output is sometimes misleading since many other kinds of messages
 besides errors are sent on this path.
 
-When new processes are created, they inherit their parent process'
+When new processes are created, they inherit their parent process\'
 standard I/O paths. Therefore, when the shell creates new processes,
 they usually inherit its standard I/O paths. When you log-on the
-shell's standard input is the terminal keyboard; the standard output
-and error output is the terminal's display. When a redirection modifier
+shell\'s standard input is the terminal keyboard; the standard output
+and error output is the terminal\'s display. When a redirection modifier
 is used on a shell command line, the shell opens the corresponding
 paths and pass them to the new process as its standard I/O paths. There
 are three redirection modifiers as given below:
@@ -1482,11 +1482,11 @@ terminal:
 Files referenced by I/O redirection modifiers are automatically opened
 or created, and closed (as appropriate) by the shell. Here is another
 example, the output of `dir` is redirected to the file
-`/D1/savelisting`:
+`/d1/savelisting`:
 
-    OS9: DIR >/D1/savelisting
+    OS9: dir >/d1/savelisting
 
-If `list` is used on the file `/D1/savelisting`, output from
+If `list` is used on the file `/d1/savelisting`, output from
 `dir` appears as shown below:
 
     OS9: list /d1/savelisting
@@ -1494,7 +1494,7 @@ If `list` is used on the file `/D1/savelisting`, output from
        Directory of .   10:15:00
     myfile          savelisting       file1
 
-Redirection modifiers can be used before and/or after the program's
+Redirection modifiers can be used before and/or after the program\'s
 parameters, but each modifier can only be used once.
 
 ## Command separators
@@ -1677,7 +1677,7 @@ The built-in commands and their functions are:
 
   `kill <id>`           abort the process specified.
 
-  `setpr <id> <pri>`    changes process' priority.
+  `setpr <id> <pri>`    changes process\' priority.
 
   `x`                  causes shell to abort on any error (default)
 
@@ -1692,7 +1692,7 @@ The built-in commands and their functions are:
   `-t`                 does not copy input lines to output (default)
   --------------------- -------------------------------------------------
 
-The change directory commands switch the shell's working directory and,
+The change directory commands switch the shell\'s working directory and,
 by inheritance, any subsequently created child process. `ex`
 is used where the shell is needed to initiate execution of a program
 without the overhead of a suspended `shell` process. The name used is
@@ -1727,7 +1727,7 @@ commands. It can allow the computer to execute a lengthy series of
 programs in the background while the computer is unattended or while
 the user is running other programs in the foreground.
 
-In addition to redirecting the shell's standard input to a procedure
+In addition to redirecting the shell\'s standard input to a procedure
 file, the standard output and standard error output can be redirected to
 another file which can record output for later review or printing. This
 can also eliminate the sometimes-annoying output of shell messages to
@@ -1748,8 +1748,8 @@ simply add the ampersand operator:
 NitrOS-9 doesn't have any constraints on the number of jobs that can be
 simultaneously executed as long as there is memory available. Also, the
 procedure files can themselves cause sequential or concurrent execution
-of additional procedure files. Here's a more complex example of
-initiating two processing streams with redirection of each shell's
+of additional procedure files. Here\'s a more complex example of
+initiating two processing streams with redirection of each shell\'s
 output to files:
 
     OS9: proc1 T >>stat1& proc2 T >>stat2&
@@ -1763,7 +1763,7 @@ that executes them, and not any others that may exist.
 
 ## Error reporting
 
-Many programs (including the shell) use NitrOS-9's standard error
+Many programs (including the shell) use NitrOS-9\'s standard error
 reporting function, which displays an error number on the error output
 path. The standard error codes are listed in 
 [OS-9 Error Codes](#os-9-error-codes). If desired, the `printerr`
@@ -1773,7 +1773,7 @@ descriptive error messages from a text file called `/dd/sys/errmsg`.
 Once `printerr` is run it, you can't undo it. Also,
 its effect is system-wide.
 
-Programs called by the shell can return an error code in the CPU's
+Programs called by the shell can return an error code in the CPU\'s
 \"B\" register (otherwise B should be cleared) upon termination. This
 type of error, as well as errors detected by the shell itself, 
 cause an error message to display, and processing of the command
@@ -1782,7 +1782,7 @@ command has executed.
 
 ## Running compiled intermediate code programs
 
-Before the shell executes a program, it checks the program module's
+Before the shell executes a program, it checks the program module\'s
 language type. If its type is not 6809 machine language, shell calls
 the appropriate run-time system for that module. Versions of the shell
 supplied for various systems are capable of calling different run-time
@@ -1814,7 +1814,7 @@ terminal in the system. This is a special program which monitors a
 terminal for activity. When a carriage return character is typed on any
 of these terminals, `tsmon` initiates `login`
 program. If a user doesn't enter a correct password or user number in
-three tries, `login` aborts. Here's a sample
+three tries, `login` aborts. Here\'s a sample
 procedure file for a 4-terminal timesharing system having terminals
 names "TERM", "T1", "T2", and "T3".
 
@@ -1828,8 +1828,8 @@ names "TERM", "T1", "T2", and "T3".
 
 > [!NOTE]  
 > This `login` procedure won't work unless
-`/DD/SYS/PASSWORD` exists. For more information, please see
-`login` description.
+`/dd/SYS/PASSWORD` exists. For more information, please see
+[LOGIN](#login).
 
 The example above deserves special attention. `setime`
 has its input redirected to the system console `term`, which
@@ -1839,7 +1839,7 @@ file and not the keyboard.
 
 # Multiprogramming and Memory Management
 
-One of NitrOS-9's most extraordinary abilities is multiprogramming,
+One of NitrOS-9\'s most extraordinary abilities is multiprogramming,
 which is sometimes called timesharing or multitasking. Simply states,
 NitrOS-9 lets you computer run more than one program at the same time.
 This can be a tremendous advantage in many situations. For example, you
@@ -1852,9 +1852,9 @@ simple way for you to do so is by putting a `&` character at the end
 of a command line which causes the shell to run your command as a
 background task.
 
-The information presented in this chapter is intended to give you an
+The information presented in this section is intended to give you an
 insight into how NitrOS-9 performs this amazing feat. You certainly
-don't have to know every detail of how multiprogramming works in order
+don\'t have to know every detail of how multiprogramming works in order
 to use NitrOS-9, but a basic working knowledge can help you discover
 many new ways to use your computer.
 
@@ -1875,7 +1875,7 @@ system throughput and capacity.
 ## Processor time allocation and timeslicing
 
 CPU time is a resource that must be allocated wisely to maximize the
-computer's throughput. It's characteristic of many programs to spend
+computer\'s throughput. It's characteristic of many programs to spend
 much unproductive time waiting for various events, such as an
 input/output operation. A good example is an interactive program which
 communicates with a person at a terminal on a line-by line basis. Every
@@ -1887,7 +1887,7 @@ effectively use the, time.
 
 NitrOS-9 uses a technique called *timeslicing* which allows processes to
 share CPU time with all other active processes. Timeslicing is
-implemented using both hardware and software functions. The system's
+implemented using both hardware and software functions. The system\'s
 CPU is interrupted by a real time clock many times each second. This
 basic time interval is called a tick, hence, the interval between
 ticks is a time slice. This technique is called timeslicing because each
@@ -1899,14 +1899,14 @@ input may occur, or batch programs may take much longer to run than
 they ordinarily do. At any occurrence of a tick, NitrOS-9 can suspend
 execution of one program and begin execution of another. The starting
 and stopping of programs is done in a manner that doesn't affect the
-program's execution. How frequently a process is given time slices
+program\'s execution. How frequently a process is given time slices
 depends upon its assigned priority relative to the assigned priority of
 other active processes.
 
 The percentage of CPU time assigned to any particular process cannot be
 exactly computed because there are dynamic variables such as time the
 process spends waiting for I/O devices. It can be roughly approximated
-by dividing the process's priority by the sum of the priority numbers
+by dividing the process\'s priority by the sum of the priority numbers
 of all processes:
 
                          Process Priority
@@ -1942,7 +1942,7 @@ to the active state.
 
 The sequence of operations required to create a new process and
 initially allocate its resources (especially memory) are automatically
-performed by NitrOS-9's fork function. If for any reason any part
+performed by NitrOS-9\'s fork function. If for any reason any part
 of the sequence cannot be performed the fork is aborted and the
 prospective parent is passed an appropriate error code. The most
 frequent reason for failure is unavailablity of required resources
@@ -1959,7 +1959,7 @@ other. If the parent/child relationship of all processes in the system
 is examined, a hierarchical lineage becomes evident. In fact, this
 hierarchy is a tree structure that resembles a family tree. The
 family concept makes it easy to describe relationships between
-processes, and so it's used extensively in descriptions of NitrOS-9's
+processes, and so it's used extensively in descriptions of NitrOS-9\'s
 multiprogramming operations.
 
 When the parent issues a fork request to NitrOS-9, it must specify the
@@ -1970,11 +1970,11 @@ following required information:
     NitrOS-9 may load it from a mass storage file having the same name.
 * PARAMETERS, which is data specified by the parent to be passed to
     the new process. This data is copied to part of the
-    child process' memory area. Parameters are frequently used to pass
+    child process\' memory area. Parameters are frequently used to pass
     file names, initialization values, etc. The shell, passes command
     line parameters this way.
 
-The new process also inherits copies of certain of its parent's
+The new process also inherits copies of certain of its parent\'s
 properties. These are:
 
 * A USER NUMBER which the file security system uses 
@@ -1996,8 +1996,8 @@ As part of the fork operation, NitrOS-9 automatically assigns:
 * MEMORY: enough memory required for the new process to run. Level Two
     systems give each process a unique address space. In Level One
     systems, all processes share the single address space. A data
-    area, used for the program's parameters, variables, and stack is
-    allocated for the process' exclusive use. A second memory area may
+    area, used for the program\'s parameters, variables, and stack is
+    allocated for the process\' exclusive use. A second memory area may
     also be required to load the program (primary module) if it's not
     resident in memory.
 
@@ -2043,7 +2043,7 @@ areas, as shown below:
 
 ### Loading program modules into memory
 
-When performing a fork operation, NitrOS-9's first step is to attempt
+When performing a fork operation, NitrOS-9\'s first step is to attempt
 to locate the requested program module by searching the module
 directory, which has the address of every module present in memory.
 The 6809 instruction set supports a type of program called reentrant
@@ -2074,7 +2074,7 @@ command line). The module header also includes other important
 descriptive information about the program, and is an essential part of
 NitrOS-9 operation at the machine language level. A detailed description
 of memory modules and module headers can be found in the \"NitrOS-9
-System Programmer's Manual\".
+System Programmer\'s Manual\".
 
 Programs can also be explicitly loaded into memory using the `load`
 command. As with fork, the program loads only if it's
@@ -2090,14 +2090,14 @@ If the program module *is* already in memory, the load proceeds as
 described above, loading the module from the specified file, verifying
 the CRC, and when attempting to add the valid module to the module
 directory, noticing that the module is already known, the load merely
-increments the known module's link count (the number of processes using
+increments the known module\'s link count (the number of processes using
 the module.) The load command can be used to lock a program into
 memory. This can be useful if the same program is to be used frequently
 because the program resides in memory continuously, instead of
 being loaded repeatedly.
 
 The opposite of `load` is `unlink`, which decreases a
-program module's link count by one. Recall that when this count becomes
+program module\'s link count by one. Recall that when this count becomes
 zero (indicating the module in no longer in use), the
 module is deleted, e.g., its memory is deallocated and its name is
 removed from the module directory. `unlink` is generally
@@ -2138,7 +2138,7 @@ of program is one of its most powerful features.
 `load` can therefore be used two or more times (or a single
 file may contain several memory modules), and each program module will
 be automatically loaded at different, non-overlapping addresses (most
-other operating systems write over the previous program's memory
+other operating systems write over the previous program\'s memory
 whenever a new program is loaded). This technique also relieves the user
 from having to be directly concerned with absolute memory addresses. Any
 number of program modules can be loaded until available system memory is
@@ -2151,7 +2151,7 @@ free memory is available, program modules cannot be relocated
 dynamically afterwards, e.g., once a program is loaded it must remain at
 the address at which it was originally loaded (however Level Two systems
 can load (map) memory resident programs at different addresses in
-each process' address space). This characteristic can lead to a
+each process\' address space). This characteristic can lead to a
 sometimes troublesome phenomenon called memory fragmentation. When
 programs are loaded, they are assigned the first sufficiently large
 block of memory at the highest address possible in the address space. If
@@ -2174,11 +2174,11 @@ before doing so.
 Disk-based NitrOS-9 systems use a system disk to load many parts of the
 operating system during the system startup and to provide files
 frequently used during normal system operations. Therefore, the system
-disk is generally kept in disk drive zero (`/D0`) when the system is
+disk is generally kept in disk drive zero (`/d0`) when the system is
 running.
 
 Two files used during the system startup operation, `OS9Boot` and
-`startup` *must* reside in the system disk's root directory. Other
+`startup` *must* reside in the system disk\'s root directory. Other
 files are organized into three directories: `CMDS` (commands), `DEFS`
 (system-wide definitions), and `SYS` (other system files). Other files
 and directories created by the system manager and/or users may also
@@ -2190,7 +2190,7 @@ data directory.
 The file called `OS9Boot` loaded into RAM memory by the bootstrap
 routine located in the NitrOS-9 firmware. It includes file managers,
 device drivers and descriptors, and any other modules which are
-permanently resident in memory. The NitrOS-9 distribution disk's
+permanently resident in memory. The NitrOS-9 distribution disk\'s
 `OS9Boot` file contains the following modules:
 
   --------------------- -------------------------------------------------
@@ -2271,7 +2271,7 @@ the system still starts correctly but the user must run `setime`
 The directory `CMDS` is the system-wide command object code directory,
 which is normally shared by all users as their working execution
 directory. If `shell` is not part of the `OS9Boot` file (and it
-shouldn't be in a Level 2 system), it must be present in this
+shouldn\'t be in a Level 2 system), it must be present in this
 directory. The system startup process `sysgo` makes `CMDS` the initial
 execution directory.
 
@@ -2374,7 +2374,7 @@ descriptions that use the following notation:
   -------------- --------------------------------------------------------
 
 > [!NOTE]  
-> The syntax of the commands given doesn't include the shell's
+> The syntax of the commands given doesn't include the shell\'s
 built in options such as alternate memory size, I/O redirection, etc.
 This is because the shell filters its options out of the command
 line before it's passed to the program being called.
@@ -2391,7 +2391,7 @@ Usage: attr path {permission abbreviations}
 
 This command is used to examine or change the security permissions of a
 file. To enter the command, type `attr` followed by the pathlist for the
-file who's security permissions are to be changed, followed by a list
+file who\'s security permissions are to be changed, followed by a list
 of permissions which are to be turned on or off. A permission is turned
 on by giving its abbreviation, or turned off by preceding its
 abbreviation with a minus sign. Permissions not explicitly named are not
@@ -2463,7 +2463,7 @@ The options are:
 
     OS9: backup
 
-    Ready to BACKUP from /D0 to /D1 ?: Y
+    Ready to BACKUP from /d0 to /d1 ?: Y
     MYDISK is being scratched
     OK ?: Y
     Number of sectors copied: $04D0
@@ -2481,9 +2481,9 @@ exchanges to be required.
 
 For more information see: [Running the backup program](#running-the-backup-program)
 
-    OS9:backup /D0 #10k
+    OS9:backup /d0 #10k
 
-    Ready to BACKUP from /D0 to /D0 ?: Y
+    Ready to BACKUP from /d0 to /d0 ?: Y
     Ready DESTINATION, hit a key:
     MYDISK is being scratched
     OK ?: Y
@@ -2583,7 +2583,7 @@ Usage: chx pathlist
 
 #### Description
 
-These are shell built in commands used to change NitrOS-9's working
+These are shell built in commands used to change NitrOS-9\'s working
 data directory or working execution directory. Many commands in NitrOS-9
 work with user data such as text files, programs, etc. These commands
 assume that a file is located in the working data directory. Other
@@ -2605,7 +2605,7 @@ directories](#using-and-changing-working-directories), [Changing current working
 
     chx binary_files/test_programs
 
-    chx /D0/CMDS; chd /D1
+    chx /d0/CMDS; chd /d1
 
 ### CMP
 
@@ -2679,7 +2679,7 @@ OS9Boot file](#the-os9boot-file)
 
 #### Examples
 
-    OS9: cobbler /D1
+    OS9: cobbler /d1
 
 ### COPY
 
@@ -2729,7 +2729,7 @@ multiple filenames on the command line.
 The `-x=\<dir\>` causes the files to be copied to an
 execution-relative directory.
 
-Using the shell's alternate memory size modifier to give a large memory
+Using the shell\'s alternate memory size modifier to give a large memory
 space increases speed and reduce the number of media exchanges
 required for single drive copies.
 
@@ -2737,9 +2737,9 @@ required for single drive copies.
 
     copy file1 file2 #15k           (copies file1 to file2)
 
-    copy /d1/joe/news /D0/peter/messages
+    copy /d1/joe/news /d0/peter/messages
 
-    copy /d1/joe/news /d1/joe/weather -w=/D0/peter (where /D0/peter is a directory)
+    copy /d1/joe/news /d1/joe/weather -w=/d0/PETER (where /d0/PETER is a directory)
 
     copy /term /p                   (copies console to printer)
 
@@ -2799,7 +2799,7 @@ Usage: dcheck -opts devnam
 #### Description
 
 It's possible for sectors on a disk to be marked as being allocated but
-in fact are not actually associated with a file or the disk's free
+in fact are not actually associated with a file or the disk\'s free
 space. This can happen if a disk is removed from a drive while files are
 still open, or if a directory which still contains files is deleted (see
 [Deleting directory files](#deleting-directory-files)). `Dcheck` is a diagnostic that can
@@ -2808,7 +2808,7 @@ the directory/file linkages.
 
 `Dcheck` is given as a parameter the name of the disk device to be
 checked. After verifying and printing some vital file structure
-parameters, `dcheck` follows pointers down the disk's file system tree
+parameters, `dcheck` follows pointers down the disk\'s file system tree
 to all directories and files on the disk. As it does so, it verifies the
 integrity of the file descriptor sectors, reports any discrepancies in
 the directory/file linkages, and builds a sector allocation map from the
@@ -2820,7 +2820,7 @@ the disk, a message is reported like:
 
 This indicates that a segment starting at sector xxxxxx and ending at
 sector yyyyyy cannot really be on this disk. Because there is a good
-chance the entire FD is bad if any of it's segment descriptors are bad,
+chance the entire FD is bad if any of it\'s segment descriptors are bad,
 the allocation map is *not* updated for corrupt FDs.
 
 While building the allocation map, `dcheck` also makes sure that each
@@ -2841,7 +2841,7 @@ stored on the disk, and any differences are reported in messages like:
 
 The first message indicates sector number xxxxxx (hexadecimal) was found
 not to be part of the file system, but was marked as allocated in the
-disk's allocation map. In addition to the causes mentioned in the first
+disk\'s allocation map. In addition to the causes mentioned in the first
 paragraph, some sectors may have been excluded from the allocation map
 by the FORMAT program because they were defective or they may be the
 last few sectors of the disk, the sum of which was two small to comprise
@@ -2849,7 +2849,7 @@ a cluster.
 
 The second message indicates that the cluster starting at sector xxxxxx
 is part of the file structure but is *not* marked as allocated in the
-disk's allocation map. It's possible that this cluster may be
+disk\'s allocation map. It's possible that this cluster may be
 allocated to another file later, overwriting the contents of the cluster
 with data from the newly allocated file. Any clusters that have been
 reported as previously allocated by `dcheck` as described above
@@ -2868,7 +2868,7 @@ Available `dcheck` options are:
 
   -s                    display count of files and directories only
 
-  -o                    print `dcheck`'s valid options
+  -o                    print `dcheck`\'s valid options
   --------------------- -------------------------------------------------
 
 The `-s` option causes `dcheck` to display a count of files and
@@ -2877,11 +2877,11 @@ suppresses listing of clusters allocated but not in file structure. The
 `-p` option causes `dcheck` to make a second pass through the file
 structure printing the pathlists for any clusters that `dcheck` finds as
 \"already allocated\" or \"in file structure but not in allocation
-map\". The `-w=` option tells `dcheck` where to locate it's
+map\". The `-w=` option tells `dcheck` where to locate it\'s
 allocation map work file(s). The pathlist specified must be a FULL
-pathlist to a *directory*. The directory `/D0` is used is used if
+pathlist to a *directory*. The directory `/d0` is used is used if
 `-w` is not specified. It's recommended that this pathlist NOT be
-located on the disk being `dcheck`ed if the disk's file structure
+located on the disk being `dcheck`ed if the disk\'s file structure
 integrity is in doubt.
 
 `Dcheck` builds its disk allocation map in a file called
@@ -2906,11 +2906,11 @@ than 39 levels.
 
 For more information see: [Physical file organization](#physical-file-organization),
 [Deleting directory files](#deleting-directory-files), `format`, 6.1 of NitrOS-9 Systems
-Programmer's Manual
+Programmer\'s Manual
 
 #### Examples
 
-    OS9: dcheck /d2   (workfile is on /D0)
+    OS9: dcheck /d2   (workfile is on /d0)
 
     Volume - 'My system disk' on device /d2
     $009A bytes in allocation map
@@ -2989,9 +2989,9 @@ Interactive Debugger.
   \[ENTER\]                    Increment dot; display address and
                                contents
 
-  :                            Display all registers' contents
+  :                            Display all registers\' contents
 
-  :register                    Display the specified register's contents
+  :register                    Display the specified register\'s contents
 
   :register expression         Set register to the result of expression
 
@@ -3046,13 +3046,13 @@ To use, type:
     dEd pathlist
 
 where \<pathlist\> is of the form: filename or dirname or /path/filename
-or /D0@ (edits entire disk)
+or /d0@ (edits entire disk)
 
 `dEd` reads in and display the first 256 bytes in the file (disk).
 This is Logical Sector Number (LSN) zero. You move through the file
 sector (LSN) by sector using the up and down arrow keys. The current LSN
 number is displayed in Hex and Decimal in the upper left corner of the
-screen. If the disk itself was accessed (by appending '@' to it's
+screen. If the disk itself was accessed (by appending \'@\' to it\'s
 name when `dEd` was called), the LSN is the disk sector number. If an
 individual file is being editted, however, the LSN displayed refers to
 the file, not to the disk. All numbers requested by `dEd` must be in Hex
@@ -3079,17 +3079,17 @@ For more information see: [Deleting directory files](#deleting-directory-files),
 
     del test_program old_test_program
 
-    del /D1/number_five
+    del /d1/number_five
 
-    OS9:dir /D1
+    OS9:dir /d1
 
-       Directory of /D1 14:29:46
+       Directory of /d1 14:29:46
     myfile          newfile
 
-    OS9:del /D1/newfile
-    OS9:dir /D1
+    OS9:del /d1/newfile
+    OS9:dir /d1
 
-       Directory of /D1 14:30:37
+       Directory of /d1 14:30:37
     myfile
 
     OS9:del myprog -x
@@ -3142,7 +3142,7 @@ Usage: devs
 
 #### Description
 
-Devs displays a list of the system's device table. The device table
+Devs displays a list of the system\'s device table. The device table
 contains an entry for each active device known to NitrOS-9. devs does
 not display information for uninitialized devices. The devs display
 header lists the system name, the NitrOS-9 version number, and the
@@ -3155,7 +3155,7 @@ Each line in the devs display contains five fields:
   Device     Name of the device descriptor
   Driver     Name of the device driver
   File Mgr   Name of the file manager
-  Data Ptr   Address of the device driver's static storage
+  Data Ptr   Address of the device driver\'s static storage
   Links      Device use count
 
 > [!NOTE]  
@@ -3188,7 +3188,7 @@ Typical `dmode` output:
      drv=$00 stp=$00 typ=$80 dns=$01 cyl=$0334 sid=$06
      vfy=$00 sct=$0021 tos=$0021 ilv=$00 sas=$20
 
-Now, let's say you want to change the number of cylinders this
+Now, let\'s say you want to change the number of cylinders this
 descripter shows. The following command lines would all be valid and
 accepted by the new `dmode`:
 
@@ -3216,7 +3216,7 @@ directory is shown. If the `x` option is given, the current
 *execution* directory is shown. If a pathlist of a directory file is
 given, it's shown.
 
-If the `e` option is included, each file's entire description is
+If the `e` option is included, each file\'s entire description is
 displayed: size, address, owner, permissions, date and time of last
 modification.
 
@@ -3266,7 +3266,7 @@ disasm -m \<module name\>
 
 disasm \<pathlist/module name\>
 
-:  'read's the module from the specified path without loading.
+:  \'read\'s the module from the specified path without loading.
 
 other options:
 
@@ -3276,7 +3276,7 @@ other options:
     x = look for module in execution directory.
 
 ANY combination of options is allowed (upper or lower case) but they
-\*must\* immediately follow the '-' and there must be no spaces
+\*must\* immediately follow the \'-\' and there must be no spaces
 separating the options.
 
 ### DISPLAY
@@ -3332,7 +3332,7 @@ files from different format disks, or from floppy disk to a hard disk.
 Available `dsave` options are:
 
   --------------- --------------------------------------------------------
-  -b              make output disk a system disk by using source disk's
+  -b              make output disk a system disk by using source disk\'s
                   `OS9Boot` file,. if present.
 
   -b=\<path\>     make output disk a system disk using \<path\> as source
@@ -3669,7 +3669,7 @@ Usage: free devname
 This command displays the number of unused 256-byte sectors on a device
 which are available for new files or for expanding existing files. The
 device name given must be that of a mass-storage multifile device.
-`Free` also displays the disk's name, creation date, and cluster size.
+`Free` also displays the disk\'s name, creation date, and cluster size.
 
 Data sectors are allocated in groups called clusters. The number of
 sectors per cluster depends on the storage capacity and physical
@@ -3688,7 +3688,7 @@ For more information see: [Physical file organization](#physical-file-organizati
     Capacity: 1,232 sectors (1-sector clusters)
     1,020 free sectors, largest block 935 sectors
 
-    OS9: free /D1
+    OS9: free /d1
     NitrOS-9 Documentation Disk created on: 81/04/13
     Capacity: 1,232 sectors (1-sector clusters)
     568 Free sectors, largest block 440 sectors
@@ -3842,7 +3842,7 @@ Usage: irqs
 
 #### Description
 
-Irqs displays a list of the system's IRQ polling table. The IRQ polling
+Irqs displays a list of the system\'s IRQ polling table. The IRQ polling
 table contains a list of the service routines for each interrupt handler
 known by the system.
 
@@ -4016,10 +4016,10 @@ Usage: login
 
 Login is used in timesharing systems to provide log-in security. It's
 automatically called by the timesharing monitor `tsmon`, or can be used
-after initial log-in to change a terminal's user.
+after initial log-in to change a terminal\'s user.
 
 Login requests a user name and password, which is checked against a
-validation file. If the information is correct, the user's system
+validation file. If the information is correct, the user\'s system
 priority, user ID, and working directories are set up according to
 information stored in the file, and the initial program specified in the
 password file is executed (usually `shell`). If the user cannot supply a
@@ -4046,13 +4046,13 @@ states](#process-states))
 
 5\. Pathlist of initial execution directory (usually `/d0/CMDS`)
 
-6\. Pathlist of initial data directory (specific user's directory)
+6\. Pathlist of initial data directory (specific user\'s directory)
 
 7\. Name of initial program to execute (usually `shell`). > [!NOTE]  
 > This is
 not a shell command line.
 
-Here's a sample validation file:
+Here\'s a sample validation file:
 
     superuser,secret,0,255,.,.,shell
     steve,open sesame,3,128,.,/d1/STEVE,shell
@@ -4063,7 +4063,7 @@ To use `login`, enter:
 
     login
 
-This causes prompts for the user's name and (optionally) password
+This causes prompts for the user\'s name and (optionally) password
 to be displayed, and if answered correctly, the user is logged into the
 system. `Login` initializes the user number, working execution
 directory, working data directory, and executes the initial program
@@ -4085,7 +4085,7 @@ character on a line.
 #### Displaying a "Message-of-the-Day"
 
 If desired, a file named `motd` appearing in the SYS directory will
-cause `login` to display it's contents on the user's terminal after
+cause `login` to display it\'s contents on the user\'s terminal after
 successful login. This file is not required for `login` to operate.
 
 For more information see: `tsmon`, [Setting up timesharing system
@@ -4255,13 +4255,13 @@ passed to `OS9Gen` as a command line parameter. `OS9Gen` then creates a
 working file called `TempBoot` on the device specified. Next it reads
 file names (pathlists) from its standard input, one pathlist per line.
 Every file named is opened and copied to `TempBoot`. This is repeated
-until end-of-file or a blank line is reached on `OS9Gen`'s standard
+until end-of-file or a blank line is reached on `OS9Gen`\'s standard
 input. All boot files must contain the OS-9 component modules listed in
 section [The OS9Boot file](#the-os9boot-file).
 
 After all input files have been copied to `TempBoot`, the old `OS9Boot`
 file, if present, is deleted. `TempBoot` is then renamed to `OS9Boot`,
-and its starting address and size is linked in the disk's
+and its starting address and size is linked in the disk\'s
 Identification Sector (LSN 0) for use by the OS-9 bootstrap firmware.
 
 WARNING: Any `OS9Boot` file must be stored in physically contiguous
@@ -4270,7 +4270,7 @@ disk. If the `OS9Boot` file is fragmented, `OS9Gen` prints a warning
 message indicated the disk cannot be used to bootstrap OS-9.
 
 The list of file names given to `OS9Gen` can be entered from a keyboard,
-or `OS9Gen`'s standard input may be redirected to a text file
+or `OS9Gen`\'s standard input may be redirected to a text file
 containing a list of file names (pathlists) . If names are entered
 manually, no prompts are given, and the end-of-file key (usually ESCAPE)
 or a blank line is entered after the line containing the last pathlist.
@@ -4317,7 +4317,7 @@ Usage: printerr
 This command replaces the basic OS-9 error printing routine (F\$Perr
 service request) which only prints error code numbers, with a routine
 the reads and displays textual error messages from the file
-`/d0/SYS/errmsg`. Printerr's effect is system-wide.
+`/d0/SYS/errmsg`. Printerr\'s effect is system-wide.
 
 A standard error message file is supplied with OS-9. This file can be
 edited or replaced by the system manager. The file is a normal text file
@@ -4331,7 +4331,7 @@ previous line(s) which permits multi-line error messages.
 > [!IMPORTANT]  
 > If you invoke `printerr`, you can't undo it. Once
 installed, don't unlink the `printerr` module. It uses
-the current user's stack for an I/O buffer, so
+the current user\'s stack for an I/O buffer, so
 reserve reasonably large stacks.
 
 For more information see: [Error reporting](#error-reporting) and [The SYS
@@ -4350,7 +4350,7 @@ Usage: procs -e
 #### Description
 
 Displays a list of processes running on the system. Normally only
-processes having the user's ID are listed, but if the `-e` option is
+processes having the user\'s ID are listed, but if the `-e` option is
 given, processes of all users are listed. The display is a snapshot
 taken at the instant the command is executed: processes can switch
 states rapidly, usually many times per second.
@@ -4385,25 +4385,25 @@ Usage: pxd
 #### Description
 
 `Pwd` displays a pathlist that shows the path from the root directory to
-the user's current data directory. Programs can use it to
+the user\'s current data directory. Programs can use it to
 discover the actual physical location of files, or by humans who get
 lost in the file system. `Pxd` is identical except that is shows the
-pathlist of the user's current execution directory.
+pathlist of the user\'s current execution directory.
 
 #### Examples
 
-    OS9: chd /D1/STEVE/TEXTFILES/MANUALS
+    OS9: chd /d1/STEVE/TEXTFILES/MANUALS
     OS9: pwd
-    /D1/STEVE/TEXTFILES/MANUALS
+    /d1/STEVE/TEXTFILES/MANUALS
     OS9: chd ..
     OS9: pwd
-    /D1/STEVE/TEXTFILES
+    /d1/STEVE/TEXTFILES
     OS9: chd ..
     OS9: pwd
-    /D1/STEVE
+    /d1/STEVE
 
     OS9: pxd
-    /D0/CMDS
+    /d0/CMDS
 
 ### RENAME
 
@@ -4444,7 +4444,7 @@ Usage: runb i-code module
 
 BASIC09 run time package
 
-Once one or more BASIC09 procedures are debugged to the programmer's
+Once one or more BASIC09 procedures are debugged to the programmer\'s
 satisfaction, they can be packed or converted permanently to the
 bytecode form.
 
@@ -4470,7 +4470,7 @@ when saved. The new file is given access permissions for all modes
 except public write.
 
 > [!NOTE]  
-> `save`'s default directory is the current data directory.
+> `save`\'s default directory is the current data directory.
 Executable modules should generally be saved in the default execution
 directory.
 
@@ -4520,7 +4520,7 @@ Usage: setpr procID number
 #### Description
 
 This command changes the CPU priority of a process. It may only be used
-with a process having the user's ID. The process number is a decimal
+with a process having the user\'s ID. The process number is a decimal
 number in the range of 1 (lowest) to 255. `procs` can be
 used to obtain process ID numbers and present priority.
 
@@ -4561,7 +4561,7 @@ Usage: shell arglist
 
 #### Description
 
-The `shell` is OS-9's command interpreter program. It reads data from
+The `shell` is OS-9\'s command interpreter program. It reads data from
 its standard input path (the keyboard or a file), and interprets the
 data as a sequence of commands. - The basic function of the shell is to
 initiate and control execution of other OS-9 programs.
@@ -4686,7 +4686,7 @@ pathlist
 
 change execution directory := w wait for any process to die := p turn
 `OS9:` prompting on := -p turn prompting off := t echo input lines to
-std output := -t don't echo input lines := -x dont abort on error := x
+std output := -t don\'t echo input lines := -x dont abort on error := x
 abort on error := \*
 
 text
@@ -4748,7 +4748,7 @@ Usage: sleep tickcount
 
 #### Description
 
-This command puts the user's process to sleep for a number of clock
+This command puts the user\'s process to sleep for a number of clock
 ticks. It's generally used to generate time delays or to break up
 CPU-intensive jobs. The duration of a tick is 16.66 milliseconds.
 
@@ -4797,7 +4797,7 @@ Usage: tmode . pathnum arglist
 #### Description
 
 This command is used to display or change the operating parameters of
-the user's terminal.
+the user\'s terminal.
 
 If no arguments are given, the present values for each parameter are
 displayed, otherwise, the parameter(s) given in the argument list are
@@ -4809,14 +4809,14 @@ input path is affected.
 > [!NOTE]  
 > If this command is used in a shell procedure file, the option
 `.\<path num\>` must be used to specify one of the standard output
-paths (0, 1 or 2) to change the terminal's operating characteristics.
+paths (0, 1 or 2) to change the terminal\'s operating characteristics.
 The change remains in effect until the path is closed. To effect a
 permanent change to a device characteristic, the device descriptor must
 be changed.
 
 This command can work only if a path to the file/device has already been
-opened. You may alter the device descriptor to set a device's initial
-operating parameter (see the System Programmer's Manual).
+opened. You may alter the device descriptor to set a device\'s initial
+operating parameter (see the System Programmer\'s Manual).
 
   -------------- --------------------------------------------------------
   upc=1          Upper case only. Lower case characters are automatically
@@ -4908,7 +4908,7 @@ operating parameter (see the System Programmer's Manual).
 
 > [!NOTE]  
 > If you use `tmode` in a procedure file, it's necessary to
-specify one of the standard output paths (.1 or .2) since the shell's
+specify one of the standard output paths (.1 or .2) since the shell\'s
 standard input path is redirected to the disk file (`Tmode`
 can be used on an SCFMAN-type devices only). Example:
 
@@ -5043,14 +5043,14 @@ are read from standard input, and messages are sent to the standard
 error path.
 
 If the -u (update) option is specified, the module(s) are copied to
-the standard output path with the module's header parity and CRC values
+the standard output path with the module\'s header parity and CRC values
 replaced with the computed values. A message is displayed to
-indicate whether or not the module's values matched those computed by
+indicate whether or not the module\'s values matched those computed by
 `verify`.
 
 If the option is NOT specified, the module won't be copied to
 standard output. `Verify` only displays a message to indicate
-whether or not the module's header parity and CRC matched those which
+whether or not the module\'s header parity and CRC matched those which
 were computed.
 
 #### Examples
@@ -5209,12 +5209,12 @@ programming languages or user programs.
   \$CB     203      ILLEGAL MODE - attempt to perform I/O function of
                     which the device or file is incapable.
 
-  \$CC     204      DEVICE TABLE FULL - Can't add another device
+  \$CC     204      DEVICE TABLE FULL - Can\'t add another device
 
   \$CD     205      ILLEGAL MODULE HEADER - module not loaded because its
                     sync code, header parity, or CRC is incorrect.
 
-  \$CE     206      MODULE DIRECTORY FULL - Can't add another module
+  \$CE     206      MODULE DIRECTORY FULL - Can\'t add another module
 
   \$CF     207      MEMORY FULL - Level One: not enough contiquous RAM
                     free. Level Two: process address space full
@@ -5242,7 +5242,7 @@ programming languages or user programs.
   \$D7     215      BAD PATH NAME - syntax error in pathlist (illegal
                     character, etc.).
 
-  \$D8     216      PATH NAME NOT FOUND - can't find pathlist specified.
+  \$D8     216      PATH NAME NOT FOUND - can\'t find pathlist specified.
 
   \$D9     217      SEGMENT LIST FULL - file is too fragmented to be
                     expanded further.
@@ -5250,10 +5250,10 @@ programming languages or user programs.
   \$DA     218      FILE ALREADY EXISTS - file name already appears in
                     current directory.
 
-  \$DB     219      ILLEGAL BLOCK ADDRESS - device's file structure has
+  \$DB     219      ILLEGAL BLOCK ADDRESS - device\'s file structure has
                     been damaged.
 
-  \$DC     220      ILLEGAL BLOCK SIZE - device's file structure has
+  \$DC     220      ILLEGAL BLOCK SIZE - device\'s file structure has
                     been damaged.
 
   \$DD     221      MODULE NOT FOUND - request for link to module not
@@ -5267,14 +5267,14 @@ programming languages or user programs.
 
   \$E0     224      ILLEGAL PROCESS NUMBER - no such process exists.
 
-  \$E2     226      NO CHILDREN - can't wait because process has no
+  \$E2     226      NO CHILDREN - can\'t wait because process has no
                     children.
 
   \$E3     227      ILLEGAL SWI CODE - must be 1 to 3.
 
   \$E4     228      PROCESS ABORTED - process aborted by signal code 2.
 
-  \$E5     229      PROCESS TABLE FULL - can't fork now.
+  \$E5     229      PROCESS TABLE FULL - can\'t fork now.
 
   \$E6     230      ILLEGAL PARAMETER AREA - high and low bounds passed
                     in fork call are incorrect.
@@ -5302,7 +5302,7 @@ programming languages or user programs.
 ## Device Driver Errors
 
 The following error codes are generated by I/O device drivers, and are
-somewhat hardware dependent. Consult manufacturer's hardware manual for
+somewhat hardware dependent. Consult manufacturer\'s hardware manual for
 more details.
 
   -------- -------- -----------------------------------------------------
@@ -5350,13 +5350,13 @@ and graphics modes. There are many built-in functions to control the
 display, which are activated by used of various ASCII control character.
 Thus, these functions are available for use by software written in any
 language using standard output statements (such as `PRINT` in BASIC).
-The Color Computer's Basic09 language has a Graphics Interface Module
+The Color Computer\'s Basic09 language has a Graphics Interface Module
 that can automatically generate these codes using Basic09 RUN
 statements.
 
 The display system has two display modes: Alphanumeric (\"Alpha\") mode
 and Graphics mode. The Alphanumeric mode also includes \"semigraphic\"
-box-graphics. The Color Computer's display system uses a separate -
+box-graphics. The Color Computer\'s display system uses a separate -
 memory area for each display mode so operations on the Alpha display do
 not affect the Graphics display, and visa-versa. Either display can be
 selected under software control.
@@ -5409,7 +5409,7 @@ functions.
             to position the cursor at character 5 of line 10, you must
             give X=37 and Y42
 
-  03        ERASE LINE - erases all characters on the cursor's line.
+  03        ERASE LINE - erases all characters on the cursor\'s line.
 
   06        CURSOR RIGHT - move cursor right one character position
 
