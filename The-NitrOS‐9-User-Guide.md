@@ -44,22 +44,22 @@ descriptions in later chapters, and have fun experimenting!
 To use NitrOS-9 Level 1, you\'ll need the following:
 
 * TRS-80/Tandy Color Computer or Color Computer 2 with 64K of RAM
-* Disk drive with controller cartridge
+* disk drive with controller cartridge
 
 To use NitrOS-9 Level 2, you\'ll need the following:
 
 * Tandy Color Computer 3 with 128K of RAM (512K recommended)
-* Disk drive with controller cartridge
+* disk drive with controller cartridge
 
 NitrOS-9 is also ready to use the following optional equipment that you
 may have now or may obtain in the future:
 
-* Additional floppy disk drives
+* additional floppy disk drives
 * SCSI or IDE hard drives
-* Printers and modems
-* Additional serial ports
-* Joysticks and mice
-* Other NitrOS-9 compatible languages and software
+* printers and modems
+* additional serial ports
+* joysticks and mice
+* other NitrOS-9 compatible languages and software
 
 ### Starting the system
 
@@ -283,13 +283,13 @@ active and awaiting a command from your keyboard. It makes no difference
 whether you use upper-case letters, lower-case letters, or a combination
 of both because NitrOS-9 matches letters of either case.
 
-The command line always begins with a name of a program which can be:
+The command line always begins with a name of a program which can be the name of:
 
-* The name of a machine language program on disk
-* The name of a machine language program already in memory
-* The name of an executable program compiled by a high-level language
+* a machine language program on disk
+* a machine language program already in memory
+* an executable program compiled by a high-level language
     such as Basic09, Pascal, Cobol, etc.
-* The name of a procedure file
+* a procedure file
 
 If you\'re a beginner, you will almost always use the first case, which
 causes the program to be automatically loaded from the `CMDS` directory
@@ -599,14 +599,14 @@ format or meaning.
 
 Some of the advantages of the unified I/O system are:
 
-* Programs will operate correctly regardless of the particular I/O
-    devices selected and used when the program is actually executed.
-* Programs are highly portable from one computer to another, even when
-    the computers have different kinds of I/O devices.
+* programs will operate correctly regardless of the particular I/O
+    devices selected and used when the program is actually executed
+* programs are highly portable from one computer to another, even when
+    the computers have different kinds of I/O devices
 * I/O can be redirected to alternate files or devices when the program
-    is run, without having to alter the program.
-* New or special device driver routines can easily be created and
-    installed by the user.
+    is run, without having to alter the program
+* new or special device driver routines can easily be created and
+    installed by the user
 
 ## Pathlists: how paths are named
 
@@ -626,22 +626,18 @@ is separated by slash \"/\" characters.
 
 Names are used to describe three kinds of things:
 
-* Names of Physical I/O Devices
-* Names of Regular Files
-* Names of Directory Files
+* physical I/O devices
+* regular files
+* directory files
 
 Names can have one to 29 characters, all of which are used for matching.
 They may be composed of any combination of the following characters:
 
-uppercase letters: A - Z
-
-lowercase letters: a - z
-
-decimal digits: 0 - 9
-
-underscore: \_
-
-period: . (cannot be the first character)
+* uppercase letters: A - Z
+* lowercase letters: a - z
+* decimal digits: 0 - 9
+* underscore: \_
+* period: . (cannot be the first character)
 
 Here are examples of *legal* names:
 
@@ -676,15 +672,15 @@ and cannot be changed while the system is running.
 The device names used for the Color Computer are:
 
   ------------------ ----------------------------------------------------
-  TERM               Video display/keyboard
+  term               Video display/keyboard
 
-  P                  Printer port
+  p                  Printer port
 
-  D0                 Disk drive unit zero
+  d0                 Disk drive unit zero
 
-  D1                 Disk drive unit one
+  d1                 Disk drive unit one
 
-  PIPE               Pipes
+  pipe               Pipes
   ------------------ ----------------------------------------------------
 
 Device names may only be used as the first name of a pathlist, and must
@@ -694,11 +690,11 @@ device name is the only name allowed. This is true for devices such as
 terminals, printers, etc. Some examples of of pathlists that refer to
 I/O devices are:
 
-/TERM
+/term
 
-/P
+/p
 
-/D1
+/d1
 
 I/O device names are actually the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
@@ -747,7 +743,7 @@ short form of the `dir` command.
                   !                                 !
                   !                                 !
                   !                                 !
-          D0 Root Directory                 D1 Root Directory
+          d0 Root Directory                 d1 Root Directory
       +----------------------+           +----------------------+
       !           !          !           !          !           !
     DEFS      startup      CMDS        file1      file2        file3
@@ -758,10 +754,10 @@ short form of the `dir` command.
       !           !     !    !     !     !
     OS9Defs     copy  list  dir   del  backup
 
-The device names in this example system are `TERM`, `P`, `D0` and
-`D1`. The root directory of device `D0` includes two directory
+The device names in this example system are `term`, `p`, `d0` and
+`d1`. The root directory of device `d0` includes two directory
 files, `DEFS` and `CMDS`, and one ordinary file `startup`. Notice that
-device `D1` has in its root directory three ordinary files. In order
+device `d1` has in its root directory three ordinary files. In order
 to access the file `file2` on device `d1`, a pathlist having two
 names must be used:
 
