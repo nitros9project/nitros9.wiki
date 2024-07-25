@@ -29,7 +29,7 @@ any application.
 NitrOS-9 has many commands and functions. The best way to become an
 NitrOS-9 expert is to study this manual carefully, section-by-section,
 and take time to try out each command or function. Because many
-functions affect others, you\'ll find this manual extensively
+functions affect others, you\'ll find this guide extensively
 cross-referenced so you can skip ahead to help you understand a new
 topic. Taking the time to study will certainly increase your knowledge
 and enjoyment of NitrOS-9.
@@ -291,18 +291,18 @@ The command line always begins with a name of a program which can be the name of
     such as Basic09, Pascal, Cobol, etc.
 * a procedure file
 
-If you\'re a beginner, you'll almost always use the first case, which
-causes the program to be automatically loaded from the `CMDS` directory
-and run.
+If you\'re a beginner, you'll almost always use the first case, in which
+causes the program automatically loads from the `CMDS` directory
+and runs.
 
 When processing the command line, the shell searches for a program
 having the name specified in the following sequence:
 
-1. If the program named is already in memory, it is run.
+1. If the program named is already in memory, it's run.
 2. The execution directory, usually `CMDS`, is searched. If a file
-    having the name given is found, it is loaded and run.
+    having the name given is found, it's loaded and run.
 3. The user\'s data directory is searched. If a file having the
-    name given is found, it is processed as a procedure file which
+    name given is found, it's processed as a procedure file which
     means that the file is assumed to contain one or more command lines
     which are processed by the shell in the same manner as if they had
     manually typed in one by one.
@@ -356,61 +356,57 @@ every line, enter:
 
 ## Shell command line parameters
 
-Parameters are generally used to either specify file name(s) or to
-select options to be used by the program specified in the command line
-given to the shell. Parameters are separated from the command name and
+Parameters either specify file name(s) or 
+select options that the program being executed uses.
+Parameters are separated from the command name and
 from each other by space characters (hence parameters and options cannot
-themselves include spaces). Each command program supplied with NitrOS-9
-has an individual description in the last section of this manual which
-describe the correct usage of the parameters of each command.
+themselves include spaces). Each command supplied with NitrOS-9
+has an individual description in the last section of this guide which
+describe the correct usage of the parameters.
 
-For example, the `list` program is used to display the contents of a
-text file on your display. It's necessary to tell to the `list` program
-which file it is to be displayed, therefore, the name of the desired
-file is given as a parameter in the command line. For example, to list
-the file called startup (the system initialization procedure file), you
+For example, `list` displays the contents of a
+text file. It's necessary to tell `list`
+which file to show; therefore, the name of the desired
+file is a parameter in the command line. For example, to list
+the file called startup (the system initialization procedure file), 
 enter the command line:
 
     list startup
 
-Some commands have two parameters. For example, `copy` is
-used to make an exact copy of a file. It requires two parameters: The
-name of the file to be copied and the name of the file which is to be
-the copy, for example:
+Some commands have two parameters. For example, `copy` makes an exact copy of a file.
+It requires two parameters: The
+name of the file to copy, and the name of the copy that's created.
 
     copy startup newstartup
 
-Other commands have parameters which select options. For example:
+Other commands have parameters that select options.
 
     dir
 
-shows the names of the files in the user\'s data directory. Normally it
-simply lists the file names only, but if the `-e` (for *e*ntire)
-option is given, it also gives complete statistics for each file
-such as the date and time created, size, security codes, etc. To do so
-enter:
+`dir` shows the names of the files in the user\'s data directory. Normally it
+lists only the file names, but if the `-e` (for *e*ntire)
+option is given, `dir` displays complete statistics for each file
+such as the date and time created, size, and attributes.
 
     dir -e
 
-`dir` also can accept a file name as a parameter which
-specifies a directory file other than the (default) data directory. For
-example, to list file names in the directory sys , type:
+`dir` also accepts a file name as a parameter; this
+specifies a directory file other than the (default) data directory.
+
+To list file names in the `SYS` directory, type:
 
     dir sys
 
 It's also possible to specify both a directory name parameter and the
--e option, such as:
+`-e` option together to give more information about files in that directory:
 
     dir sys -e
-
-giving file names and complete statistics.
 
 ## Common command formats
 
 This section is a summary of some commands commonly used by new or
-casual NitrOS-9 users, and some common formats. Each command is followed
-by an example. Refer to the individual command descriptions later int
-his book for more detailed information and additional examples.
+casual NitrOS-9 users, and some common formats. An example follows each command.
+Refer to the individual command descriptions for more detailed information and additional examples.
 Parameters or options shown in brackets are optional. Whenever a command
 references a directory file name, the file *must* be a directory file.
 
@@ -459,7 +455,7 @@ video display. The video display has screen pause, upper/lower case, and
 graphics functions. The keyboard can generate all ASCII characters and
 has a type-ahead feature that permits you to enter data before requested
 by a program (except if the disk is running because interrupts are
-temporarily disabled). [appendix_title](#video-display) of this manual
+temporarily disabled). [appendix_title](#video-display) of this guide
 is a list of the characters and codes that can be generated from the
 keyboard. The keyboard/video display can be used as a file known by the
 name `/term`.
@@ -592,7 +588,7 @@ was established.
 
 Data transferred through a path is considered to be a stream of 8-bit
 binary bytes that have no specific type or value: what the data actually
-represents depends on how it is used by each program. This is important
+represents depends on how it's used by each program. This is important
 because it means that NitrOS-9 doesn't require data to have any special
 format or meaning.
 
@@ -617,7 +613,7 @@ NitrOS-9 pathlists are similar to filenames used by other
 operating systems.
 
 The name pathlist is used instead of pathname or filename
-because in many cases it is a list consisting of more than one name to
+because in many cases it's a list consisting of more than one name to
 specify a particular I/O device or file. In order to convey all the
 information required, a pathlist may include a device name, one or more
 directory file names and a data file name. Each name within a pathlist
@@ -697,7 +693,7 @@ I/O devices are:
 
 I/O device names are actually the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
-module directory (See the NitrOS-9 System Programmer\'s manual for
+module directory (See the NitrOS-9 System Programmer\'s Guide for
 more information about device driver and descriptor modules). This
 directory is automatically set up during NitrOS-9\'s system start up
 sequence, and updated as modules are added or deleted while the system
@@ -824,9 +820,9 @@ entered, as shown below:
 
 To make a new directory in this directory, `makdir` is used.
 The new directory is called `NEWDIR`. Notice that throughout this
-manual directory names are always capitalized. This is *not* a
+guide, directory names are always capitalized. This is *not* a
 requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-paths-are-named))
-. Rather, it is a practice popular with many NitrOS-9 users because it
+. Rather, it's a practice popular with many NitrOS-9 users because it
 allows easy identification of directory files at all times (assuming all
 other file names use lower-case letters).
 
@@ -990,7 +986,7 @@ complete pathlists implied is:
     OS9: /D0/CMDS/copy /D0/JONES/filel /D0/JONES/file2
 
 Notice that the first pathlist `copy` expands to the current working
-directory pathlist because it is assumed to be an executable program but
+directory pathlist because it's assumed to be an executable program but
 the two other file names expand using the data directory because they
 are not assumed to be executable.
 
@@ -1201,8 +1197,8 @@ documentation, etc. The Text Editor operates on this file format.
 Text files are usually read sequentially, and are supported by almost
 all high-level languages (such as BASIC09 READ and WRITE statements).
 Even though is is possible to randomly access data at any location
-within a text file, it is rarely done in practice because each line is
-variable length and it is hard to locate the beginning of each line
+within a text file, it's rarely done in practice because each line is
+variable length and it's hard to locate the beginning of each line
 without actually reading the data to locate carriage return characters.
 
 The content of text files may be examined using `list`.
@@ -1289,7 +1285,7 @@ directory files](#deleting-directory-files)).
 
 ### Miscellaneous file usage
 
-NitrOS-9\'s basic file functions are so versatile it is possible to
+NitrOS-9\'s basic file functions are so versatile it's possible to
 devise an almost unlimited number of special-purpose file formats for
 particular applications, which do not fit into any of the three
 previously discussed categories.
@@ -1361,8 +1357,8 @@ facilitate:
 * Execution Control (built-in commands)
 
 There is a virtually unlimited combination of ways these capabilities
-can be used, and it is impossible to give more than a representative set
-of examples in this manual. You are therefore encouraged to study the
+can be used, and it's impossible to give more than a representative set
+of examples in this guide. You are therefore encouraged to study the
 basic rules, use your imagination, and explore the possibilities on your
 own.
 
@@ -1395,21 +1391,20 @@ Here is a sample shell line which calls the assembler:
 
 In this example:
 
-  `asm` is the verb
+  `asm` is the verb.
 
-  `sourcefile l -o` are parameters passed to `asm`
+  `sourcefile l -o` are parameters passed to `asm`.
 
   `\>/p` is a modifier which redirects the output
-                               (listing) to the system\'s printer
+                               (listing) to the system\'s printer.
 
   `#12K` is a modifier that requests the
                                process be assigned 12K bytes of memory
                                instead of its (smaller) default amount.
-  ---------------------------- ------------------------------------------
 
-The verb must be the first name in the command line. After it has been
-scanned, the shell first checks if it is a built-in command. If it
-is, it is immediately executed. Otherwise, the shell assumes it is a
+The verb must be the first name in the command line. After the shell scans
+the line, it checks if the line is a built-in command. If so, the shell immediately
+executes it. Otherwise, the shell assumes it's a
 program name and attempts to locate and execute it.
 
 ## Execution modifiers
@@ -1427,7 +1422,7 @@ or after the parameters.
 When command programs are invoked by the shell, they are allocated the
 minimum amount of working RAM memory specified in the program\'s module
 header. A module header is part of all executable programs and holds the
-program\'s name, size, memory requirements, etc. Sometimes it is
+program\'s name, size, memory requirements, etc. Sometimes it's
 desirable to increase this default memory size. Memory can be assigned
 in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
@@ -1441,7 +1436,7 @@ The two examples below behave identically:
 The second kind of modifier is used to redirect the program\'s
 standard I/O paths to alternate files or devices. Well-written
 NitrOS-9 programs use these paths for routine I/O. Because the programs
-do not use specific file or device names, it is fairly simple to
+do not use specific file or device names, it's fairly simple to
 redirect the I/O to any file or device without altering the program
 itself. Programs which normally receive input from a terminal or send
 output to a terminal use one or more of the standard I/O paths as
@@ -1967,7 +1962,7 @@ other. If the parent/child relationship of all processes in the system
 is examined, a hierarchical lineage becomes evident. In fact, this
 hierarchy is a tree structure that resembles a family tree. The
 family concept makes it easy to describe relationships between
-processes, and so it is used extensively in descriptions of NitrOS-9\'s
+processes, and so it's used extensively in descriptions of NitrOS-9\'s
 multiprogramming operations.
 
 When the parent issues a fork request to NitrOS-9, it must specify the
@@ -2006,7 +2001,7 @@ As part of the fork operation, NitrOS-9 automatically assigns:
     systems, all processes share the single address space. A data
     area, used for the program\'s parameters, variables, and stack is
     allocated for the process\' exclusive use. A second memory area may
-    also be required to load the program (primary module) if it is not
+    also be required to load the program (primary module) if it's not
     resident in memory.
 
 To summarize, the following items are given to or associated with new
@@ -2085,7 +2080,7 @@ of memory modules and module headers can be found in the \"NitrOS-9
 System Programmer\'s Manual\".
 
 Programs can also be explicitly loaded into memory using the `load`
-command. As with fork, the program loads only if it is
+command. As with fork, the program loads only if it's
 not already in memory. If the module is not in memory, NitrOS-9 will
 copy a candidate memory module from the file into memory, verify the
 CRC, and then, if the module is not already in the module directory, add
@@ -2307,7 +2302,7 @@ directory are:
 ## Changing system disks
 
 The system disk is not usually removed while the system is running,
-especially on multiuser systems. If it is, the `chx` and `chd` (if the
+especially on multiuser systems. If it's, the `chx` and `chd` (if the
 working data directory was on the system disk) commands should be
 executed to reset the working directory pointers because the directories
 may be at different addresses on the new disk, for example:
@@ -2315,7 +2310,7 @@ may be at different addresses on the new disk, for example:
     chx /d0/cmds
     chd /d0
 
-In general, it is unwise to remove a disk and replace it with another if
+In general, it's unwise to remove a disk and replace it with another if
 any paths are open to files resident on the disk. It's *dangerous* to
 exchange *any* disk if any files on it are open in WRITE or UPDATE
 modes.
@@ -2386,7 +2381,7 @@ descriptions that use the following notation:
 > The syntax of the commands given doesn't include the shell\'s
 built in options such as alternate memory size, I/O redirection, etc.
 This is because the shell filters its options out of the command
-line before it is passed to the program being called.
+line before it's passed to the program being called.
 
 ## Commands
 
@@ -2681,7 +2676,7 @@ mass-storage device. For this reason `cobbler` is normally used on a
 freshly formatted disk. If `cobbler` is used on a disk and there is not
 a contiguous block of storage large enough to hold the boot file, the
 old boot file may have been destroyed and NitrOS-9 won't be able to
-boot from that disk until it is reformatted.
+boot from that disk until it's reformatted.
 
 For more information see: [Running the backup program](#running-the-backup-program), [The
 OS9Boot file](#the-os9boot-file)
@@ -2701,7 +2696,7 @@ Copy data from one path to another
 This command copies data from the first file or device specified to the
 second. The first file or device must already exist, the second file is
 automatically created if the second path is a file on a mass storage
-device. Data may be of any type and is NOT modified in any way as it is
+device. Data may be of any type and is NOT modified in any way as it's
 copied.
 
 Data is transferred using large block reads and writes until end-of-file
@@ -2716,7 +2711,7 @@ receives an error during the copy of a file. If this option is not
 specified, copy continues to attempt to copy any other files
 specified on its command line.
 
-The `-p` option prevents copy from echoing the filenames that it is
+The `-p` option prevents copy from echoing the filenames that it's
 copying (used in conjunction with -w).
 
 The `-r` option allows copy to rewrite the destination file if it
@@ -2909,7 +2904,7 @@ be saved by specifying the `-m` option on the command line.
 
 For best results, `dcheck` should have exclusive access to the disk
 being checked. Otherwise `dcheck` may be fooled if the disk allocation
-map changes while it is building its bitmap file from the changing file
+map changes while it's building its bitmap file from the changing file
 structure. `Dcheck` cannot process disks with a directory depth greater
 than 39 levels.
 
@@ -3223,7 +3218,7 @@ Displays a formatted list of files names in a directory file on. the
 standard output path. If no parameters are given, the current *data*
 directory is shown. If the `x` option is given, the current
 *execution* directory is shown. If a pathlist of a directory file is
-given, it is shown.
+given, it's shown.
 
 If the `e` option is included, each file\'s entire description is
 displayed: size, address, owner, permissions, date and time of last
@@ -3335,7 +3330,7 @@ a section of the file system is called a subtree).
 
 If the current working directory happens to be the root directory of the
 disk, `dsave` creates a procedure file that backs up the entire
-disk file by file. This is useful when it is necessary to copy many
+disk file by file. This is useful when it's necessary to copy many
 files from different format disks, or from floppy disk to a hard disk.
 
 Available `dsave` options are:
@@ -3874,7 +3869,7 @@ command can be used to obtain the process ID numbers.
 
 > [!NOTE]  
 > If a process is waiting for I/O, it may not die until it completes
-the current I/O operation, therefore, if you `kill` a process and `procs` shows it still exists, it is probably waiting for
+the current I/O operation, therefore, if you `kill` a process and `procs` shows it still exists, it's probably waiting for
 receive a line of data from a terminal before it can die. Since this is
 a built-in `shell` command, it doesn't appear in the CMDS directory.
 For more information see: [Built-in shell commands and
@@ -3914,8 +3909,8 @@ Usage: link memory module name
 
 This command is used to lock a previously loaded module into memory.
 The link count of the module specified is incremented by one each time
-it is linked. `unlink` is used to unlock the module
-when it is no longer needed.
+it's linked. `unlink` is used to unlock the module
+when it's no longer needed.
 
 For more information see: [Basic memory management functions](#basic-memory-management-functions),
 [Loading program modules into memory](loading-program-modules-into-memory), [Loading multiple
@@ -4206,7 +4201,7 @@ Usage: merge path {path}
 #### Description
 
 This command copies multiple input files specified by the pathlists
-given as parameters to the standard output path. it is commonly used to
+given as parameters to the standard output path. It's commonly used to
 combine several files into a single output file. Data is copied in the
 order the pathlists are given. `Merge` does no output line editing (such
 as automatic line feed). The standard output is generally redirected to
@@ -4536,7 +4531,7 @@ number in the range of 1 (lowest) to 255. `procs` can be
 used to obtain process ID numbers and present priority.
 
 > [!NOTE]  
-> This command doesn't appear in the `CMDS` directory as it is
+> This command doesn't appear in the `CMDS` directory as it's
 built-in to the `shell`.
 
 For more information see: [Processor time allocation and
@@ -4976,7 +4971,7 @@ Examples
 
 Provides a text operation for your printer. After a short delay,
 TUNEPORT displays the current baud rate and sends data to the printer to
-test if it is working properly. The program then displays the current
+test if it's working properly. The program then displays the current
 delay value and asks for a new value. Enter a decimal delay value and
 press \[ENTER\]. Again, test data is sent to the printer as a test.
 Continue this process until you find the best value. When you are
@@ -5404,7 +5399,7 @@ cursor positioning, clear screen, line delete, etc.
 Each 8-bit character is assumed to be an ASCII character and is
 displayed if its high order bit (sign bit) is cleared. Lower case
 letters are displayed in reverse video. If the high order bit of the
-character is set it is assumed to be a \"Semigraphic 6\" graphics box.
+character is set it's assumed to be a \"Semigraphic 6\" graphics box.
 See the Color Computer manual for an explanation of semigraphics
 functions.
 
