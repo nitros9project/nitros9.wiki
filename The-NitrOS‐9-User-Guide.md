@@ -936,9 +936,7 @@ words, they must have all names required to trace the pathlist from the
 device directory down through all intermediate directories (if any). For
 example:
 
-::: informalexample
-/d2/JOE/WORKINGFILES/testresults
-:::
+    /d2/JOE/WORKINGFILES/testresults
 
 On the other hand, use of the current working directory allows all names
 in the file hierarchy tree to be implied instead of explicitly given.
@@ -947,20 +945,20 @@ files faster because (typically) fewer directories need be searched. For
 example, if the current working directory is `/D1/PETE/GAMES` and a
 pathlist is given such as:
 
-baseball
+    baseball
 
 the actual pathlist *implied* is:
 
-/D1/PETE/GAMES/baseball
+    /D1/PETE/GAMES/baseball
 
 Pathlists using working directories can also specify additional
 lower-level directories. Referring to the example above, the pathlist:
 
-ACTION/racing
+    ACTION/racing
 
 implies the complete pathlist:
 
-/D1/PETE/GAMES/ACTION/racing
+    /D1/PETE/GAMES/ACTION/racing
 
 ### Automatic selection of working directories
 
@@ -1130,7 +1128,7 @@ This display is fairly self-explanatory. The \"attributes\" column shows
 which attributes are currently on by the presence or absence of
 associated characters in the following format:
 
-dsewrewr
+    dsewrewr
 
 The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
