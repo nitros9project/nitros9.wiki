@@ -865,7 +865,7 @@ within `NEWDIR`, and so on, limited only by available disk space.
 
 ## Deleting directory files
 
-`del` cannot be used to directly delete a directory file. If
+`del` cannot delete a directory file. If
 a directory file that still contained file names were to be deleted,
 NitrOS-9 would have no way to access the files or to return their
 storage to the unallocated storage pool. Therefore, the following
@@ -922,8 +922,7 @@ processing of the pathlist starts at the current working directory.
 
 Notice that pathlists starting with a \"/\" must be complete, in other
 words, they must have all names required to trace the pathlist from the
-device directory down through all intermediate directories (if any). For
-example:
+device directory down through all intermediate directories (if any):
 
     /d2/JOE/WORKINGFILES/testresults
 
@@ -1123,7 +1122,7 @@ The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
 owner write; owner read. `attr` is used to examine or change
 a file\'s attributes. Typing `attr` followed by a file name results
-in the present attributes to be displayed, for example:
+in the present attributes to be displayed:
 
     OS9: attr file2
     -s-wr-ewr
@@ -1137,8 +1136,8 @@ legal). For example, the command:
 enables public write and public read permissions and removes execute
 permission for both the owner and the public.
 
-The \"directory\" attribute behaves somewhat differently than the read,
-write, and execute permissions. This is because it would be quite
+The directory attribute behaves somewhat differently than the read,
+write, and execute attributes. This is because it would be quite
 dangerous to be able to change directory files to normal files, and
 creation of a directory requires special initialization. Therefore, `attr` *cannot* be used to turn the directory (d) attribute on
 (only `makdir` can), and can be used to turn it off *only* if the
@@ -1514,7 +1513,7 @@ execution and run simultaneously.
 Programs are executed sequentially when each is entered on a separate
 line. More than one program can be specified on a single shell command
 line by separating each \<program name\> \<parameters\> from the next
-one with a `;` character. For example:
+one with a `;` character:
 
     OS9: copy myfile /d1/newfile ; dir >/p
 
@@ -1559,7 +1558,7 @@ print the process ID number (&007), and then immediately display the
 `OS9:` prompt and wait for another command to be entered. Meanwhile
 `dir` is busy sending a directory listing to the
 printer. You can display a status summary of all processes you have
-created by using `procs`. Below is another example:
+created by using `procs`:
 
     OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
@@ -1591,7 +1590,7 @@ Pipelines are created by the shell when an input line having one or more
 `!` separators is processed. For each `!`, the standard output of
 the program named to the left of the `!` is redirected via a pipe to
 the standard input of the program named to the right of the `!`.
-Individual pipes are created for each `!` present. For example:
+Individual pipes are created for each `!` present:
 
     OS9: update <master_file ! sort ! write_report >/p
 
@@ -1618,7 +1617,7 @@ useful filter.
 Sections of shell input lines can be enclosed in parentheses which
 permits modifiers and separators to be applied to an entire set of
 programs. The shell processes them by calling itself recursively (as a
-new process) to execute the enclosed program list. For example:
+new process) to execute the enclosed program list:
 
     OS9: (dir /d0; dir /d1) >/p
 
@@ -1637,7 +1636,7 @@ initiated them, such as:
     OS9: (del file1; del file2; del file3)&
 
 A useful extension of this form is to construct pipelines consisting of
-sequential and/or concurrent programs. For example:
+sequential and/or concurrent programs:
 
     OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
 
@@ -2110,8 +2109,7 @@ automatically unlinked when the program terminates).
 Here is an example of the use of `load` and `unlink` to lock a program
 in memory. Suppose `copy` is invoked five times. Normally,
 the copy command would be loaded each time `copy` is called.
-If `load` is used first, `copy` is locked into memory
-first, for example:
+If you use `load` first, `copy` is locked into memory:
 
     OS9: load copy
     OS9: copy file1 file1a
@@ -2305,7 +2303,7 @@ The system disk is not usually removed while the system is running,
 especially on multiuser systems. If it's, the `chx` and `chd` (if the
 working data directory was on the system disk) commands should be
 executed to reset the working directory pointers because the directories
-may be at different addresses on the new disk, for example:
+may be at different addresses on the new disk:
 
     chx /d0/cmds
     chd /d0
@@ -2529,14 +2527,14 @@ store the program name for informational purposes and each data record
 has an absolute memory address which is not meaningful to NitrOS-9 since
 it uses position-independent-code. However, the S-Record format requires
 them so `binex` prompts the user for a program name and starting
-load address. For example:
+load address:
 
     binex /d0/cmds/scanner scanner.S1
     Enter starting address for file: $100
     Enter name for header record: scanner
 
 To download the program to a device such as a PROM programmer (for
-example using serial port T1) type:
+example using serial port `t1`) type:
 
     list scanner.S1 >/T1
 
@@ -4077,9 +4075,7 @@ processes](#creation-of-new-processes)) are also displayed.
 
 > [!NOTE]  
 > if the shell from which `login` was called won't be needed
-again, it may be discarded by using `ex` to start `login`. For example:
-
-    ex login
+again, it may be discarded by using `ex` to start `login`.
 
 #### Logging Off the System
 
@@ -4155,7 +4151,7 @@ Usage: mdir -e
 #### Description
 
 Displays the present module names in the system module directory, i.e.,
-all modules currently resident in memory. For example:
+all modules currently resident in memory:
 
     OS9: mdir
 
