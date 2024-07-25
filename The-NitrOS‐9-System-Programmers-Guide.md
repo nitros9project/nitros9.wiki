@@ -1,24 +1,18 @@
 # Introduction
 
-OS-9 Level One is a versatile multiprogramming/multitasking operating
-system for computers utilizing the Motorola 6809 microprocessor,. It is
+OS-9 is a versatile multiprogramming/multitasking operating
+system for computers utilizing the Motorola 6809 microprocessor. It's
 well-suited for a wide range of applications on 6809 computers of almost
 any size or complexity. Its main features are:
 
--   Comprehensive management of all system resources: memory,
+* Comprehensive management of all system resources: memory,
     input/output and CPU time.
-
--   A powerful user interface that is easy to learn and use.
-
--   True multiprogramming operation.
-
--   Efficient operation in typical microcomputer configurations.
-
--   Expandable, device-independent unified I/O system.
-
--   Full support for modular ROMed software.
-
--   Upward and downward compatibility with OS-9 Level Two.
+* A powerful user interface that is easy to learn and use.
+* True multiprogramming operation.
+* Efficient operation in typical microcomputer configurations.
+* Expandable, device-independent unified I/O system.
+* Full support for modular ROMed software.
+* Upward and downward compatibility with OS-9 Level Two.
 
 This manual is intended to provide the information necessary to install,
 maintain, expand, or write assembly-language software for OS-9 systems.
