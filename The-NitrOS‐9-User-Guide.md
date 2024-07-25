@@ -2401,15 +2401,7 @@ line before it is passed to the program being called.
 
 Change file security attributes
 
-attr
-
-path
-
-{
-
-permission abbreviations
-
-}
+Usage: attr path {permission abbreviations}
 
 #### Description
 
@@ -2458,17 +2450,7 @@ For more information see: [The file security system](#sec3.8),
 
 Make a backup copy of a disk
 
-backup
-
-e
-
-s
-
--v
-
-devname
-
-devname
+Usage: backup e s -v devname devname
 
 #### Description
 
@@ -2494,8 +2476,6 @@ The options are:
     backup /D2 /D3
 
     backup -V
-
-
 
     OS9: backup
 
@@ -2539,11 +2519,7 @@ For more information see: [Running the backup program](#sec1.1.2)
 
 Convert Binary To S-Record File
 
-binex
-
-path1
-
-path2
+Usage: binex path1 path2
 
 #### Description
 
@@ -2580,9 +2556,7 @@ example using serial port T1) type:
 
 Build a text file from standard input
 
-build
-
-path
+Usage: build path
 
 #### Description
 
@@ -2603,7 +2577,6 @@ example:
 
     build <mytext /T2      (copies file "mytext" to terminal T2)
 
-
     OS9: build newfile
 
     ? The powers of the NitrOS-9
@@ -2621,13 +2594,8 @@ example:
 
 Change working data directory / Change working execution directory
 
-chd
-
-pathlist
-
-chx
-
-pathlist
+Usage: chd pathlist
+Usage: chx pathlist
 
 #### Description
 
@@ -2658,11 +2626,7 @@ directories](#sec3.7), [Changing current working directories](#sec3.7.2)
 
 File Comparison Utility
 
-cmp
-
-file1
-
-file2
+Usage: cmp file1 file2
 
 #### Description
 
@@ -2704,9 +2668,7 @@ found is then displayed.
 
 Make a bootstrap file
 
-cobbler
-
-device name
+Usage: cobbler device name
 
 #### Description
 
@@ -2737,13 +2699,7 @@ OS9Boot file](#sec6.1)
 
 Copy data from one path to another
 
-copy
-
-path
-
-path
-
--a -p -r -s -w=\<dir\> -x
+    copy path path -a -p -r -s -w=\<dir\> -x
 
 #### Description
 
@@ -2810,7 +2766,7 @@ required for single drive copies.
 
 Identify the CPU
 
-cputype
+Usage: cputype
 
 #### Description
 
@@ -2822,9 +2778,7 @@ DATE
 
 Display system date and time
 
-date
-
--t
+Usage: date -t
 
 #### Description
 
@@ -2854,11 +2808,7 @@ option is given, the current system time.
 
 Check Disk File Structure
 
-dcheck
-
--opts
-
-devnam
+Usage: dcheck -opts devnam
 
 #### Description
 
@@ -3025,7 +2975,7 @@ Programmer\'s Manual
 
 Interactive Debugger
 
-debug
+Usage: debug
 
 #### Description
 
@@ -3093,9 +3043,7 @@ Interactive Debugger.
 
 Disk Editor
 
-ded
-
-pathlist
+Usage: ded pathlist
 
 #### Description
 
@@ -3128,17 +3076,7 @@ format. All commands are accessed by simply pressing the desired key.
 
 Delete a file
 
-del
-
--x
-
-path
-
-{
-
-path
-
-}
+Usage: del -x path {path}
 
 #### Description
 
@@ -3176,9 +3114,7 @@ For more information see: [Deleting directory files](#sec3.5),
 
 Delete All Files In a Directory System
 
-deldir
-
-directory name
+Usage: deldir directory name
 
 #### Description
 
@@ -3217,7 +3153,7 @@ they both must reside in the current execution directory.
 
 Show device table entries
 
-devs
+Usage: devs
 
 #### Description
 
@@ -3250,15 +3186,7 @@ artificially high.
 
 Disk descriptor Editor
 
-dmode
-
-devicename
-
-\-
-
-filename
-
-options
+Usage: dmode devicename filename options
 
 #### Description
 
@@ -3297,13 +3225,7 @@ number of sectors per track in track zero. Example:
 
 Display the names of files contained in a directory
 
-dir
-
--e
-
--x
-
-path
+Usage: dir -e -x path
 
 #### Description
 
@@ -3339,15 +3261,7 @@ file attributes](#sec3.8.1)
 
 NitrOS-9 Module Disassembler
 
-disasm
-
--m
-
-module name
-
-filename
-
-options
+Usage: disasm -m module name filename options
 
 #### Description
 
@@ -3388,15 +3302,7 @@ separating the options.
 
 Display Converted Characters
 
-display
-
-hex
-
-{
-
-hex
-
-}
+Usage: display hex {hex}
 
 #### Description
 
@@ -3419,11 +3325,7 @@ and screen control codes) to terminals and other I/O devices.
 
 Generate procedure file to copy files
 
-dsave
-
-opts
-
-path
+Usage: dsave opts path
 
 #### Description
 
@@ -3485,11 +3387,7 @@ Example which copies all files on `d2` to `d1`:
 
 Formatted File Data Dump in Hexadecimal and ASCII
 
-dump
-
--h -m -x
-
-path
+Usage: dump -h -m -x path
 
 #### Description
 
@@ -3541,9 +3439,7 @@ correspond to the relative load addresses of memory-module files.
 
 Echo text to output path
 
-echo
-
-text
+Usage: echo text
 
 #### Description
 
@@ -3568,13 +3464,7 @@ include any of the punctuation characters used by the shell.
 
 Execute program as overlay
 
-ex
-
-module name
-
-modifiers
-
-parameters
+Usage: ex module name modifiers parameters
 
 #### Description
 
@@ -3608,11 +3498,7 @@ timesharing system procedure files](#sec4.9)
 
 Convert S-Record To Binary File
 
-exbin
-
-path2
-
-path1
+Usage: exbin path2 path1
 
 #### Description
 
@@ -3641,11 +3527,7 @@ modules if they are to be loaded or run. Example:
 
 Examine or Change Device Initialization Mode
 
-exmode
-
-devname
-
-arglist
+Usage: exmode devname arglist
 
 #### Description
 
@@ -3762,9 +3644,7 @@ parameters can be given, and are separated by spaces or commas.
 
 Initialize disk media
 
-format
-
-devname
+Usage: format devname
 
 #### Description
 
@@ -3799,9 +3679,7 @@ For more information see: [Physical file organization](#sec3.10)
 
 Display free space remaining on mass-storage device
 
-free
-
-devname
+Usage: free devname
 
 #### Description
 
@@ -3836,13 +3714,7 @@ For more information see: [Physical file organization](#sec3.10)
 
 Displays the usage and syntax of NitrOS-9 commands.
 
-help
-
-{
-
-command
-
-}
+Usage: help {command}
 
 #### Description
 
@@ -3870,13 +3742,7 @@ available topics for you to choose from.
 
 Print NitrOS-9 module identification
 
-ident
-
--opts
-
-path
-
--opts
+Usage: ident -opts path -opts
 
 #### Description
 
@@ -3957,9 +3823,7 @@ Module name
 
 Initialize a device.
 
-iniz
-
-devicename \[\...\]
+Usage: iniz devicename \[\...\]
 
 #### Description
 
@@ -3968,14 +3832,14 @@ new device table entry, allocates the memory needed by the device
 driver, and calls the device driver initialization routine. If the
 device is already installed, `iniz` does not reinitialize it.
 
-### Options:
+#### Options:
 
 devicename
 
 :   is the name of the device drivere you want to initialize. Specify as
     many device drivers as you wish with one `iniz` command.
 
-### Notes:
+#### Notes:
 
 You can use Iniz in the startup file or at the system startup to
 initialize devices and allocate their static storage at the top of
@@ -3991,7 +3855,7 @@ initializes the p (printer) and t2 (terminal 2) devices.
 
 Show interrupt polling table
 
-irqs
+Usage: irqs
 
 #### Description
 
@@ -4007,9 +3871,7 @@ the maximum number of entries in the IRQ table.
 
 Abort a process
 
-kill
-
-procID
+Usage: kill procID
 
 #### Description
 
@@ -4054,9 +3916,7 @@ options](#sec4.5), [Process states](#sec5.2), `procs`
 
 Link module into memory
 
-link
-
-memory module name
+Usage: link memory module name
 
 #### Description
 
@@ -4079,15 +3939,7 @@ programs](#sec5.4.2), [Memory fragmentation](#sec5.4.3)
 
 List the contents of a text file
 
-list
-
-path
-
-{
-
-path
-
-}
+Usage: list path {path}
 
 #### Description
 
@@ -4132,9 +3984,7 @@ files](#sec3.9.2)
 
 Load module(s) from file into memory
 
-load
-
-path
+Usage: load path
 
 #### Description
 
@@ -4177,7 +4027,7 @@ programs](#sec5.4.2)
 
 Timesharing System Log-In
 
-login
+Usage: login
 
 #### Description
 
@@ -4312,9 +4162,7 @@ directory files](#sec3.5), [Anonymous directory names](#sec3.7.3),
 
 Display Module Directory
 
-mdir
-
--e
+Usage: mdir -e
 
 #### Description
 
@@ -4364,15 +4212,7 @@ memory](#sec5.4.1)
 
 Copy and Combine Files to Standard Output
 
-merge
-
-path
-
-{
-
-path
-
-}
+Usage: merge path {path}
 
 #### Description
 
@@ -4393,7 +4233,7 @@ a file or device.
 
 Display Free System RAM
 
-mfree
+Usage: mfree
 
 #### Description
 
@@ -4422,9 +4262,7 @@ For more information see: [Basic memory management functions](#sec5.4),
 
 Build and Link a Bootstrap File
 
-os9gen
-
-device name
+Usage: os9gen device name
 
 #### Description
 
@@ -4494,7 +4332,7 @@ As above, but automatically by redirecting `OS9Gen` standard input:
 
 Print Full Text Error Messages
 
-printerr
+Usage: printerr
 
 #### Description
 
@@ -4533,9 +4371,7 @@ directory](#sec6.2).
 
 Display Processes
 
-procs
-
--e
+Usage: procs -e
 
 #### Description
 
@@ -4569,9 +4405,8 @@ Level One Example:
 
 Print Working Directory / Print Execution Directory
 
-pwd
-
-pxd
+Usage: pwd
+Usage: pxd
 
 #### Description
 
@@ -4600,11 +4435,7 @@ pathlist of the user\'s current execution directory.
 
 Change file name
 
-rename
-
-path
-
-new name
+Usage: rename path new name
 
 #### Description
 
@@ -4633,9 +4464,7 @@ not possible to change the names of devices, `.`, or `..`
 
 BASIC09 run time package
 
-runb
-
-i-code module
+Usage: runb i-code module
 
 #### Description
 
@@ -4657,17 +4486,7 @@ quickly in comparison with interpreted BASICs.
 
 Save memory module(s) on a file
 
-save
-
-path
-
-modname
-
-{
-
-modname
-
-}
+Usage: save path modname {modname}
 
 #### Description
 
@@ -4690,9 +4509,7 @@ directory.
 
 Activate and set system clock
 
-setime
-
-y,m,d,h,m,s
+Usage: setime y,m,d,h,m,s
 
 #### Description
 
@@ -4732,11 +4549,7 @@ need be given, the date and time will be read from the clock.
 
 Set Process Priority
 
-setpr
-
-procID
-
-number
+Usage: setpr procID number
 
 #### Description
 
@@ -4777,9 +4590,7 @@ timeslicing](#sec5.1), `procs`
 
 OS-9 Command Interpreter
 
-shell
-
-arglist
+Usage: shell arglist
 
 #### Description
 
@@ -4966,9 +4777,7 @@ K set program memory size in 1K increments
 
 Suspend process for period of time
 
-sleep
-
-tickcount
+Usage: sleep tickcount
 
 #### Description
 
@@ -4988,13 +4797,7 @@ slide. A tick count of zero causes the process to sleep indefinitely
 
 Copy standard input to multiple output paths
 
-tee
-
-{
-
-path
-
-}
+Usage: tee {path}
 
 #### Description
 
@@ -5022,13 +4825,7 @@ The example below broadcasts a message to four terminals:
 
 Change terminal operating mode
 
-tmode
-
-.
-
-pathnum
-
-arglist
+Usage: tmode . pathnum arglist
 
 #### Description
 
@@ -5152,9 +4949,7 @@ can be used on an SCFMAN-type devices only). Example:
 
 Timesharing monitor
 
-tsmon
-
-pathlist
+Usage: tsmon pathlist
 
 #### Description
 
@@ -5168,7 +4963,7 @@ return to `tsmon`.
 Note: The `login` command and its password file must be present for
 `tsmon` to work correctly (see the `login` command description).
 
-### Logging Off the System
+#### Logging Off the System
 
 Most programs will terminate when an end of file character (escape) is
 entered as the first character on a command line. This will log you off
@@ -5186,9 +4981,7 @@ files](#sec4.9), `login`
 
 Tune the printer port on the Color Computer
 
-tuneport
-
--s=value
+Usage: tuneport -s=value
 
 #### Description
 
@@ -5223,15 +5016,7 @@ system startup file to set the value using the -s option.
 
 Unlink memory module
 
-unlink
-
-modname
-
-{
-
-modname
-
-}
+Usage: unlink modname {modname}
 
 #### Description
 
@@ -5277,9 +5062,7 @@ programs](#sec5.4.2)
 
 Verify or update module header and CRC
 
-verify
-
--u
+Usage: verify -u
 
 #### Description
 
@@ -5322,11 +5105,7 @@ were computed.
 
 Examine or Change Device Initialization Mode
 
-xmode
-
-devname
-
-arglist
+Usage: xmode devname arglist
 
 #### Description
 
