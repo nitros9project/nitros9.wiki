@@ -918,13 +918,13 @@ hierarchy. Any directory that the user has permission to access (see
 The rules used to determine whether pathlists refer to the current
 working directory or not are simple:
 
-1. When the first character of a pathlist *is* a \"/\", processing of
-the pathlist starts at the device directory,. For example, the first name *must*
+1. When the first character of a pathlist **is** a \"/\", processing of
+the pathlist starts at the device directory. For example, the first name **must**
 be a device name.
-2. When the first character of a pathlist *is not* a \"/\",
+2. When the first character of a pathlist **is not** a \"/\",
 processing of the pathlist starts at the current working directory.
 
-Notice that pathlists starting with a \"/\" *must* be complete, in other
+Notice that pathlists starting with a \"/\" must be complete, in other
 words, they must have all names required to trace the pathlist from the
 device directory down through all intermediate directories (if any). For
 example:
