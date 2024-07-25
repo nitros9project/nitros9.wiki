@@ -1462,7 +1462,10 @@ program to the terminal\'s display.
 
 STANDARD ERROR OUTPUT PATH: This path is used to output routine status
 messages such as prompts and errors to the terminal\'s display (defaults
-to the same device as the standard output path). NOTE: The name error
+to the same device as the standard output path).
+
+> [!NOTE]  
+> The name error
 output is sometimes misleading since many other kinds of messages
 besides errors are sent on this path.
 
@@ -1839,7 +1842,8 @@ names "TERM", "T1", "T2", and "T3".
     tsmon /t2&
     tsmon /t3&
 
-NOTE: This `login` procedure will not work until a password file called
+> [!NOTE]  
+> This `login` procedure will not work until a password file called
 `/DD/SYS/PASSWORD` has been created. For more information, please see
 the `login` command description.
 
@@ -2386,7 +2390,8 @@ descriptions that use the following notation:
   \<text\>       = a character string terminated by end-of-line.
   -------------- --------------------------------------------------------
 
-NOTE: The syntax of the commands given does not include the shell\'s
+> [!NOTE]  
+> The syntax of the commands given does not include the shell\'s
 built in options such as alternate memory size, I/O redirection, etc.
 This is because the shell will filter its options out of the command
 line before it is passed to the program being called.
@@ -2602,7 +2607,8 @@ assume that a file is located in the working data directory. Other
 NitrOS-9 commands will assume that a file is in the working execution
 directory.
 
-NOTE: These commands do not appear in the CMDS directory as they are
+> [!NOTE]  
+> These commands do not appear in the CMDS directory as they are
 built-in to the `shell`.
 
 For more information see: [Using and changing working
@@ -2677,7 +2683,8 @@ sectors of track 34, and excludes these sectors from the disk allocation
 map. If any files are present on these sectors `cobbler` will display an
 error message.
 
-NOTE: The boot file must fit into one contiguous block on the
+> [!NOTE]  
+> The boot file must fit into one contiguous block on the
 mass-storage device. For this reason `cobbler` is normally used on a
 freshly formatted disk. If `cobbler` is used on a disk and there is not
 a contiguous block of storage large enough to hold the boot file, the
@@ -3473,7 +3480,8 @@ space on `shell`.
 The `ex` command should always be the last command on a shell input line
 because any command line following will never be processed.
 
-NOTE: Since this is a built-in `shell` command, it does not appear in
+> [!NOTE]  
+> Since this is a built-in `shell` command, it does not appear in
 the CMDS directory.
 
 For more information see: [Built-in shell commands and
@@ -3644,7 +3652,8 @@ This command is used to physically initialize, verify, and establish an
 initial file structure on a disk. All disks must be formatted before
 they can be used on an NitrOS-9 system.
 
-NOTE: If the diskette is to be used as a system disk, `OS9gen` or
+> [!NOTE]  
+> If the diskette is to be used as a system disk, `OS9gen` or
 `cobbler` must be run to create the bootstrap after the disk has been
 formatted.
 
@@ -3872,7 +3881,8 @@ having the process ID number specified. The process to be aborted must
 have the same user ID as the user that executed the command. The `procs`
 command can be used to obtain the process ID numbers.
 
-NOTE: If a process is waiting for I/O, it may not die until it completes
+> [!NOTE]  
+> If a process is waiting for I/O, it may not die until it completes
 the current I/O operation, therefore, if you `kill` a process and the
 `procs` command shows it still exists, it is probably waiting for
 receive a line of data from a terminal before it can die. Since this is
@@ -4057,7 +4067,8 @@ states](#sec5.2))
 
 6\. Pathlist of initial data directory (specific user\'s directory)
 
-7\. Name of initial program to execute (usually `shell`). NOTE: This is
+7\. Name of initial program to execute (usually `shell`). > [!NOTE]  
+> This is
 not a shell command line.
 
 Here\'s a sample validation file:
@@ -4079,7 +4090,8 @@ specified by the password file. The date, time and process number (which
 is *not* the same as the user ID, see [Creation of new
 processes](#sec5.3)) are also displayed.
 
-Note: if the shell from which `login` was called will not be needed
+> [!NOTE]  
+> if the shell from which `login` was called will not be needed
 again, it may be discarded by using the `ex` command to start the
 `login` command. For example:
 
@@ -4479,7 +4491,8 @@ on to the file. The module name(s) must exist in the module directory
 when saved. The new file is given access permissions for all modes
 except public write.
 
-Note: `save`\'s default directory is the current data directory.
+> [!NOTE]  
+> `save`\'s default directory is the current data directory.
 Executable modules should generally be saved in the default execution
 directory.
 
@@ -4533,7 +4546,8 @@ with a process having the user\'s ID. The process number is a decimal
 number in the range of 1 (lowest) to 255. The `procs` command can be
 used to obtain process ID numbers and present priority.
 
-NOTE: This command does not appear in the `CMDS` directory as it is
+> [!NOTE]  
+> This command does not appear in the `CMDS` directory as it is
 built-in to the `shell`.
 
 For more information see: [Processor time allocation and
@@ -4814,7 +4828,8 @@ spaces or commas. A period and a number can be used to optionally
 specify the path number to be affected. If none is given, the standard
 input path is affected.
 
-NOTE: If this command is used in a shell procedure file, the option
+> [!NOTE]  
+> If this command is used in a shell procedure file, the option
 `.\<path num\>` must be used to specify one of the standard output
 paths (0, 1 or 2) to change the terminal\'s operating characteristics.
 The change will remain in effect until the path is closed. To effect a
@@ -4913,7 +4928,8 @@ operating parameter (see the System Programmer\'s Manual).
 
     tmode pag=24 pause bsl -echo bsp=8 bsl=C
 
-NOTE: If you use `tmode` in a procedure file, it will be necessary to
+> [!NOTE]  
+> If you use `tmode` in a procedure file, it will be necessary to
 specify one of the standard output paths (.1 or .2) since the shell\'s
 standard input path will have been redirected to the disk file (`Tmode`
 can be used on an SCFMAN-type devices only). Example:
@@ -4935,7 +4951,8 @@ I/O paths are opened for the device. When a carriage return is typed,
 because the user could not supply a valid user name or password, it will
 return to `tsmon`.
 
-Note: The `login` command and its password file must be present for
+> [!NOTE]  
+> The `login` command and its password file must be present for
 `tsmon` to work correctly (see the `login` command description).
 
 #### Logging Off the System
