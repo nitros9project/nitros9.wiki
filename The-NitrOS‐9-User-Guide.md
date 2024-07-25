@@ -15,13 +15,10 @@ principles and philosophy.
 
 Here are some of the advanced NitrOS-9 features you\'ll learn about:
 
-1.  Multi-user and multi-tasking
-
-2.  Extensive support for structured, modular programming
-
-3.  Device-independent interrupt-driven input/output system
-
-4.  Fast, random access, multi-level directory file system
+* Multi-user and multi-tasking
+* Extensive support for structured, modular programming
+* Device-independent interrupt-driven input/output system
+* Fast, random access, multi-level directory file system
 
 5.  Expandable and adaptable design
 
