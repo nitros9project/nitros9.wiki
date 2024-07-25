@@ -118,7 +118,7 @@ Now you\'re ready to try some commands. A good first command is `dir`
 (for \"*dir*ectory\"). This displays a list of the files on the System
 Disk. Type:
 
-   dir
+    dir
 
 followed by a \"return\". NitrOS-9 responds with a listing of file names
 that look something like this:
