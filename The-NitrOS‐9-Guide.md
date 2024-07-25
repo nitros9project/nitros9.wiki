@@ -49,7 +49,7 @@ the program name is `list`, and the parameter passed to it is `file1`.
 
 A command line may also include one or more _modifiers_ which are specifications used by the shell to alter the program's standard input/output files or memory assignments.
 
-##Sending output to the printer
+## Sending output to the printer
 
 Normally, most commands and programs display output on the video display. The output of these programs can alternatively be printed by specifying output redirection on the command line. This is done by including the following modifier to at the end of any command line:
 
@@ -65,7 +65,7 @@ The `xmode` command can be used to set the printer port's operating mode such as
 
 To change any of these type `mode` followed by the new value. For example, to set the printer port for automatic line feeds at the end of every line, enter:
 
-`xmode /p lf`
+`xmode /p lf=1`
 
 ## Shell command line parameters
 
