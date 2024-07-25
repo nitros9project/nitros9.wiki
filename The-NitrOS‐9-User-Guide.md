@@ -285,14 +285,11 @@ of both because NitrOS-9 matches letters of either case.
 
 The command line always begins with a name of a program which can be:
 
--   The name of a machine language program on disk
-
--   The name of a machine language program already in memory
-
--   The name of an executable program compiled by a high-level language
+* The name of a machine language program on disk
+* The name of a machine language program already in memory
+* The name of an executable program compiled by a high-level language
     such as Basic09, Pascal, Cobol, etc.
-
--   The name of a procedure file
+* The name of a procedure file
 
 If you\'re a beginner, you will almost always use the first case, which
 causes the program to be automatically loaded from the `CMDS` directory
@@ -301,12 +298,10 @@ and run.
 When processing the command line, the shell searches for a program
 having the name specified in the following sequence:
 
-1.  If the program named is already in memory, it is run.
-
-2.  The \"execution directory\", usually `CMDS`, is searched. If a file
+1. If the program named is already in memory, it is run.
+2. The \"execution directory\", usually `CMDS`, is searched. If a file
     having the name given is found, it is loaded and run.
-
-3.  The user\'s \"data directory\" is searched. If a file having the
+3. The user\'s \"data directory\" is searched. If a file having the
     name given is found, it is processed as a \"procedure file\" which
     means that the file is assumed to contain one or more command lines
     which are processed by the shell in the same manner as if they had
@@ -604,16 +599,13 @@ format or meaning.
 
 Some of the advantages of the unified I/O system are:
 
--   Programs will operate correctly regardless of the particular I/O
+* Programs will operate correctly regardless of the particular I/O
     devices selected and used when the program is actually executed.
-
--   Programs are highly portable from one computer to another, even when
+* Programs are highly portable from one computer to another, even when
     the computers have different kinds of I/O devices.
-
--   I/O can be redirected to alternate files or devices when the program
+* I/O can be redirected to alternate files or devices when the program
     is run, without having to alter the program.
-
--   New or special device driver routines can easily be created and
+* New or special device driver routines can easily be created and
     installed by the user.
 
 ## Pathlists: how paths are named
@@ -634,11 +626,9 @@ is separated by slash \"/\" characters.
 
 Names are used to describe three kinds of things:
 
--   Names of Physical I/O Devices
-
--   Names of Regular Files
-
--   Names of Directory Files
+* Names of Physical I/O Devices
+* Names of Regular Files
+* Names of Directory Files
 
 Names can have one to 29 characters, all of which are used for matching.
 They may be composed of any combination of the following characters:
@@ -891,13 +881,11 @@ NitrOS-9 would have no way to access the files or to return their
 storage to the unallocated storage pool. Therefore, the following
 sequence must be performed to delete a directory file:
 
-1\. All file names in the directory must be deleted.
-
-2\. The `attr` command is used to turn off the files directory
-attrribute (-d option), making it an ordinary file (see [The file
+1. All file names in the directory must be deleted.
+2. The `attr` command is used to turn off the files directory
+attribute (-d option), making it an ordinary file (see [The file
 security system](#sec3.8)).
-
-3\. The file may now be deleted using the `del` command.
+3. The file may now be deleted using the `del` command.
 
 A simpler alternative is to use the `deldir` command to automatically
 perform all these steps for you.
@@ -917,14 +905,11 @@ by switching directories.
 Here are some important characteristics relating to use of directory
 files:
 
--   Directories have the same ownership and security attributes and
+* Directories have the same ownership and security attributes and
     rules as regular files.
-
--   The name of a given file appears in exactly one directory.
-
--   Files can only be added to directories when they are created.
-
--   A file and the directory in which its name is kept must reside on
+* The name of a given file appears in exactly one directory.
+* Files can only be added to directories when they are created.
+* A file and the directory in which its name is kept must reside on
     the same device.
 
 ## Using and changing working directories
@@ -1357,28 +1342,21 @@ use (or defective), and which are free for allocation to files.
 
 The Color Computer disk system uses the following format:
 
--   double density recording on two sides
-
--   40 tracks per disk
-
--   18 sectors per track
-
--   one sector per cluster
+* double density recording on two sides
+* 40 tracks per disk
+* 18 sectors per track
+* one sector per cluster
 
 Each file has a directory entry (see [Directory files](#sec3.9.5)) which
 includes the file name and the logical sector number of the file\'s
 \"file descriptor sector\", which contains a complete description of the
 file including:
 
--   attributes
-
--   owner
-
--   date and time created
-
--   size
-
--   segment list (description of data sector blocks)
+* attributes
+* owner
+* date and time created
+* size
+* segment list (description of data sector blocks)
 
 Unless the file size is zero, the file will have one or more
 sectors/clusters used to store data. The data sectors are grouped into
@@ -1392,15 +1370,11 @@ section the more advanced capabilities of the shell are discussed. In
 addition to basic command line processing, the shell has functions that
 facilitate:
 
--   I/O redirection (including filters)
-
--   Memory Allocation
-
--   Multitasking (concurrent execution)
-
--   Procedure File Execution (background processing)
-
--   Execution Control (built-in commands)
+* I/O redirection (including filters)
+* Memory Allocation
+* Multitasking (concurrent execution)
+* Procedure File Execution (background processing)
+* Execution Control (built-in commands)
 
 There is a virtually unlimited combination of ways these capabilities
 can be used, and it is impossible to give more than a representative set
@@ -1415,11 +1389,9 @@ time from its input path (usually your keyboard). Each line is first
 scanned (or \"parsed\") in order to identify and process any of the
 following parts which may be present:
 
--   A program, procedure file, or built-in command name (\"verbs\")
-
--   Parameters to be passed to the program
-
--   Execution modifiers to be processed by the shell
+* A program, procedure file, or built-in command name (\"verbs\")
+* Parameters to be passed to the program
+* Execution modifiers to be processed by the shell
 
 Note that only the verb (the program or command name) need be present,
 the other parts are optional. After the verb has been identified, the
@@ -2018,11 +1990,10 @@ multiprogramming operations.
 When the parent issues a fork request to NitrOS-9, it must specify the
 following required information:
 
--   A PRIMARY MODULE, which is the name of the program to be executed by
+* A PRIMARY MODULE, which is the name of the program to be executed by
     the new process. The program can already be present in memory, or
     NitrOS-9 may load it from a mass storage file having the same name.
-
--   PARAMETERS, which is data specified by the parent to be passed to
+* PARAMETERS, which is data specified by the parent to be passed to
     and used by the new process. This data is copied to part of the
     child process\' memory area. Parameters are frequently used to pass
     file names, initialization values, etc. The shell, passes command
@@ -2031,26 +2002,23 @@ following required information:
 The new process also \"inherits\" copies of certain of its parent\'s
 properties. These are:
 
--   A USER NUMBER which is used by the file security system and is used
+* A USER NUMBER which is used by the file security system and is used
     to identify all processes belonging to a specific user (this is not
     the same as the \"process ID\", which identifies a specific process)
     . This number is usually obtained from the system password file when
     a user logs on. The system manager always is user number zero.
-
--   STANDARD INPUT AND OUTPUT PATHS: the three paths (input, output, and
+* STANDARD INPUT AND OUTPUT PATHS: the three paths (input, output, and
     error/status) used for routine input and output. Note that most
     paths (files) may be shared simultaneously by two or more processes.
     The two current working directories are also inherited.
-
--   PROCESS PRIORITY which determines what proportion of CPU time the
+* PROCESS PRIORITY which determines what proportion of CPU time the
     process receives with respect to others.
 
 As part of the fork operation, NitrOS-9 automatically assigns:
 
--   A PROCESS ID: a number from 1 to 255, which is used to identify
+* A PROCESS ID: a number from 1 to 255, which is used to identify
     specific processes. Each process has a unique process ID number.
-
--   MEMORY: enough memory required for the new process to run. Level Two
+* MEMORY: enough memory required for the new process to run. Level Two
     systems give each process a unique \"address space\". In Level One
     systems, all processes share the single address space. A \"data
     area\", used for the program\'s parameters, variables, and stack is
@@ -2061,19 +2029,13 @@ As part of the fork operation, NitrOS-9 automatically assigns:
 To summarize, the following items are given to or associated with new
 processes:
 
--   Primary Module (program module to be run)
-
--   Parameter(s) passed from parent to child
-
--   User Number
-
--   Standard I/O paths and working directories
-
--   Process Priority
-
--   Process ID
-
--   Memory
+* Primary Module (program module to be run)
+* Parameter(s) passed from parent to child
+* User Number
+* Standard I/O paths and working directories
+* Process Priority
+* Process ID
+* Memory
 
 ## Basic memory management functions
 
@@ -2258,7 +2220,7 @@ permanently resident in memory. The NitrOS-9 distribution disk\'s
 `OS9Boot` file contains the following modules:
 
   --------------------- -------------------------------------------------
-  KernelP2              NitrOS-9 Kernel, Part 2
+  KrnP2                 NitrOS-9 Kernel, Part 2
 
   IOMan                 NitrOS-9 Input/Output Manager
 
@@ -2379,26 +2341,20 @@ modes.
 
 To make a system disk, the following steps must be performed:
 
-1.  The new disk must be formatted.
-
-2.  The `OS9Boot` file must be created and linked by the `OS9Gen` or
+1. The new disk must be formatted.
+2. The `OS9Boot` file must be created and linked by the `OS9Gen` or
     `Cobbler` commands.
-
-3.  The `startup` file must be created or copied.
-
-4.  The `CMDS` and `SYS` directories and the files they contain must be
+3. The `startup` file must be created or copied.
+4. The `CMDS` and `SYS` directories and the files they contain must be
     copied.
-
-5.  For Level 2, the `sysgo` file in the root directory must be copied.
+5. For Level 2, the `sysgo` file in the root directory must be copied.
 
 Steps 2 through 5 may be performed manually, or automatically by any of
 the following methods:
 
-1.  By a shell procedure file created by the user.
-
-2.  By a shell procedure file generated by the `dsave` command
-
-3.  By the `backup` command
+1. By a shell procedure file created by the user.
+2. By a shell procedure file generated by the `dsave` command
+3. By the `backup` command
 
 # System command descriptions
 
