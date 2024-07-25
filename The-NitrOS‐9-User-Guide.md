@@ -466,7 +466,7 @@ Most Color Computers use reverse video (green letters in a black box) to
 represent lower-case letters. Normally they are not used, so you have to
 turn them on if you want to use them with the command:
 
-    tmode -upc
+    tmode upc=0
 
 However, the Color Computer 3 and certain models of the Color Computer 2
 can also do true lowercase on the 32x16 video display. To see if your
@@ -3537,10 +3537,10 @@ parameters can be given, and are separated by spaces or commas.
 #### `Exmode` Parameter Names
 
   -------------- --------------------------------------------------------
-  upc            Upper case only. Lower case characters are automatically
+  upc=1           Upper case only. Lower case characters are automatically
                  converted to upper case.
 
-  -upc           Upper case and lower case characters permitted
+  upc=0          Upper case and lower case characters permitted
                  (default).
 
   bsb            Erase on backspace: backspace characters echoed as a
@@ -3620,11 +3620,11 @@ parameters can be given, and are separated by spaces or commas.
 
 #### Examples
 
-    exmode /TERM -upc lf null=4 bse=1F pause
+    exmode /term upc=0 lf=1 null=4 bse=1f pause
 
-    exmode /T1 pag=24 pause bsl -echo bsp=8 bsl=C
+    exmode /t1 pag=24 pau=1 bsl=1 echo=1 bsp=8 bsl=c
 
-    exmode /P baud=3 -if
+    exmode /p baud=3 lf=0
 
 ### FORMAT
 
@@ -4825,38 +4825,38 @@ opened. You may alter the device descriptor to set a device\'s initial
 operating parameter (see the System Programmer\'s Manual).
 
   -------------- --------------------------------------------------------
-  upc            Upper case only. Lower case characters are automatically
+  upc=1          Upper case only. Lower case characters are automatically
                  converted to upper case.
 
-  -upc           Upper case and lower case characters permitted
+  upc=0          Upper case and lower case characters permitted
                  (default).
 
-  bsb            Erase on backspace: backspace characters echoed as a
+  bsb=1          Erase on backspace: backspace characters echoed as a
                  backspace-space-backspace sequence (default).
 
-  -bsb           no erase on backspace: echoes single backspace only
+  bsb=0          No erase on backspace: echoes single backspace only
 
-  bsl            Backspace over line: lines are deleted by sending
+  bsl=1          Backspace over line: lines are deleted by sending
                  backspace-space-backspace sequences to erase the same
                  line (for video terminals) (default).
 
-  -bsl           No backspace over line: lines are deleted by
+  bsl=0          No backspace over line: lines are deleted by
                  printing a new line sequence (for hard-copy terminals).
                  echo Input characters echoed back to terminal
                  (default)
 
-  -echo          No echo
+  echo=0         No echo
 
-  lf             Auto line feed on: line feeds automatically echoed to
+  lf=1           Auto line feed on: line feeds automatically echoed to
                  terminal on input and output carriage returns (default).
 
-  -lf            Auto line feed off.
+  lf=0           Auto line feed off.
 
-  pause          Screen pause on: output suspended upon full screen. See
+  pau=1          Screen pause on: output suspended upon full screen. See
                  `pag` parameter for definition of screen size. Output
                  can be resumed by typing any key.
 
-  -pause         Screen pause mode off.
+  pau=0          Screen pause mode off.
 
   null=n         Set null count: number of null (\$00) characters
                  transmitted after carriage returns for return delay. The
@@ -4908,7 +4908,7 @@ operating parameter (see the System Programmer\'s Manual).
 
 #### Examples
 
-    tmode -upc lf null=4 bselF pause
+    tmode upc=1 lf=1 null=4 bselF pause=1
 
     tmode pag=24 pause bsl -echo bsp=8 bsl=C
 
@@ -5106,38 +5106,38 @@ parameters can be given, and are separated by spaces or commas.
 #### XMODE Parameter Names
 
   -------------- --------------------------------------------------------
-  upc            Upper case only. Lower case characters are automatically
+  upc=1          Upper case only. Lower case characters are automatically
                  converted to upper case.
 
-  -upc           Upper case and lower case characters permitted
+  upc=0          Upper case and lower case characters permitted
                  (default).
 
-  bsb            Erase on backspace: backspace characters echoed as a
+  bsb=1          Erase on backspace: backspace characters echoed as a
                  backspace-space-backspace sequence (default).
 
-  -bsb           no erase on backspace: echoes single backspace only
+  bsb=0          No erase on backspace: echoes single backspace only
 
-  bsl            Backspace over line: lines are deleted by sending
+  bsl=1          Backspace over line: lines are deleted by sending
                  backspace-space-backspace sequences to erase the same
                  line (for video terminals) (default).
 
-  -bsl           No backspace over line: lines are deleted by
+  bsl=0          No backspace over line: lines are deleted by
                  printing a new line sequence (for hard-copy terminals).
                  echo Input characters echoed back to terminal
                  (default)
 
-  -echo          No echo
+  echo=0         No echo
 
-  lf             Auto line feed on: line feeds automatically echoed to
+  lf=1           Auto line feed on: line feeds automatically echoed to
                  terminal on input and output carriage returns (default).
 
-  -lf            Auto line feed off.
+  lf=0           Auto line feed off.
 
-  pause          Screen pause on: output suspended upon full screen. See
+  pau=1          Screen pause on: output suspended upon full screen. See
                  `pag` parameter for definition of screen size. Output
                  can be resumed by typing any key.
 
-  -pause         Screen pause mode off.
+  pau=0          Screen pause mode off.
 
   null=n         Set null count: number of null (\$00) characters
                  transmitted after carriage returns for return delay. The
@@ -5189,11 +5189,11 @@ parameters can be given, and are separated by spaces or commas.
 
 #### Examples
 
-    xmode /TERM -upc lf null=4 bse=1F pause
+    xmode /term upc=0 lf=1 null=4 bse=1F pause
 
-    xmode /T1 pag=24 pause bsl -echo bsp=8 bsl=C
+    xmode /t1 pag=24 pau=1 bsl=1 echo=0 bsp=8 bsl=C
 
-    xmode /P baud=3 -if
+    xmode /p baud=3 lf=0
 
 # OS-9 Error Codes
 
