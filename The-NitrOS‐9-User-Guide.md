@@ -1781,8 +1781,8 @@ that executes them, and not any others that may exist.
 
 Many programs (including the shell) use NitrOS-9\'s standard error
 reporting function, which displays an error number on the error output
-path. The standard error codes are listed in the
-[OS-9 Error Codes](#os-9-error-codes) section. If desired, the `printerr`
+path. The standard error codes are listed in 
+[OS-9 Error Codes](#os-9-error-codes). If desired, the `printerr`
 command can be executed, which replaces the smaller, built-in error
 display routine with a larger (and slower) routine that looks up
 descriptive error messages from a text file called `/dd/sys/errmsg`.
@@ -4356,8 +4356,8 @@ installed, the `printerr` module should not be unlinked. `Printerr` uses
 the current user\'s stack for an I/O buffer, so users are encouraged to
 reserve reasonably large stacks.
 
-For more information see: [Error reporting](#sec4.7), [The SYS
-directory](#sec6.2).
+For more information see: [Error reporting](#error-reporting) and [The SYS
+directory](#the-sys-directory).
 
 #### Examples
 
