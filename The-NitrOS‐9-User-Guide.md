@@ -82,7 +82,7 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
 * Did you remember to turn the disk drive power switch on?
 * Does your Color Computer meet the minimum RAM requirements?
 * If your Color Computer doesn\'t seem to understand `DOS`, your
-    controller has DOS 1.0 and you will need to upgrade to DOS 1.1.
+    controller has DOS 1.0 and you'll need to upgrade to DOS 1.1.
 * If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
 
@@ -144,7 +144,7 @@ your own customized version. To see the contents of this file, type
 The `list` command displays the contents of files that contain text such
 as alphabetic and numeric characters. Some files like the `OS9Boot` file
 contain binary data such as machine language programs. These files are
-called binary files, and attempts to list them will result in a
+called binary files, and attempts to list them results in a
 jumbled, meaningless display.
 
 As you may have surmised by now, the way you ask NitrOS-9 to run a
@@ -246,7 +246,7 @@ If you have two drives, type
 
     Ready to backup from /d0 to /d1?
 
-Now enter Y for yes. It will then ask:
+Now enter Y for yes. It then asks:
 
     X is being scratched
     Ok ?:
@@ -291,7 +291,7 @@ The command line always begins with a name of a program which can be the name of
     such as Basic09, Pascal, Cobol, etc.
 * a procedure file
 
-If you\'re a beginner, you will almost always use the first case, which
+If you\'re a beginner, you'll almost always use the first case, which
 causes the program to be automatically loaded from the `CMDS` directory
 and run.
 
@@ -386,7 +386,7 @@ Other commands have parameters which select options. For example:
 
 shows the names of the files in the user\'s data directory. Normally it
 simply lists the file names only, but if the `-e` (for *e*ntire)
-option is given, it will also give complete statistics for each file
+option is given, it also gives complete statistics for each file
 such as the date and time created, size, security codes, etc. To do so
 enter:
 
@@ -479,11 +479,11 @@ Color Computer can do true lowercase, type the following command:
 
     xmode /term typ=1; display e
 
-If your Color Computer cannot do true lower case, your screen will show
+If your Color Computer cannot do true lower case, your screen shows
 graphics garbage.
 
 The screen pause feature stops programs after 16 lines have been
-displayed. Output will continue if you hit any key. Normally this
+displayed. Output continues if you hit any key. Normally this
 feature is on. It can be turned on or off with the `tmode` command as
 follows:
 
@@ -520,7 +520,7 @@ CLEAR and D keys at the same time.
 
 #### CTRL-A
 
-Repeat previous input line. The last line entered will be
+Repeat previous input line. The last line entered is
     redisplayed but *not* processed, with the cursor positioned at the
     end of the line. You may hit return to enter the line, or edit the
     line by backspacing, typing over characters to correct them, and
@@ -532,7 +532,7 @@ Redisplay present input on next line.
 
 #### CTRL-W
 
-Display Wait - This will temporarily halt output to the display so
+Display Wait - This temporarily halts output to the display so
     the screen can be read before the data scrolls off. Output is
     resumed when any other key is hit.
 
@@ -599,7 +599,7 @@ format or meaning.
 
 Some of the advantages of the unified I/O system are:
 
-* programs will operate correctly regardless of the particular I/O
+* programs operate correctly regardless of the particular I/O
     devices selected and used when the program is actually executed
 * programs are highly portable from one computer to another, even when
     the computers have different kinds of I/O devices
@@ -780,10 +780,10 @@ used to access regular files which makes directory-related processing
 fairly simple.
 
 To demonstrate how directories work, assume that the disk in drive one
-(`d1`) has been freshly formatted so that it has a root directory
+(`d1`) is freshly formatted and has a root directory
 only. The `build` command can be used to create a text file on `d1`.
-The `build` command will print out `?` as a prompt to indicate that it
-is waiting for a text line to be entered. It will place each line into
+The `build` command prints `?` as a prompt to indicate that it
+is waiting for a text line to be entered. It places each line into
 the text file until an empty line with only a carriage return is
 entered, as shown below:
 
@@ -792,7 +792,7 @@ entered, as shown below:
     ? we created.
     ? [ENTER]
 
-The `dir` command will now indicate the existence of the new file:
+The `dir` command now indicates the existence of the new file:
 
     OS9: dir /d1
 
@@ -817,14 +817,14 @@ The `build` command again is again used to create two more text files:
     ? This is another file.
     ? [ENTER]
 
-The `dir` command will now show three file names:
+The `dir` command now shows three file names:
 
     OS9: dir /d1
        Directory of /D1  15:52:29
     file1           file2           file3
 
 To make a new directory in this directory, the `makdir` command is used.
-The new directory will be called `NEWDIR`. Notice that throughout this
+The new directory is called `NEWDIR`. Notice that throughout this
 manual directory names are always capitalized. This is *not* a
 requirement of NitrOS-9 (see [Pathlists: how paths are named](#sec3.1))
 . Rather, it is a practice popular with many NitrOS-9 users because it
@@ -841,7 +841,7 @@ directory:
        Directory of /D1  16:04:31
     file1           file2           file3          NEWDIR
 
-Now we will create a new file and put in the new directory, using the
+Now we'll create a new file and put in the new directory, using the
 `copy` command to duplicate `file1`:
 
     OS9: copy /d1/file1 /d1/newdir/file1.copy
@@ -965,7 +965,7 @@ working directories are maintained is so that files containing
 containing *data*. NitrOS-9 automatically selects either working
 directory, depending on the usage of the pathlist:
 
-\-\--\> NitrOS-9 will search the execution directory when it attempts to
+\-\--\> NitrOS-9 searches the execution directory when it attempts to
 load files into memory assumed to be executable programs. This means
 that programs to be run as commands or loaded into memory must be in the
 current execution directory.
@@ -973,7 +973,7 @@ current execution directory.
 \-\--\> The data directory is used for all other file references (such
 as text files, etc.)
 
-Immediately after startup, NitrOS-9 will set the data directory to be
+Immediately after startup, NitrOS-9 sets the data directory to be
 (the root directory of) the system disk drive (usually `D0`), and the
 working directory to be a directory called `cmds` on the same drive
 (`/D0/cmds`). On timesharing systems, the `login` command selects the
@@ -1013,7 +1013,7 @@ When using the `chd` or `chx` commands, pathlists work the same as they
 do for regular files, except for the last name in the pathlist must be a
 directory name. If the pathlist begins with a \"/\" , NitrOS-9 will
 begin searching in the device directory for the new working directory,
-otherwise searching will begin with the present directory. For example,
+otherwise searching begins with the present directory. For example,
 the following sequence of commands set the working directory to the same
 file:
 
@@ -1051,10 +1051,10 @@ pathlist. Here are some examples:
 
 The substitute names refer to either the execution or data directories,
 depending on the context in which they are used. For example, if `..` is
-used in a pathlist of a file which will be loaded and/or executed, it
+used in a pathlist of a file which is loaded and/or executed, it
 will represent the parent directory of the execution directory.
 Likewise, if `.` is used in a pathlist describing a program\'s input
-file, it will represent the current data directory.
+file, it represents the current data directory.
 
 ## The file security system
 
@@ -1129,14 +1129,14 @@ dsewrewr
 The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
 owner write; owner read. The `attr` command is used to examine or change
-a file\'s attributes. Typing `attr` followed by a file name will result
+a file\'s attributes. Typing `attr` followed by a file name results
 in the present attributes to be displayed, for example:
 
     OS9: attr file2
     -s-wr-ewr
 
 If the command is used with a list of one or more attribute
-abbreviations, the file\'s attributes will be changed accordingly (if
+abbreviations, the file\'s attributes is changed accordingly (if
 legal). For example, the command:
 
     OS9: attr file2 pw pr -e -pe
@@ -1167,7 +1167,7 @@ it. Bytes within the file are addressed like memory, and the file
 pointer holds the address of the next byte in the file to be written
 to or read from. The NitrOS-9 read and write service functions
 always update the pointer as data transfers are performed. Therefore,
-successive read or write operations will perform sequential data
+successive read or write operations performs sequential data
 transfers.
 
 Any part of a file can also be read or written in non-sequential order
@@ -1176,7 +1176,7 @@ any byte address in the file. This is used when random access of the
 data is desired.
 
 To expand a file, you can simply write past the previous end of the
-file. Reading up to the last byte of a file will cause the next read
+file. Reading up to the last byte of a file causes the next read
 request to return an end-of-file status.
 
 ### File usage in NitrOS-9
@@ -1244,7 +1244,7 @@ more* program modules.
 NitrOS-9 program modules resident in memory have a standard module
 format that, besides the object code, includes a module header and a
 CRC check value. Program module(s) stored in files contain exact binary
-copies of the programs as they will exist in memory, and not one byte
+copies of the programs as they exist in memory, and not one byte
 more. NitrOS-9 does not require a load record system commonly used
 by other operating systems because NitrOS-9 programs are
 position-independent code and therefore do not have to be loaded into
@@ -1254,7 +1254,7 @@ In order for NitrOS-9 to load the program module(s) from a file, the
 file itself must have execute permission and each module must have a
 valid module header and CRC check value. If a program module has been
 altered in any way, either as a file or in memory, its CRC check value
-will be incorrect And NitrOS-9 will refuse to load the module. The
+will be incorrect And NitrOS-9 refuses to load the module. The
 `verify` command can be used to check the correctness of the check
 values, and update them to corrected values if necessary.
 
@@ -1263,7 +1263,7 @@ treated as independent entities after loading and reside at different
 memory regions.
 
 Like other files that contain binary data, attempts to list
-program files will result in the display of random characters on the
+program files results in the display of random characters on the
 terminal giving strange effects. The `dump` command can be used to
 safely examine the contents of this kind of file in hexadecimal and
 controlled ASCII format.
@@ -1277,7 +1277,7 @@ attributes](#sec3.8.1)). The file is organized into 32-byte records.
 Each record can be a directory entry. The first 29 bytes of the record
 is a string of characters which is the file name. The last character of
 the name has its sign bit (most significant bit) set. If the record is
-not in use the first character position will have the value zero. The
+not in use the first character position has the value zero. The
 last three bytes of the record is a 24-bit binary number which is the
 logical sector number where the file header record (see [Physical file
 organization](#sec3.10)) is located.
@@ -1348,7 +1348,7 @@ file including:
 * size
 * segment list (description of data sector blocks)
 
-Unless the file size is zero, the file will have one or more
+Unless the file size is zero, the file has one or more
 sectors/clusters used to store data. The data sectors are grouped into
 one or more contiguous blocks called segments.
 
@@ -1384,11 +1384,11 @@ following parts which may be present:
 * Execution modifiers to be processed by the shell
 
 Note that only the verb (the program or command name) need be present,
-the other parts are optional. After the verb has been identified, the
+the other parts are optional. After the verb is identified, the
 shell processes modifiers (if any). Any other text not yet processed is
 assumed to be parameters and passed to the program called.
 
-Unless the verb is a built-in command, the shell will run the
+Unless the verb is a built-in command, the shell runs the
 program named as a new process (task). It then deactivates itself until
 the program called eventually terminates, at which time it gets another
 input line, then the process is repeated. This happens over and over
@@ -1422,8 +1422,8 @@ program name and attempts to locate and execute it.
 ## Execution modifiers
 
 Execution modifiers are processed by the shell before the program is
-run. If an error is detected in any of the modifiers, the run will be
-aborted and the error reported. Characters which comprise modifiers are
+run. If an error is detected in any of the modifiers, the run 
+aborts and the error appears. Characters which comprise modifiers are
 stripped from the part(s) of the command line passed to the program as
 parameters, therefore, the characters reserved for use as modifiers ( \#
 ; ! \< \> & ) cannot be used inside parameters, but can be used before
@@ -1474,7 +1474,7 @@ standard I/O paths. Therefore, when the shell creates new processes,
 they usually inherit its standard I/O paths. When you log-on the
 shell\'s standard input is the terminal keyboard; the standard output
 and error output is the terminal\'s display. When a redirection modifier
-is used on a shell command line, the shell will open the corresponding
+is used on a shell command line, the shell opens the corresponding
 paths and pass them to the new process as its standard I/O paths. There
 are three redirection modifiers as given below:
 
@@ -1502,7 +1502,7 @@ example, the output of the `dir` command is redirected to the file
     OS9: DIR >/D1/savelisting
 
 If the `list` command is used on the file `/D1/savelisting`, output from
-the `dir` command will be displayed as shown below:
+the `dir` command appears as shown below:
 
     OS9: list /d1/savelisting
 
@@ -1530,7 +1530,7 @@ one with a `;` character. For example:
 
     OS9: copy myfile /d1/newfile ; dir >/p
 
-This command line will first execute the `copy` command and then the
+This command line first executes the `copy` command and then the
 `dir` command.
 
 If an error is returned by any program, subsequent commands on the same
@@ -1567,17 +1567,17 @@ example:
 
     OS9:
 
-This command line will cause shell to start the `dir` command executing,
+This command line causes shell to start the `dir` command executing,
 print the process ID number (&007), and then immediately display the
 `OS9:` prompt and wait for another command to be entered. Meanwhile
-the `dir` command will be busy sending a directory listing to the
+the `dir` command is busy sending a directory listing to the
 printer. You can display a status summary of all processes you have
 created by using the `procs` command. Below is another example:
 
     OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
 Because they were followed by `&` separators, the `dir`, `list`, and
-`copy` programs will run concurrently, but the `del` program will not
+`copy` programs run concurrently, but the `del` program won't
 run until the `copy` program has terminated because sequential execution
 (`;`) was specified.
 
@@ -1595,9 +1595,9 @@ buffers that behave like mass-storage files.
 I/O transfers using pipes are automatically buffered and synchronized. A
 single pipe may have several readers and several writers.
 Multiple writers send, and multiple readers accept, data to/from the
-pipe on a first-come, first-serve basis. An end-of-file will occur if an
+pipe on a first-come, first-serve basis. An end-of-file occurs if an
 attempt is made to read from a pipe but there are no writers available
-to send data. Conversely, a write error will occur if an attempt is made
+to send data. Conversely, a write error occurs if an attempt is made
 to write to a pipe having no readers.
 
 Pipelines are created by the shell when an input line having one or more
@@ -1657,7 +1657,7 @@ sequential and/or concurrent programs. For example:
 Here is a very practical example of the use of pipelines. Recall that
 the `dsave` command generates a procedure file to copy all the files in
 a directory. The example below shows how the output of `dsave` can be
-pipelined to a shell which will execute the NitrOS-9 commands as they
+pipelined to a shell which executes the NitrOS-9 commands as they
 are generated by `dsave`. Assume that we want to copy all files from a
 directory called `WORKING` to a directory called `ARCHIVE`:
 
@@ -1733,7 +1733,7 @@ manually entered from the keyboard. This technique is sometimes called
 batch or background processing.
 
 If the \<program name\> specified on a shell command line can not be
-found in memory or in the execution directory, shell will search the
+found in memory or in the execution directory, shell searches the
 data directory for a file with the desired name. If one is found, shell
 will automatically execute it as a procedure file.
 
@@ -1786,20 +1786,20 @@ path. The standard error codes are listed in
 command can be executed, which replaces the smaller, built-in error
 display routine with a larger (and slower) routine that looks up
 descriptive error messages from a text file called `/dd/sys/errmsg`.
-Once the `printerr` command has been run it cannot be turned off. Also,
+Once `printerr` is run it, you can't undo it. Also,
 its effect is system-wide.
 
 Programs called by the shell can return an error code in the CPU\'s
 \"B\" register (otherwise B should be cleared) upon termination. This
-type of error, as well as errors detected by the shell itself, will
-cause an error message to be displayed and processing of the command
-line or procedure file to be terminated unless the `-x` built-in
-command has been previously executed.
+type of error, as well as errors detected by the shell itself, 
+cause an error message to display, and processing of the command
+line or procedure file terminated unless the `-x` built-in
+command has executed.
 
 ## Running compiled intermediate code programs
 
 Before the shell executes a program, it checks the program module\'s
-language type. If its type is not 6809 machine language, shell will call
+language type. If its type is not 6809 machine language, shell calls
 the appropriate run-time system for that module. Versions of the shell
 supplied for various systems are capable of calling different run-time
 systems. Most versions of shell call Basic09 when appropriate, and Level
@@ -1830,7 +1830,7 @@ terminal in the system. This is a special program which monitors a
 terminal for activity. When a carriage return character is typed on any
 of these terminals, the `tsmon` command initiates the `login` command
 program. If a user does not enter a correct password or user number in
-three tries, the `login` command will be aborted. Here\'s a sample
+three tries, the `login` command aborts. Here\'s a sample
 procedure file for a 4-terminal timesharing system having terminals
 names "TERM", "T1", "T2", and "T3".
 
@@ -1843,8 +1843,8 @@ names "TERM", "T1", "T2", and "T3".
     tsmon /t3&
 
 > [!NOTE]  
-> This `login` procedure will not work until a password file called
-`/DD/SYS/PASSWORD` has been created. For more information, please see
+> This `login` procedure won't work unless
+`/DD/SYS/PASSWORD` exists. For more information, please see
 the `login` command description.
 
 The example above deserves special attention. Note that the `setime`
@@ -1943,7 +1943,7 @@ are the only processes assigned CPU time.
 
 *WAITING:* processes which have been suspended until another process
 terminates. This state is used to coordinate execution of sequential
-programs. The shell, for example, will be in the waiting state during
+programs. The shell, for example, is in the waiting state during
 the time a command program it has initiated is running.
 
 *SLEEPING:* processes suspended by self-request for a specified time
@@ -2072,7 +2072,7 @@ Almost all NitrOS-9 family software is reentrant and can make most
 efficient use of memory. For example, Basic09 requires 22K bytes of
 memory to load into. If a request to run Basic09 is made, but another
 user (process) had previously caused it to be loaded into memory, both
-processes will share the same copy, instead of causing another copy to
+processes share the same copy, instead of causing another copy to
 be loaded (which would use an additional 22K of memory). NitrOS-9
 automatically keeps track of how many processes are using each program
 module and deletes the module (freeing its memory for other uses) when
@@ -2093,7 +2093,7 @@ of memory modules and module headers can be found in the \"NitrOS-9
 System Programmer\'s Manual\".
 
 Programs can also be explicitly loaded into memory using the `load`
-command. As with fork, the program will actually be loaded only if it is
+command. As with fork, the program loads only if it is
 not already in memory. If the module is not in memory, NitrOS-9 will
 copy a candidate memory module from the file into memory, verify the
 CRC, and then, if the module is not already in the module directory, add
@@ -2102,14 +2102,14 @@ modules in the file are loaded, the 64K memory limit is exceeded, or
 until a module with an invalid format is encountered. NitrOS-9 always
 links to the first module read from the file.
 
-If the program module *is* already in memory, the load will proceed as
+If the program module *is* already in memory, the load proceeds as
 described above, loading the module from the specified file, verifying
 the CRC, and when attempting to add the valid module to the module
 directory, noticing that the module is already known, the load merely
 increments the known module\'s link count (the number of processes using
 the module.) The load command can be used to lock a program into
 memory. This can be useful if the same program is to be used frequently
-because the program will be kept in memory continuously, instead of
+because the program resides in memory continuously, instead of
 being loaded repeatedly.
 
 The opposite of `load` is the `unlink` command, which decreases a
@@ -2121,9 +2121,9 @@ used in conjunction with the `load` command (programs loaded by fork are
 automatically unlinked when the program terminates).
 
 Here is an example of the use of `load` and `unlink` to lock a program
-in memory. Suppose the `copy` command will be used five times. Normally,
+in memory. Suppose the `copy` command is invoked five times. Normally,
 the copy command would be loaded each time the `copy` command is called.
-If the `load` command is used first, `copy` will be locked into memory
+If the `load` command is used first, `copy` is locked into memory
 first, for example:
 
     OS9: load copy
@@ -2133,11 +2133,11 @@ first, for example:
     OS9: unlink copy
 
 It is important to use the `unlink` command after the program is no
-longer needed, or the program will continue to occupy memory which
+longer needed, or the program continues to occupy memory which
 otherwise could be used for other purposes. Be very careful *not* to
-completely unlink modules in use by any process! This will cause the
+completely unlink modules in use by any process! This causees the
 memory used by the module to be deallocated and its contents destroyed.
-This will certainly cause all programs using the unlinked module to
+This causes all programs using the unlinked module to
 crash.
 
 ### Loading multiple programs
@@ -2174,9 +2174,9 @@ programs are loaded, they are assigned the first sufficiently large
 block of memory at the highest address possible in the address space. If
 a number of program modules are loaded, and subsequently one or more
 modules which are located in between other modules are unlinked,
-several fragments of free memory space will exist. The sum of the sizes
+several fragments of free memory space appear. The sum of the sizes
 of the free memory space may be quite large, but because they are
-scattered, not enough space will exist in a single block to load a
+scattered, not enough space exists in a single block to load a
 program module larger than the largest free space.
 
 The `mfree` command shows the location and size of each unused memory
@@ -2270,7 +2270,7 @@ The directory `/d0/SYS` contains several important files:
   -------------- --------------------------------------------------------
 
 These files (and the `SYS` directory itself) are not absolutely required
-to boot NitrOS-9, they are needed if `login`, `tsmon`, or `help` will be
+to boot NitrOS-9, they are needed if `login`, `tsmon`, or `help` is
 used. Users may add other system-wide files of similar nature if
 desired.
 
@@ -2280,8 +2280,8 @@ The file `startup` in the root directory is a shell procedure file which
 is automatically processed immediately after system startup. The user
 may include in `startup` any legal shell command line. Often this will
 include `setime` to start the system clock. If this file is not present
-the system will still start correctly but the user must run the SETIME
-command manually.
+the system still starts correctly but the user must run `setime`
+ manually.
 
 ## The CMDS directory
 
@@ -2393,7 +2393,7 @@ descriptions that use the following notation:
 > [!NOTE]  
 > The syntax of the commands given does not include the shell\'s
 built in options such as alternate memory size, I/O redirection, etc.
-This is because the shell will filter its options out of the command
+This is because the shell filters its options out of the command
 line before it is passed to the program being called.
 
 ## Commands
@@ -2429,8 +2429,8 @@ The file permission abbreviations are:
     pe = Execute permit to public
 
 The `attr` command may be used to change a directory file to a
-non-directory file if all entries have been deleted from it. Since the
-DEL command will only delete non-directory files, this is the only way a
+non-directory file if all entries have been deleted from it. Since `del` only deletes
+ non-directory files, this is the only way a
 directory may be deleted. You cannot change a non-directory file to a
 directory file with this command (see `makdir`).
 
@@ -2488,12 +2488,12 @@ The options are:
     Number of sectors verified: $04D0
     OS9:
 
-Below is an example of a single drive backup. `backup` will read a
+Below is an example of a single drive backup. `backup` reads a
 portion of the source disk into memory, you remove the source disk and
 place the destination disk into the drive, `backup` writes on the
 destination disk, you remove the destination disk and place the source
 disk into the drive. This continues until the entire disk has been
-copied. Giving `backup` as much memory as possible will cause fewer disk
+copied. Giving `backup` as much memory as possible causes fewer disk
 exchanges to be required.
 
 For more information see: [Running the backup program](#sec1.1.2)
@@ -2537,11 +2537,11 @@ non-NitrOS-9 systems.
 named path2 in S-Record format. If invoked on a non-binary load
 module file, a warning message is printed and the user is asked if
 `binex` should proceed anyway. A \"Y\" response means yes; any other
-answer will terminate the program. S-Records have a header record to
+answer terminates the program. S-Records have a header record to
 store the program name for informational purposes and each data record
 has an absolute memory address which is not meaningful to NitrOS-9 since
 it uses position-independent-code. However, the S-Record format requires
-them so `binex` will prompt the user for a program name and starting
+them so `binex` prompts the user for a program name and starting
 load address. For example:
 
     binex /d0/cmds/scanner scanner.S1
@@ -2604,7 +2604,7 @@ These are shell built in commands used to change NitrOS-9\'s working
 data directory or working execution directory. Many commands in NitrOS-9
 work with user data such as text files, programs, etc. These commands
 assume that a file is located in the working data directory. Other
-NitrOS-9 commands will assume that a file is in the working execution
+NitrOS-9 commands assume that a file is in the working execution
 directory.
 
 > [!NOTE]  
@@ -2675,12 +2675,12 @@ Usage: cobbler device name
 #### Description
 
 `Cobbler` is used to create the `OS9Boot` file required on any disk from
-which NitrOS-9 is to be bootstrapped. The boot file will consist of the
+which NitrOS-9 is to be bootstrapped. The boot file consists of the
 *same modules which were loaded into memory during the most recent
 boostrap.* To add modules to the bootstrap file use the `OS9Gen`
 command. `Cobbler` also writes the NitrOS-9 kernel on the eighteen
 sectors of track 34, and excludes these sectors from the disk allocation
-map. If any files are present on these sectors `cobbler` will display an
+map. If any files are present on these sectors, `cobbler` displays an
 error message.
 
 > [!NOTE]  
@@ -2688,7 +2688,7 @@ error message.
 mass-storage device. For this reason `cobbler` is normally used on a
 freshly formatted disk. If `cobbler` is used on a disk and there is not
 a contiguous block of storage large enough to hold the boot file, the
-old boot file may have been destroyed and NitrOS-9 will not be able to
+old boot file may have been destroyed and NitrOS-9 won't be able to
 boot from that disk until it is reformatted.
 
 For more information see: [Running the backup program](#sec1.1.2), [The
@@ -2719,9 +2719,9 @@ such as terminals, printers, etc. Therefore, the `list` command is
 preferred over `copy` when a file consisting of text is to be sent to a
 terminal or printer.
 
-The `-a` option will force `copy` to abort its operation if it
+The `-a` option forces `copy` to abort its operation if it
 receives an error during the copy of a file. If this option is not
-specified, copy will continue to attempt to copy any other files
+specified, copy continues to attempt to copy any other files
 specified on its command line.
 
 The `-p` option prevents copy from echoing the filenames that it is
@@ -2729,25 +2729,25 @@ copying (used in conjunction with -w).
 
 The `-r` option allows copy to rewrite the destination file if it
 matches the name of a source file that is being copied. If this option
-is not used, then the user will be prompted to overwrite a file of the
+is not used, then the user is prompted to overwrite a file of the
 same name.
 
 The `-s` option causes `copy` to perform a single drive copy
 operation. The second pathlist must be a full pathlist if `-s` appears.
-`Copy` will read a portion of the source disk into memory, you remove
+`Copy` reads a portion of the source disk into memory, you remove
 the source disk and place the destination disk into the drive, enter a
 `C` whereupon `copy` writes on the destination disk, this process
 continues until the entire file is copied.
 
 The `-w=\<dir\>` option allows you to specify a destination directory
-where all the files will be copied to. Use this option when specifing
+where all the files are copied to. Use this option when specifying
 multiple filenames on the command line.
 
-The `-x=\<dir\>` will cause the files to be copied to an
+The `-x=\<dir\>` causes the files to be copied to an
 execution-relative directory.
 
 Using the shell\'s alternate memory size modifier to give a large memory
-space will increase speed and reduce the number of media exchanges
+space increases speed and reduce the number of media exchanges
 required for single drive copies.
 
 #### Examples
@@ -2785,7 +2785,7 @@ Usage: date -t
 
 #### Description
 
-This command will display the current system date, and if the `-t`
+This command displays the current system date, and if the `-t`
 option is given, the current system time.
 
 #### Examples
@@ -2842,11 +2842,11 @@ the allocation map is *not* updated for corrupt FDs.
 
 While building the allocation map, `dcheck` also makes sure that each
 disk cluster appears only once and only once in the file structure. If
-this condition is detected, `dcheck` will display a message like:
+this condition is detected, `dcheck` displays a message like:
 
     Cluster $xxxxxx was previously allocated
 
-This message indicates that cluster xxxxxx has been found at least once
+This message indicates that cluster xxxxxx was found at least once
 before in the file structure. The message may be printed more than once
 if a cluster appears in a segment in more than one file.
 
@@ -3065,7 +3065,7 @@ To use, type:
 where \<pathlist\> is of the form: filename or dirname or /path/filename
 or /D0@ (edits entire disk)
 
-`dEd` will read in and display the first 256 bytes in the file (disk).
+`dEd` reads in and display the first 256 bytes in the file (disk).
 This is Logical Sector Number (LSN) zero. You move through the file
 sector (LSN) by sector using the up and down arrow keys. The current LSN
 number is displayed in Hex and Decimal in the upper left corner of the
@@ -3131,13 +3131,13 @@ When `deldir` is run, it prints a prompt message like this:
     Deleting directory file.
     List directory, delete directory, or quit ? (l/d/q)
 
-An `l` response will cause a `dir -e` command to be run so you can
+An `l` response causes a `dir -e` command to be run so you can
 have an opportunity to see the files in the directory before they are
 deleted.
 
-A `d` response will initiate the process of deleting files.
+A `d` response initiates the process of deleting files.
 
-A `q` response will abort the command before action is taken.
+A `q` response aborts the command before action is taken.
 
 The directory to be deleted may include directory files, which may
 themselves include directory files, etc. In this case, `deldir` operates
@@ -3146,7 +3146,7 @@ deleted as well. In this case the lower-level directories are processed
 first.
 
 You must have correct access permission to delete all files and
-directories encountered. If not, `deldir` will abort upon encountering
+directories encountered. If not, `deldir` aborts upon encountering
 the first file for which you do not have write permission.
 
 The `deldir` command automatically calls the DIR and ATTR commands, so
@@ -3278,13 +3278,13 @@ Descriptors\... very useful for building a customized boot file.
 
 disasm -m \<module name\>
 
-:   will link to module in memory - if not found,will load module from
+:   links to module in memory - if not found,will load module from
     exec directory and then link to it\...after disassembly,it will
     attempt to unlink the module.
 
 disasm \<pathlist/module name\>
 
-:   will \'read\' the module from the specified path without loading.
+:  \'read\'s the module from the specified path without loading.
 
 other options:
 
@@ -3338,12 +3338,12 @@ to copy files from the current *data* directory to the directory
 specified by \<path\>. If `dsave` encounters a directory file, it will
 automatically include `makdir` and `chd` commands in the output before
 generating copy commands for files in the subdirectory. Since `dsave` is
-recursive in operation, the procedure file will exactly replicate all
+recursive in operation, the procedure file exactly replicates all
 levels of the file system from the current data directory downward (such
 a section of the file system is called a subtree).
 
 If the current working directory happens to be the root directory of the
-disk, `dsave` will create a procedure file that will backup the entire
+disk, `dsave` creates a procedure file that backs up the entire
 disk file by file. This is useful when it is necessary to copy many
 files from different format disks, or from floppy disk to a hard disk.
 
@@ -3478,7 +3478,7 @@ instance, applications which only use `basic09` need not waste memory
 space on `shell`.
 
 The `ex` command should always be the last command on a shell input line
-because any command line following will never be processed.
+because any command line following is never processed.
 
 > [!NOTE]  
 > Since this is a built-in `shell` command, it does not appear in
@@ -3540,7 +3540,7 @@ on open paths so its effect is temporary. `Exmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
 If `exmode` is used to change parameter(s) and the COBBLER program is
-used to make a new system disk, the changed parameter will be
+used to make a new system disk, the changed parameter are
 permanently reflected on the new system disk.
 
 `Exmode` requires a device name to be given. If no arguments are given,
@@ -3670,7 +3670,7 @@ The formatting process works as follows:
     are written to the first few sectors of track zero. These sectors
     *cannot* be defective.
 
-`Format` will prompt for a disk volume name, which can be up to 32
+`Format` prompts for a disk volume name, which can be up to 32
 characters long and may include spaces or punctuation. This name can
 later be displayed using the FREE command.
 
@@ -3723,7 +3723,7 @@ Provide as argument the command for which you want syntax help. Include
 as many command names in one `help` line as you wish. The proper form
 and syntax appears for each valid command you include.
 
-If you do not include a command name, help will show you the list of
+If you do not include a command name, help shows you the list of
 available topics for you to choose from.
 
 #### Examples:
@@ -3750,13 +3750,13 @@ Usage: ident -opts path -opts
 This command is used to display header information from NitrOS-9 memory
 modules. `Ident` displays the module size, CRC bytes (with
 verification), and for program and device driver modules, the execution
-offset and the permanent storage requirement bytes. `ident` will print
-and interpret the type/language and attribute/revision bytes. In
+offset and the permanent storage requirement bytes. `ident` prints
+and interprets the type/language and attribute/revision bytes. In
 addition, `ident` displays the byte immediately following the module
 name since most Microware-supplied modules set this byte to indicate the
 module edition.
 
-`Ident` will display all modules contained in a disk file. If the `-m`
+`Ident` displays all modules contained in a disk file. If the `-m`
 option appears, \<path\> is assumed to be a module in memory.
 
 If the `-v` option is specified, the module CRC is not verified.
@@ -3948,7 +3948,7 @@ Usage: list path {path}
 This command copies text lines from the path(s) given as parameters to
 the standard output path. The program terminates upon reaching the
 end-of-file of the last input path. If more than one path is specified,
-the first path will be copied to standard output, the second path will
+the first path is copied to standard output, the second path will
 be copied next, etc.
 
 This command is most commonly used to examine or print text files.
@@ -4049,7 +4049,7 @@ text records, one for each user name. Each record has the following
 fields, which are delimited by commas:
 
 1\. User name (up to 32 characters, may include spaces). If this field
-is empty, any name will match.
+is empty, any name matches.
 
 2\. Password (up to 32 characters, may include spaces) If this field is
 omitted, no password is required by the specific use.
@@ -4082,7 +4082,7 @@ To use the `login` command, enter:
 
     login
 
-This will cause prompts for the user\'s name and (optionally) password
+This causes prompts for the user\'s name and (optionally) password
 to be displayed, and if answered correctly, the user is logged into the
 system. `Login` initializes the user number, working execution
 directory, working data directory, and executes the initial program
@@ -4091,7 +4091,7 @@ is *not* the same as the user ID, see [Creation of new
 processes](#sec5.3)) are also displayed.
 
 > [!NOTE]  
-> if the shell from which `login` was called will not be needed
+> if the shell from which `login` was called won't be needed
 again, it may be discarded by using the `ex` command to start the
 `login` command. For example:
 
@@ -4288,7 +4288,7 @@ Identification Sector (LSN 0) for use by the OS-9 bootstrap firmware.
 
 WARNING: Any `OS9Boot` file must be stored in physically contiguous
 sectors. Therefore, `OS9Gen` is normally used on a freshly formatted
-disk. If the `OS9Boot` file is fragmented, `OS9Gen` will print a warning
+disk. If the `OS9Boot` file is fragmented, `OS9Gen` prints a warning
 message indicated the disk cannot be used to bootstrap OS-9.
 
 The list of file names given to `OS9Gen` can be entered from a keyboard,
@@ -4351,9 +4351,9 @@ a delimiter as its first character is considered a continuation of the
 previous line(s) which permits multi-line error messages.
 
 > [!IMPORTANT]  
-> Once the `printerr` command has been used, it can not be undone. Once
-installed, the `printerr` module should not be unlinked. `Printerr` uses
-the current user\'s stack for an I/O buffer, so users are encouraged to
+> If you invoke `printerr`, you can't undo it. Once
+installed, don't unlink the `printerr` module. It uses
+the current user\'s stack for an I/O buffer, so
 reserve reasonably large stacks.
 
 For more information see: [Error reporting](#error-reporting) and [The SYS
@@ -4512,7 +4512,7 @@ Usage: setime y,m,d,h,m,s
 
 This command sets the system date and time, then activates the real time
 clock. The date and time can be entered as parameters, or if no
-parameters are given, `setime` will issue a prompt. Numbers are one or
+parameters are given, `setime`  issues a prompt. Numbers are one or
 two decimal digits using space, colon, semicolon or slash delimiters.
 OS-9 system time uses the 24 hour clock, i.e., 1520 is 3:20 PM.
 
@@ -4523,7 +4523,7 @@ should still be used to set the date for the file system.
 
 > [!TIP]  
 > Systems With Battery Backed up Clocks - `setime` should still be run to start time-slicing, but only the *year*
-need be given, the date and time will be read from the clock.
+need be given, the date and time is read from the clock.
 
 #### Examples
 
@@ -4592,9 +4592,9 @@ The shell reads and interprets one text line at a time from the standard
 input path. After interpretation of each line it reads another until an
 end-of-file condition occurs, at which time it terminates itself. A
 special case is when the shell is called from another program, in which
-case it will take the parameter area (rest of the command line) as its
+case it takes the parameter area (rest of the command line) as its
 first line of input. If this command line consists of built in
-commands only, more lines will be read and processed; otherwise control
+commands only, more lines are read and processed; otherwise control
 will return to the calling program after the single command line is
 processed.
 
@@ -4832,7 +4832,7 @@ input path is affected.
 > If this command is used in a shell procedure file, the option
 `.\<path num\>` must be used to specify one of the standard output
 paths (0, 1 or 2) to change the terminal\'s operating characteristics.
-The change will remain in effect until the path is closed. To effect a
+The change remains in effect until the path is closed. To effect a
 permanent change to a device characteristic, the device descriptor must
 be changed.
 
@@ -4929,9 +4929,9 @@ operating parameter (see the System Programmer\'s Manual).
     tmode pag=24 pause bsl -echo bsp=8 bsl=C
 
 > [!NOTE]  
-> If you use `tmode` in a procedure file, it will be necessary to
+> If you use `tmode` in a procedure file, it's necessary to
 specify one of the standard output paths (.1 or .2) since the shell\'s
-standard input path will have been redirected to the disk file (`Tmode`
+standard input path is redirected to the disk file (`Tmode`
 can be used on an SCFMAN-type devices only). Example:
 
     tmode .1 pag=24          (set lines/page on standard output)
@@ -4947,7 +4947,7 @@ Usage: tsmon pathlist
 This command is used to supervise idle terminals and initiate the login
 sequence in timesharing applications. If a pathlist is given, standard
 I/O paths are opened for the device. When a carriage return is typed,
-`tsmon` will automatically call the `login` command. If the login fails
+`tsmon` automatically calls the `login` command. If the login fails
 because the user could not supply a valid user name or password, it will
 return to `tsmon`.
 
@@ -4957,8 +4957,8 @@ return to `tsmon`.
 
 #### Logging Off the System
 
-Most programs will terminate when an end of file character (escape) is
-entered as the first character on a command line. This will log you off
+Most programs terminate when an end of file character (escape) is
+entered as the first character on a command line. This logs you off
 of the system and return control to `tsmon`.
 
 For more information see: [Setting up timesharing system procedure
@@ -5060,17 +5060,17 @@ Usage: verify -u
 
 This command is used to verify that module header parity and CRC value
 of one or more modules on a file (standard input) are correct. Module(s)
-are read from standard input, and messages will be sent to the standard
+are read from standard input, and messages are sent to the standard
 error path.
 
-If the -u (update) option is specified, the module(s) will be copied to
+If the -u (update) option is specified, the module(s) are copied to
 the standard output path with the module\'s header parity and CRC values
-replaced with the computed values. A message will be displayed to
+replaced with the computed values. A message is displayed to
 indicate whether or not the module\'s values matched those computed by
 `verify`.
 
-If the option is NOT specified, the module will not be copied to
-standard output. `Verify` will only display a message to indicate
+If the option is NOT specified, the module won't be copied to
+standard output. `Verify` only displays a message to indicate
 whether or not the module\'s header parity and CRC matched those which
 were computed.
 
@@ -5110,7 +5110,7 @@ open paths so its effect is temporary. `Xmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
 If `xmode` is used to change parameter(s) and the `cobbler` program is
-used to make a new system disk, the changed parameter will be
+used to make a new system disk, the changed parameter is
 permanently reflected on the new system disk.
 
 `Xmode` requires a device name to be given. If no arguments are given,
