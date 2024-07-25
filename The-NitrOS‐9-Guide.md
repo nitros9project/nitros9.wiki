@@ -1,4 +1,4 @@
-# Welcome to NitrOS-9! {titleabbrev="Introduction"}
+# Welcome to NitrOS-9!
 
 The foundation of any modern computer system is the *operating system*,
 a software package that interfaces to the computer\'s hardware, and
