@@ -2733,7 +2733,7 @@ OS9Boot file](#sec6.1)
 
     OS9: cobbler /D1
 
-COPY
+### COPY
 
 Copy data from one path to another
 
@@ -2745,7 +2745,7 @@ path
 
 -a -p -r -s -w=\<dir\> -x
 
-## Description
+#### Description
 
 This command copies data from the first file or device specified to the
 second. The first file or device must already exist, the second file is
@@ -2791,7 +2791,7 @@ Using the shell\'s alternate memory size modifier to give a large memory
 space will increase speed and reduce the number of media exchanges
 required for single drive copies.
 
-## Examples
+#### Examples
 
     copy file1 file2 #15k           (copies file1 to file2)
 
@@ -2806,17 +2806,17 @@ required for single drive copies.
     Ready SOURCE, hit C to continue: c
     Ready DESTINATION, hit C to continue:c
 
-CPUTYPE
+### CPUTYPE
 
 Identify the CPU
 
 cputype
 
-## Description
+#### Description
 
 Identifies the CPU as 6809 or 6309.
 
-## Examples
+#### Examples
 
 DATE
 
@@ -2826,12 +2826,12 @@ date
 
 -t
 
-## Description
+#### Description
 
 This command will display the current system date, and if the `-t`
 option is given, the current system time.
 
-## Examples
+#### Examples
 
     date -t
 
@@ -2850,7 +2850,7 @@ option is given, the current system time.
 
     April 15, 2003  14:20:20
 
-DCHECK
+### DCHECK
 
 Check Disk File Structure
 
@@ -2860,7 +2860,7 @@ dcheck
 
 devnam
 
-## Description
+#### Description
 
 It is possible for sectors on a disk to be marked as being allocated but
 in fact are not actually associated with a file or the disk\'s free
@@ -2960,7 +2960,7 @@ makes another pass through the directory structure to determine the
 pathlists for these questionable clusters. These bitmap work files may
 be saved by specifying the `-m` option on the command line.
 
-## Restrictions
+#### Restrictions
 
 For best results, `dcheck` should have exclusive access to the disk
 being checked. Otherwise `dcheck` may be fooled if the disk allocation
@@ -2972,7 +2972,7 @@ For more information see: [Physical file organization](#sec3.10),
 [Deleting directory files](#sec3.5), `format`, 6.1 of NitrOS-9 Systems
 Programmer\'s Manual
 
-## Examples
+#### Examples
 
     OS9: dcheck /d2   (workfile is on /D0)
 
@@ -3021,17 +3021,17 @@ Programmer\'s Manual
     5 directories
     25 files
 
-DEBUG
+### DEBUG
 
 Interactive Debugger
 
 debug
 
-## Description
+#### Description
 
 Interactive Debugger.
 
-## Command Summary
+#### Command Summary
 
   ---------------------------- ------------------------------------------
   \[SPACEBAR\]expression       Evaluate; display in hexadecimal and
@@ -3089,7 +3089,7 @@ Interactive Debugger.
   Q                            Quit (exit) Debug
   ---------------------------- ------------------------------------------
 
-DED
+### DED
 
 Disk Editor
 
@@ -3097,7 +3097,7 @@ ded
 
 pathlist
 
-## Description
+#### Description
 
 `dEd` is a screen-oriented disk editor utility. It was originally
 conceived as a floppy disk editor, so the display is organized around
@@ -3124,7 +3124,7 @@ individual file is being editted, however, the LSN displayed refers to
 the file, not to the disk. All numbers requested by `dEd` must be in Hex
 format. All commands are accessed by simply pressing the desired key.
 
-DEL
+### DEL
 
 Delete a file
 
@@ -3140,7 +3140,7 @@ path
 
 }
 
-## Description
+#### Description
 
 This command is used to delete the file(s) specified by the pathlist(s).
 The user must have write permission for the file(s). Directory files
@@ -3152,7 +3152,7 @@ If the -x option appears, the current *execution* directory is assumed.
 For more information see: [Deleting directory files](#sec3.5),
 [Examining and changing file attributes](#sec3.8.1)
 
-## Examples
+#### Examples
 
     del test_program old_test_program
 
@@ -3172,7 +3172,7 @@ For more information see: [Deleting directory files](#sec3.5),
     OS9:del myprog -x
     OS9:del -x CMDS.SUBDIR/file
 
-DELDIR
+### DELDIR
 
 Delete All Files In a Directory System
 
@@ -3180,7 +3180,7 @@ deldir
 
 directory name
 
-## Description
+#### Description
 
 This command is a convenient alternative to manually deleting
 directories and files they contain. It is only used when *all* files in
@@ -3213,13 +3213,13 @@ the first file for which you do not have write permission.
 The `deldir` command automatically calls the DIR and ATTR commands, so
 they both must reside in the current execution directory.
 
-DEVS
+### DEVS
 
 Show device table entries
 
 devs
 
-## Description
+#### Description
 
 Devs displays a list of the system\'s device table. The device table
 contains an entry for each active device known to NitrOS-9. devs does
@@ -3246,7 +3246,7 @@ device is incremented by one. Consequently, the Links field may be
 artificially high.
 ::::
 
-DMODE
+### DMODE
 
 Disk descriptor Editor
 
@@ -3260,7 +3260,7 @@ filename
 
 options
 
-## Description
+#### Description
 
 This new version allows any combination of upper or lower case options
 to be specified.
@@ -3270,7 +3270,7 @@ the user that the values are *hexadecimal*.
 
 Options may be prefixed with a `\$`. It is simply ignored.
 
-## Examples
+#### Examples
 
 Typical `dmode` output:
 
@@ -3293,7 +3293,7 @@ number of sectors per track in track zero. Example:
     OS9:  dmode /dd tos=21
     -or-  dmode /dd t0s=21
 
-DIR
+### DIR
 
 Display the names of files contained in a directory
 
@@ -3305,7 +3305,7 @@ dir
 
 path
 
-## Description
+#### Description
 
 Displays a formatted list of files names in a directory file on. the
 standard output path. If no parameters are given, the current *data*
@@ -3321,7 +3321,7 @@ For more information see: [Using the keyboard and disks](#sec1.0.3),
 [Creating and using directories](#sec3.4), and [Examining and changing
 file attributes](#sec3.8.1)
 
-## Examples
+#### Examples
 
     dir                  (display data directory)
 
@@ -3335,7 +3335,7 @@ file attributes](#sec3.8.1)
 
     dir -e test_programs (display entire description of test_programs)
 
-DISASM
+### DISASM
 
 NitrOS-9 Module Disassembler
 
@@ -3349,7 +3349,7 @@ filename
 
 options
 
-## Description
+#### Description
 
 Disasm was written to hack apart NitrOS-9 system modules,command
 modules, file managers and device drivers/descriptors either from memory
@@ -3361,7 +3361,7 @@ re-assembled.
 Disasm provides completely commented disassembly of Device
 Descriptors\... very useful for building a customized boot file.
 
-## Options
+#### Options
 
 disasm -m \<module name\>
 
@@ -3384,7 +3384,7 @@ ANY combination of options is allowed (upper or lower case) but they
 \*must\* immediately follow the \'-\' and there must be no spaces
 separating the options.
 
-DISPLAY
+### DISPLAY
 
 Display Converted Characters
 
@@ -3398,14 +3398,14 @@ hex
 
 }
 
-## Description
+#### Description
 
 Display reads one or more hexadecimal numbers given as parameters,
 converts them to ASCII characters, and writes them to the standard
 output. It is commonly used to send special characters (such as cursor
 and screen control codes) to terminals and other I/O devices.
 
-## Examples
+#### Examples
 
     display 0C 1F 02 7F
 
@@ -3415,7 +3415,7 @@ and screen control codes) to terminals and other I/O devices.
     OS9: display 41 42 43 44 45 46
     ABCDEF
 
-DSAVE
+### DSAVE
 
 Generate procedure file to copy files
 
@@ -3425,7 +3425,7 @@ opts
 
 path
 
-## Description
+#### Description
 
 Dsave is used to backup or copy all files in one or more directories. It
 does not execute the commands; instead, it echos commands to standard
@@ -3469,7 +3469,7 @@ Available `dsave` options are:
 
 For more information see: [Common command formats](#sec2.3)
 
-## Examples
+#### Examples
 
 Example which copies all files on `d2` to `d1`:
 
@@ -3481,7 +3481,7 @@ Example which copies all files on `d2` to `d1`:
     dsave -is32 /d1/BACKUP/STUFF >saver
     /d0/MYFILES/STUFF/saver
 
-DUMP
+### DUMP
 
 Formatted File Data Dump in Hexadecimal and ASCII
 
@@ -3491,7 +3491,7 @@ dump
 
 path
 
-## Description
+#### Description
 
 This command produces a formatted display of the physical data contents
 of the path specified which may be a mass storage file or any other I/O
@@ -3517,13 +3517,13 @@ correspond to the relative load addresses of memory-module files.
                  execution directory
   -------------- --------------------------------------------------------
 
-## Examples
+#### Examples
 
     dump              (display keyboard input in hex)
     dump myfile >/p   (dump myfile to printer)
     dump -m kernel    (dump the kernel module in memory)
 
-## Sample Output
+#### Sample Output
 
        Address   0 1  2 3  4 5  6 7  8 9  A B  C D  E F   0 2 4 6 8 A C E
        -------- ---- ---- ---- ---- ---- ---- ---- ----  ----------------
@@ -3537,7 +3537,7 @@ correspond to the relative load addresses of memory-module files.
         starting       data bytes in hexadecimal           data bytes in
         address                format                      ASCII format
 
-ECHO
+### ECHO
 
 Echo text to output path
 
@@ -3545,14 +3545,14 @@ echo
 
 text
 
-## Description
+#### Description
 
 This command echoes its argument to the standard output path. It is
 typically used to generate messages in shell procedure files or to send
 an initialization character sequence to a terminal. The text should not
 include any of the punctuation characters used by the shell.
 
-## Examples
+#### Examples
 
     echo >/t2 Hello John how's it going &    (echo to t2)
 
@@ -3564,7 +3564,7 @@ include any of the punctuation characters used by the shell.
     OS9: echo Here is an important message!
     Here is an important message!
 
-EX
+### EX
 
 Execute program as overlay
 
@@ -3576,7 +3576,7 @@ modifiers
 
 parameters
 
-## Description
+#### Description
 
 This a shell built-in command that causes the process executing the
 shell to start execution of another program. It permits a transition
@@ -3598,13 +3598,13 @@ For more information see: [Built-in shell commands and
 options](#sec4.5), [Shell procedure files](#sec4.6), [Setting up
 timesharing system procedure files](#sec4.9)
 
-## Examples
+#### Examples
 
     ex BASIC09
 
     tsmon /t1&; tsmon /t2&; ex tsmon /term
 
-EXBIN
+### EXBIN
 
 Convert S-Record To Binary File
 
@@ -3614,7 +3614,7 @@ path2
 
 path1
 
-## Description
+#### Description
 
 S-Record files are a type of text file that contains records that
 represent binary data in hexadecimal character form. This
@@ -3637,7 +3637,7 @@ modules if they are to be loaded or run. Example:
 
     exbin program.S1 cmds/program
 
-EXMODE
+### EXMODE
 
 Examine or Change Device Initialization Mode
 
@@ -3647,7 +3647,7 @@ devname
 
 arglist
 
-## Description
+#### Description
 
 `exmode` is an enhanced verison of the `xmode` utility, and is useful
 for changing initialization parameters specific to CoCo 3 window
@@ -3666,7 +3666,7 @@ the present values for each parameter are displayed, otherwise, the
 parameter(s) given in the argument list are processed. Any number of
 parameters can be given, and are separated by spaces or commas.
 
-## `Exmode` Parameter Names
+#### `Exmode` Parameter Names
 
   -------------- --------------------------------------------------------
   upc            Upper case only. Lower case characters are automatically
@@ -3750,7 +3750,7 @@ parameters can be given, and are separated by spaces or commas.
                  4=2400 5=4800 6=9600 7=19200
   -------------- --------------------------------------------------------
 
-## Examples
+#### Examples
 
     exmode /TERM -upc lf null=4 bse=1F pause
 
@@ -3758,7 +3758,7 @@ parameters can be given, and are separated by spaces or commas.
 
     exmode /P baud=3 -if
 
-FORMAT
+### FORMAT
 
 Initialize disk media
 
@@ -3766,7 +3766,7 @@ format
 
 devname
 
-## Description
+#### Description
 
 This command is used to physically initialize, verify, and establish an
 initial file structure on a disk. All disks must be formatted before
@@ -3795,7 +3795,7 @@ later be displayed using the FREE command.
 
 For more information see: [Physical file organization](#sec3.10)
 
-FREE
+### FREE
 
 Display free space remaining on mass-storage device
 
@@ -3803,7 +3803,7 @@ free
 
 devname
 
-## Description
+#### Description
 
 This command displays the number of unused 256-byte sectors on a device
 which are available for new files or for expanding existing files. The
@@ -3820,7 +3820,7 @@ each has only one cluster.
 
 For more information see: [Physical file organization](#sec3.10)
 
-## Examples
+#### Examples
 
     OS9: free
     BACKUP DATA DISK created on: 80/06/12
@@ -3832,7 +3832,7 @@ For more information see: [Physical file organization](#sec3.10)
     Capacity: 1,232 sectors (1-sector clusters)
     568 Free sectors, largest block 440 sectors
 
-HELP
+### HELP
 
 Displays the usage and syntax of NitrOS-9 commands.
 
@@ -3844,7 +3844,7 @@ command
 
 }
 
-## Description
+#### Description
 
 Provide as argument the command for which you want syntax help. Include
 as many command names in one `help` line as you wish. The proper form
@@ -3853,7 +3853,7 @@ and syntax appears for each valid command you include.
 If you do not include a command name, help will show you the list of
 available topics for you to choose from.
 
-## Examples:
+#### Examples:
 
         help ex [ENTER]
         Syntax: Ex <modname>
@@ -3866,7 +3866,7 @@ available topics for you to choose from.
         Help available on:
             ASM     ATTR   [...]
 
-IDENT
+### IDENT
 
 Print NitrOS-9 module identification
 
@@ -3878,7 +3878,7 @@ path
 
 -opts
 
-## Description
+#### Description
 
 This command is used to display header information from NitrOS-9 memory
 modules. `Ident` displays the module size, CRC bytes (with
@@ -3914,7 +3914,7 @@ will leave this field blank if the `-v` option appears.)
 
 Module name
 
-## Examples
+#### Examples
 
     OS9: ident -m  ident
     Header for:  Ident               <Module name>
@@ -3953,7 +3953,7 @@ Module name
         |  Type/Language byte
         Edition byte (first byte after name)
 
-INIZ
+### INIZ
 
 Initialize a device.
 
@@ -3961,7 +3961,7 @@ iniz
 
 devicename \[\...\]
 
-## Description
+#### Description
 
 Links the specified device to NitrOS-9, places the device addres in a
 new device table entry, allocates the memory needed by the device
@@ -3981,19 +3981,19 @@ You can use Iniz in the startup file or at the system startup to
 initialize devices and allocate their static storage at the top of
 memory (to reduce memory fragmentation).
 
-## Example:
+#### Example
 
         iniz p t2 [ENTER]
 
 initializes the p (printer) and t2 (terminal 2) devices.
 
-IRQS
+### IRQS
 
 Show interrupt polling table
 
 irqs
 
-## Description
+#### Description
 
 Irqs displays a list of the system\'s IRQ polling table. The IRQ polling
 table contains a list of the service routines for each interrupt handler
@@ -4003,7 +4003,7 @@ The irqs display header lists the system name, the NitrOS-9 version
 number, the maximum number of devices allowed in the device table, and
 the maximum number of entries in the IRQ table.
 
-KILL
+### KILL
 
 Abort a process
 
@@ -4011,7 +4011,7 @@ kill
 
 procID
 
-## Description
+#### Description
 
 This shell built in command sends an abort signal to the process
 having the process ID number specified. The process to be aborted must
@@ -4026,7 +4026,7 @@ a built-in `shell` command, it does not appear in the CMDS directory.
 For more information see: [Built-in shell commands and
 options](#sec4.5), [Process states](#sec5.2), `procs`
 
-## Examples
+#### Examples
 
     kill 5
 
@@ -4050,7 +4050,7 @@ options](#sec4.5), [Process states](#sec5.2), `procs`
 
     OS9:
 
-LINK
+### LINK
 
 Link module into memory
 
@@ -4058,7 +4058,7 @@ link
 
 memory module name
 
-## Description
+#### Description
 
 This command is used to lock a previously loaded module into memory.
 The link count of the module specified is incremented by one each time
@@ -4069,13 +4069,13 @@ For more information see: [Basic memory management functions](#sec5.4),
 [Loading program modules into memory](#sec5.4.1), [Loading multiple
 programs](#sec5.4.2), [Memory fragmentation](#sec5.4.3)
 
-## Examples
+#### Examples
 
     OS9: LINK edit
 
     OS9: LINK myprogram
 
-LIST
+### LIST
 
 List the contents of a text file
 
@@ -4089,7 +4089,7 @@ path
 
 }
 
-## Description
+#### Description
 
 This command copies text lines from the path(s) given as parameters to
 the standard output path. The program terminates upon reaching the
@@ -4102,7 +4102,7 @@ This command is most commonly used to examine or print text files.
 For more information see: [Common command formats](#sec2.3), [Text
 files](#sec3.9.2)
 
-## Examples
+#### Examples
 
     list /d0/startup >/p &        (output is redirected to printer)
 
@@ -4128,7 +4128,7 @@ files](#sec3.9.2)
     bird
     fish
 
-LOAD
+### LOAD
 
 Load module(s) from file into memory
 
@@ -4136,7 +4136,7 @@ load
 
 path
 
-## Description
+#### Description
 
 The path specified is opened and one or more modules is read from it and
 loaded into memory. The names of the modules are added to the module
@@ -4148,7 +4148,7 @@ For more information see: [Executable program module files](#sec3.9.4),
 [Loading program modules into memory](#sec5.4.1), [Loading multiple
 programs](#sec5.4.2)
 
-## Examples
+#### Examples
 
      load new_program
 
@@ -4173,13 +4173,13 @@ programs](#sec5.4.2)
     Sysgo       Clock       Shell       Tsmon       Copy
     Mdir        EDIT
 
-LOGIN
+### LOGIN
 
 Timesharing System Log-In
 
 login
 
-## Description
+#### Description
 
 Login is used in timesharing systems to provide log-in security. It is
 automatically called by the timesharing monitor `tsmon`, or can be used
@@ -4243,14 +4243,14 @@ again, it may be discarded by using the `ex` command to start the
 
     ex login
 
-### Logging Off the System
+#### Logging Off the System
 
 To log off the system, the initial program specified in the password
 file must be terminated. For most programs (including `shell`) this may
 be done by typing an end of file character (escape) as the first
 character on a line.
 
-### Displaying a "Message-of-the-Day"
+#### Displaying a "Message-of-the-Day"
 
 If desired, a file named `motd` appearing in the SYS directory will
 cause `login` to display it\'s contents on the user\'s terminal after
@@ -4260,7 +4260,7 @@ For more information see: `tsmon`, [Setting up timesharing system
 procedure files](#sec4.9), [The file security system](#sec3.8),
 [Creation of new processes](#sec5.3)
 
-## Examples
+#### Examples
 
     OS9: login
 
@@ -4282,7 +4282,7 @@ makdir
 
 path
 
-## Description
+#### Description
 
 Creates a new directory file acdording to the pathlist given. The
 pathlist must refer to a parent directory for which the user has write
@@ -4300,7 +4300,7 @@ files](#sec3.3), [Creating and using directories](#sec3.4), [Deleting
 directory files](#sec3.5), [Anonymous directory names](#sec3.7.3),
 [Directory files](#sec3.9.5)
 
-## Examples
+#### Examples
 
     makdir /d1/STEVE/PROJECT
 
@@ -4308,7 +4308,7 @@ directory files](#sec3.5), [Anonymous directory names](#sec3.7.3),
 
     makdir ../SAVEFILES
 
-MDIR
+### MDIR
 
 Display Module Directory
 
@@ -4316,7 +4316,7 @@ mdir
 
 -e
 
-## Description
+#### Description
 
 Displays the present module names in the system module directory, i.e.,
 all modules currently resident in memory. For example:
@@ -4360,7 +4360,7 @@ running a module if you are not familiar with it!
 For more information see: [Loading program modules into
 memory](#sec5.4.1)
 
-MERGE
+### MERGE
 
 Copy and Combine Files to Standard Output
 
@@ -4374,7 +4374,7 @@ path
 
 }
 
-## Description
+#### Description
 
 This command copies multiple input files specified by the pathlists
 given as parameters to the standard output path. it is commonly used to
@@ -4383,19 +4383,19 @@ order the pathlists are given. `Merge` does no output line editing (such
 as automatic line feed). The standard output is generally redirected to
 a file or device.
 
-## Examples
+#### Examples
 
     OS9: merge file1 file2 file3 file4 >combined.file
 
     OS9: merge compile.list asm.list >/printer
 
-MFREE
+### MFREE
 
 Display Free System RAM
 
 mfree
 
-## Description
+#### Description
 
 Displays a list of which areas of memory are not presently in use and
 available for assignment. The address and size of each free memory block
@@ -4406,7 +4406,7 @@ information is useful to detect and correct memory fragmentation (see
 For more information see: [Basic memory management functions](#sec5.4),
 [Memory fragmentation](#sec5.4.3)
 
-## Examples
+#### Examples
 
     OS9: mfree
 
@@ -4418,7 +4418,7 @@ For more information see: [Basic memory management functions](#sec5.4),
 
     Total pages free = 166
 
-OS9GEN
+### OS9GEN
 
 Build and Link a Bootstrap File
 
@@ -4426,7 +4426,7 @@ os9gen
 
 device name
 
-## Description
+#### Description
 
 `OS9Gen` is used to create and link the `OS9Boot` file required on any
 disk from which OS-9 is to be bootstrapped. `OS9Gen` is used to add
@@ -4462,7 +4462,7 @@ or a blank line is entered after the line containing the last pathlist.
 For more information see: [Use of the System Disk](#sec6), [The OS9Boot
 file](#sec6.1), [Changing system disks](#sec6.6)
 
-## Examples
+#### Examples
 
 To manually install a boot file on device `d1` which is an exact copy
 of the `OS9Boot` file on device `d0`:
@@ -4490,13 +4490,13 @@ As above, but automatically by redirecting `OS9Gen` standard input:
     ? [RETURN]               (terminate build)
     OS9: os9gen /d1 </d0/bootlist  (run OS9gen with redirected input)
 
-PRINTERR
+### PRINTERR
 
 Print Full Text Error Messages
 
 printerr
 
-## Description
+#### Description
 
 This command replaces the basic OS-9 error printing routine (F\$Perr
 service request) which only prints error code numbers, with a routine
@@ -4525,11 +4525,11 @@ reserve reasonably large stacks.
 For more information see: [Error reporting](#sec4.7), [The SYS
 directory](#sec6.2).
 
-## Examples
+#### Examples
 
     OS9: printerr
 
-PROCS
+### PROCS
 
 Display Processes
 
@@ -4537,7 +4537,7 @@ procs
 
 -e
 
-## Description
+#### Description
 
 Displays a list of processes running on the system. Normally only
 processes having the user\'s ID are listed, but if the `-e` option is
@@ -4553,7 +4553,7 @@ For more information see: [Processor time allocation and
 timeslicing](#sec5.1), [Process states](#sec5.2), [Creation of new
 processes](#sec5.3)
 
-## Examples
+#### Examples
 
 Level One Example:
 
@@ -4565,7 +4565,7 @@ Level One Example:
        1   4   1  waiting   4 Shell
        1   5   1  active   64 Basic09
 
-PWD/PXD
+### PWD/PXD
 
 Print Working Directory / Print Execution Directory
 
@@ -4573,7 +4573,7 @@ pwd
 
 pxd
 
-## Description
+#### Description
 
 `Pwd` displays a pathlist that shows the path from the root directory to
 the user\'s current data directory. It can be used by programs to
@@ -4581,7 +4581,7 @@ discover the actual physical location of files, or by humans who get
 lost in the file system. `Pxd` is identical except that is shows the
 pathlist of the user\'s current execution directory.
 
-## Examples
+#### Examples
 
     OS9: chd /D1/STEVE/TEXTFILES/MANUALS
     OS9: pwd
@@ -4596,7 +4596,7 @@ pathlist of the user\'s current execution directory.
     OS9: pxd
     /D0/CMDS
 
-RENAME
+### RENAME
 
 Change file name
 
@@ -4606,13 +4606,13 @@ path
 
 new name
 
-## Description
+#### Description
 
 Gives the mass storage file specified in the pathlist a new name. The
 user must have write permission for the file to change its name. It is
 not possible to change the names of devices, `.`, or `..`
 
-## Examples
+#### Examples
 
     rename blue purple
 
@@ -4629,7 +4629,7 @@ not possible to change the names of devices, `.`, or `..`
        Directory of .  16:23:22
     myfile          cars
 
-RUNB
+### RUNB
 
 BASIC09 run time package
 
@@ -4637,7 +4637,7 @@ runb
 
 i-code module
 
-## Description
+#### Description
 
 BASIC09 run time package
 
@@ -4653,7 +4653,7 @@ can do integer calculations where appropriate rather than doing
 everything in floating point \-- so that BASIC09 programs run very
 quickly in comparison with interpreted BASICs.
 
-SAVE
+### SAVE
 
 Save memory module(s) on a file
 
@@ -4669,7 +4669,7 @@ modname
 
 }
 
-## Description
+#### Description
 
 Creates a new file and writes a copy of the memory module(s) specified
 on to the file. The module name(s) must exist in the module directory
@@ -4680,13 +4680,13 @@ Note: `save`\'s default directory is the current data directory.
 Executable modules should generally be saved in the default execution
 directory.
 
-## Examples
+#### Examples
 
     save wordcount wcount
 
     save /d1/mathpack add sub mul div
 
-SETIME
+### SETIME
 
 Activate and set system clock
 
@@ -4694,7 +4694,7 @@ setime
 
 y,m,d,h,m,s
 
-## Description
+#### Description
 
 This command sets the system date and time, then activates the real time
 clock. The date and time can be entered as parameters, or if no
@@ -4720,7 +4720,7 @@ Systems With Battery Backed up Clocks
 need be given, the date and time will be read from the clock.
 ::::
 
-## Examples
+#### Examples
 
     OS9: setime 82,12,22,1545 (Set to: Dec. 12, 1981, 3:45 PM)
 
@@ -4728,7 +4728,7 @@ need be given, the date and time will be read from the clock.
 
     OS9: setime 82            (For system with battery-backup clock)
 
-SETPR
+### SETPR
 
 Set Process Priority
 
@@ -4738,7 +4738,7 @@ procID
 
 number
 
-## Description
+#### Description
 
 This command changes the CPU priority of a process. It may only be used
 with a process having the user\'s ID. The process number is a decimal
@@ -4751,7 +4751,7 @@ built-in to the `shell`.
 For more information see: [Processor time allocation and
 timeslicing](#sec5.1), `procs`
 
-## Examples
+#### Examples
 
     setpr 8 250       (change process #8 priority to 250)
 
@@ -4773,7 +4773,7 @@ timeslicing](#sec5.1), `procs`
         0   2   0 waiting    2 Shell <TERM
         0   1   0 waiting    1 Sysgo <TERM
 
-SHELL
+### SHELL
 
 OS-9 Command Interpreter
 
@@ -4781,7 +4781,7 @@ shell
 
 arglist
 
-## Description
+#### Description
 
 The `shell` is OS-9\'s command interpreter program. It reads data from
 its standard input path (the keyboard or a file), and interprets the
@@ -4802,7 +4802,7 @@ The rest of this description is a technical specification of the shell
 syntax. Use of the `shell` is described fully in Chapters 2 and 4 of
 this manual.
 
-## Shell Input Line Formal Syntax
+#### Shell Input Line Formal Syntax
 
 pgm line
 
@@ -4962,7 +4962,7 @@ integer
 
 K set program memory size in 1K increments
 
-SLEEP
+### SLEEP
 
 Suspend process for period of time
 
@@ -4970,7 +4970,7 @@ sleep
 
 tickcount
 
-## Description
+#### Description
 
 This command puts the user\'s process to sleep for a number of clock
 ticks. It is generally used to generate time delays or to break up
@@ -4980,11 +4980,11 @@ A tick count of 1 causes the process to give up its current time
 slide. A tick count of zero causes the process to sleep indefinitely
 (usually awakened by a signal)
 
-## Examples
+#### Examples
 
     OS9: sleep 25
 
-TEE
+### TEE
 
 Copy standard input to multiple output paths
 
@@ -4996,7 +4996,7 @@ path
 
 }
 
-## Description
+#### Description
 
 This command is a filter (see [Pipes and filters](#sec4.3.3)) that
 copies all text lines from its standard input path to the standard
@@ -5018,7 +5018,7 @@ The example below broadcasts a message to four terminals:
 
     echo WARNING System down in 10 minutes ! tee /t1 /t2 /t3 /t4
 
-TMODE
+### TMODE
 
 Change terminal operating mode
 
@@ -5030,7 +5030,7 @@ pathnum
 
 arglist
 
-## Description
+#### Description
 
 This command is used to display or change the operating parameters of
 the user\'s terminal.
@@ -5135,7 +5135,7 @@ operating parameter (see the System Programmer\'s Manual).
                  4=2400 5=4800 6=9600 7=19200
   -------------- --------------------------------------------------------
 
-## Examples
+#### Examples
 
     tmode -upc lf null=4 bselF pause
 
@@ -5148,7 +5148,7 @@ can be used on an SCFMAN-type devices only). Example:
 
     tmode .1 pag=24          (set lines/page on standard output)
 
-TSMON
+### TSMON
 
 Timesharing monitor
 
@@ -5156,7 +5156,7 @@ tsmon
 
 pathlist
 
-## Description
+#### Description
 
 This command is used to supervise idle terminals and initiate the login
 sequence in timesharing applications. If a pathlist is given, standard
@@ -5177,12 +5177,12 @@ of the system and return control to `tsmon`.
 For more information see: [Setting up timesharing system procedure
 files](#sec4.9), `login`
 
-## Examples
+#### Examples
 
     OS9:tsmon /t1&
     &005
 
-TUNEPORT
+### TUNEPORT
 
 Tune the printer port on the Color Computer
 
@@ -5190,7 +5190,7 @@ tuneport
 
 -s=value
 
-## Description
+#### Description
 
 This command lets you test and set delay loop values for the current
 baud rate and select the best value for your printer (/p) or terminal
@@ -5219,7 +5219,7 @@ TUNEPORT test function. Then, using OS9GEN or COBBLER, generate a new
 boot file for your system diskette. You can also use TUNEPORT in your
 system startup file to set the value using the -s option.
 
-UNLINK
+### UNLINK
 
 Unlink memory module
 
@@ -5233,7 +5233,7 @@ modname
 
 }
 
-## Description
+#### Description
 
 Tells OS-9 that the memory module(s) named are no longer needed by the
 user. The module(s) may or may not be destroyed and their memory
@@ -5249,7 +5249,7 @@ For more information see: [Basic memory management functions](#sec5.4),
 [Loading program modules into memory](#sec5.4.1), [Loading multiple
 programs](#sec5.4.2)
 
-## Examples
+#### Examples
 
     unlink pgml pgm5 pgm99
 
@@ -5273,7 +5273,7 @@ programs](#sec5.4.2)
     T3          P           PIA         Sysgo       Clock
     Shell       Tsmon
 
-VERIFY
+### VERIFY
 
 Verify or update module header and CRC
 
@@ -5281,7 +5281,7 @@ verify
 
 -u
 
-## Description
+#### Description
 
 This command is used to verify that module header parity and CRC value
 of one or more modules on a file (standard input) are correct. Module(s)
@@ -5299,7 +5299,7 @@ standard output. `Verify` will only display a message to indicate
 whether or not the module\'s header parity and CRC matched those which
 were computed.
 
-## Examples
+#### Examples
 
     OS9: verify <EDIT >NEWEDIT
 
@@ -5318,7 +5318,7 @@ were computed.
 
     OS9: verify -u <module >temp
 
-XMODE
+### XMODE
 
 Examine or Change Device Initialization Mode
 
@@ -5328,7 +5328,7 @@ devname
 
 arglist
 
-## Description
+#### Description
 
 This command is used to display or change the initialization parameters
 of any SCF-type device such as the video display, printer, RS232 port,
@@ -5347,7 +5347,7 @@ the present values for each parameter are displayed, otherwise, the
 parameter(s) given in the argument list are processed. Any number of
 parameters can be given, and are separated by spaces or commas.
 
-## XMODE Parameter Names
+#### XMODE Parameter Names
 
   -------------- --------------------------------------------------------
   upc            Upper case only. Lower case characters are automatically
@@ -5431,7 +5431,7 @@ parameters can be given, and are separated by spaces or commas.
                  4=2400 5=4800 6=9600 7=19200
   -------------- --------------------------------------------------------
 
-## Examples
+#### Examples
 
     xmode /TERM -upc lf null=4 bse=1F pause
 
