@@ -2352,14 +2352,10 @@ as BASIC09, Interactive Debugger, Macro Text Editor, etc. Unless
 otherwise noted, these programs are designed to run as individual
 processes.
 
-:::: warning
-::: title
-:::
-
-Although many NitrOS-9 commands may work on Level 1 or Level 2 systems,
+> [!IMPORTANT]  
+> Although many NitrOS-9 commands may work on Level 1 or Level 2 systems,
 there are differences. Take care not to mix command files from Level 1
 systems on Level 2, or the reverse.
-::::
 
 ## Formal syntax notation
 
@@ -3173,14 +3169,10 @@ Each line in the devs display contains five fields:
   Data Ptr   Address of the device driver\'s static storage
   Links      Device use count
 
-:::: note
-::: title
-:::
-
-Each time a user executes a chd to an RBF device, the use count of that
+> [!NOTE]  
+> Each time a user executes a chd to an RBF device, the use count of that
 device is incremented by one. Consequently, the Links field may be
 artificially high.
-::::
 
 ### DMODE
 
@@ -4196,14 +4188,10 @@ each module is displayed. All numbers shown are in hexadecimal.
     C363  798 E1  1 R   2 KBVDIO
     CAFB   38 F1  1 R   2 TERM
 
-:::: caution
-::: title
-:::
-
-Many of the modules listed by `mdir` are NitrOS-9 system modules and
+> [!IMPORTANT]  
+> Many of the modules listed by `mdir` are NitrOS-9 system modules and
 *not* executable as programs: always check the module type code before
 running a module if you are not familiar with it!
-::::
 
 For more information see: [Loading program modules into
 memory](#sec5.4.1)
@@ -4350,15 +4338,11 @@ are spaces or any character numerically lower then \$20. Any line having
 a delimiter as its first character is considered a continuation of the
 previous line(s) which permits multi-line error messages.
 
-:::: warning
-::: title
-:::
-
-Once the `printerr` command has been used, it can not be undone. Once
+> [!IMPORTANT]  
+> Once the `printerr` command has been used, it can not be undone. Once
 installed, the `printerr` module should not be unlinked. `Printerr` uses
 the current user\'s stack for an I/O buffer, so users are encouraged to
 reserve reasonably large stacks.
-::::
 
 For more information see: [Error reporting](#sec4.7), [The SYS
 directory](#sec6.2).
@@ -4519,23 +4503,14 @@ parameters are given, `setime` will issue a prompt. Numbers are one or
 two decimal digits using space, colon, semicolon or slash delimiters.
 OS-9 system time uses the 24 hour clock, i.e., 1520 is 3:20 PM.
 
-:::: important
-::: title
-:::
-
-This command must be executed before OS-9 can perform multitasking
+> [!IMPORTANT]  
+> This command must be executed before OS-9 can perform multitasking
 operations. If the system does not have a real time clock this command
 should still be used to set the date for the file system.
-::::
 
-:::: tip
-::: title
-Systems With Battery Backed up Clocks
-:::
-
-`Setime` should still be run to start time-slicing, but only the *year*
+> [!TIP]  
+> Systems With Battery Backed up Clocks - `setime` should still be run to start time-slicing, but only the *year*
 need be given, the date and time will be read from the clock.
-::::
 
 #### Examples
 
