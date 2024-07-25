@@ -2397,7 +2397,7 @@ line before it is passed to the program being called.
 
 ## Commands
 
-ATTR
+### ATTR
 
 Change file security attributes
 
@@ -2411,7 +2411,7 @@ permission abbreviations
 
 }
 
-## Description
+#### Description
 
 This command is used to examine or change the security permissions of a
 file. To enter the command, type `attr` followed by the pathlist for the
@@ -2444,7 +2444,7 @@ directory file with this command (see `makdir`).
 For more information see: [The file security system](#sec3.8),
 [Examining and changing file attributes](#sec3.8.1)
 
-## Examples
+#### Examples
 
     attr myfile -pr -pw
 
@@ -2454,7 +2454,7 @@ For more information see: [The file security system](#sec3.8),
     attr datalog
     -s-wr-wr
 
-BACKUP
+### BACKUP
 
 Make a backup copy of a disk
 
@@ -2470,7 +2470,7 @@ devname
 
 devname
 
-## Description
+#### Description
 
 This command is used to physically copy all data from one device to
 another. A physical copy is performed sector by sector without regard to
@@ -2489,7 +2489,7 @@ The options are:
      -V = Do not verify.
     #nK = more memory makes backup run faster
 
-## Examples
+#### Examples
 
     backup /D2 /D3
 
@@ -2535,7 +2535,7 @@ For more information see: [Running the backup program](#sec1.1.2)
     Verify pass
     Number of sectors verified: $4D0
 
-BINEX
+### BINEX
 
 Convert Binary To S-Record File
 
@@ -2545,7 +2545,7 @@ path1
 
 path2
 
-## Description
+#### Description
 
 S-Record files are a type of text file that contains records that
 represent binary data in hexadecimal character form. This
@@ -2576,7 +2576,7 @@ example using serial port T1) type:
 
     list scanner.S1 >/T1
 
-BUILD
+### BUILD
 
 Build a text file from standard input
 
@@ -2584,7 +2584,7 @@ build
 
 path
 
-## Description
+#### Description
 
 This command is used to build short text files by copying the standard
 input path into the file specified by \<path\>. `Build` creates a file
@@ -2593,7 +2593,7 @@ request an input line. Each line entered is written to the output path
 (file). Entering a line consisting of a carriage return only causes
 `build` to terminate.
 
-## Example:
+#### Example:
 
     build small_file
     build /p                  (copies keyboard to printer)
@@ -2617,7 +2617,7 @@ example:
     operating system are truly
     fantastic.
 
-CHD/CHX
+### CHD/CHX
 
 Change working data directory / Change working execution directory
 
@@ -2629,7 +2629,7 @@ chx
 
 pathlist
 
-## Description
+#### Description
 
 These are shell built in commands used to change NitrOS-9\'s working
 data directory or working execution directory. Many commands in NitrOS-9
@@ -2644,7 +2644,7 @@ built-in to the `shell`.
 For more information see: [Using and changing working
 directories](#sec3.7), [Changing current working directories](#sec3.7.2)
 
-## Examples
+#### Examples
 
     chd /d1/PROGRAMS
 
@@ -2654,7 +2654,7 @@ directories](#sec3.7), [Changing current working directories](#sec3.7.2)
 
     chx /D0/CMDS; chd /D1
 
-CMP
+### CMP
 
 File Comparison Utility
 
@@ -2664,7 +2664,7 @@ file1
 
 file2
 
-## Description
+#### Description
 
 Opens two files and performs a comparison of the binary values of the
 corresponding data bytes of the files. If any differences are
@@ -2675,7 +2675,7 @@ The comparison ends when end-of-file is encountered on either file. A
 summary of the number of bytes compared and the number of differences
 found is then displayed.
 
-## Examples
+#### Examples
 
     OS9: cmp red blue
 
@@ -2700,7 +2700,7 @@ found is then displayed.
     Bytes compared:   0000002D
     Bytes different:  00000000
 
-COBBLER
+### COBBLER
 
 Make a bootstrap file
 
@@ -2708,7 +2708,7 @@ cobbler
 
 device name
 
-## Description
+#### Description
 
 `Cobbler` is used to create the `OS9Boot` file required on any disk from
 which NitrOS-9 is to be bootstrapped. The boot file will consist of the
@@ -2729,7 +2729,7 @@ boot from that disk until it is reformatted.
 For more information see: [Running the backup program](#sec1.1.2), [The
 OS9Boot file](#sec6.1)
 
-## Examples
+#### Examples
 
     OS9: cobbler /D1
 
