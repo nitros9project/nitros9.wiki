@@ -141,7 +141,7 @@ your own customized version. To see the contents of this file, type
 
     list startup
 
-The `list` command displays the contents of files that contain text such
+`list` displays the contents of files that contain text such
 as alphabetic and numeric characters. Some files like the `OS9Boot` file
 contain binary data such as machine language programs. These files are
 called binary files, and attempts to list them results in a
@@ -154,7 +154,7 @@ or options. If so, type them on the same line using spaces to separate
 each item.
 
 Where did the `list` and `dir` programs come from? There are more files
-on the disk than may be obvious. The `dir` command displayed the disk\'s
+on the disk than may be obvious. `dir` displayed the disk\'s
 *root directory* - so named because the NitrOS-9 file system resembles a
 tree. Growing out of the root directory are three branches - files
 which are additional directories of file names instead of programs or
@@ -171,13 +171,13 @@ which tells `dir` to show files on the directory file `CMDS` instead of
 the root directory. After you type this, a long list of file names
 appears. These are the complete set of command programs that come with
 NitrOS-9 and perform a myriad of functions. Chapter Seven explains each
-one in detail. The `dir` command also has a handy option to display the
+one in detail. `dir` also has a handy option to display the
 `CMDS` directory with less typing:
 
     dir -x
 
-Use this command Whenever you want a list of available commands. The
-`dir` command has options that can give you more detailed information
+Use this command Whenever you want a list of available commands.
+`dir` has options that can give you more detailed information
 about each file.
 
 ## Making a backup of the system disk
@@ -190,8 +190,8 @@ program.
 ### Formatting blank disks
 
 Before starting the actual backup procedure (or any fresh diskette is
-used for any purpose), you must initialize the backup disk using the
-`format` command.
+used for any purpose), you must initialize the backup disk using 
+`format`.
 
 If you have only one disk drive, you must be careful not to accidentally
 FORMAT your system disk. Type:
@@ -253,7 +253,7 @@ Now enter Y for yes. It then asks:
 
 Answer \"Y\" for yes again, and the backup process begins.
 
-The `backup` command has two phases: the first phase copies everything
+`backup` has two phases: the first phase copies everything
 from drive zero to drive one, and checks for read errors while reading
 from the master. The second phase is the verify pass; it ensures
 everything is copied onto the new disk correctly. If any errors occur
@@ -320,7 +320,7 @@ For example, in the command line:
 
     list file1
 
-the program name is `list`, and the parameter passed to it is FILE1.
+the program name is `list`, and the parameter passed to it is `file1`.
 
 A command line may also include one or more modifiers which are
 specifications used by the shell to alter the program\'s standard
@@ -338,11 +338,11 @@ including the following modifier to at the end of any command line:
 The `\>` character tells the shell to redirect output (See [Concurrent
 execution](#sec4.3.2)) to the printer using the printer port, which has
 the device name `/p` (See [I/O device names](#sec3.2)). For example,
-to redirect the output of the `dir` command to the printer, enter:
+to redirect the output of `dir` to the printer, enter:
 
     dir >/p
 
-The `xmode` command can be used to set the printer port\'s operating
+`xmode` can be used to set the printer port\'s operating
 mode such as auto line feed, etc. For example, to examine the printer\'s
 current settings, type:
 
@@ -373,7 +373,7 @@ enter the command line:
 
     list startup
 
-Some commands have two parameters. For example, the `copy` command is
+Some commands have two parameters. For example, `copy` is
 used to make an exact copy of a file. It requires two parameters: The
 name of the file to be copied and the name of the file which is to be
 the copy, for example:
@@ -392,7 +392,7 @@ enter:
 
     dir -e
 
-The `dir` command also can accept a file name as a parameter which
+`dir` also can accept a file name as a parameter which
 specifies a directory file other than the (default) data directory. For
 example, to list file names in the directory sys , type:
 
@@ -446,8 +446,7 @@ Displays the (text) contents of the file on the terminal.
 
     MAKDIR filename                            makdir NEWFILES
 
-Creates a new directory file using the name given. Often followed by a
-`chd` command to make it the new working data directory.
+Creates a new directory file using the name given. Often followed by `chd` to make it the new working data directory.
 
     RENAME filename1 filename2                 rename zip zap
 
@@ -484,7 +483,7 @@ graphics garbage.
 
 The screen pause feature stops programs after 16 lines have been
 displayed. Output continues if you hit any key. Normally this
-feature is on. It can be turned on or off with the `tmode` command as
+feature is on. It can be turned on or off with `tmode` as
 follows:
 
     tmode -pause              turns pause mode off
@@ -712,7 +711,7 @@ Each file has a name which is entered in a directory file. Every
 multifile device has a master directory (called the root directory)
 that includes the names of the files and sub-directories stored on the
 device. The root directory is created automatically when the disk is
-initialized by the `format` command.
+initialized by `format`.
 
 Pathlists that refer to multifile devices may have more than one name.
 For example, to refer to the file mouse whose name appears in the
@@ -734,7 +733,7 @@ The diagram below is a simplified file system tree of a typical NitrOS-9
 system disk. Note that device and directory names are capitalized and
 ordinary file names are not. This is a customary (but not mandatory)
 practice which allows you to easily identify directory files using the
-short form of the `dir` command.
+short form of `dir`.
 
                           System Device Directory
                   +---------------------------------+
@@ -773,7 +772,7 @@ pathlist having three names to describe the `from` file:
 ## Creating and using directories
 
 It is possible to create a virtually unlimited number of levels of
-directories on a mass storage device using the `makdir` command.
+directories on a mass storage device using `makdir`.
 Directories are a special type of file (see [Examining and changing file
 attributes](#sec3.8.1)). They can be processed by the same I/O functions
 used to access regular files which makes directory-related processing
@@ -781,8 +780,8 @@ fairly simple.
 
 To demonstrate how directories work, assume that the disk in drive one
 (`d1`) is freshly formatted and has a root directory
-only. The `build` command can be used to create a text file on `d1`.
-The `build` command prints `?` as a prompt to indicate that it
+only. `build` can be used to create a text file on `d1`.
+`build` prints `?` as a prompt to indicate that it
 is waiting for a text line to be entered. It places each line into
 the text file until an empty line with only a carriage return is
 entered, as shown below:
@@ -792,21 +791,21 @@ entered, as shown below:
     ? we created.
     ? [ENTER]
 
-The `dir` command now indicates the existence of the new file:
+`dir` now indicates the existence of the new file:
 
     OS9: dir /d1
 
        Directory of /d1  15:45:29
     file1
 
-The `list` command can be used to display the text stored in the file:
+`list` can be used to display the text stored in the file:
 
     OS9: list /d1/file1
 
     This is the first file
     that we created.
 
-The `build` command again is again used to create two more text files:
+`build` again is again used to create two more text files:
 
     OS9: build /d1/file2
     ? This is the second file
@@ -817,13 +816,13 @@ The `build` command again is again used to create two more text files:
     ? This is another file.
     ? [ENTER]
 
-The `dir` command now shows three file names:
+`dir` now shows three file names:
 
     OS9: dir /d1
        Directory of /D1  15:52:29
     file1           file2           file3
 
-To make a new directory in this directory, the `makdir` command is used.
+To make a new directory in this directory, `makdir` is used.
 The new directory is called `NEWDIR`. Notice that throughout this
 manual directory names are always capitalized. This is *not* a
 requirement of NitrOS-9 (see [Pathlists: how paths are named](#sec3.1))
@@ -841,8 +840,7 @@ directory:
        Directory of /D1  16:04:31
     file1           file2           file3          NEWDIR
 
-Now we'll create a new file and put in the new directory, using the
-`copy` command to duplicate `file1`:
+Now we'll create a new file and put in the new directory, using `copy` to duplicate `file1`:
 
     OS9: copy /d1/file1 /d1/newdir/file1.copy
 
@@ -859,7 +857,7 @@ directories look like now:
         !
     file1.copy
 
-The `dir` command can now show the files in the new directory:
+`dir` can now show the files in the new directory:
 
     OS9: dir /D1/NEWDIR
 
@@ -871,19 +869,19 @@ within `NEWDIR`, and so on, limited only by available disk space.
 
 ## Deleting directory files
 
-The `del` command cannot be used to directly delete a directory file. If
+`del` cannot be used to directly delete a directory file. If
 a directory file that still contained file names were to be deleted,
 NitrOS-9 would have no way to access the files or to return their
 storage to the unallocated storage pool. Therefore, the following
 sequence must be performed to delete a directory file:
 
 1. All file names in the directory must be deleted.
-2. The `attr` command is used to turn off the files directory
+2. `attr` is used to turn off the files directory
 attribute (-d option), making it an ordinary file (see [The file
 security system](#sec3.8)).
-3. The file may now be deleted using the `del` command.
+3. The file may now be deleted using `del`.
 
-A simpler alternative is to use the `deldir` command to automatically
+A simpler alternative is to use `deldir` to automatically
 perform all these steps for you.
 
 ## Additional information about directories
@@ -976,12 +974,12 @@ as text files, etc.)
 Immediately after startup, NitrOS-9 sets the data directory to be
 (the root directory of) the system disk drive (usually `D0`), and the
 working directory to be a directory called `cmds` on the same drive
-(`/D0/cmds`). On timesharing systems, the `login` command selects the
+(`/D0/cmds`). On timesharing systems, `login` selects the
 initial execution and data directories to the file names specified in
 each user\'s information record stored in the system password file(ref.
 [Loading multiple programs](#sec5.4.2)).
 
-Here is an example of a `shell` command statement using the default
+Here is an example of a `shell` statement using the default
 working directory notation, and its equivalent expansion:
 
     copy file1 file2
@@ -1009,7 +1007,7 @@ according to normal file security rules. Here are some examples:
 
     OS9: chx /D0/TESTPROGRAMS
 
-When using the `chd` or `chx` commands, pathlists work the same as they
+When using `chd` or `chx`, pathlists work the same as they
 do for regular files, except for the last name in the pathlist must be a
 directory name. If the pathlist begins with a \"/\" , NitrOS-9 will
 begin searching in the device directory for the new working directory,
@@ -1106,9 +1104,9 @@ not read, copy, delete, or alter it.
 
 ### Examining and changing file attributes
 
-The `dir` command may be used to examine the security permissions of the
+`dir` may be used to examine the security permissions of the
 files in any particular directory when the `-e` option is used. An
-example using the `dir e` command to show the detailed attributes of the
+example using `dir -e` to show the detailed attributes of the
 files in the current working directory is:
 
        Directory of .   2003/03/04 10:20
@@ -1128,7 +1126,7 @@ dsewrewr
 
 The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
-owner write; owner read. The `attr` command is used to examine or change
+owner write; owner read. `attr` is used to examine or change
 a file\'s attributes. Typing `attr` followed by a file name results
 in the present attributes to be displayed, for example:
 
@@ -1147,8 +1145,7 @@ permission for both the owner and the public.
 The \"directory\" attribute behaves somewhat differently than the read,
 write, and execute permissions. This is because it would be quite
 dangerous to be able to change directory files to normal files, and
-creation of a directory requires special initialization. Therefore, the
-`attr` command *cannot* be used to turn the directory (d) attribute on
+creation of a directory requires special initialization. Therefore, `attr` *cannot* be used to turn the directory (d) attribute on
 (only `makdir` can), and can be used to turn it off *only* if the
 directory is empty.
 
@@ -1209,7 +1206,7 @@ within a text file, it is rarely done in practice because each line is
 variable length and it is hard to locate the beginning of each line
 without actually reading the data to locate carriage return characters.
 
-The content of text files may be examined using the `list` command.
+The content of text files may be examined using `list`.
 
 ### Random access data files
 
@@ -1254,8 +1251,7 @@ In order for NitrOS-9 to load the program module(s) from a file, the
 file itself must have execute permission and each module must have a
 valid module header and CRC check value. If a program module has been
 altered in any way, either as a file or in memory, its CRC check value
-will be incorrect And NitrOS-9 refuses to load the module. The
-`verify` command can be used to check the correctness of the check
+will be incorrect And NitrOS-9 refuses to load the module. `verify` can be used to check the correctness of the check
 values, and update them to corrected values if necessary.
 
 On Level One systems, if a file has two or more modules, they are
@@ -1264,14 +1260,14 @@ memory regions.
 
 Like other files that contain binary data, attempts to list
 program files results in the display of random characters on the
-terminal giving strange effects. The `dump` command can be used to
+terminal giving strange effects. `dump` can be used to
 safely examine the contents of this kind of file in hexadecimal and
 controlled ASCII format.
 
 ### Directory files
 
 Directory files play a key role in the NitrOS-9 file system. They can
-only be created by the `makdir` command, and can be identified by the
+only be created by `makdir`, and can be identified by the
 \"d\" attribute being set (see [Examining and changing file
 attributes](#sec3.8.1)). The file is organized into 32-byte records.
 Each record can be a directory entry. The first 29 bytes of the record
@@ -1282,13 +1278,13 @@ last three bytes of the record is a 24-bit binary number which is the
 logical sector number where the file header record (see [Physical file
 organization](#sec3.10)) is located.
 
-The `makdir` command initializes all records in a new directory to be
+`makdir` initializes all records in a new directory to be
 unused entries except for the first two entries. These entries have the
 names `.` and `..` along with the logical sector numbers of the
 directory and its parent directory, respectively (see [Anonymous
 directory names](#sec3.7.3)).
 
-Directories cannot be copied or listed - the `dir` command is used
+Directories cannot be copied or listed - `dir` is used
 instead. Directories also cannot be deleted directly (see [Deleting
 directory files](#sec3.5)).
 
@@ -1302,8 +1298,7 @@ previously discussed categories.
 Examples of this category are COBOL Indexed Sequential (ISAM) files and
 some special word processor file formats which allow random access of
 text lines. As discussed in Sec. 3.9.1, most NitrOS-9 utility commands
-work with any file format including these special types. In general, the
-`dump` command is the preferred method for examining the contents of
+work with any file format including these special types. In general, `dump` is the preferred method for examining the contents of
 unusually formatted files.
 
 ## Physical file organization
@@ -1496,13 +1491,13 @@ terminal:
 
 Files referenced by I/O redirection modifiers are automatically opened
 or created, and closed (as appropriate) by the shell. Here is another
-example, the output of the `dir` command is redirected to the file
+example, the output of `dir` is redirected to the file
 `/D1/savelisting`:
 
     OS9: DIR >/D1/savelisting
 
-If the `list` command is used on the file `/D1/savelisting`, output from
-the `dir` command appears as shown below:
+If `list` is used on the file `/D1/savelisting`, output from
+`dir` appears as shown below:
 
     OS9: list /d1/savelisting
 
@@ -1530,8 +1525,7 @@ one with a `;` character. For example:
 
     OS9: copy myfile /d1/newfile ; dir >/p
 
-This command line first executes the `copy` command and then the
-`dir` command.
+This command line first executes `copy` and then `dir`.
 
 If an error is returned by any program, subsequent commands on the same
 line are not executed (regardless of the state of the `x` option),
@@ -1567,12 +1561,12 @@ example:
 
     OS9:
 
-This command line causes shell to start the `dir` command executing,
+This command line causes shell to start `dir` executing,
 print the process ID number (&007), and then immediately display the
 `OS9:` prompt and wait for another command to be entered. Meanwhile
-the `dir` command is busy sending a directory listing to the
+`dir` is busy sending a directory listing to the
 printer. You can display a status summary of all processes you have
-created by using the `procs` command. Below is another example:
+created by using `procs`. Below is another example:
 
     OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
@@ -1622,7 +1616,7 @@ slowest program can process it. Some of the most useful applications of
 pipelines are jobs like character set conversion, print file formatting,
 data compression/decompression, etc. Programs which are designed to
 process data as components of a pipeline are often called filters.
-The `tee` command, which uses pipes to allow data to be simultaneously
+`tee`, which uses pipes to allow data to be simultaneously
 broadcast from a single input path to several output paths, is a
 useful filter.
 
@@ -1641,7 +1635,7 @@ gives the same result as:
 
 except for the subtle difference that the printer is kept
 continuously in the first example; in the second case another user could
-steal the printer in between the `dir` commands.
+steal the printer in between `dir` invocations.
 
 Command grouping can be used to cause a group of programs to be executed
 sequentially, but also concurrently with respect to the shell that
@@ -1655,7 +1649,7 @@ sequential and/or concurrent programs. For example:
     OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
 
 Here is a very practical example of the use of pipelines. Recall that
-the `dsave` command generates a procedure file to copy all the files in
+`dsave` generates a procedure file to copy all the files in
 a directory. The example below shows how the output of `dsave` can be
 pipelined to a shell which executes the NitrOS-9 commands as they
 are generated by `dsave`. Assume that we want to copy all files from a
@@ -1709,7 +1703,7 @@ The built-in commands and their functions are:
   --------------------- -------------------------------------------------
 
 The change directory commands switch the shell\'s working directory and,
-by inheritance, any subsequently created child process. The `ex` command
+by inheritance, any subsequently created child process. `ex`
 is used where the shell is needed to initiate execution of a program
 without the overhead of a suspended `shell` process. The name used is
 processed according to standard shell operation, and modifiers can be
@@ -1724,7 +1718,7 @@ specifically, it requests command lines from the standard input path and
 writes its prompts and other data to the standard error path.
 
 The shell can start up another process also running the shell by means
-of the `shell` command. If the standard input path is redirected to a
+of `shell`. If the standard input path is redirected to a
 mass storage file, the new incarnation of the shell can accept and
 execute command lines from the file instead of a terminal keyboard. The
 text file to be processed is called a procedure file. It contains
@@ -1825,12 +1819,12 @@ procedure file first starts the system clock, then initiates concurrent
 execution of a number of processes that have their I/O redirected to
 each timesharing terminal.
 
-Usually one `tsmon` command program is started up concurrently for each
+Usually one `tsmon` is started up concurrently for each
 terminal in the system. This is a special program which monitors a
 terminal for activity. When a carriage return character is typed on any
-of these terminals, the `tsmon` command initiates the `login` command
+of these terminals, `tsmon` initiates `login`
 program. If a user does not enter a correct password or user number in
-three tries, the `login` command aborts. Here\'s a sample
+three tries, `login` aborts. Here\'s a sample
 procedure file for a 4-terminal timesharing system having terminals
 names "TERM", "T1", "T2", and "T3".
 
@@ -1845,7 +1839,7 @@ names "TERM", "T1", "T2", and "T3".
 > [!NOTE]  
 > This `login` procedure won't work unless
 `/DD/SYS/PASSWORD` exists. For more information, please see
-the `login` command description.
+`login` description.
 
 The example above deserves special attention. Note that the `setime`
 command has its input redirected to the system console `term`, which
@@ -2112,18 +2106,18 @@ memory. This can be useful if the same program is to be used frequently
 because the program resides in memory continuously, instead of
 being loaded repeatedly.
 
-The opposite of `load` is the `unlink` command, which decreases a
+The opposite of `load` is `unlink`, which decreases a
 program module\'s link count by one. Recall that when this count becomes
 zero (indicating the module in no longer used by any process), the
 module is deleted, e.g., its memory is deallocated and its name is
-removed from the module directory. The `unlink` command is generally
-used in conjunction with the `load` command (programs loaded by fork are
+removed from the module directory. `unlink` is generally
+used in conjunction with `load` (programs loaded by fork are
 automatically unlinked when the program terminates).
 
 Here is an example of the use of `load` and `unlink` to lock a program
-in memory. Suppose the `copy` command is invoked five times. Normally,
-the copy command would be loaded each time the `copy` command is called.
-If the `load` command is used first, `copy` is locked into memory
+in memory. Suppose `copy` is invoked five times. Normally,
+the copy command would be loaded each time `copy` is called.
+If `load` is used first, `copy` is locked into memory
 first, for example:
 
     OS9: load copy
@@ -2132,7 +2126,7 @@ first, for example:
     OS9: copy file3 file3a
     OS9: unlink copy
 
-It is important to use the `unlink` command after the program is no
+It is important to use `unlink` after the program is no
 longer needed, or the program continues to occupy memory which
 otherwise could be used for other purposes. Be very careful *not* to
 completely unlink modules in use by any process! This causees the
@@ -2152,7 +2146,7 @@ require special types of machine language instructions which few
 computers have. The ability of the 6809 microprocessor to use this type
 of program is one of its most powerful features.
 
-The `load` command can therefore be used two or more times (or a single
+`load` can therefore be used two or more times (or a single
 file may contain several memory modules), and each program module will
 be automatically loaded at different, non-overlapping addresses (most
 other operating systems write over the previous program\'s memory
@@ -2179,8 +2173,8 @@ of the free memory space may be quite large, but because they are
 scattered, not enough space exists in a single block to load a
 program module larger than the largest free space.
 
-The `mfree` command shows the location and size of each unused memory
-area and the `mdir -e` command shows the address, size, and link (use)
+`mfree` shows the location and size of each unused memory
+area and `mdir -e` shows the address, size, and link (use)
 count of each module in the address space. These commands can be used to
 detect fragmentation. Memory can usually be de-fragmemted by unlinking
 scattered modules and reloading them. *Make certain* none are in use
@@ -2251,7 +2245,7 @@ permanently resident in memory. The NitrOS-9 distribution disk\'s
   --------------------- -------------------------------------------------
 
 Users may create new bootstrap files which may include additional
-modules (see `OS9Gen` command). Any module loaded as part of the
+modules (see `OS9Gen`). Any module loaded as part of the
 bootstrap cannot be unlinked and is stored in memory with a minimum of
 fragmentation. It may be advantageous to include in the OS9Boot file any
 module used constantly during normal system operation. This can be done
@@ -2262,7 +2256,7 @@ with the OS9GEN command.
 The directory `/d0/SYS` contains several important files:
 
   -------------- --------------------------------------------------------
-  password       the system password file (see `login` command)
+  password       the system password file (see `login`)
 
   errmsg         the error message file
 
@@ -2333,8 +2327,8 @@ modes.
 To make a system disk, the following steps must be performed:
 
 1. The new disk must be formatted.
-2. The `OS9Boot` file must be created and linked by the `OS9Gen` or
-    `Cobbler` commands.
+2. The `OS9Boot` file must be created and linked by `OS9Gen` or
+    `Cobbler`.
 3. The `startup` file must be created or copied.
 4. The `CMDS` and `SYS` directories and the files they contain must be
     copied.
@@ -2344,8 +2338,8 @@ Steps 2 through 5 may be performed manually, or automatically by any of
 the following methods:
 
 1. By a shell procedure file created by the user.
-2. By a shell procedure file generated by the `dsave` command
-3. By the `backup` command
+2. By a shell procedure file generated by `dsave`.
+3. By `backup`.
 
 # System command descriptions
 
@@ -2428,7 +2422,7 @@ The file permission abbreviations are:
     pw = Write permit to public
     pe = Execute permit to public
 
-The `attr` command may be used to change a directory file to a
+`attr` may be used to change a directory file to a
 non-directory file if all entries have been deleted from it. Since `del` only deletes
  non-directory files, this is the only way a
 directory may be deleted. You cannot change a non-directory file to a
@@ -2715,7 +2709,7 @@ copied.
 Data is transferred using large block reads and writes until end-of-file
 occurs on the input path. Because block transfers are used, normal
 output processing of data does not occur on character-oriented devices
-such as terminals, printers, etc. Therefore, the `list` command is
+such as terminals, printers, etc. Therefore, `list` is
 preferred over `copy` when a file consisting of text is to be sent to a
 terminal or printer.
 
@@ -3085,8 +3079,7 @@ Usage: del -x path {path}
 
 This command is used to delete the file(s) specified by the pathlist(s).
 The user must have write permission for the file(s). Directory files
-cannot be deleted unless their type is changed to non-directory: see the
-`attr` command description.
+cannot be deleted unless their type is changed to non-directory: see `attr` description.
 
 If the -x option appears, the current *execution* directory is assumed.
 
@@ -3131,7 +3124,7 @@ When `deldir` is run, it prints a prompt message like this:
     Deleting directory file.
     List directory, delete directory, or quit ? (l/d/q)
 
-An `l` response causes a `dir -e` command to be run so you can
+An `l` response causes `dir -e` to be run so you can
 have an opportunity to see the files in the directory before they are
 deleted.
 
@@ -3149,7 +3142,7 @@ You must have correct access permission to delete all files and
 directories encountered. If not, `deldir` aborts upon encountering
 the first file for which you do not have write permission.
 
-The `deldir` command automatically calls the DIR and ATTR commands, so
+`deldir` automatically calls the DIR and ATTR commands, so
 they both must reside in the current execution directory.
 
 ### DEVS
@@ -3336,7 +3329,7 @@ procedure file.
 When `dsave` is executed, it writes copy commands to *standard output*
 to copy files from the current *data* directory to the directory
 specified by \<path\>. If `dsave` encounters a directory file, it will
-automatically include `makdir` and `chd` commands in the output before
+automatically include `makdir` and `chd` in the output before
 generating copy commands for files in the subdirectory. Since `dsave` is
 recursive in operation, the procedure file exactly replicates all
 levels of the file system from the current data directory downward (such
@@ -3360,7 +3353,7 @@ Available `dsave` options are:
 
   -l              do not process directories below the current level
 
-  -m              do not include `makdir` commands in procedure file
+  -m              do not include `makdir` in procedure file
 
   -r              forces the copy command to rewrite the file at its
                   destination if it already exists
@@ -3477,7 +3470,7 @@ to execute a specific program, after which the shell is not needed. For
 instance, applications which only use `basic09` need not waste memory
 space on `shell`.
 
-The `ex` command should always be the last command on a shell input line
+`ex` should always be the last command on a shell input line
 because any command line following is never processed.
 
 > [!NOTE]  
@@ -3535,7 +3528,7 @@ Usage: exmode devname arglist
 for changing initialization parameters specific to CoCo 3 window
 descriptors and enhanced ACIA device descriptors.
 
-`Exmode` is very similar to the `tmode` command. `Tmode` only operates
+`Exmode` is very similar to `tmode`. `Tmode` only operates
 on open paths so its effect is temporary. `Exmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
@@ -3693,7 +3686,7 @@ Data sectors are allocated in groups called clusters. The number of
 sectors per cluster depends on the storage capacity and physical
 characteristics of the specific device. This means that small amounts of
 free space may not be divisible into as many files. For example, if a
-given disk system uses 8 sectors per cluster, and a `free` command shows
+given disk system uses 8 sectors per cluster, and `free` shows
 32 sectors free, a maximum of four new files could be created even if
 each has only one cluster.
 
@@ -3838,7 +3831,7 @@ device is already installed, `iniz` does not reinitialize it.
 devicename
 
 :   is the name of the device drivere you want to initialize. Specify as
-    many device drivers as you wish with one `iniz` command.
+    many device drivers as you wish with one `iniz`.
 
 #### Notes:
 
@@ -3883,8 +3876,7 @@ command can be used to obtain the process ID numbers.
 
 > [!NOTE]  
 > If a process is waiting for I/O, it may not die until it completes
-the current I/O operation, therefore, if you `kill` a process and the
-`procs` command shows it still exists, it is probably waiting for
+the current I/O operation, therefore, if you `kill` a process and `procs` shows it still exists, it is probably waiting for
 receive a line of data from a terminal before it can die. Since this is
 a built-in `shell` command, it does not appear in the CMDS directory.
 For more information see: [Built-in shell commands and
@@ -3924,7 +3916,7 @@ Usage: link memory module name
 
 This command is used to lock a previously loaded module into memory.
 The link count of the module specified is incremented by one each time
-it is linked. The `unlink` command is used to unlock the module
+it is linked. `unlink` is used to unlock the module
 when it is no longer needed.
 
 For more information see: [Basic memory management functions](#sec5.4),
@@ -4078,7 +4070,7 @@ Here\'s a sample validation file:
     sally,qwerty,10,100,/d0/BUSINESS,/d1/LETTERS,wordprocessor
     bob,,4,128,.,/d1/BOB,Basic09
 
-To use the `login` command, enter:
+To use `login`, enter:
 
     login
 
@@ -4092,8 +4084,7 @@ processes](#sec5.3)) are also displayed.
 
 > [!NOTE]  
 > if the shell from which `login` was called won't be needed
-again, it may be discarded by using the `ex` command to start the
-`login` command. For example:
+again, it may be discarded by using `ex` to start `login`. For example:
 
     ex login
 
@@ -4543,7 +4534,7 @@ Usage: setpr procID number
 
 This command changes the CPU priority of a process. It may only be used
 with a process having the user\'s ID. The process number is a decimal
-number in the range of 1 (lowest) to 255. The `procs` command can be
+number in the range of 1 (lowest) to 255. `procs` can be
 used to obtain process ID numbers and present priority.
 
 > [!NOTE]  
@@ -4790,13 +4781,13 @@ Usage: tee {path}
 
 #### Description
 
-This command is a filter (see [Pipes and filters](#sec4.3.3)) that
+This command is a filter (see [Pipes and filters](#pipes-and-filters)) that
 copies all text lines from its standard input path to the standard
 output path *and* any number of additional output paths whose pathlists
 are given as parameters.
 
 The example below uses a pipeline and `tee` to simultaneously send the
-output listing of the `dir` command to the terminal, printer, and a disk
+output listing of `dir` to the terminal, printer, and a disk
 file:
 
     dir e ! tee /printer /d0/dir.listing
@@ -4947,13 +4938,13 @@ Usage: tsmon pathlist
 This command is used to supervise idle terminals and initiate the login
 sequence in timesharing applications. If a pathlist is given, standard
 I/O paths are opened for the device. When a carriage return is typed,
-`tsmon` automatically calls the `login` command. If the login fails
+`tsmon` automatically calls `login`. If the login fails
 because the user could not supply a valid user name or password, it will
 return to `tsmon`.
 
 > [!NOTE]  
-> The `login` command and its password file must be present for
-`tsmon` to work correctly (see the `login` command description).
+> `login` and its password file must be present for
+`tsmon` to work correctly (see `login` description).
 
 #### Logging Off the System
 
@@ -5105,7 +5096,7 @@ This command is used to display or change the initialization parameters
 of any SCF-type device such as the video display, printer, RS232 port,
 etc. A common use is to change baud rates, control key definitions, etc.
 
-`Xmode` is very similar to the `tmode` command. `Tmode` only operates on
+`Xmode` is very similar to `tmode`. `Tmode` only operates on
 open paths so its effect is temporary. `Xmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
@@ -5461,7 +5452,7 @@ mode command is used. It causes the graphics screen to be displayed and
 sets a current display format and color. The Li.u.t time the DISPLAY
 GRAPHICS command is given, a 6144 byte display memory is allocated by
 OS-9, so there must be at least this much continuous free memory
-available (the OS-9 `MFREE` command can be used to check free memory).
+available (`mfree` can be used to check free memory).
 This memory is retained until the END GRAPHICS command is given, even if
 the program that initiated Graphics mode finishes, so it important that
 the END GRAPHICS command be used to give up the display memory when
