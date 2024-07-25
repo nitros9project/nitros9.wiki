@@ -593,7 +593,7 @@ was established.
 Data transferred through a path is considered to be a stream of 8-bit
 binary bytes that have no specific type or value: what the data actually
 represents depends on how it is used by each program. This is important
-because it means that NitrOS-9 does not require data to have any special
+because it means that NitrOS-9 doesn't require data to have any special
 format or meaning.
 
 Some of the advantages of the unified I/O system are:
@@ -654,7 +654,7 @@ Here are examples of *illegal* names:
   max\*min                                          (\* is not a legal
                                                     character)
 
-  .data                                             (does not start with a
+  .data                                             (doesn't start with a
                                                     letter)
 
   open orders                                       (cannot contain a space)
@@ -730,7 +730,7 @@ multifile type they each have a root directory, which is the
 next-highest level.
 
 The diagram below is a simplified file system tree of a typical NitrOS-9
-system disk. Note that device and directory names are capitalized and
+system disk. Device and directory names are capitalized and
 ordinary file names are not. This is a customary (but not mandatory)
 practice which allows you to easily identify directory files using the
 short form of `dir`.
@@ -1080,7 +1080,7 @@ file. This can be used to prevent binary files from being used as
 text files
 
 EXECUTE PERMISSION FOR OWNER: If on, the owner can load the file into
-memory and execute it. Note that the file *must* contain one or more
+memory and execute it. The file *must* contain one or more
 valid NitrOS-9 format memory modules in order to actually load
 
 The following public permissions work the same way as the owner
@@ -1226,7 +1226,7 @@ usage for all records within the file. For example, the first field of a
 record may be defined as being 25 text characters, the next field may be
 two bytes long and used to hold 16-bit binary numbers, etc.
 
-It's important to understand that NitrOS-9 itself does not directly
+It's important to understand that NitrOS-9 itself doesn't directly
 process or deal with records other than providing the basic file
 functions required by all high-level languages to create and use
 random-access files.
@@ -1241,7 +1241,7 @@ NitrOS-9 program modules resident in memory have a standard module
 format that, besides the object code, includes a module header and a
 CRC check value. Program module(s) stored in files contain exact binary
 copies of the programs as they exist in memory, and not one byte
-more. NitrOS-9 does not require a load record system commonly used
+more. NitrOS-9 doesn't require a load record system commonly used
 by other operating systems because NitrOS-9 programs are
 position-independent code and therefore do not have to be loaded into
 specific memory addresses.
@@ -1377,7 +1377,7 @@ following parts which may be present:
 * Parameters to be passed to the program
 * Execution modifiers to be processed by the shell
 
-Note that only the verb (the program or command name) need be present,
+Only the verb (the program or command name) need be present,
 the other parts are optional. After the verb is identified, the
 shell processes modifiers (if any). Any other text not yet processed is
 assumed to be parameters and passed to the program called.
@@ -1395,15 +1395,14 @@ Here is a sample shell line which calls the assembler:
 
 In this example:
 
-  ---------------------------- ------------------------------------------
-  asm                          is the verb
+  `asm` is the verb
 
-  sourcefile l -o              are parameters passed to `asm`
+  `sourcefile l -o` are parameters passed to `asm`
 
-  \>/p                         is a modifier which redirects the output
+  `\>/p` is a modifier which redirects the output
                                (listing) to the system\'s printer
 
-  #12K                         is a modifier which requests that the
+  `#12K` is a modifier that requests the
                                process be assigned 12K bytes of memory
                                instead of its (smaller) default amount.
   ---------------------------- ------------------------------------------
@@ -1545,7 +1544,7 @@ called program terminates.
 
 The second kind of separator is the `&` which implies concurrent
 execution, meaning that the program is run (as a separate, child
-process), but the shell does not wait for it to complete before
+process), but the shell doesn't wait for it to complete before
 processing the next command.
 
 The concurrent execution separator is therefore the means by which
@@ -1754,7 +1753,7 @@ simply add the ampersand operator:
 
     OS9: procfile&
 
-NitrOS-9 does not have any constraints on the number of jobs that can be
+NitrOS-9 doesn't have any constraints on the number of jobs that can be
 simultaneously executed as long as there is memory available. Also, the
 procedure files can themselves cause sequential or concurrent execution
 of additional procedure files. Here\'s a more complex example of
@@ -1763,11 +1762,11 @@ output to files:
 
     OS9: proc1 T >>stat1& proc2 T >>stat2&
 
-Note that the built-in command `T` (copy input lines to error output)
+The built-in command `T` (copy input lines to error output)
 was used above. They make the output file contain a record of all lines
 executed, but without useless `OS9` prompts intermixed. The `-x`
 built-in command can be used if you do *not* want processing to stop if
-an error occurs. Note that the built-in commands only affect the shell
+an error occurs. The built-in commands only affect the shell
 that executes them, and not any others that may exist.
 
 ## Error reporting
@@ -1822,7 +1821,7 @@ Usually one `tsmon` is started up concurrently for each
 terminal in the system. This is a special program which monitors a
 terminal for activity. When a carriage return character is typed on any
 of these terminals, `tsmon` initiates `login`
-program. If a user does not enter a correct password or user number in
+program. If a user doesn't enter a correct password or user number in
 three tries, `login` aborts. Here\'s a sample
 procedure file for a 4-terminal timesharing system having terminals
 names "TERM", "T1", "T2", and "T3".
@@ -1840,8 +1839,8 @@ names "TERM", "T1", "T2", and "T3".
 `/DD/SYS/PASSWORD` exists. For more information, please see
 `login` description.
 
-The example above deserves special attention. Note that the `setime`
-command has its input redirected to the system console `term`, which
+The example above deserves special attention. `setime`
+has its input redirected to the system console `term`, which
 is necessary because it would otherwise attempt to read the time
 information from its current standard input path, which is the procedure
 file and not the keyboard.
@@ -1907,7 +1906,7 @@ processing. If this happens, a noticeable delay in response to terminal
 input may occur, or batch programs may take much longer to run than
 they ordinarily do. At any occurrence of a tick, NitrOS-9 can suspend
 execution of one program and begin execution of another. The starting
-and stopping of programs is done in a manner that does not affect the
+and stopping of programs is done in a manner that doesn't affect the
 program\'s execution. How frequently a process is given time slices
 depends upon its assigned priority relative to the assigned priority of
 other active processes.
@@ -1992,7 +1991,7 @@ properties. These are:
     . This number is usually obtained from the system password file when
     a user logs on. The system manager always is user number zero.
 * STANDARD INPUT AND OUTPUT PATHS: the three paths (input, output, and
-    error/status) used for routine input and output. Note that most
+    error/status) used for routine input and output. Most
     paths (files) may be shared simultaneously by two or more processes.
     The two current working directories are also inherited.
 * PROCESS PRIORITY which determines what proportion of CPU time the
@@ -2384,7 +2383,7 @@ descriptions that use the following notation:
   -------------- --------------------------------------------------------
 
 > [!NOTE]  
-> The syntax of the commands given does not include the shell\'s
+> The syntax of the commands given doesn't include the shell\'s
 built in options such as alternate memory size, I/O redirection, etc.
 This is because the shell filters its options out of the command
 line before it is passed to the program being called.
@@ -2707,7 +2706,7 @@ copied.
 
 Data is transferred using large block reads and writes until end-of-file
 occurs on the input path. Because block transfers are used, normal
-output processing of data does not occur on character-oriented devices
+output processing of data doesn't occur on character-oriented devices
 such as terminals, printers, etc. Therefore, `list` is
 preferred over `copy` when a file consisting of text is to be sent to a
 terminal or printer.
@@ -3321,7 +3320,7 @@ Usage: dsave opts path
 #### Description
 
 Dsave is used to backup or copy all files in one or more directories. It
-does not execute the commands; instead, it echos commands to standard
+doesn't execute the commands; instead, it echos commands to standard
 output. This output can be redirected to a file and executed later as a
 procedure file.
 
@@ -3473,7 +3472,7 @@ Ensure that `ex` is the last command on a shell input line since any commands
 that follow it will never execute.
 
 > [!NOTE]  
-> Since this is a built-in `shell` command, it does not appear in
+> Since this is a built-in `shell` command, it doesn't appear in
 the CMDS directory.
 
 For more information see: [Built-in shell commands and
@@ -3508,7 +3507,7 @@ converts to pure binary form on a new file called `path2`. The load
 addresses of each data record must describe continguous data in
 ascending order.
 
-`Exbin` does not generate or check for the proper NitrOS-9 module
+`Exbin` doesn't generate or check for the proper NitrOS-9 module
 headers or CRC check value required to actually load the binary file.
 The IDENT or VERIFY commands can be used to check the validity of the
 modules if they are to be loaded or run. Example:
@@ -3823,7 +3822,7 @@ Usage: iniz devicename \[\...\]
 Links the specified device to NitrOS-9, places the device addres in a
 new device table entry, allocates the memory needed by the device
 driver, and calls the device driver initialization routine. If the
-device is already installed, `iniz` does not reinitialize it.
+device is already installed, `iniz` doesn't reinitialize it.
 
 #### Options:
 
@@ -3877,7 +3876,7 @@ command can be used to obtain the process ID numbers.
 > If a process is waiting for I/O, it may not die until it completes
 the current I/O operation, therefore, if you `kill` a process and `procs` shows it still exists, it is probably waiting for
 receive a line of data from a terminal before it can die. Since this is
-a built-in `shell` command, it does not appear in the CMDS directory.
+a built-in `shell` command, it doesn't appear in the CMDS directory.
 For more information see: [Built-in shell commands and
 options](#built-in-shell-commands-and-options), [Process states](#process-states), `procs`
 
@@ -4132,7 +4131,7 @@ Creates a new directory file acdording to the pathlist given. The
 pathlist must refer to a parent directory for which the user has write
 permission.
 
-The new directory is initialized and initially does not contain files
+The new directory is initialized and initially doesn't contain files
 except for the `.` and `..` pointers to its parent directory and itself,
 respectively (see [Anonymous directory names](#anonymous-directory-names)). All access
 permissions are enabled (except sharable).
@@ -4508,7 +4507,7 @@ OS-9 system time uses the 24 hour clock, i.e., 1520 is 3:20 PM.
 
 > [!IMPORTANT]  
 > This command must be executed before OS-9 can perform multitasking
-operations. If the system does not have a real time clock this command
+operations. If the system doesn't have a real time clock this command
 should still be used to set the date for the file system.
 
 > [!TIP]  
@@ -4537,7 +4536,7 @@ number in the range of 1 (lowest) to 255. `procs` can be
 used to obtain process ID numbers and present priority.
 
 > [!NOTE]  
-> This command does not appear in the `CMDS` directory as it is
+> This command doesn't appear in the `CMDS` directory as it is
 built-in to the `shell`.
 
 For more information see: [Processor time allocation and
