@@ -1128,7 +1128,7 @@ This display is fairly self-explanatory. The \"attributes\" column shows
 which attributes are currently on by the presence or absence of
 associated characters in the following format:
 
-    dsewrewr
+dsewrewr
 
 The character positions correspond to from left to right: directory;
 sharable; public execute; public write; public read; owner execute;
@@ -1193,15 +1193,11 @@ particular file can be treated as having a different logical usage at
 different times by different programs. The main usage of files covered
 in this section are:
 
-TEXT
-
-RANDOM ACCESS DATA
-
-EXECUTABLE PROGRAM MODULES
-
-DIRECTORIES
-
-MISCELLANEOUS
+* Text
+* Random access data
+* Executable program modules
+* Directories
+* Miscellaneous
 
 ### Text files
 
@@ -1884,11 +1880,9 @@ interference, NitrOS-9 must perform many coordination and resource
 allocation functions. The major system resources managed by NitrOS-9
 are:
 
-CPU Time
-
-Memory
-
-The input/output system
+* CPU Time
+* Memory
+* The input/output system
 
 In order for the computer to have reasonable performance, these
 resources must be managed in the most efficient manner possible.
