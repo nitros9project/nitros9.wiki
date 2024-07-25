@@ -43,7 +43,7 @@ descriptions in later chapters, and have fun experimenting!
 
 # Getting started
 
-## What you need to run NitrOS-9 {#sec1.0}
+## What you need to run NitrOS-9
 
 To use NitrOS-9 Level 1, you\'ll need the following:
 
@@ -72,7 +72,7 @@ may have now or may obtain in the future:
 
 -   Other NitrOS-9 compatible languages and software
 
-### Starting the system {#sec1.0.1}
+### Starting the system
 
 To start up NitrOS-9 from a floppy drive, follow these steps:
 
@@ -88,7 +88,7 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
     seconds of disk activity. When the system startup finishes, a
     message followed by the shell prompt appears.
 
-### If you have problems starting NitrOS-9 {#sec1.0.2}
+### If you have problems starting NitrOS-9
 
 -   If BASIC gives an error message after you type `DOS`, remove the
     disk, turn the computer off and on, then try again. If this
@@ -104,7 +104,7 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
 -   If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
 
-### Using the keyboard and disks {#sec1.0.3}
+### Using the keyboard and disks
 
 The keys of interest on the keyboard are the SHIFT key which works like
 a typewriter shift key; the ENTER key which you use after typing a
@@ -117,7 +117,7 @@ one), NitrOS-9 recognizes it as \"/D1\". All input and output devices
 have names like files, and names that start with \"/\" are considered
 device names.
 
-### Initial explorations {#sec1.0.4}
+### Initial explorations
 
 When NitrOS-9 first starts, it displays a welcome message, and then asks
 you to enter the date and time. This allows NitrOS-9 to maintain the
@@ -198,14 +198,14 @@ Use this command Whenever you want a list of available commands. The
 `dir` command has options that can give you more detailed information
 about each file.
 
-## Making a backup of the system disk {#sec1.1}
+## Making a backup of the system disk
 
 Before getting too much more involved in further experimentation, now is
 the time to make one or more exact copies of your system disk. Making a
 backup involves two steps: formatting a blank disk and running a backup
 program.
 
-### Formatting blank disks {#sec1.1.1}
+### Formatting blank disks
 
 Before starting the actual backup procedure (or any fresh diskette is
 used for any purpose), you must initialize the backup disk using the
@@ -244,7 +244,7 @@ It takes several minutes for `format` to run. During its second phase,
 the hexadecimal number of each track appear while checking for bad
 sectors. If any are found, an error message for each bad sector appears.
 
-### Running the backup program {#sec1.1.2}
+### Running the backup program
 
 The `backup` program makes an exact duplicate of a disk. You can use
 this command even if you only have one disk drive.
@@ -289,7 +289,7 @@ other important disks.
 
 # Basic interactive functions
 
-## Running commands and basic shell operation {#sec2.0}
+## Running commands and basic shell operation
 
 The `shell` is a the part of NitrOS-9 that accepts commands from your
 keyboard. It was designed to provide a convenient, flexible, and
@@ -349,7 +349,7 @@ A command line may also include one or more \"modifiers\" which are
 specifications used by the shell to alter the program\'s standard
 input/output files or memory assignments.
 
-### Sending output to the printer {#sec2.0.1}
+### Sending output to the printer
 
 Normally, most commands and programs display output on the video
 display. The output of these programs can alternatively be printed by
@@ -377,7 +377,7 @@ every line, enter:
 
     xmode /p lf
 
-## Shell command line parameters {#sec2.1}
+## Shell command line parameters
 
 Parameters are generally used to either specify file name(s) or to
 select options to be used by the program specified in the command line
@@ -428,7 +428,7 @@ It is also possible to specify both a directory name parameter and the
 
 giving file names and complete statistics.
 
-## Common command formats {#sec2.3}
+## Common command formats
 
 This section is a summary of some commands commonly used by new or
 casual NitrOS-9 users, and some common formats. Each command is followed
@@ -476,7 +476,7 @@ Creates a new directory file using the name given. Often followed by a
 
 Changes the name of filename1 to filename2.
 
-## Using the keyboard and video display {#sec2.4}
+## Using the keyboard and video display
 
 NitrOS-9 has many features to expand the capability of the keyboard and
 video display. The video display has screen pause, upper/lower case, and
@@ -533,7 +533,7 @@ is depressed. When the keyboard is unlocked, the reverse is true, e.g.,
 lower case letters are generated unless the SHIFT key is depressed at
 the same time as a letter key.
 
-### Control key functions {#sec2.4.3}
+### Control key functions
 
 There are a number of useful control functions that can be generated
 from the keyboard. Many of these functions use \"control keys\" which
@@ -634,7 +634,7 @@ Some of the advantages of the unified I/O system are:
 -   New or special device driver routines can easily be created and
     installed by the user.
 
-## Pathlists: how paths are named {#sec3.1}
+## Pathlists: how paths are named
 
 Whenever a path is established (or \"opened\"), NitrOS-9 must be given a
 description of the \"routing\" of the path. This description is given in
@@ -695,7 +695,7 @@ Here are examples of *illegal* names:
   this.name.obviously.has.more.than.29.characters   (too long)
   ------------------------------------------------- ---------------------------
 
-## I/O device names {#sec3.2}
+## I/O device names
 
 Each physical input/output device supported by the system must have a
 unique name. The actual names used are defined when the system is set up
@@ -736,7 +736,7 @@ directory is automatically set up during NitrOS-9\'s system start up
 sequence, and updated as modules are added or deleted while the system
 is running.
 
-## Multifile devices and directory files {#sec3.3}
+## Multifile devices and directory files
 
 Multifile devices are mass storage devices (usually disk systems) that
 store data organized into separate logical entities called \"files\".
@@ -802,7 +802,7 @@ pathlist having three names to describe the \"from\" file:
 
     copy /d0/cmds/dir temp
 
-## Creating and using directories {#sec3.4}
+## Creating and using directories
 
 It is possible to create a virtually unlimited number of levels of
 directories on a mass storage device using the `makdir` command.
@@ -901,7 +901,7 @@ The `dir` command can now show the files in the new directory:
 It is possible to use `makdir` to create additional new directories
 within `NEWDIR`, and so on, limited only by available disk space.
 
-## Deleting directory files {#sec3.5}
+## Deleting directory files
 
 The `del` command cannot be used to directly delete a directory file. If
 a directory file that still contained file names were to be deleted,
@@ -920,7 +920,7 @@ security system](#sec3.8)).
 A simpler alternative is to use the `deldir` command to automatically
 perform all these steps for you.
 
-## Additional information about directories {#sec3.6}
+## Additional information about directories
 
 The NitrOS-9 directory system is very useful because it allows each user
 to privately organize files as desired (by project, function, etc.),
@@ -945,7 +945,7 @@ files:
 -   A file and the directory in which its name is kept must reside on
     the same device.
 
-## Using and changing working directories {#sec3.7}
+## Using and changing working directories
 
 Each program (process) has two \"working directories\" associated with
 it at all times: a \"data directory\" and an \"execution directory\".
@@ -995,7 +995,7 @@ implies the complete pathlist:
 
 /D1/PETE/GAMES/ACTION/racing
 
-### Automatic selection of working directories {#sec3.7.1}
+### Automatic selection of working directories
 
 Recall that two working directories are referred to as the \"current
 execution directory\" and the \"current data directory\". The reason two
@@ -1036,7 +1036,7 @@ directory pathlist because it is assumed to be an executable program but
 the two other file names expand using the data directory because they
 are not assumed to be executable.
 
-### Changing current working directories {#sec3.7.2}
+### Changing current working directories
 
 The built-in shell commands `chd` and `chx` can be used to independently
 change the current working data and execution directories, respectively.
@@ -1061,7 +1061,7 @@ file:
 
     OS9: CHD /D1/SARAH/PROJECT1    (same effect as above)
 
-### Anonymous directory names {#sec3.7.3}
+### Anonymous directory names
 
 Sometimes is useful to be able to refer to the current directory or the
 next higher-level directory, but its name (full pathlist) may not be
@@ -1095,7 +1095,7 @@ will represent the parent directory of the execution directory.
 Likewise, if `.` is used in a pathlist describing a program\'s input
 file, it will represent the current data directory.
 
-## The file security system {#sec3.8}
+## The file security system
 
 Every file (including directory files) has properties called *ownership*
 and *attributes* which determine who may access the file and how it many
@@ -1143,7 +1143,7 @@ permit to public\" and \"read permit to public\", the owner would have
 unrestricted access to the file, but other users could execute it, but
 not read, copy, delete, or alter it.
 
-### Examining and changing file attributes {#sec3.8.1}
+### Examining and changing file attributes
 
 The `dir` command may be used to examine the security permissions of the
 files in any particular directory when the \"e\" option is used. An
@@ -1191,7 +1191,7 @@ creation of a directory requires special initialization. Therefore, the
 (only `makdir` can), and can be used to turn it off *only* if the
 directory is empty.
 
-## Reading and writing files {#sec3.9}
+## Reading and writing files
 
 A single file type and format is used for all mass storage files. Files
 store an ordered sequence of 8-bit bytes. NitrOS-9 is not usually
@@ -1218,7 +1218,7 @@ To expand a file, you can simply write past the previous end of the
 file. Reading up to the last byte of a file will cause the next \"read\"
 request to return an end-of-file status.
 
-### File usage in NitrOS-9 {#sec3.9.1}
+### File usage in NitrOS-9
 
 Even though there is physically only one type of file, the logical usage
 of files in NitrOS-9 covers a broad spectrum. Because all NitrOS-9 files
@@ -1238,7 +1238,7 @@ DIRECTORIES
 
 MISCELLANEOUS
 
-### Text files {#sec3.9.2}
+### Text files
 
 These files contain variable-length sequences (\"lines\") of ASCII
 characters. Each line is terminated by a carriage return character. Text
@@ -1254,7 +1254,7 @@ without actually reading the data to locate carriage return characters.
 
 The content of text files may be examined using the `list` command.
 
-### Random access data files {#sec3.9.3}
+### Random access data files
 
 Random-access data files are created and used primarily from within
 high-level languages such as Basic09, Pascal, C, and Cobol. In Basic09
@@ -1278,7 +1278,7 @@ process or deal with records other than providing the basic file
 functions required by all high-level languages to create and use
 random-access files.
 
-### Executable program module files {#sec3.9.4}
+### Executable program module files
 
 These files are used to hold program modules generated by the assembler
 or *compiled* by high-level languages. Each file may contain *one or
@@ -1311,7 +1311,7 @@ terminal giving strange effects. The `dump` command can be used to
 safely examine the contents of this kind of file in hexadecimal and
 controlled ASCII format.
 
-### Directory files {#sec3.9.5}
+### Directory files
 
 Directory files play a key role in the NitrOS-9 file system. They can
 only be created by the `makdir` command, and can be identified by the
@@ -1335,7 +1335,7 @@ Directories cannot be copied or listed - the `dir` command is used
 instead. Directories also cannot be deleted directly (see [Deleting
 directory files](#sec3.5)).
 
-### Miscellaneous file usage {#sec3.9.6}
+### Miscellaneous file usage
 
 NitrOS-9\'s basic file functions are so versatile it is possible to
 devise an almost unlimited number of special-purpose file formats for
@@ -1349,7 +1349,7 @@ work with any file format including these special types. In general, the
 `dump` command is the preferred method for examining the contents of
 unusually formatted files.
 
-## Physical file organization {#sec3.10}
+## Physical file organization
 
 NitrOS-9\'s file system implements a universal logical organization for
 all I/O devices that effectively eliminates most hardware-related
@@ -1565,7 +1565,7 @@ the `dir` command will be displayed as shown below:
 Redirection modifiers can be used before and/or after the program\'s
 parameters, but each modifier can only be used once.
 
-## Command separators {#sec4.3}
+## Command separators
 
 A single shell input line can request execution of more than one
 program. These programs may be executed sequentially or concurrently.
@@ -1574,7 +1574,7 @@ and terminate before the next program is allowed to begin execution.
 Concurrent execution means that several programs are allowed to begin
 execution and run simultaneously.
 
-### Sequential execution {#sec4.3.1}
+### Sequential execution
 
 Programs are executed sequentially when each is entered on a separate
 line. More than one program can be specified on a single shell command
@@ -1601,7 +1601,7 @@ of the shell. After initiating execution of a program to be executed
 sequentially, the shell enters the \"wait\" state until execution of the
 called program terminates.
 
-### Concurrent execution {#sec4.3.2}
+### Concurrent execution
 
 The second kind of separator is the \"&\" which implies concurrent
 execution, meaning that the program is run (as a separate, child
@@ -1634,7 +1634,7 @@ Because they were followed by \"&\" separators, the `dir`, `list`, and
 run until the `copy` program has terminated because sequential execution
 (\";\") was specified.
 
-### Pipes and filters {#sec4.3.3}
+### Pipes and filters
 
 The third kind of separator is the \"!\" character which is used to
 construct \"pipelines\". Pipelines consist of two or more concurrent
@@ -1716,7 +1716,7 @@ directory called `WORKING` to a directory called `ARCHIVE`:
 
     OS9: chd /d0/WORKING; dsave /d0/ARCHIVE ! shell -p
 
-## Built-in shell commands and options {#sec4.5}
+## Built-in shell commands and options
 
 When processing input lines, the shell looks for several special names
 of commands or option switches that are built-in the shell. These
@@ -1769,7 +1769,7 @@ without the overhead of a suspended `shell` process. The name used is
 processed according to standard shell operation, and modifiers can be
 used.
 
-## Shell procedure files {#sec4.6}
+## Shell procedure files
 
 The shell is a reentrant program that can be simultaneously executed by
 more than one process at a time. As is the case with most other NitrOS-9
@@ -1831,7 +1831,7 @@ built-in command can be used if you do *not* want processing to stop if
 an error occurs. Note that the built-in commands only affect the shell
 that executes them, and not any others that may exist.
 
-## Error reporting {#sec4.7}
+## Error reporting
 
 Many programs (including the shell) use NitrOS-9\'s standard error
 reporting function, which displays an error number on the error output
@@ -1850,7 +1850,7 @@ cause an error message to be displayed and processing of the command
 line or procedure file to be terminated unless the \"-x\" built-in
 command has been previously executed.
 
-## Running compiled intermediate code programs {#sec4.8}
+## Running compiled intermediate code programs
 
 Before the shell executes a program, it checks the program module\'s
 language type. If its type is not 6809 machine language, shell will call
@@ -1869,7 +1869,7 @@ Or you could accomplish the same thing by typing the following:
 
     OS9: adventure
 
-## Setting up timesharing system procedure files {#sec4.9}
+## Setting up timesharing system procedure files
 
 NitrOS-9 systems used for timesharing usually have a procedure file that
 brings the system up by means of one simple command or by using the
@@ -1943,7 +1943,7 @@ resources must be managed in the most efficient manner possible.
 Therefore, NitrOS-9 uses many techniques and strategies to optimize
 system throughput and capacity.
 
-## Processor time allocation and timeslicing {#sec5.1}
+## Processor time allocation and timeslicing
 
 CPU time is a resource that must be allocated wisely to maximize the
 computer\'s throughput. It is characteristic of many programs to spend
@@ -1985,7 +1985,7 @@ of all processes:
                          Sum of All Active
                         Process' Priorities
 
-## Process states {#sec5.2}
+## Process states
 
 The CPU time allocation system automatically assigns programs one of
 three \"states\" that describe their current status. Process states are
@@ -2009,7 +2009,7 @@ programs which are waiting for input/output operations.
 Sleeping and waiting processes are not given CPU time until they change
 to the active state.
 
-## Creation of new processes {#sec5.3}
+## Creation of new processes
 
 The sequence of operations required to create a new process and
 initially allocate its resources (especially memory) are automatically
@@ -2093,7 +2093,7 @@ processes:
 
 -   Memory
 
-## Basic memory management functions {#sec5.4}
+## Basic memory management functions
 
 An important NitrOS-9 function is memory management. NitrOS-9
 automatically allocates all system memory to itself and to processes,
@@ -2122,7 +2122,7 @@ areas, as shown below:
                     !                           !
                     +---------------------------+  lowest address (0)
 
-### Loading program modules into memory {#sec5.4.1}
+### Loading program modules into memory
 
 When performing a fork operation, NitrOS-9\'s first step is to attempt
 to locate the requested program module by searching the \"module
@@ -2205,7 +2205,7 @@ memory used by the module to be deallocated and its contents destroyed.
 This will certainly cause all programs using the unlinked module to
 crash.
 
-### Loading multiple programs {#sec5.4.2}
+### Loading multiple programs
 
 Another important aspect of program loading is the ability to have two
 or more programs resident in memory at the same time. This is possible
@@ -2226,7 +2226,7 @@ from having to be directly concerned with absolute memory addresses. Any
 number of program modules can be loaded until available system memory is
 full.
 
-### Memory fragmentation {#sec5.4.3}
+### Memory fragmentation
 
 Even though PIC programs can be initially loaded at any address where
 free memory is available, program modules cannot be relocated
@@ -2251,7 +2251,7 @@ detect fragmentation. Memory can usually be de-fragmemted by unlinking
 scattered modules and reloading them. *Make certain* none are in use
 before doing so.
 
-# Use of the System Disk {#sec6}
+# Use of the System Disk
 
 Disk-based NitrOS-9 systems use a system disk to load many parts of the
 operating system during the system startup and to provide files
@@ -2267,7 +2267,7 @@ and directories created by the system manager and/or users may also
 reside on the system disk. These frequently include each user s initial
 data directory.
 
-## The OS9Boot file {#sec6.1}
+## The OS9Boot file
 
 The file called `OS9Boot` loaded into RAM memory by the \"bootstrap\"
 routine located in the NitrOS-9 firmware. It includes file managers,
@@ -2322,7 +2322,7 @@ fragmentation. It may be advantageous to include in the OS9Boot file any
 module used constantly during normal system operation. This can be done
 with the OS9GEN command.
 
-## The SYS directory {#sec6.2}
+## The SYS directory
 
 The directory `/d0/SYS` contains several important files:
 
@@ -2339,7 +2339,7 @@ to boot NitrOS-9, they are needed if `login`, `tsmon`, or `help` will be
 used. Users may add other system-wide files of similar nature if
 desired.
 
-## The startup file {#sec6.3}
+## The startup file
 
 The file `startup` in the root directory is a shell procedure file which
 is automatically processed immediately after system startup. The user
@@ -2348,7 +2348,7 @@ include `setime` to start the system clock. If this file is not present
 the system will still start correctly but the user must run the SETIME
 command manually.
 
-## The CMDS directory {#sec6.4}
+## The CMDS directory
 
 The directory `CMDS` is the system-wide command object code directory,
 which is normally shared by all users as their working execution
@@ -2357,7 +2357,7 @@ shouldn\'t be in a Level 2 system), it must be present in this
 directory. The system startup process \"sysgo\" makes `CMDS` the initial
 execution directory.
 
-## The DEFS directory {#sec6.5}
+## The DEFS directory
 
 The directory `DEFS` is a directory that contains assembly language
 source code files which contain common system-wide symbolic definitions,
@@ -2377,7 +2377,7 @@ directory are:
   Systype        System types definition file
   -------------- --------------------------------------------------------
 
-## Changing system disks {#sec6.6}
+## Changing system disks
 
 The system disk is not usually removed while the system is running,
 especially on multiuser systems. If it is, the `chx` and `chd` (if the
@@ -2393,7 +2393,7 @@ any paths are open to files resident on the disk. It is *dangerous* to
 exchange *any* disk if any files on it are open in WRITE or UPDATE
 modes.
 
-## Making new system disks {#sec6.7}
+## Making new system disks
 
 To make a system disk, the following steps must be performed:
 
