@@ -97,7 +97,7 @@ It is also possible to specify both a directory name parameter and the -e option
 
 giving file names and complete statistics.
 
-## Using the keyboard and video display
+# Using the keyboard and video display
 
 NitrOS-9 has many features to expand the capability of the keyboard and video display. The video display has screen pause, upper/lower case, and graphics functions. The keyboard can generate all ASCII characters and has a type-ahead feature that permits you to enter data before requested by a program (except if the disk is running because interrupts are temporarily disabled). The appendeix contains a list of the characters and codes that can be generated from the keyboard. The keyboard/video display can be used as a file known by the name `/term`.
 
@@ -127,29 +127,33 @@ The keyboard has a shift lock function similar to a typewriter's, which is norma
 
 There are a number of useful control functions you can generate from the keyboard. Many of these functions use control keys which you generate by simultaneously depressing the CLEAR key plus some other key. For example, to generate the character for CONTROL D press the CLEAR and D keys at the same time.
 
-### +CONTROL+ +A
+### CTRL-A
 
 Repeat previous input line. The last line entered will be redisplayed but not processed, with the cursor positioned at the end of the line. You may hit return to enter the line, or edit the line by backspacing, typing over characters to correct them, and entering control A again to redisplay the edited line.
 
-### +CONTROL+ +D
+### CTRL-D
+
 Redisplay present input on next line.
 
-### +CONTROL+ +W
+### CTRL-W
+
 Display Wait - This will temporarily halt output to the display so the screen can be read before the data scrolls off. Output is resumed when any other key is hit.
 
-### +CONTROL+ +0
+### CAPS Lock (or CTRL-0 on the CoCo)
 Shift lock. Reverses present shift lock state.
-BREAK (or  +CONTROL+ +E)
+
+### CTRL-E (or BREAK on the CoCo)
 Program abort - Stops the current running program
 
-### +SHIFT+ +BREAK (or  +CONTROL+ +C)
+### CTRL-C (or SHIFT-BREAK on the CoCo)
 Interrupt - Reactivates Shell while keeping program running as background task.
 
-### +CONTROL+ +BREAK (ESCAPE)
+### CONTROL-BREAK (ESCAPE)
+
 End-of-File - This key is used to send an end-of-file to programs that read input from the terminal in place of a disk or tape file. It must be the first character on the line in order for it to be recognized.
 
-### LEFT ARROW (OR  +CONTROL+ +H)
+### CTRL-H (or the Left Arrow key)
 Backspace - erase previous character
 
-### +SHIFT+ +LEFT ARROW (or  +CONTROL+ +X)
+### CTRL-X (or the Shift key + Left Arrow key)
 Line Delete - erases the entire current line.
