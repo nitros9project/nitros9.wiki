@@ -283,7 +283,7 @@ active and awaiting a command from your keyboard. It makes no difference
 whether you use upper-case letters, lower-case letters, or a combination
 of both because NitrOS-9 matches letters of either case.
 
-The command line always begins with a name of a program which can be the name of:
+The command line always begins with a name of a program, such as:
 
 * a machine language program on disk
 * a machine language program already in memory
@@ -323,7 +323,7 @@ For example, in the command line:
 the program name is `list`, and the parameter passed to it is `file1`.
 
 A command line may also include one or more modifiers which are
-specifications used by the shell to alter the program\'s standard
+specifications that the shell uses to alter the program\'s standard
 input/output files or memory assignments.
 
 ### Sending output to the printer
@@ -404,8 +404,8 @@ It's also possible to specify both a directory name parameter and the
 
 ## Common command formats
 
-This section is a summary of some commands commonly used by new or
-casual NitrOS-9 users, and some common formats. An example follows each command.
+This section is a summary of some commands that new or
+casual NitrOS-9 users enounter, along with common formats. An example follows each command.
 Refer to the individual command descriptions for more detailed information and additional examples.
 Parameters or options shown in brackets are optional. Whenever a command
 references a directory file name, the file *must* be a directory file.
@@ -588,7 +588,7 @@ was established.
 
 Data transferred through a path is considered to be a stream of 8-bit
 binary bytes that have no specific type or value: what the data actually
-represents depends on how it's used by each program. This is important
+represents depends on how each program uses it. This is important
 because it means that NitrOS-9 doesn't require data to have any special
 format or meaning.
 
@@ -609,7 +609,7 @@ Whenever a path is established (or opened), NitrOS-9 must be given a
 description of the routing of the path. This description is given in
 the form of a character string called a pathlist. It specifies a
 particular mass-storage file, directory file, or any other I/O device.
-NitrOS-9 pathlists are similar to filenames used by other
+NitrOS-9 pathlists are similar to filenames on other
 operating systems.
 
 The name pathlist is used instead of pathname or filename
@@ -1301,7 +1301,7 @@ unusually formatted files.
 NitrOS-9\'s file system implements a universal logical organization for
 all I/O devices that effectively eliminates most hardware-related
 considerations for most applications. This section gives basic
-information about the physical file structure used by NitrOS-9. For more
+information about the physical file structure NitrOS-9 uses. For more
 information, see the NitrOS-9 System Programmer\'s Manual.
 
 Each NitrOS-9 file is comprised of one or more sectors which are the
@@ -1972,7 +1972,7 @@ following required information:
     the new process. The program can already be present in memory, or
     NitrOS-9 may load it from a mass storage file having the same name.
 * PARAMETERS, which is data specified by the parent to be passed to
-    and used by the new process. This data is copied to part of the
+    the new process. This data is copied to part of the
     child process\' memory area. Parameters are frequently used to pass
     file names, initialization values, etc. The shell, passes command
     line parameters this way.
@@ -1980,9 +1980,9 @@ following required information:
 The new process also inherits copies of certain of its parent\'s
 properties. These are:
 
-* A USER NUMBER which is used by the file security system and is used
-    to identify all processes belonging to a specific user (this is not
-    the same as the process ID, which identifies a specific process)
+* A USER NUMBER which the file security system uses 
+    to identify all processes belonging to a specific user. This is not
+    the same as the process ID, which identifies a specific process.
     . This number is usually obtained from the system password file when
     a user logs on. The system manager always is user number zero.
 * STANDARD INPUT AND OUTPUT PATHS: the three paths (input, output, and
@@ -2101,7 +2101,7 @@ being loaded repeatedly.
 
 The opposite of `load` is `unlink`, which decreases a
 program module\'s link count by one. Recall that when this count becomes
-zero (indicating the module in no longer used by any process), the
+zero (indicating the module in no longer in use), the
 module is deleted, e.g., its memory is deallocated and its name is
 removed from the module directory. `unlink` is generally
 used in conjunction with `load` (programs loaded by fork are
@@ -2122,8 +2122,8 @@ first, for example:
 It's important to use `unlink` after the program is no
 longer needed, or the program continues to occupy memory which
 otherwise could be used for other purposes. Be very careful *not* to
-completely unlink modules in use by any process! This causees the
-memory used by the module to be deallocated and its contents destroyed.
+completely unlink modules in use by any process! This causes the
+memory that the module occupies to be deallocated and its contents destroyed.
 This causes all programs using the unlinked module to
 crash.
 
@@ -3431,7 +3431,7 @@ Usage: echo text
 This command echoes its argument to the standard output path. It's
 typically used to generate messages in shell procedure files or to send
 an initialization character sequence to a terminal. The text should not
-include any of the punctuation characters used by the shell.
+include any of the punctuation characters that the shell uses.
 
 #### Examples
 
@@ -4039,9 +4039,9 @@ is empty, any name matches.
 2\. Password (up to 32 characters, may include spaces) If this field is
 omitted, no password is required by the specific use.
 
-3\. User index (ID) number (from 0 to 65535, 0 is superuser). This
-number is used by the file security system and as the system-wide user
-ID to identify all processes initiated by the user. The system manager
+3\. User index (ID) number (from 0 to 65535, 0 is superuser). 
+The file security system uses this number as the system-wide user
+ID to identify all processes initiated by. The system manager
 should assign a unique ID to each potential user. (See [The file
 security system](#the-file-security-system))
 
@@ -4391,7 +4391,7 @@ Usage: pxd
 #### Description
 
 `Pwd` displays a pathlist that shows the path from the root directory to
-the user\'s current data directory. It can be used by programs to
+the user\'s current data directory. Programs can use it to
 discover the actual physical location of files, or by humans who get
 lost in the file system. `Pxd` is identical except that is shows the
 pathlist of the user\'s current execution directory.
@@ -5460,7 +5460,7 @@ selected, all Graphics mode commands use a 256 by 192 point coordinate
 system. The X and Y coordinates are always positive numbers which assume
 that point 0,0 is the lower lefthand corner of the screen.
 
-An invisible Graphics Cursor is used by many command to reduce the
+Many commands use the invisible Graphics Cursor to reduce the
 amount of output required to generate graphics. This cursor can be
 explicitly set to any point using the SET GRAPHICS CURSOR command. Also,
 all other commands that include X,Y coordinates (such as SET POINT) move
