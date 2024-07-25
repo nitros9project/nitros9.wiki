@@ -1,7 +1,7 @@
 Welcome to the NitrOS-9 wiki!
 
 # Official Guides
-- [[The NitrOS-9 Users Guide]]
+- [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
 
 # Links to Information
