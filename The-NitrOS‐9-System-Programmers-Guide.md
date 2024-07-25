@@ -12,10 +12,9 @@ any size or complexity. Its main features are:
 * Efficient operation in typical microcomputer configurations.
 * Expandable, device-independent unified I/O system.
 * Full support for modular ROMed software.
-* Upward and downward compatibility with OS-9 Level Two.
 
-This manual is intended to provide the information necessary to install,
-maintain, expand, or write assembly-language software for OS-9 systems.
+This guide provides the necessary information to install,
+maintain, expand, and develop write assembly-language software for OS-9 systems.
 It assumes that the reader is familiar with the 6809 architecture,
 instruction set, and assembly language.
 
