@@ -1677,37 +1677,36 @@ separated by spaces or commas.
 The built-in commands and their functions are:
 
   --------------------- -------------------------------------------------
-  `chd` \<pathlist\>    change the working data directory to the
+  `chd <pathlist>'     change the working data directory to the
                         directory specified by the pathlist.
 
-  `chx` \<pathlist\>    change the working execution directory to the
+  `chx <pathlist>`      change the working execution directory to the
                         directory specified by the pathlist.
 
-  `ex` \<name\>         directly execute the module named. This
+  `ex <name>`           directly execute the module named. This
                         transforms the shell process so it ceases to
                         exist and a new module begins execution in its
                         place.
 
   `w`                   wait for any process to terminate.
 
-  \* \<text\>           comment: \"text\" is not processed.
+  `* text`              comment: "text" is not processed.
 
-  `kill` \<Proc ID\>    abort the process specified.
+  `kill <id>`           abort the process specified.
 
-  `setpr` \<Proc ID\>   changes process\' priority.
-  \<priority\>          
+  `setpr <id> <pri>`    changes process\' priority.
 
-  x                     causes shell to abort on any error (default)
+  `x`                  causes shell to abort on any error (default)
 
-  -x                    causes shell not to abort on error
+  `-x`                 causes shell not to abort on error
 
-  p                     turns shell prompt and messages on (default)
+  `p`                  turns shell prompt and messages on (default)
 
-  -p                    inhibits shell prompt and messages
+  `-p`                 inhibits shell prompt and messages
 
-  t                     makes shell copy all input lines to output
+  `t`                  makes shell copy all input lines to output
 
-  -t                    does not copy input lines to output (default)
+  `-t`                 does not copy input lines to output (default)
   --------------------- -------------------------------------------------
 
 The change directory commands switch the shell\'s working directory and,
