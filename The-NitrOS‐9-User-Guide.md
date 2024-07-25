@@ -525,7 +525,7 @@ Repeat previous input line. The last line entered is
     line by backspacing, typing over characters to correct them, and
     entering control A again to redisplay the edited line.
 
-#### CTRL=D
+#### CTRL-D
 
 Redisplay present input on next line.
 
@@ -535,7 +535,7 @@ Display Wait - This temporarily halts output to the display so
     the screen can be read before the data scrolls off. Output is
     resumed when any other key is hit.
 
-#### CTRL+0
+#### CTRL-0
 
 Shift lock. Reverses present shift lock state.
 
@@ -543,23 +543,23 @@ Shift lock. Reverses present shift lock state.
 
 Program abort - Stops the current running program
 
-#### CTRL-C or SHIFT+BREAK
+#### CTRL-C or SHIFT-BREAK
 
 Interrupt - Reactivates Shell while keeping program running as
     background task.
 
-#### CTRL+BREAK
+#### CTRL-BREAK
 
 End-of-File - This key is used to send an end-of-file to programs
     that read input from the terminal in place of a disk or tape file.
     It must be the first character on the line in order for it to be
     recognized.
 
-#### CTRL+H or &larr;
+#### CTRL-H or &larr;
 
 Backspace - erase previous character
 
-#### CTRL-X or SHIFT+&larr;
+#### CTRL-X or SHIFT-&larr;
 
 Line Delete - erases the entire current line.
 
@@ -918,11 +918,10 @@ hierarchy. Any directory that the user has permission to access (see
 The rules used to determine whether pathlists refer to the current
 working directory or not are simple:
 
-\-\--\> When the first character of a pathlist IS a \"/\", processing of
-the pathlist starts at the device directory, e.g., the first name MUST
+1. When the first character of a pathlist *is* a \"/\", processing of
+the pathlist starts at the device directory,. For example, the first name *must*
 be a device name.
-
-\-\--\> When the first character of a pathlist IS NOT a \"/\",
+2. When the first character of a pathlist *is not* a \"/\",
 processing of the pathlist starts at the current working directory.
 
 Notice that pathlists starting with a \"/\" *must* be complete, in other
