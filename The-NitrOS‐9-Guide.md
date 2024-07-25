@@ -13,9 +13,9 @@ Here are some of the advanced NitrOS-9 features you'll learn about:
 
 If you don't know what some of these thing mean yet, don't worry. As you explore NitrOS-9 you'll soon learn how they enhance the capability of your 6809-based computer, and make it so much easier to use in almost any application.
 
-NitrOS-9 has many commands and functions. The best way to become an NitrOS-9 expert is to study this manual carefully, section-by-section, and take time to try out each command or function. Because many functions affect others, you'll find this manual extensively cross-referenced so you can skip ahead to help you understand a new topic. Taking the time to study will certainly increase your knowledge and enjoyment of NitrOS-9.
+NitrOS-9 has many commands and functions. The best way to become an NitrOS-9 expert is to study this manual carefully, section-by-section, and take time to try out each command or function. Because many functions affect others, you'll find this resource extensively cross-referenced so you can skip ahead to help you understand a new topic. Taking the time to study will certainly increase your knowledge and enjoyment of NitrOS-9.
 
-But if you can't wait, at least read the next chapter, scan the command descriptions in later chapters, and have fun experimenting!
+But if you can't wait, at least read the next section, scan the command descriptions in later chapters, and have fun experimenting!
 
 # Basic interactive functions
 ## Running commands and basic shell operation
