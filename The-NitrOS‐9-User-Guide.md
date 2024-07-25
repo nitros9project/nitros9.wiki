@@ -336,8 +336,8 @@ including the following modifier to at the end of any command line:
     >/p
 
 The `\>` character tells the shell to redirect output (See [Concurrent
-execution](#sec4.3.2)) to the printer using the printer port, which has
-the device name `/p` (See [I/O device names](#sec3.2)). For example,
+execution](#concurrent-execution)) to the printer using the printer port, which has
+the device name `/p` (See [I/O device names](#i/o-device-names)). For example,
 to redirect the output of `dir` to the printer, enter:
 
     dir >/p
@@ -774,7 +774,7 @@ pathlist having three names to describe the `from` file:
 It's possible to create a virtually unlimited number of levels of
 directories on a mass storage device using `makdir`.
 Directories are a special type of file (see [Examining and changing file
-attributes](#sec3.8.1)). They can be processed by the same I/O functions
+attributes](#examining-and-changing-file-attributes)). They can be processed by the same I/O functions
 used to access regular files which makes directory-related processing
 fairly simple.
 
@@ -825,7 +825,7 @@ entered, as shown below:
 To make a new directory in this directory, `makdir` is used.
 The new directory is called `NEWDIR`. Notice that throughout this
 manual directory names are always capitalized. This is *not* a
-requirement of NitrOS-9 (see [Pathlists: how paths are named](#sec3.1))
+requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-paths-are-named))
 . Rather, it is a practice popular with many NitrOS-9 users because it
 allows easy identification of directory files at all times (assuming all
 other file names use lower-case letters).
@@ -878,7 +878,7 @@ sequence must be performed to delete a directory file:
 1. All file names in the directory must be deleted.
 2. `attr` is used to turn off the files directory
 attribute (-d option), making it an ordinary file (see [The file
-security system](#sec3.8)).
+security system](#the-file-security-system)).
 3. The file may now be deleted using `del`.
 
 A simpler alternative is to use `deldir` to automatically
@@ -913,7 +913,7 @@ it at all times: a data directory and an execution directory.
 The working directory mechanism allows the name searching involved in
 pathlist processing to start at any level (subtree) of the file system
 hierarchy. Any directory that the user has permission to access (see
-[The file security system](#sec3.8)) can be made a working directory.
+[The file security system](#the-file-security-system)) can be made a working directory.
 
 The rules used to determine whether pathlists refer to the current
 working directory or not are simple:
@@ -976,7 +976,7 @@ working directory to be a directory called `cmds` on the same drive
 (`/D0/cmds`). On timesharing systems, `login` selects the
 initial execution and data directories to the file names specified in
 each user\'s information record stored in the system password file(ref.
-[Loading multiple programs](#sec5.4.2)).
+[Loading multiple programs](#loading-multiple-programs)).
 
 Here is an example of a `shell` statement using the default
 working directory notation, and its equivalent expansion:
@@ -1268,24 +1268,24 @@ controlled ASCII format.
 Directory files play a key role in the NitrOS-9 file system. They can
 only be created by `makdir`, and can be identified by the
 \"d\" attribute being set (see [Examining and changing file
-attributes](#sec3.8.1)). The file is organized into 32-byte records.
+attributes](#examining-and-changing-file-attributes)). The file is organized into 32-byte records.
 Each record can be a directory entry. The first 29 bytes of the record
 is a string of characters which is the file name. The last character of
 the name has its sign bit (most significant bit) set. If the record is
 not in use the first character position has the value zero. The
 last three bytes of the record is a 24-bit binary number which is the
 logical sector number where the file header record (see [Physical file
-organization](#sec3.10)) is located.
+organization](#physical-file-organization)) is located.
 
 `makdir` initializes all records in a new directory to be
 unused entries except for the first two entries. These entries have the
 names `.` and `..` along with the logical sector numbers of the
 directory and its parent directory, respectively (see [Anonymous
-directory names](#sec3.7.3)).
+directory names](#anonymous-directory-names)).
 
 Directories cannot be copied or listed - `dir` is used
 instead. Directories also cannot be deleted directly (see [Deleting
-directory files](#sec3.5)).
+directory files](#deleting-directory-files)).
 
 ### Miscellaneous file usage
 
@@ -1331,7 +1331,7 @@ The Color Computer disk system uses the following format:
 * 18 sectors per track
 * one sector per cluster
 
-Each file has a directory entry (see [Directory files](#sec3.9.5)) which
+Each file has a directory entry (see [Directory files](#directory-files)) which
 includes the file name and the logical sector number of the file\'s
 file descriptor sector, which contains a complete description of the
 file including:
@@ -2077,7 +2077,7 @@ program from mass storage.
 
 Every program module has a module header that describes the program
 and its memory requirements. NitrOS-9 uses this to determine how much
-memory for variable storage should be allocated to the process (it can
+memory for variable storage needs to be allocated to the process (it can
 be given more memory by specifying an optional parameter on the shell
 command line). The module header also includes other important
 descriptive information about the program, and is an essential part of
@@ -2427,8 +2427,8 @@ non-directory file if all entries have been deleted from it. Since `del` only de
 directory may be deleted. You cannot change a non-directory file to a
 directory file with this command (see `makdir`).
 
-For more information see: [The file security system](#sec3.8),
-[Examining and changing file attributes](#sec3.8.1)
+For more information see: [The file security system](#the-file-security-system),
+[Examining and changing file attributes](#examining-and-changing-file-attributes)
 
 #### Examples
 
@@ -2489,7 +2489,7 @@ disk into the drive. This continues until the entire disk has been
 copied. Giving `backup` as much memory as possible causes fewer disk
 exchanges to be required.
 
-For more information see: [Running the backup program](#sec1.1.2)
+For more information see: [Running the backup program](#running-the-backup-program)
 
     OS9:backup /D0 #10k
 
@@ -2605,7 +2605,7 @@ directory.
 built-in to the `shell`.
 
 For more information see: [Using and changing working
-directories](#sec3.7), [Changing current working directories](#sec3.7.2)
+directories](#using-and-changing-working-directories), [Changing current working directories](#changing-current-working-directories)
 
 #### Examples
 
@@ -2684,8 +2684,8 @@ a contiguous block of storage large enough to hold the boot file, the
 old boot file may have been destroyed and NitrOS-9 won't be able to
 boot from that disk until it is reformatted.
 
-For more information see: [Running the backup program](#sec1.1.2), [The
-OS9Boot file](#sec6.1)
+For more information see: [Running the backup program](#running-the-backup-program), [The
+OS9Boot file](#the-os9boot-file)
 
 #### Examples
 
@@ -2812,7 +2812,7 @@ It's possible for sectors on a disk to be marked as being allocated but
 in fact are not actually associated with a file or the disk\'s free
 space. This can happen if a disk is removed from a drive while files are
 still open, or if a directory which still contains files is deleted (see
-[Deleting directory files](#sec3.5)). `Dcheck` is a diagnostic that can
+[Deleting directory files](#deleting-directory-files)). `Dcheck` is a diagnostic that can
 be used to detect this condition, as well as the general integrity of
 the directory/file linkages.
 
@@ -2914,8 +2914,8 @@ map changes while it is building its bitmap file from the changing file
 structure. `Dcheck` cannot process disks with a directory depth greater
 than 39 levels.
 
-For more information see: [Physical file organization](#sec3.10),
-[Deleting directory files](#sec3.5), `format`, 6.1 of NitrOS-9 Systems
+For more information see: [Physical file organization](#physical-file-organization),
+[Deleting directory files](#deleting-directory-files), `format`, 6.1 of NitrOS-9 Systems
 Programmer\'s Manual
 
 #### Examples
@@ -3082,8 +3082,8 @@ cannot be deleted unless their type is changed to non-directory: see `attr` desc
 
 If the -x option appears, the current *execution* directory is assumed.
 
-For more information see: [Deleting directory files](#sec3.5),
-[Examining and changing file attributes](#sec3.8.1)
+For more information see: [Deleting directory files](#deleting-directory-files),
+[Examining and changing file attributes](#examining-and-changing-file-attributes)
 
 #### Examples
 
@@ -3230,9 +3230,9 @@ If the `e` option is included, each file\'s entire description is
 displayed: size, address, owner, permissions, date and time of last
 modification.
 
-For more information see: [Using the keyboard and disks](#sec1.0.3),
-[Creating and using directories](#sec3.4), and [Examining and changing
-file attributes](#sec3.8.1)
+For more information see: [Using the keyboard and disks](#using-the-keyboard-and-disks),
+[Creating and using directories](#creating-and-using-directories), and [Examining and changing
+file attributes](#examining-and-changing-file-attributes)
 
 #### Examples
 
@@ -3360,7 +3360,7 @@ Available `dsave` options are:
   -s\<integer\>   set copy size parameter to \<integer\> K
   --------------- --------------------------------------------------------
 
-For more information see: [Common command formats](#sec2.3)
+For more information see: [Common command formats](#common-command-formats)
 
 #### Examples
 
@@ -3469,16 +3469,16 @@ to execute a specific program, after which the shell is not needed. For
 instance, applications which only use `basic09` need not waste memory
 space on `shell`.
 
-`ex` should always be the last command on a shell input line
-because any command line following is never processed.
+Ensure that `ex` is the last command on a shell input line since any commands
+that follow it will never execute.
 
 > [!NOTE]  
 > Since this is a built-in `shell` command, it does not appear in
 the CMDS directory.
 
 For more information see: [Built-in shell commands and
-options](#sec4.5), [Shell procedure files](#sec4.6), [Setting up
-timesharing system procedure files](#sec4.9)
+options](#built-in-shell-commands-and-options), [Shell procedure files](#shell-procedure-files), [Setting up
+timesharing system procedure files](#setting-up-timesharing-system-procedure-files)
 
 #### Examples
 
@@ -3666,7 +3666,7 @@ The formatting process works as follows:
 characters long and may include spaces or punctuation. This name can
 later be displayed using the FREE command.
 
-For more information see: [Physical file organization](#sec3.10)
+For more information see: [Physical file organization](#physical-file-organization)
 
 ### FREE
 
@@ -3689,7 +3689,7 @@ given disk system uses 8 sectors per cluster, and `free` shows
 32 sectors free, a maximum of four new files could be created even if
 each has only one cluster.
 
-For more information see: [Physical file organization](#sec3.10)
+For more information see: [Physical file organization](#physical-file-organization)
 
 #### Examples
 
@@ -3879,7 +3879,7 @@ the current I/O operation, therefore, if you `kill` a process and `procs` shows 
 receive a line of data from a terminal before it can die. Since this is
 a built-in `shell` command, it does not appear in the CMDS directory.
 For more information see: [Built-in shell commands and
-options](#sec4.5), [Process states](#sec5.2), `procs`
+options](#built-in-shell-commands-and-options), [Process states](#process-states), `procs`
 
 #### Examples
 
@@ -3918,9 +3918,9 @@ The link count of the module specified is incremented by one each time
 it is linked. `unlink` is used to unlock the module
 when it is no longer needed.
 
-For more information see: [Basic memory management functions](#sec5.4),
-[Loading program modules into memory](#sec5.4.1), [Loading multiple
-programs](#sec5.4.2), [Memory fragmentation](#sec5.4.3)
+For more information see: [Basic memory management functions](#basic-memory-management-functions),
+[Loading program modules into memory](loading-program-modules-into-memory), [Loading multiple
+programs](#loading-multiple-programs), [Memory fragmentation](#memory-fragmentation)
 
 #### Examples
 
@@ -3944,8 +3944,8 @@ be copied next, etc.
 
 This command is most commonly used to examine or print text files.
 
-For more information see: [Common command formats](#sec2.3), [Text
-files](#sec3.9.2)
+For more information see: [Common command formats](#common-command-formats), [Text
+files](#text-files)
 
 #### Examples
 
@@ -3987,9 +3987,9 @@ directory. If a module is loaded that has the same name and type as a
 module already in memory, the module having the highest revision level
 is kept.
 
-For more information see: [Executable program module files](#sec3.9.4),
-[Loading program modules into memory](#sec5.4.1), [Loading multiple
-programs](#sec5.4.2)
+For more information see: [Executable program module files](#executable-program-module-files),
+[Loading program modules into memory](#loading-program-modules-into-memory), [Loading multiple
+programs](#loading-multiple-programs)
 
 #### Examples
 
@@ -4049,10 +4049,10 @@ omitted, no password is required by the specific use.
 number is used by the file security system and as the system-wide user
 ID to identify all processes initiated by the user. The system manager
 should assign a unique ID to each potential user. (See [The file
-security system](#sec3.8))
+security system](#the-file-security-system))
 
 4\. Initial process (CPU time) priority: 1 - 255 (see [Process
-states](#sec5.2))
+states](#process-states))
 
 5\. Pathlist of initial execution directory (usually `/d0/CMDS`)
 
@@ -4079,7 +4079,7 @@ system. `Login` initializes the user number, working execution
 directory, working data directory, and executes the initial program
 specified by the password file. The date, time and process number (which
 is *not* the same as the user ID, see [Creation of new
-processes](#sec5.3)) are also displayed.
+processes](#creation-of-new-processes)) are also displayed.
 
 > [!NOTE]  
 > if the shell from which `login` was called won't be needed
@@ -4101,8 +4101,8 @@ cause `login` to display it\'s contents on the user\'s terminal after
 successful login. This file is not required for `login` to operate.
 
 For more information see: `tsmon`, [Setting up timesharing system
-procedure files](#sec4.9), [The file security system](#sec3.8),
-[Creation of new processes](#sec5.3)
+procedure files](#setting-up-timesharing-system-procuedure-files), [The file security system](#the-file-security-system),
+[Creation of new processes](#creation-of-new-processes)
 
 #### Examples
 
@@ -4134,15 +4134,15 @@ permission.
 
 The new directory is initialized and initially does not contain files
 except for the `.` and `..` pointers to its parent directory and itself,
-respectively (see [Anonymous directory names](#sec3.7.3)). All access
+respectively (see [Anonymous directory names](#anonymous-directory-names)). All access
 permissions are enabled (except sharable).
 
 It's customary (but not mandatory) to capitalize directory names.
 
 For more information see: [Multifile devices and directory
-files](#sec3.3), [Creating and using directories](#sec3.4), [Deleting
-directory files](#sec3.5), [Anonymous directory names](#sec3.7.3),
-[Directory files](#sec3.9.5)
+files](#multifile-devices-and-directory-files), [Creating and using directories](#creating-and-using-directories), [Deleting
+directory files](#deleting-directory-files), [Anonymous directory names](#anonymous-directory-names),
+[Directory files](#directory-files)
 
 #### Examples
 
@@ -4196,7 +4196,7 @@ each module is displayed. All numbers shown are in hexadecimal.
 running a module if you are not familiar with it!
 
 For more information see: [Loading program modules into
-memory](#sec5.4.1)
+memory](#loading-program-modules-into-memory)
 
 ### MERGE
 
@@ -4231,10 +4231,10 @@ Displays a list of which areas of memory are not presently in use and
 available for assignment. The address and size of each free memory block
 are displayed. The size is given as the number of 256-byte pages. This
 information is useful to detect and correct memory fragmentation (see
-[Memory fragmentation](#sec5.4.3)).
+[Memory fragmentation](#memory-fragmentation)).
 
-For more information see: [Basic memory management functions](#sec5.4),
-[Memory fragmentation](#sec5.4.3)
+For more information see: [Basic memory management functions](#basic-memory-management-functions),
+[Memory fragmentation](#memory-fragmentation)
 
 #### Examples
 
@@ -4269,7 +4269,7 @@ file names (pathlists) from its standard input, one pathlist per line.
 Every file named is opened and copied to `TempBoot`. This is repeated
 until end-of-file or a blank line is reached on `OS9Gen`\'s standard
 input. All boot files must contain the OS-9 component modules listed in
-section [The OS9Boot file](#sec6.1).
+section [The OS9Boot file](#the-os9boot-file).
 
 After all input files have been copied to `TempBoot`, the old `OS9Boot`
 file, if present, is deleted. `TempBoot` is then renamed to `OS9Boot`,
@@ -4287,8 +4287,8 @@ containing a list of file names (pathlists) . If names are entered
 manually, no prompts are given, and the end-of-file key (usually ESCAPE)
 or a blank line is entered after the line containing the last pathlist.
 
-For more information see: [Use of the System Disk](#sec6), [The OS9Boot
-file](#sec6.1), [Changing system disks](#sec6.6)
+For more information see: [Use of the System Disk](#use-of-the-system-disk), [The OS9Boot
+file](#the-os9boot-file), [Changing system disks](#changing-system-disks).
 
 #### Examples
 
@@ -4372,8 +4372,8 @@ status), memory size (in 256 byte pages), primary program module, and
 standard input path.
 
 For more information see: [Processor time allocation and
-timeslicing](#sec5.1), [Process states](#sec5.2), [Creation of new
-processes](#sec5.3)
+timeslicing](#processor-time-allocation-and-timeslicing), [Process states](#process-states), [Creation of new
+processes](#creation-of-new-processes)
 
 #### Examples
 
@@ -4541,7 +4541,7 @@ used to obtain process ID numbers and present priority.
 built-in to the `shell`.
 
 For more information see: [Processor time allocation and
-timeslicing](#sec5.1), `procs`
+timeslicing](#processor-time-allocation-and-timeslicing), `procs`
 
 #### Examples
 
@@ -4952,7 +4952,7 @@ entered as the first character on a command line. This logs you off
 of the system and return control to `tsmon`.
 
 For more information see: [Setting up timesharing system procedure
-files](#sec4.9), `login`
+files](#setting-up-timesharing-system-procedure-files), `login`
 
 #### Examples
 
@@ -5010,11 +5010,12 @@ resident in ROM or RAM, etc.
 It's good practice to unload modules whenever possible to make most
 efficient use of available memory resources.
 
-Warning: never unlink a module you did not load or link to.
+> [!WARNING]
+> Never unlink a module you did not load or link to.
 
-For more information see: [Basic memory management functions](#sec5.4),
-[Loading program modules into memory](#sec5.4.1), [Loading multiple
-programs](#sec5.4.2)
+For more information see: [Basic memory management functions](#basic-memory-management-functions),
+[Loading program modules into memory](#loading-program-modules-into-memory), [Loading multiple
+programs](#loading-multiple-programs)
 
 #### Examples
 
