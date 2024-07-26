@@ -288,7 +288,7 @@ The command line always begins with a name of a program, such as:
 * a machine language program on disk
 * a machine language program already in memory
 * an executable program compiled by a high-level language
-    such as Basic09, Pascal, Cobol, etc.
+    such as Basic09, Pascal, and Cobol.
 * a procedure file
 
 If you're a beginner, you'll almost always use the first case, in which
@@ -680,7 +680,7 @@ Device names may only be used as the first name of a pathlist, and must
 be preceded by a slash \"/\" character to indicate that the name is that
 of an I/O device. If the device is not a disk or similar device the
 device name is the only name allowed. This is true for devices such as
-terminals, printers, etc. Some examples of of pathlists that refer to
+terminals and printers. Some examples of of pathlists that refer to
 I/O devices are:
 
     /term
@@ -1163,7 +1163,7 @@ request to return an end-of-file status.
 
 Even though there is physically only one type of file, the logical usage
 of files in NitrOS-9 covers a broad spectrum. Because all NitrOS-9 files
-have the same physical type, commands such as `copy`, `del`, etc., can
+have the same physical type, commands such as `copy` and `del` can
 be used with any file regardless of its logical usage. Similarly, a
 particular file can be treated as having a different logical usage at
 different times by different programs. The main usage of files covered
@@ -1179,11 +1179,11 @@ in this section are:
 
 These files contain variable-length sequences (lines) of ASCII
 characters. Each line is terminated by a carriage return character. Text
-files are used for program source code, procedure files, messages,
-documentation, etc. The Text Editor operates on this file format.
+files are used for program source code, procedure files, messages, and
+documentation. The Text Editor operates on this file format.
 
 Text files are usually read sequentially, and are supported by almost
-all high-level languages (such as BASIC09 READ and WRITE statements).
+all high-level languages (such as Basic09 READ and WRITE statements).
 Even though is is possible to randomly access data at any location
 within a text file, it's rarely done in practice because each line is
 variable length and it's hard to locate the beginning of each line
@@ -1208,7 +1208,7 @@ In most cases, the high-level language allows each record to be
 subdivided into fields. Each field generally has a fixed length and
 usage for all records within the file. For example, the first field of a
 record may be defined as being 25 text characters, the next field may be
-two bytes long and used to hold 16-bit binary numbers, etc.
+two bytes long and used to hold 16-bit binary numbers.
 
 It's important to understand that NitrOS-9 itself doesn't directly
 process or deal with records other than providing the basic file
@@ -1303,7 +1303,7 @@ Sectors are the smallest allocatable physical unit on a disk system,
 however, to increase efficiency on some larger-capacity disk. systems,
 NitrOS-9 uses uniform-sized groups of sectors, called *clusters*, as the
 smallest allocatable unit. Cluster sizes are always an integral power of
-two (2, 4, 8, etc.). One sector of each disk is used as a *bitmap*
+two (2, 4, 8, and so on). One sector of each disk is used as a *bitmap*
 (usually LSN 1), in which each data bit corresponds to one cluster on
 the disk. The bits are set and cleared to indicate which clusters are in
 use (or defective), and which are free for allocation to files.
@@ -1410,7 +1410,7 @@ or after the parameters.
 When command programs are invoked by the shell, they are allocated the
 minimum amount of working RAM memory specified in the program's module
 header. A module header is part of all executable programs and holds the
-program's name, size, memory requirements, etc. Sometimes it's
+program's name, size, memory requirements, and other values. Sometimes it's
 desirable to increase this default memory size. Memory can be assigned
 in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
@@ -1961,7 +1961,7 @@ following required information:
 * PARAMETERS, which is data specified by the parent to be passed to
     the new process. This data is copied to part of the
     child process' memory area. Parameters are frequently used to pass
-    file names, initialization values, etc. The shell, passes command
+    file names, initialization values, and other information. The shell passes command
     line parameters this way.
 
 The new process also inherits copies of certain of its parent's
@@ -2325,7 +2325,7 @@ the following methods:
 This section contains descriptions for each of the command programs that
 are supplied with NitrOS-9. These programs are usually called using the
 shell, but can be called from most other NitrOS-9 family programs such
-as BASIC09, Interactive Debugger, Macro Text Editor, etc. Unless
+as Basic09, the interactive debugger, and the macro text editor. Unless
 otherwise noted, these programs are designed to run as individual
 processes.
 
@@ -2365,7 +2365,7 @@ descriptions that use the following notation:
 
 > [!NOTE]  
 > The syntax of the commands given doesn't include the shell's
-built in options such as alternate memory size, I/O redirection, etc.
+built in options such as alternate memory size and I/O redirection.
 This is because the shell filters its options out of the command
 line before it's passed to the program being called.
 
@@ -2430,8 +2430,8 @@ Usage: backup e s -v devname devname
 
 This command is used to physically copy all data from one device to
 another. A physical copy is performed sector by sector without regard to
-file structures. In almost all cases the devices specified mun.t have
-the exact same format (size, density, etc.) and must not have defective
+file structures. In almost all cases the devices specified must have
+the exact same format such as size and density, and must not have defective
 sectors.
 
 If both device name are omitted the names `/d0` and `/d1` are
@@ -2575,7 +2575,7 @@ Usage: chx pathlist
 
 These are shell built in commands used to change NitrOS-9's working
 data directory or working execution directory. Many commands in NitrOS-9
-work with user data such as text files, programs, etc. These commands
+work with user data such as text files and programs. These commands
 assume that a file is located in the working data directory. Other
 NitrOS-9 commands assume that a file is in the working execution
 directory.
@@ -2688,7 +2688,7 @@ copied.
 Data is transferred using large block reads and writes until end-of-file
 occurs on the input path. Because block transfers are used, normal
 output processing of data doesn't occur on character-oriented devices
-such as terminals, printers, etc. Therefore, `list` is
+such as terminals and printers. Therefore, `list` is
 preferred over `copy` when a file consisting of text is to be sent to a
 terminal or printer.
 
@@ -3112,7 +3112,7 @@ A `d` response initiates the process of deleting files.
 A `q` response aborts the command before action is taken.
 
 The directory to be deleted may include directory files, which may
-themselves include directory files, etc. In this case, `deldir` operates
+themselves include directory files. In this case, `deldir` operates
 recursively, so all lower-level directories are
 deleted as well. In this case the lower-level directories are processed
 first.
@@ -3462,7 +3462,7 @@ timesharing system procedure files](#setting-up-timesharing-system-procedure-fil
 
 #### Examples
 
-    ex BASIC09
+    ex basic09
 
     tsmon /t1&; tsmon /t2&; ex tsmon /term
 
@@ -3581,7 +3581,7 @@ parameters can be given, and are separated by spaces or commas.
   eof=h          Set end-of-file input character. Numeric value of
                  character in hexadecimal. Default 1B.
 
-  type=h         ACIA initialization value: sets parity, word size, etc.
+  type=h         ACIA initialization value: sets parity, word size, and stop bits.
                  Value in hexadecimal. Default 15
 
   reprint=h      Reprint line character. Numeric value of character in
@@ -3920,7 +3920,7 @@ This command copies text lines from the path(s) given as parameters to
 the standard output path. The program terminates upon reaching the
 end-of-file of the last input path. If more than one path is specified,
 the first path is copied to standard output, the second path will
-be copied next, etc.
+be copied next.
 
 This command is most commonly used to examine or print text files.
 
@@ -4416,24 +4416,24 @@ not possible to change the names of devices, `.`, or `..`
 
 ### RUNB
 
-BASIC09 run time package
+Basic09 run time package
 
 Usage: runb i-code module
 
 #### Description
 
-BASIC09 run time package
+Basic09 run time package
 
-Once one or more BASIC09 procedures are debugged to the programmer's
+Once one or more Basic09 procedures are debugged to the programmer's
 satisfaction, they can be packed or converted permanently to the
 bytecode form.
 
-Packed BASIC09 procedures are in fact OS-9 modules, and the OS-9 shell
+Packed Basic09 procedures are in fact OS-9 modules, and the OS-9 shell
 recognizes them as I-code and passes them off to the virtual machine
 emulator RunB for execution. RunB avoids a great deal of the overhead of
 the typical interpreted BASICs of the day \-- not to mention that one
 can do integer calculations where appropriate rather than doing
-everything in floating point \-- so that BASIC09 programs run very
+everything in floating point \-- so that Basic09 programs run very
 quickly in comparison with interpreted BASICs.
 
 ### SAVE
@@ -4856,7 +4856,7 @@ operating parameter (see the System Programmer's Manual).
   eof=h          Set end-of-file input character. Numeric value of
                  character in hexadecimal. Default 1B.
 
-  type=h         ACIA initialization value: sets parity, word size, etc.
+  type=h         ACIA initialization value: sets parity, word size, and stop bits.
                  Value in hexadecimal. Default 15
 
   reprint=h      Reprint line character. Numeric value of character in
@@ -4972,7 +4972,7 @@ Usage: unlink modname {modname}
 Tells OS-9 that the memory module(s) named are no longer needed by the
 user. The module(s) may or may not be destroyed and their memory
 reassigned, depending on if in use by other processes or user, whether
-resident in ROM or RAM, etc.
+resident in ROM or RAM.
 
 It's good practice to unload modules whenever possible to make most
 efficient use of available memory resources.
@@ -5060,8 +5060,8 @@ Usage: xmode devname arglist
 #### Description
 
 This command is used to display or change the initialization parameters
-of any SCF-type device such as the video display, printer, RS232 port,
-etc. A common use is to change baud rates, control key definitions, etc.
+of any SCF-type device such as the video display, printer, or serial port.
+A common use is to change baud rates and control key definitions.
 
 `Xmode` is very similar to `tmode`. `Tmode` only operates on
 open paths so its effect is temporary. `Xmode` actually updates the
@@ -5137,7 +5137,7 @@ parameters can be given, and are separated by spaces or commas.
   eof=h          Set end-of-file input character. Numeric value of
                  character in hexadecimal. Default 1B.
 
-  type=h         ACIA initialization value: sets parity, word size, etc.
+  type=h         ACIA initialization value: sets parity, word size, and stop bits.
                  Value in hexadecimal. Default 15
 
   reprint=h      Reprint line character. Numeric value of character in
@@ -5219,7 +5219,7 @@ programming languages or user programs.
                     requested.
 
   \$D7     215      BAD PATH NAME - syntax error in pathlist (illegal
-                    character, etc.).
+                    character).
 
   \$D8     216      PATH NAME NOT FOUND - can't find pathlist specified.
 
@@ -5367,7 +5367,7 @@ driver module called `CCIO`.
 This is the standard operational mode. It's used to display
 alphanumeric characters and semigraphic box graphics, and simulates the
 operation of a typical computer terminal with functions for scrolling,
-cursor positioning, clear screen, line delete, etc.
+cursor positioning, clear screen, line delete, and others.
 
 Each 8-bit character is assumed to be an ASCII character and is
 displayed if its high order bit (sign bit) is cleared. Lower case
