@@ -3343,123 +3343,6 @@ modules if they are to be loaded or run. Example:
 
     exbin program.S1 cmds/program
 
-### EXMODE
-
-Examine or Change Device Initialization Mode
-
-Usage: exmode devname arglist
-
-#### Description
-
-`exmode` is an enhanced verison of the `xmode` utility, and is useful
-for changing initialization parameters specific to CoCo 3 window
-descriptors and enhanced ACIA device descriptors.
-
-`Exmode` is very similar to `tmode`. `Tmode` only operates
-on open paths so its effect is temporary. `Exmode` actually updates the
-device descriptor so the change persists as long as the computer is
-running, even if paths to the device are repetitively opened and closed.
-If `exmode` is used to change parameter(s) and the COBBLER program is
-used to make a new system disk, the changed parameter are
-permanently reflected on the new system disk.
-
-`Exmode` requires a device name to be given. If no arguments are given,
-the present values for each parameter are displayed, otherwise, the
-parameter(s) given in the argument list are processed. Any number of
-parameters can be given, and are separated by spaces or commas.
-
-#### `Exmode` Parameter Names
-
-  -------------- --------------------------------------------------------
-  upc=1           Upper case only. Lower case characters are automatically
-                 converted to upper case.
-
-  upc=0          Upper case and lower case characters permitted
-                 (default).
-
-  bsb            Erase on backspace: backspace characters echoed as a
-                 backspace-space-backspace sequence (default).
-
-  -bsb           no erase on backspace: echoes single backspace only
-
-  bsl            Backspace over line: lines are deleted by sending
-                 backspace-space-backspace sequences to erase the same
-                 line (for video terminals) (default).
-
-  -bsl           No backspace over line: lines are deleted by
-                 printing a new line sequence (for hard-copy terminals).
-                 echo Input characters echoed back to terminal
-                 (default)
-
-  -echo          No echo
-
-  lf             Auto line feed on: line feeds automatically echoed to
-                 terminal on input and output carriage returns (default).
-
-  -lf            Auto line feed off.
-
-  pause          Screen pause on: output suspended upon full screen. See
-                 `pag` parameter for definition of screen size. Output
-                 can be resumed by typing any key.
-
-  -pause         Screen pause mode off.
-
-  null=n         Set null count: number of null (\$00) characters
-                 transmitted after carriage returns for return delay. The
-                 number is decimal, default = 0.
-
-  pag=n          Set video display page length to n (decimal) lines. Used
-                 for \"pause\" mode, see above.
-
-  bsp=h          Set input backspace character. Numeric value of
-                 character in hexadecimal. Default = 08.
-
-  bse=h          Set output backspace character. Numeric value of
-                 character in hexadecimal. Default = 08.
-
-  del=h          Set input delete line character. Numeric value of
-                 character in hexadecimal. Default = 18.
-
-  bell=h         Set bell (alert) output character. Numeric value of
-                 character in hexadecimal. Default = 07
-
-  eor=h          Set end-of-record (carriage return) input character.
-                 Numeric value of character in hexadecimal. Default = 0D
-
-  eof=h          Set end-of-file input character. Numeric value of
-                 character in hexadecimal. Default 1B.
-
-  type=h         ACIA initialization value: sets parity, word size, and stop bits.
-                 Value in hexadecimal. Default 15
-
-  reprint=h      Reprint line character. Numeric value of character in
-                 hexadecimal.
-
-  dup=h          Duplicate last input line character. Numeric value of
-                 character in hexadecimal.
-
-  psc=h          Pause character. Numeric value of character in
-                 hexadecimal.
-
-  abort=h        Abort character (normally [Control+ +C]{.keycombo}).
-                 Numeric value of character in hexadecimal.
-
-  quit=h         Quit character (normally [Control+ +E]{.keycombo}).
-                 Numeric value of character in hexadecimal.
-
-  baud=d         Set baud rate for software-controllable interface.
-                 Numeric code for baud rate: 0=110 1=300 2=600 3=1200
-                 4=2400 5=4800 6=9600 7=19200
-  -------------- --------------------------------------------------------
-
-#### Examples
-
-    exmode /term upc=0 lf=1 null=4 bse=1f pause
-
-    exmode /t1 pag=24 pau=1 bsl=1 echo=1 bsp=8 bsl=c
-
-    exmode /p baud=3 lf=0
-
 ### FORMAT
 
 Initialize disk media
@@ -3568,7 +3451,7 @@ Usage: ident -opts path -opts
 #### Description
 
 This command is used to display header information from NitrOS-9 memory
-modules. `Ident` displays the module size, CRC bytes (with
+modules. `ident` displays the module size, CRC bytes (with
 verification), and for program and device driver modules, the execution
 offset and the permanent storage requirement bytes. `ident` prints
 and interprets the type/language and attribute/revision bytes. In
@@ -3576,7 +3459,7 @@ addition, `ident` displays the byte immediately following the module
 name since most Microware-supplied modules set this byte to indicate the
 module edition.
 
-`Ident` displays all modules contained in a disk file. If the `-m`
+`ident` displays all modules contained in a disk file. If the `-m`
 option appears, \<path\> is assumed to be a module in memory.
 
 If the `-v` option is specified, the module CRC is not verified.
@@ -3615,7 +3498,7 @@ Module name
     Prog mod, 6809 obj, re-en        <Module type, Language, Attribute>
 
     OS9: ident /d0/os9boot -s
-        1 $C0 $A366DC . KernelP2
+        1 $C0 $A366DC . KrnP2
        83 $C0 $7FC336 . Init
         1 $11 $39BA94 . SysGo
         1 $C1 $402573 . IOMan
