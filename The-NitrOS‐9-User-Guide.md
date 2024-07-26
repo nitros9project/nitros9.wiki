@@ -5676,8 +5676,3 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
 * If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
 
-# Getting started on the Foenix F256
-
-To use NitrOS-9, you'll need the following:
-
-* Foenix F256K, F256K2, or F256 Jr.
