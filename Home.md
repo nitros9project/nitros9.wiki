@@ -9,9 +9,13 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 
 # Platform-Specific Areas
 ## Tandy Color Computer
+The Color Computer (CoCo) platform encompasses three machines: the TRS-80 Color Computer (CoCo 1), Radio Shack Color Computer 2 (CoCo 2), and Tandy Color Computer 3 (CoCo 3). It was one of the earliest systems to gain OS-9 support.
+
 - [NitrOS-9 on the Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
 
 ## Foenix F256
+The [Foenix F256](www.c256foenix.com) is a modern retro-computing platform that has support for the 6809 microprocessor. OS-9 supports this platform with its own dedicated port.
+
 - [NitrOS-9 on the Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
 
 # How To Documents
