@@ -399,20 +399,20 @@ Display Wait - This temporarily halts output to the display so
     the screen can be read before the data scrolls off. Output is
     resumed when any other key is hit.
 
-#### CTRL-0
+#### CTRL-0 on CoCo; LOCK on F256K, Caps Lock on F256 Jr.
 
 Shift lock. Reverses present shift lock state.
 
-#### CTRL-E or BREAK
+#### CTRL-E (BREAK on CoCo)
 
 Program abort - Stops the current running program
 
-#### CTRL-C or SHIFT-BREAK
+#### CTRL-C (SHIFT-BREAK on CoCo)
 
 Interrupt - Reactivates Shell while keeping program running as
     background task.
 
-#### CTRL-BREAK
+#### CTRL-BREAK on CoCo
 
 End-of-File - This key is used to send an end-of-file to programs
     that read input from the terminal in place of a disk or tape file.
