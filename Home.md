@@ -1,6 +1,9 @@
 Welcome to the NitrOS-9 wiki!
 
 # Official Guides
+
+These are the official guides for NitrOS-9. Start with the users guide first; it has great introductory material.
+
 - [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
 
