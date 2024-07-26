@@ -4577,7 +4577,7 @@ operating parameter (see the System Programmer's Manual).
   del=h          Set input delete line character. Numeric value of
                  character in hexadecimal. Default = 18.
 
-  bell=h         Set bell (alert) output character. Numeric value of
+  ovf=h          Set overflow (alert) output character. Numeric value of
                  character in hexadecimal. Default = 07
 
   eor=h          Set end-of-record (carriage return) input character.
@@ -4586,10 +4586,10 @@ operating parameter (see the System Programmer's Manual).
   eof=h          Set end-of-file input character. Numeric value of
                  character in hexadecimal. Default 1B.
 
-  type=h         ACIA initialization value: sets parity, word size, and stop bits.
+  typ=h          ACIA initialization value: sets parity, word size, and stop bits.
                  Value in hexadecimal. Default 15
 
-  reprint=h      Reprint line character. Numeric value of character in
+  rpr=h          Reprint line character. Numeric value of character in
                  hexadecimal.
 
   dup=h          Duplicate last input line character. Numeric value of
@@ -4598,10 +4598,10 @@ operating parameter (see the System Programmer's Manual).
   psc=h          Pause character. Numeric value of character in
                  hexadecimal.
 
-  abort=h        Abort character (normally [Control+ +C]{.keycombo}).
+  int=h          Interrupt character (normally CTRL-C).
                  Numeric value of character in hexadecimal.
 
-  quit=h         Quit character (normally [Control+ +E]{.keycombo}).
+  qut=h          Quit character (normally CTRL-E).
                  Numeric value of character in hexadecimal.
 
   bau=d          Set baud rate for software-controllable interface.
@@ -4857,7 +4857,7 @@ parameters can be given, and are separated by spaces or commas.
   del=h          Set input delete line character. Numeric value of
                  character in hexadecimal. Default = 18.
 
-  bell=h         Set bell (alert) output character. Numeric value of
+  ovf=h          Set overflow (alert) output character. Numeric value of
                  character in hexadecimal. Default = 07
 
   eor=h          Set end-of-record (carriage return) input character.
@@ -4866,10 +4866,10 @@ parameters can be given, and are separated by spaces or commas.
   eof=h          Set end-of-file input character. Numeric value of
                  character in hexadecimal. Default 1B.
 
-  type=h         ACIA initialization value: sets parity, word size, and stop bits.
+  typ=h          ACIA initialization value: sets parity, word size, and stop bits.
                  Value in hexadecimal. Default 15
 
-  reprint=h      Reprint line character. Numeric value of character in
+  rpr=h          Reprint line character. Numeric value of character in
                  hexadecimal.
 
   dup=h          Duplicate last input line character. Numeric value of
@@ -4878,10 +4878,10 @@ parameters can be given, and are separated by spaces or commas.
   psc=h          Pause character. Numeric value of character in
                  hexadecimal.
 
-  abort=h        Abort character (normally [Control+ +C]{.keycombo}).
+  int=h          Interrupt character (normally CTRL-C).
                  Numeric value of character in hexadecimal.
 
-  quit=h         Quit character (normally [Control+ +E]{.keycombo}).
+  qut=h          Quit character (normally CTRL-E).
                  Numeric value of character in hexadecimal.
 
   bau=d          Set baud rate for software-controllable interface.
