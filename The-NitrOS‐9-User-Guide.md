@@ -4911,15 +4911,15 @@ This command is used to display or change the initialization parameters
 of any SCF-type device such as the video display, printer, or serial port.
 A common use is to change baud rates and control key definitions.
 
-`Xmode` is very similar to `tmode`. `Tmode` only operates on
-open paths so its effect is temporary. `Xmode` actually updates the
+`xmode` is very similar to `tmode`. `tmode` only operates on
+open paths so its effect is temporary. `xmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
 If `xmode` is used to change parameter(s) and `cobbler` is
 used to make a new system disk, the changed parameter is
 permanently reflected on the new system disk.
 
-`Xmode` requires a device name to be given. If no arguments are given,
+`xmode` requires a device name to be given. If no arguments are given,
 the present values for each parameter are displayed, otherwise, the
 parameter(s) given in the argument list are processed. Any number of
 parameters can be given, and are separated by spaces or commas.
