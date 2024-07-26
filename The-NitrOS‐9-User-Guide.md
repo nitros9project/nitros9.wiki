@@ -2089,11 +2089,11 @@ permanently resident in memory. The NitrOS-9 distribution disk's
   --------------------- -------------------------------------------------
 
 Users may create new bootstrap files which may include additional
-modules (see `OS9Gen`). Any module loaded as part of the
+modules (see [OS9GEN](#os9gen). Any module loaded as part of the
 bootstrap cannot be unlinked and is stored in memory with a minimum of
 fragmentation. It may be advantageous to include in the OS9Boot file any
 module used constantly during normal system operation. This can be done
-with the OS9GEN command.
+with `os9gen`.
 
 ## The SYS directory
 
@@ -2171,7 +2171,7 @@ modes.
 To make a system disk, the following steps must be performed:
 
 1. The new disk must be formatted.
-2. The `OS9Boot` file must be created and linked by `OS9Gen` or
+2. The `OS9Boot` file must be created and linked by `os9gen` or
     `Cobbler`.
 3. The `startup` file must be created or copied.
 4. The `CMDS` and `SYS` directories and the files they contain must be
@@ -2506,8 +2506,7 @@ Usage: cobbler <devname>
 This command creates the `OS9Boot` file required on any disk that 
 NitrOS-9 boots from. The boot file consists of the
 same modules that are loaded into memory during the most recent
-boostrap. To add modules to the bootstrap file, use the `os9gen`
-command. `cobbler` also writes the NitrOS-9 kernel on the 18
+boostrap. To add modules to the bootstrap file, use `os9gen`. `cobbler` also writes the NitrOS-9 kernel on the 18
 sectors of track 34, and excludes these sectors from the disk allocation
 map. If any files are present on these sectors, `cobbler` displays an
 error message.
@@ -3356,7 +3355,7 @@ initial file structure on a disk. All disks must be formatted before
 they can be used on an NitrOS-9 system.
 
 > [!NOTE]  
-> If the diskette is to be used as a system disk, `OS9gen` or
+> If the diskette is to be used as a system disk, `os9gen` or
 `cobbler` must be run to create the bootstrap after the disk has been
 formatted.
 
@@ -3955,18 +3954,18 @@ Usage: os9gen device name
 
 #### Description
 
-`OS9Gen` is used to create and link the `OS9Boot` file required on any
-disk from which OS-9 is to be bootstrapped. `OS9Gen` is used to add
+`os9gen` is used to create and link the `OS9Boot` file required on any
+disk from which OS-9 is to be bootstrapped. `os9gen` is used to add
 modules to an existing boot or to create an entirely new boot file. If
 an exact copy of the existing `OS9Boot` file is desired, the `cobbler`
 command should be used instead.
 
 The name of the device on which the `OS9Boot` file is to be installed is
-passed to `OS9Gen` as a command line parameter. `OS9Gen` then creates a
+passed to `os9gen` as a command line parameter. `os9gen` then creates a
 working file called `TempBoot` on the device specified. Next it reads
 file names (pathlists) from its standard input, one pathlist per line.
 Every file named is opened and copied to `TempBoot`. This is repeated
-until end-of-file or a blank line is reached on `OS9Gen`'s standard
+until end-of-file or a blank line is reached on `os9gen`'s standard
 input. All boot files must contain the OS-9 component modules listed in
 section [The OS9Boot file](#the-os9boot-file).
 
@@ -3976,12 +3975,12 @@ and its starting address and size is linked in the disk's
 Identification Sector (LSN 0) for use by the OS-9 bootstrap firmware.
 
 WARNING: Any `OS9Boot` file must be stored in physically contiguous
-sectors. Therefore, `OS9Gen` is normally used on a freshly formatted
-disk. If the `OS9Boot` file is fragmented, `OS9Gen` prints a warning
+sectors. Therefore, `os9gen` is normally used on a freshly formatted
+disk. If the `OS9Boot` file is fragmented, `os9gen` prints a warning
 message indicated the disk cannot be used to bootstrap OS-9.
 
-The list of file names given to `OS9Gen` can be entered from a keyboard,
-or `OS9Gen`'s standard input may be redirected to a text file
+The list of file names given to `os9gen` can be entered from a keyboard,
+or `os9gen`'s standard input may be redirected to a text file
 containing a list of file names (pathlists) . If names are entered
 manually, no prompts are given, and the end-of-file key (usually ESCAPE)
 or a blank line is entered after the line containing the last pathlist.
@@ -3994,7 +3993,7 @@ file](#the-os9boot-file), and [Changing system disks](#changing-system-disks).
 To manually install a boot file on device `d1` which is an exact copy
 of the `OS9Boot` file on device `d0`:
 
-    OS9: os9gen /d1          (run OS9Gen)
+    OS9: os9gen /d1          (run os9gen)
     /d0/os9boot              (enter file to be installed)
     [ESCAPE]                 (enter end-of-file)
 
@@ -4002,20 +4001,20 @@ To manually install a boot file on device `d1` which is a copy of the
 `OS9Boot` file on device `d0` with the addition of modules stored in
 the files `/d0/tape.driver` and `/d2/video.driver`:
 
-    OS9: os9gen /d1          (run OS9Gen)
+    OS9: os9gen /d1          (run os9gen)
     /d0/os9boot              (enter main boot file name)
     /d0/tape.driver          (enter name of first file to be added)
     /d2/video.driver         (enter name of second file to be added)
     [ESCAPE]                 (enter end-of-file)
 
-As above, but automatically by redirecting `OS9Gen` standard input:
+As above, but automatically by redirecting `os9gen` standard input:
 
     OS9: build /d0/bootlist  (use build to create file bootlist)
     ? /d0/os9boot            (enter first file name)
     ? /d0/tape.driver        (enter second file name)
     ? /d2/video.driver       (enter third file name)
     ? [RETURN]               (terminate build)
-    OS9: os9gen /d1 </d0/bootlist  (run OS9gen with redirected input)
+    OS9: os9gen /d1 </d0/bootlist  (run os9gen with redirected input)
 
 ### PRINTERR
 
@@ -4688,7 +4687,7 @@ Use the same process to set a new delay loop value for /t1 terminal
 
 Sets the delay loop value for your printer at 225. Use such a command on
 future system boots to set the optimum delay value determined with the
-TUNEPORT test function. Then, using OS9GEN or COBBLER, generate a new
+TUNEPORT test function. Then, using `os9gen` or `cobbler`, generate a new
 boot file for your system diskette. You can also use TUNEPORT in your
 system startup file to set the value using the -s option.
 
