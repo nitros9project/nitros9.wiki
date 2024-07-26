@@ -4670,10 +4670,10 @@ baud rate and select the best value for your printer (/p) or terminal
 
 Examples
 
-        TUNEPORT /P [ENTER]
+        tuneport /p [ENTER]
 
 Provides a text operation for your printer. After a short delay,
-TUNEPORT displays the current baud rate and sends data to the printer to
+`tuneport` displays the current baud rate and sends data to the printer to
 test if it's working properly. The program then displays the current
 delay value and asks for a new value. Enter a decimal delay value and
 press \[ENTER\]. Again, test data is sent to the printer as a test.
@@ -4686,10 +4686,10 @@ Use the same process to set a new delay loop value for /t1 terminal
         tuneport /p -s=225 [ENTER]
 
 Sets the delay loop value for your printer at 225. Use such a command on
-future system boots to set the optimum delay value determined with the
-TUNEPORT test function. Then, using `os9gen` or `cobbler`, generate a new
-boot file for your system diskette. You can also use TUNEPORT in your
-system startup file to set the value using the -s option.
+future system boots to set the optimum delay value determined with
+`tuneport`. Then, using `os9gen` or `cobbler`, generate a new
+boot file for your system diskette. You can also use `tuneport` in your
+system startup file to set the value using the `-s` option.
 
 ### UNLINK
 
