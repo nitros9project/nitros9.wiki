@@ -6,10 +6,10 @@ Welcome to the NitrOS-9 wiki!
 
 # Platform-Specific Areas
 ## Tandy Color Computer
-- [Getting started](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
+- [NitrOS-9 on the Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
 
 ## Foenix F256
-- [Getting started](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Foenix-F256)
+- [NitrOS-9 on the Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
 - [Foenix F256 OS-9 Wiki](http://wiki.f256foenix.com/index.php?title=OS-9)
 
 # How To Documents
