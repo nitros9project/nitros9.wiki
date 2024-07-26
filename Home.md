@@ -4,9 +4,13 @@ Welcome to the NitrOS-9 wiki!
 - [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
 
+# Platform-Specific Areas
+## Tandy Color Computer
+
+## Foenix F256
+- [Foenix F256 OS-9 Wiki](http://wiki.f256foenix.com/index.php?title=OS-9)
+
 # How To Documents
 - [[Writing your first C Program for NitrOS‐9]]
 - [[Building DriveWire4 for Swift]]
 
-# Other Links
-- [Foenix F256 OS-9 Wiki](http://wiki.f256foenix.com/index.php?title=OS-9)
