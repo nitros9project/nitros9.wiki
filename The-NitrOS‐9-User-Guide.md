@@ -95,7 +95,7 @@ use to erase typing mistakes.
 
 Your first floppy disk drive is known to NitrOS-9 as `/d0` and is
 often called drive zero. If you have a second disk drive (drive
-one), NitrOS-9 recognizes it as /d1`. All input and output devices
+one), NitrOS-9 recognizes it as `/d1`. All input and output devices
 have names like files, and names that start with \"/\" are considered
 device names.
 
@@ -107,7 +107,7 @@ creation date and time of new files and disks. Enter the current date
 and time in the following manner:
 
                  yyyy/mm/dd hh:mm:ss
-         Time ?  2004 01 01 14 20
+         Time ?  2024 01 01 14 20
 
 In the example above, the date entered is January 1, 2004. NitrOS-9 uses
 24-hour time, so the date entered is 1420 hours or 2:20 PM. Next,
