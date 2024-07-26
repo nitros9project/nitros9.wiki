@@ -1742,9 +1742,9 @@ of additional procedure files. Here's a more complex example of
 initiating two processing streams with redirection of each shell's
 output to files:
 
-    OS9: proc1 T >>stat1& proc2 T >>stat2&
+    OS9: proc1 t >>stat1& proc2 t >>stat2&
 
-The built-in command `T` (copy input lines to error output)
+The built-in command `t` (copy input lines to error output)
 was used above. They make the output file contain a record of all lines
 executed, but without useless `OS9` prompts intermixed. The `-x`
 built-in command can be used if you do *not* want processing to stop if
@@ -1759,7 +1759,7 @@ path. The standard error codes are listed in
 [OS-9 Error Codes](#os-9-error-codes). If desired, the `printerr`
 command can be executed, which replaces the smaller, built-in error
 display routine with a larger (and slower) routine that looks up
-descriptive error messages from a text file called `/dd/sys/errmsg`.
+descriptive error messages from a text file called `/dd/SYS/errmsg`.
 Once `printerr` is run it, you can't undo it. Also,
 its effect is system-wide.
 
@@ -2407,8 +2407,8 @@ non-directory file if all entries have been deleted from it. Since `del` only de
 directory may be deleted. You cannot change a non-directory file to a
 directory file with this command (see [MAKDIR](#makdir).
 
-For more information see: [The file security system](#the-file-security-system),
-[Examining and changing file attributes](#examining-and-changing-file-attributes)
+For more information, see [The file security system](#the-file-security-system) and
+[Examining and changing file attributes](#examining-and-changing-file-attributes).
 
 #### Examples
 
@@ -2469,7 +2469,7 @@ disk into the drive. This continues until the entire disk has been
 copied. Giving `backup` as much memory as possible causes fewer disk
 exchanges to be required.
 
-For more information see: [Running the backup program](#running-the-backup-program)
+For more information, see [Running the backup program](#running-the-backup-program).
 
     OS9:backup /d0 #10k
 
@@ -2582,10 +2582,10 @@ directory.
 
 > [!NOTE]  
 > These commands do not appear in the CMDS directory as they are
-built-in to the `shell`.
+built-in to the shell.
 
-For more information see: [Using and changing working
-directories](#using-and-changing-working-directories), [Changing current working directories](#changing-current-working-directories)
+For more information, see [Using and changing working
+directories](#using-and-changing-working-directories) and [Changing current working directories](#changing-current-working-directories).
 
 #### Examples
 
@@ -2664,8 +2664,8 @@ a contiguous block of storage large enough to hold the boot file, the
 old boot file may have been destroyed and NitrOS-9 won't be able to
 boot from that disk until it's reformatted.
 
-For more information see: [Running the backup program](#running-the-backup-program), [The
-OS9Boot file](#the-os9boot-file)
+For more information, see [Running the backup program](#running-the-backup-program) and [The
+OS9Boot file](#the-os9boot-file).
 
 #### Examples
 
@@ -2894,9 +2894,9 @@ map changes while it's building its bitmap file from the changing file
 structure. `Dcheck` cannot process disks with a directory depth greater
 than 39 levels.
 
-For more information see: [Physical file organization](#physical-file-organization),
-[Deleting directory files](#deleting-directory-files), `format`, 6.1 of NitrOS-9 Systems
-Programmer's Manual
+For more information, see [Physical file organization](#physical-file-organization),
+[Deleting directory files](#deleting-directory-files), [FORMAT](#format), and 6.1 of NitrOS-9 Systems
+Programmer's Manual.
 
 #### Examples
 
@@ -3062,8 +3062,8 @@ cannot be deleted unless their type is changed to non-directory. See [ATTR](#att
 
 If the -x option appears, the current *execution* directory is assumed.
 
-For more information see: [Deleting directory files](#deleting-directory-files),
-[Examining and changing file attributes](#examining-and-changing-file-attributes)
+For more information, see [Deleting directory files](#deleting-directory-files) and
+[Examining and changing file attributes](#examining-and-changing-file-attributes).
 
 #### Examples
 
@@ -3210,9 +3210,9 @@ If the `e` option is included, each file's entire description is
 displayed: size, address, owner, permissions, date and time of last
 modification.
 
-For more information see: [Using the keyboard and disks](#using-the-keyboard-and-disks),
+For more information, see [Using the keyboard and disks](#using-the-keyboard-and-disks),
 [Creating and using directories](#creating-and-using-directories), and [Examining and changing
-file attributes](#examining-and-changing-file-attributes)
+file attributes](#examining-and-changing-file-attributes).
 
 #### Examples
 
@@ -3340,7 +3340,7 @@ Available `dsave` options are:
   -s\<integer\>   set copy size parameter to \<integer\> K
   --------------- --------------------------------------------------------
 
-For more information see: [Common command formats](#common-command-formats)
+For more information, see [Common command formats](#common-command-formats).
 
 #### Examples
 
@@ -3439,7 +3439,7 @@ Usage: ex module name modifiers parameters
 
 #### Description
 
-This a shell built-in command that causes the process executing the
+This a built-in shell command that causes the process executing the
 shell to start execution of another program. It permits a transition
 from the shell to another program without creating another process, thus
 conserving system memory.
@@ -3453,12 +3453,12 @@ Ensure that `ex` is the last command on a shell input line since any commands
 that follow it will never execute.
 
 > [!NOTE]  
-> Since this is a built-in `shell` command, it doesn't appear in
+> Since this is a built-in shell command, it doesn't appear in
 the CMDS directory.
 
-For more information see: [Built-in shell commands and
-options](#built-in-shell-commands-and-options), [Shell procedure files](#shell-procedure-files), [Setting up
-timesharing system procedure files](#setting-up-timesharing-system-procedure-files)
+For more information, see [Built-in shell commands and
+options](#built-in-shell-commands-and-options), [Shell procedure files](#shell-procedure-files), and [Setting up
+timesharing system procedure files](#setting-up-timesharing-system-procedure-files).
 
 #### Examples
 
@@ -3646,7 +3646,7 @@ The formatting process works as follows:
 characters long and may include spaces or punctuation. This name can
 later be displayed using the FREE command.
 
-For more information see: [Physical file organization](#physical-file-organization)
+For more information, see [Physical file organization](#physical-file-organization).
 
 ### FREE
 
@@ -3669,7 +3669,7 @@ given disk system uses 8 sectors per cluster, and `free` shows
 32 sectors free, a maximum of four new files could be created even if
 each has only one cluster.
 
-For more information see: [Physical file organization](#physical-file-organization)
+For more information, see [Physical file organization](#physical-file-organization).
 
 #### Examples
 
@@ -3857,9 +3857,9 @@ to obtain the process ID numbers.
 > If a process is waiting for I/O, it may not die until it completes
 the current I/O operation, therefore, if you `kill` a process and `procs` shows it still exists, it's probably waiting for
 receive a line of data from a terminal before it can die. Since this is
-a built-in `shell` command, it doesn't appear in the CMDS directory.
-For more information see: [Built-in shell commands and
-options](#built-in-shell-commands-and-options), [Process states](#process-states), [PROCS](#procs).
+a built-in shell command, it doesn't appear in the CMDS directory.
+For more information, see [Built-in shell commands and
+options](#built-in-shell-commands-and-options), [Process states](#process-states), and [PROCS](#procs).
 
 #### Examples
 
@@ -3898,9 +3898,9 @@ The link count of the module specified is incremented by one each time
 it's linked. `unlink` is used to unlock the module
 when it's no longer needed.
 
-For more information see: [Basic memory management functions](#basic-memory-management-functions),
+For more information, see [Basic memory management functions](#basic-memory-management-functions),
 [Loading program modules into memory](loading-program-modules-into-memory), [Loading multiple
-programs](#loading-multiple-programs), [Memory fragmentation](#memory-fragmentation)
+programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragmentation).
 
 #### Examples
 
@@ -3924,8 +3924,8 @@ be copied next.
 
 This command is most commonly used to examine or print text files.
 
-For more information see: [Common command formats](#common-command-formats), [Text
-files](#text-files)
+For more information, see [Common command formats](#common-command-formats) and [Text
+files](#text-files).
 
 #### Examples
 
@@ -3967,9 +3967,9 @@ directory. If a module is loaded that has the same name and type as a
 module already in memory, the module having the highest revision level
 is kept.
 
-For more information see: [Executable program module files](#executable-program-module-files),
-[Loading program modules into memory](#loading-program-modules-into-memory), [Loading multiple
-programs](#loading-multiple-programs)
+For more information, see [Executable program module files](#executable-program-module-files),
+[Loading program modules into memory](#loading-program-modules-into-memory), and [Loading multiple
+programs](#loading-multiple-programs).
 
 #### Examples
 
@@ -4069,9 +4069,9 @@ If desired, a file named `motd` appearing in the SYS directory will
 cause `login` to display it's contents on the user's terminal after
 successful login. This file is not required for `login` to operate.
 
-For more information see: `tsmon`, [Setting up timesharing system
-procedure files](#setting-up-timesharing-system-procuedure-files), [The file security system](#the-file-security-system),
-[Creation of new processes](#creation-of-new-processes)
+For more information, see `tsmon`, [Setting up timesharing system
+procedure files](#setting-up-timesharing-system-procuedure-files), [The file security system](#the-file-security-system), and
+[Creation of new processes](#creation-of-new-processes).
 
 #### Examples
 
@@ -4108,10 +4108,10 @@ permissions are enabled (except sharable).
 
 It's customary (but not mandatory) to capitalize directory names.
 
-For more information see: [Multifile devices and directory
+For more information, see [Multifile devices and directory
 files](#multifile-devices-and-directory-files), [Creating and using directories](#creating-and-using-directories), [Deleting
-directory files](#deleting-directory-files), [Anonymous directory names](#anonymous-directory-names),
-[Directory files](#directory-files)
+directory files](#deleting-directory-files), [Anonymous directory names](#anonymous-directory-names), and
+[Directory files](#directory-files).
 
 #### Examples
 
@@ -4163,8 +4163,8 @@ each module is displayed. All numbers shown are in hexadecimal.
 *not* executable as programs: always check the module type code before
 running a module if you are not familiar with it!
 
-For more information see: [Loading program modules into
-memory](#loading-program-modules-into-memory)
+For more information, see [Loading program modules into
+memory](#loading-program-modules-into-memory).
 
 ### MERGE
 
@@ -4201,8 +4201,8 @@ are displayed. The size is given as the number of 256-byte pages. This
 information is useful to detect and correct memory fragmentation (see
 [Memory fragmentation](#memory-fragmentation)).
 
-For more information see: [Basic memory management functions](#basic-memory-management-functions),
-[Memory fragmentation](#memory-fragmentation)
+For more information, see [Basic memory management functions](#basic-memory-management-functions) and
+[Memory fragmentation](#memory-fragmentation).
 
 #### Examples
 
@@ -4255,8 +4255,8 @@ containing a list of file names (pathlists) . If names are entered
 manually, no prompts are given, and the end-of-file key (usually ESCAPE)
 or a blank line is entered after the line containing the last pathlist.
 
-For more information see: [Use of the System Disk](#use-of-the-system-disk), [The OS9Boot
-file](#the-os9boot-file), [Changing system disks](#changing-system-disks).
+For more information, see [Use of the System Disk](#use-of-the-system-disk), [The OS9Boot
+file](#the-os9boot-file), and [Changing system disks](#changing-system-disks).
 
 #### Examples
 
@@ -4314,7 +4314,7 @@ installed, don't unlink the `printerr` module. It uses
 the current user's stack for an I/O buffer, so
 reserve reasonably large stacks.
 
-For more information see: [Error reporting](#error-reporting) and [The SYS
+For more information, see [Error reporting](#error-reporting) and [The SYS
 directory](#the-sys-directory).
 
 #### Examples
@@ -4339,9 +4339,9 @@ PROCS shows the user and process ID numbers, priority, state (process
 status), memory size (in 256 byte pages), primary program module, and
 standard input path.
 
-For more information see: [Processor time allocation and
-timeslicing](#processor-time-allocation-and-timeslicing), [Process states](#process-states), [Creation of new
-processes](#creation-of-new-processes)
+For more information, see [Processor time allocation and
+timeslicing](#processor-time-allocation-and-timeslicing), [Process states](#process-states), and [Creation of new
+processes](#creation-of-new-processes).
 
 #### Examples
 
@@ -4505,10 +4505,10 @@ number in the range of 1 (lowest) to 255. Use `procs` to obtain process ID numbe
 
 > [!NOTE]  
 > This command doesn't appear in the `CMDS` directory as it's
-built-in to the `shell`.
+built-in to the shell.
 
-For more information see: [Processor time allocation and
-timeslicing](#processor-time-allocation-and-timeslicing), [PROCS](#procs).
+For more information, see [Processor time allocation and
+timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 
 #### Examples
 
@@ -4918,8 +4918,8 @@ Most programs terminate when an end of file character (escape) is
 entered as the first character on a command line. This logs you off
 of the system and return control to `tsmon`.
 
-For more information see: [Setting up timesharing system procedure
-files](#setting-up-timesharing-system-procedure-files), `login`
+For more information, see [Setting up timesharing system procedure
+files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 
 #### Examples
 
@@ -4980,9 +4980,9 @@ efficient use of available memory resources.
 > [!WARNING]
 > Never unlink a module you did not load or link to.
 
-For more information see: [Basic memory management functions](#basic-memory-management-functions),
-[Loading program modules into memory](#loading-program-modules-into-memory), [Loading multiple
-programs](#loading-multiple-programs)
+For more information, see [Basic memory management functions](#basic-memory-management-functions),
+[Loading program modules into memory](#loading-program-modules-into-memory), and [Loading multiple
+programs](#loading-multiple-programs).
 
 #### Examples
 
@@ -5320,7 +5320,7 @@ more details.
                     the requested file.
   -------- -------- -----------------------------------------------------
 
-# VDG Display System Functions {#video-display}
+# VDG Display System Functions
 
 ## The Video Display Generator
 
