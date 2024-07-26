@@ -39,10 +39,7 @@ descriptions in later sections, and have fun experimenting!
 
 # Getting started
 
-## What you need to run NitrOS-9
-
-If you're using a TRS-80 Color Computer, TRS-80/Tandy Color Computer 2, or Tandy Color Computer 3, [read this section](#Getting started on the Tandy Color Computer).
-
+If you're using a TRS-80 Color Computer, TRS-80/Tandy Color Computer 2, or Tandy Color Computer 3, [read this section](#getting-started-on-the-tandy-color-computer).
 
 ### Using the keyboard and disks
 
