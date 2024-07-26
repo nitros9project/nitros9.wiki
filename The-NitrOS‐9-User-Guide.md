@@ -4658,15 +4658,14 @@ files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 
 ### TUNEPORT
 
-Tune the printer port on the Color Computer
+Tune the printer port on the Color Computer.
 
 Usage: tuneport -s=value
 
 #### Description
 
 This command lets you test and set delay loop values for the current
-baud rate and select the best value for your printer (/p) or terminal
-(/t1).
+baud rate and select the best value for your printer or terminal.
 
 Examples
 
