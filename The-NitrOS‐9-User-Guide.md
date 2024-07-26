@@ -41,6 +41,8 @@ descriptions in later sections, and have fun experimenting!
 
 If you're using a TRS-80 Color Computer, TRS-80/Tandy Color Computer 2, or Tandy Color Computer 3, [read this section](#getting-started-on-the-tandy-color-computer).
 
+If you're using Foenix F256, [read this section](#getting-started-on-the-foenix-f256).
+
 ### Using the keyboard and disks
 
 The keys of interest on the keyboard are the SHIFT key which works like
@@ -5673,3 +5675,9 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
     controller has DOS 1.0 and you'll need to upgrade to DOS 1.1.
 * If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
+
+# Getting started on the Foenix F256
+
+To use NitrOS-9, you'll need the following:
+
+* Foenix F256K, F256K2, or F256 Jr.
