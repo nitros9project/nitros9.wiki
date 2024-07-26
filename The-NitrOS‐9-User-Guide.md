@@ -66,7 +66,7 @@ like this:
                  yyyy/mm/dd hh:mm:ss
          Time ?  2024 01 01 14 20
 
-In the example above, the date entered is January 1, 2004. NitrOS-9 uses
+In the example above, the date entered is January 1, 2024. NitrOS-9 uses
 24-hour time, so the date entered is 1420 hours or 2:20 PM.
 
 NitrOS-9 then prints the shell prompt to let you know it's ready for you to
