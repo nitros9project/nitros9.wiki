@@ -342,8 +342,8 @@ to redirect the output of `dir` to the printer, enter:
 
     dir >/p
 
-`xmode` can be used to set the printer port's operating
-mode such as auto line feed, etc. For example, to examine the printer's
+Use `xmode` to set the printer port's operating
+mode, such as auto line feed. For example, to examine the printer's
 current settings, type:
 
     xmode /p
@@ -491,7 +491,7 @@ These are described in detail in [appendix_title](#key-definitions).
 
 Two keys are used in combination with other keys to change their
 meaning. The SHIFT KEY selects between upper case and lower case letters
-or punctuation, and the CLEAR key can be used to generate control
+or punctuation, and the CLEAR key generates control
 characters.
 
 The keyboard has a shift lock function similar to a typewriter's, which
@@ -774,11 +774,10 @@ fairly simple.
 
 To demonstrate how directories work, assume that the disk in drive one
 (`d1`) is freshly formatted and has a root directory
-only. `build` can be used to create a text file on `d1`.
-`build` prints `?` as a prompt to indicate that it
-is waiting for a text line to be entered. It places each line into
-the text file until an empty line with only a carriage return is
-entered, as shown below:
+only. Use `build` to create a text file on `d1`.
+`build` prints `?` as a prompt to indicate that it's waiting for a text line to be entered.
+It places each line in
+the text file until it detects an empty line with only a carriage return:
 
     OS9: build /d1/file1
     ? This is the first file that
@@ -792,14 +791,14 @@ entered, as shown below:
        Directory of /d1  15:45:29
     file1
 
-`list` can be used to display the text stored in the file:
+Use `list` to display the text stored in the file:
 
     OS9: list /d1/file1
 
     This is the first file
     that I created.
 
-`build` again is again used to create two more text files:
+Use `build` again to create two more text files:
 
     OS9: build /d1/file2
     ? This is the second file
@@ -816,18 +815,17 @@ entered, as shown below:
        Directory of /d1  15:52:29
     file1           file2           file3
 
-To make a new directory in this directory, `makdir` is used.
-The new directory is called `NEWDIR`. Notice that throughout this
-guide, directory names are always capitalized. This is *not* a
-requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-paths-are-named))
-. Rather, it's a practice popular with many NitrOS-9 users because it
-allows easy identification of directory files at all times (assuming all
-other file names use lower-case letters).
+To make a new directory in this directory, use `makdir NEWDIR`.
+Throughout this guide, directory names are always capitalized. This is *not* a
+requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-paths-are-named)).
+It's a practice popular with many NitrOS-9 users because it
+allows easy identification of directory files at all times since non-directory files are
+typically a  mix of upper-case and lower-case letters.
 
     OS9: makdir /d1/NEWDIR
 
-The directory file `NEWDIR` is now a file listed in D1's root
-directory:
+The directory file `NEWDIR` is now a file in the root
+directory of `/d1`:
 
     OS9: dir /d1
 
@@ -839,7 +837,7 @@ Now create a new file and put in the new directory, using `copy` to duplicate `f
     OS9: copy /d1/file1 /d1/newdir/file1.copy
 
 Observe that the second pathlist now has three names: the name of the
-root directory (`D1`), the name of the next lower directory
+root directory (`d1`), the name of the next lower directory
 (`NEWDIR`), then the actual file name (`file1.copy`). Here's what the
 directories look like now:
 
@@ -851,38 +849,34 @@ directories look like now:
         !
     file1.copy
 
-`dir` can now show the files in the new directory:
+`dir` reveals the files in the new directory:
 
     OS9: dir /d1/NEWDIR
 
        Directory of /d1/NEWDIR
     file1.copy
 
-It's possible to use `makdir` to create additional new directories
+It's possible to use `makdir` to create additional directories
 within `NEWDIR`, and so on, limited only by available disk space.
 
 ## Deleting directory files
 
-`del` cannot delete a directory file. If
-a directory file that still contained file names were to be deleted,
-NitrOS-9 would have no way to access the files or to return their
-storage to the unallocated storage pool. Therefore, the following
-sequence must be performed to delete a directory file:
+`del` cannot delete a directory file. Use this
+sequence to delete a directory file:
 
-1. All file names in the directory must be deleted.
-2. `attr` is used to turn off the files directory
-attribute (-d option), making it an ordinary file (see [The file
+1. Delete all file names in the directory with `del`.
+2. Use `attr` to turn off the files directory
+attribute (-d option) to make it an ordinary file (see [The file
 security system](#the-file-security-system)).
-3. The file may now be deleted using `del`.
+3. Now you can delete the directory using `del`.
 
-A simpler alternative is to use `deldir` to automatically
-perform all these steps for you.
+Use `deldir` as an alternative to perform all these steps for you.
 
 ## Additional information about directories
 
-The NitrOS-9 directory system is very useful because it allows each user
-to privately organize files as desired (by project, function, etc.),
-without affecting other files or other user's files. Another advantage
+The NitrOS-9 directory system allows each user
+to privately organize files as desired, such as by project or function,
+without affecting other users' files. Another advantage
 of the hierarchical directory system is that files with identical names
 can be kept on the same device as long as the names are in different
 directories. For example, you can have a set of test files to check out
@@ -896,21 +890,19 @@ files:
 * Directories have the same ownership and security attributes and
     rules as regular files.
 * The name of a given file appears in exactly one directory.
-* Files can only be added to directories when they are created.
-* A file and the directory in which its name is kept must reside on
-    the same device.
+* A file and the directory it resides in must be on the same device.
 
 ## Using and changing working directories
 
-Each program (process) has two working directories associated with
+Every process has two working directories associated with
 it at all times: a data directory and an execution directory.
 The working directory mechanism allows the name searching involved in
 pathlist processing to start at any level (subtree) of the file system
 hierarchy. Any directory that the user has permission to access (see
-[The file security system](#the-file-security-system)) can be made a working directory.
+[The file security system](#the-file-security-system)) can be set to a working directory.
 
-The rules used to determine whether pathlists refer to the current
-working directory or not are simple:
+Here are the rules used to determine whether pathlists refer to the current
+working directory or not:
 
 1. When the first character of a pathlist **is** a \"/\", processing of
 the pathlist starts at the device directory. For example, the first name **must**
@@ -918,7 +910,7 @@ be a device name.
 2. When the first character of a pathlist **is not** a \"/\",
 processing of the pathlist starts at the current working directory.
 
-Notice that pathlists starting with a \"/\" must be complete, in other
+Notice that pathlists starting with a \"/\" must be complete; in other
 words, they must have all names required to trace the pathlist from the
 device directory down through all intermediate directories (if any):
 
@@ -955,23 +947,22 @@ working directories are maintained is so that files containing
 containing *data*. NitrOS-9 automatically selects either working
 directory, depending on the usage of the pathlist:
 
-\-\--\> NitrOS-9 searches the execution directory when it attempts to
+1. NitrOS-9 searches the execution directory when it attempts to
 load files into memory assumed to be executable programs. This means
 that programs to be run as commands or loaded into memory must be in the
 current execution directory.
-
-\-\--\> The data directory is used for all other file references (such
-as text files, etc.)
+2. The data directory is used for all other file references, such
+as text files.
 
 Immediately after startup, NitrOS-9 sets the data directory to be
-(the root directory of) the system disk drive (usually `d0`), and the
+the root directory of the system disk drive (usually `/d0`), and the
 working directory to be a directory called `CMDS` on the same drive
 (`/d0/CMDS`). On timesharing systems, `login` selects the
 initial execution and data directories to the file names specified in
-each user's information record stored in the system password file(ref.
+each user's information record stored in the system password file (see
 [Loading multiple programs](#loading-multiple-programs)).
 
-Here is an example of a `shell` statement using the default
+Here's an example of a `shell` statement using the default
 working directory notation, and its equivalent expansion:
 
     copy file1 file2
@@ -1382,7 +1373,7 @@ input line, then the process is repeated. This happens over and over
 until an end-of-file condition is detected on the shell's input path
 which causes the shell to terminate its own execution.
 
-Here is a sample shell line which calls the assembler:
+Here's a sample shell line which calls the assembler:
 
     asm sourcefile l -o >/p #12k
 
@@ -1480,7 +1471,7 @@ terminal:
     OS9: list correspondence >/p
 
 Files referenced by I/O redirection modifiers are automatically opened
-or created, and closed (as appropriate) by the shell. Here is another
+or created, and closed (as appropriate) by the shell. Here's another
 example, the output of `dir` is redirected to the file
 `/d1/savelisting`:
 
@@ -1543,7 +1534,7 @@ The concurrent execution separator is therefore the means by which
 multiprogramming (running two or more programs simultaneously) is
 accomplished. The number of programs that can run at the same time is
 not fixed: it depends upon the amount of free memory in the system
-versus the memory requirements of the specific programs. Here is an
+versus the memory requirements of the specific programs. Here's an
 example:
 
     OS9: dir >/p&
@@ -1638,7 +1629,7 @@ sequential and/or concurrent programs:
 
     OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
 
-Here is a very practical example of the use of pipelines. Recall that
+Here's a very practical example of the use of pipelines. Recall that
 `dsave` generates a procedure file to copy all the files in
 a directory. The example below shows how the output of `dsave` can be
 pipelined to a shell which executes the NitrOS-9 commands as they
@@ -2104,7 +2095,7 @@ removed from the module directory. `unlink` is generally
 used in conjunction with `load` (programs loaded by fork are
 automatically unlinked when the program terminates).
 
-Here is an example of the use of `load` and `unlink` to lock a program
+Here's an example of the use of `load` and `unlink` to lock a program
 in memory. Suppose `copy` is invoked five times. Normally,
 the copy command would be loaded each time `copy` is called.
 If you use `load` first, `copy` is locked into memory:
@@ -3438,8 +3429,8 @@ include any of the punctuation characters that the shell uses.
     echo >/p Listing of Transaction File; list trans >/p
 
 
-    OS9: echo Here is an important message!
-    Here is an important message!
+    OS9: echo This is an important message!
+    This is an important message!
 
 ### EX
 
