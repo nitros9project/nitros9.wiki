@@ -327,32 +327,35 @@ keyboard generates. You address the keyboard/video display using its device name
 
 ### Video display functions
 
-Most Color Computers use reverse video (green letters in a black box) to
-represent lower-case letters. Normally they are not used, so you have to
-turn them on if you want to use them with the command:
+#### Color Computers and uppercase
 
-    tmode upc=0
+Some of the early Color Computers can't render true lowercase. For those systems,
+you can force uppercase only rendering on the terminal:
 
-However, the Color Computer 3 and certain models of the Color Computer 2
-can also do true lowercase on the 32x16 video display. To see if your
+    tmode upc=1
+
+However, the Tandy Color Computer 3 and later models of the Color Computer 2
+support true lowercase on the 32x16 video display. To see if your
 Color Computer can do true lowercase, type the following command:
 
     xmode /term typ=1; display e
 
-If your Color Computer cannot do true lower case, your screen shows
-graphics garbage.
+If your Color Computer doesn't support true lower case, your screen shows
+unintelligble random graphics. You can reverse the above command:
 
-The screen pause feature stops programs after 16 lines have been
-displayed. Output continues if you hit any key. Normally this
-feature is on. It can be turned on or off with `tmode` as
-follows:
+    xmode /term typ=0; display e
 
-    tmode -pause              turns pause mode off
-    tmode pause               turns pause mode on
+#### Screen pause
 
-The display system also has a complete set of commands to emulate
+The screen pause feature stops programs after a number of screen lines appear.
+Output continues when you hit any key. Here's how to toggle this feature:
+
+    tmode pau=0              turns pause mode off
+    tmode pau=1              turns pause mode on
+
+The display system supports coodes that emulate
 commercial data terminals, plus a complete set of graphics commands.
-These are described in detail in [appendix_title](#key-definitions).
+These are described in detail in [Display codes](#display-codes).
 
 ### Keyboard shift and control functions
 
@@ -5448,6 +5451,8 @@ GET JOYSTICK VALUES:
 |                           |                                          |
 |                           |    A = $FF if fire button on; $00 if off |
 +---------------------------+------------------------------------------+
+
+## Display codes
 
   -------------------------------------------------------------------------
   1st Byte     2nd Byte     3rd Byte     Function
