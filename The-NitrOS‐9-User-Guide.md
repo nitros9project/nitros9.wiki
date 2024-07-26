@@ -181,31 +181,32 @@ A more detailed explanation of directories appears later. The execution director
 includes files that contain executable programs.
 
 Optionally, one or more parameters can follow the name given in the command line. The shell
-passes these parameters to the program when it launches, or *forks* it.
+passes these parameters to the program when it launches, or *forks* it. Forking is the act of creating
+a new process under NitrOS-9, and you'll see that term going forward.
 
 For example, in the command line:
 
     list file1
 
-the program name is `list`, and the parameter passed to it is `file1`.
+The program name is `list`, and its parameter is `file1`.
 
-A command line may also include one or more modifiers which are
+A command line can also have one or more modifiers. These are
 specifications that the shell uses to alter the program's standard
 input/output files or memory assignments.
 
 ### Sending output to the printer
 
 Normally, most commands and programs display output on the video
-display. The output of these programs can alternatively be printed by
-specifying output redirection on the command line. This is done by
-including the following modifier to at the end of any command line:
+display. If your system supports a printer, you can redirect the
+output of any command on the shell to the printer device. To do this,
+include the following modifier to at the end of any command line:
 
     >/p
 
 The `\>` character tells the shell to redirect output (see [Concurrent
 execution](#concurrent-execution)) to the printer using the printer port, which has
 the device name `/p` (see [I/O device names](#i/o-device-names)). For example,
-to redirect the output of `dir` to the printer, enter:
+to redirect the output of `dir` to the printer, type:
 
     dir >/p
 
@@ -219,29 +220,28 @@ To change any of these type XMODE followed by the new value. For
 example, to set the printer port for automatic line feeds at the end of
 every line, enter:
 
-    xmode /p lf
+    xmode /p lf=1
 
 ## Shell command line parameters
 
-Parameters either specify file name(s) or 
-select options that the program being executed uses.
-Parameters are separated from the command name and
-from each other by space characters (hence parameters and options cannot
-themselves include spaces). Each command supplied with NitrOS-9
-has an individual description in the last section of this guide which
-describe the correct usage of the parameters.
+Parameters specify either file name(s) or options that a program uses.
+Spaces separate prameters from the command name and
+from each other (hence parameters and options cannot
+themselves include spaces). Each NitrOS-9 command 
+has an entry in [System command descriptions](#System-command-descriptions) that
+describes correct parameter usage.
 
 For example, `list` displays the contents of a
 text file. It's necessary to tell `list`
 which file to show; therefore, the name of the desired
-file is a parameter in the command line. For example, to list
-the file called startup (the system initialization procedure file), 
+file is a parameter in the command line. To list
+the file called `startup` (the system initialization procedure file), 
 enter the command line:
 
     list startup
 
 Some commands have two parameters. For example, `copy` makes an exact copy of a file.
-It requires two parameters: The
+It requires two parameters: the
 name of the file to copy, and the name of the copy that's created.
 
     copy startup newstartup
@@ -251,14 +251,14 @@ Other commands have parameters that select options.
     dir
 
 `dir` shows the names of the files in the user's data directory. Normally it
-lists only the file names, but if the `-e` (for *e*ntire)
-option is given, `dir` displays complete statistics for each file
-such as the date and time created, size, and attributes.
+only lists file names. However, the `-e` (for *e*ntire)
+option tells `dir` to display complete statistics for each file,
+such as the creation date and time, size, and attributes.
 
     dir -e
 
 `dir` also accepts a file name as a parameter; this
-specifies a directory file other than the (default) data directory.
+specifies a directory file other than the default data directory.
 
 To list file names in the `SYS` directory, type:
 
