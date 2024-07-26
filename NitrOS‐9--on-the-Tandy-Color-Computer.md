@@ -1,4 +1,4 @@
-# Getting started on the Tandy Color Computer
+# Getting started
 
 To use NitrOS-9 Level 1, you'll need the following:
 
