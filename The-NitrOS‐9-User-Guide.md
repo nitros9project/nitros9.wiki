@@ -647,7 +647,7 @@ the text file until it detects an empty line with only a carriage return:
     OS9: build /d1/file1
     ? This is the first file that
     ? I created.
-    ? [ENTER]
+    ? 
 
 `dir` now indicates the existence of the new file:
 
@@ -668,11 +668,11 @@ Use `build` again to create two more text files:
     OS9: build /d1/file2
     ? This is the second file
     ? that I created.
-    ? [ENTER]
+    ? 
 
     OS9: build /d1/file3
     ? This is another file.
-    ? [ENTER]
+    ? 
 
 `dir` now shows three file names:
 
@@ -3430,14 +3430,14 @@ available topics for you to choose from.
 
 #### Examples:
 
-        help ex [ENTER]
+        help ex 
         Syntax: Ex <modname>
         Usage : Chain to the given module
 
-        help me [ENTER]
+        help me 
         me: no help available
 
-        help [ENTER]
+        help 
         Help available on:
             ASM     ATTR   [...]
 
@@ -3550,7 +3550,7 @@ memory (to reduce memory fragmentation).
 
 #### Example
 
-        iniz p t2 [ENTER]
+        iniz p t2 
 
 initializes the p (printer) and t2 (terminal 2) devices.
 
@@ -4669,7 +4669,7 @@ baud rate and select the best value for your printer or terminal.
 
 Examples
 
-        tuneport /p [ENTER]
+        tuneport /p 
 
 Provides a text operation for your printer. After a short delay,
 `tuneport` displays the current baud rate and sends data to the printer to
@@ -4682,7 +4682,7 @@ closing message displays your new value.
 
 Use the same process to set a new delay loop value for /t1 terminal
 
-        tuneport /p -s=225 [ENTER]
+        tuneport /p -s=225 
 
 Sets the delay loop value for your printer at 225. Use such a command on
 future system boots to set the optimum delay value determined with
