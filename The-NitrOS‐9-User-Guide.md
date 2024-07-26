@@ -335,9 +335,9 @@ including the following modifier to at the end of any command line:
 
     >/p
 
-The `\>` character tells the shell to redirect output (See [Concurrent
+The `\>` character tells the shell to redirect output (see [Concurrent
 execution](#concurrent-execution)) to the printer using the printer port, which has
-the device name `/p` (See [I/O device names](#i/o-device-names)). For example,
+the device name `/p` (see [I/O device names](#i/o-device-names)). For example,
 to redirect the output of `dir` to the printer, enter:
 
     dir >/p
@@ -691,8 +691,8 @@ I/O devices are:
 
 I/O device names are actually the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
-module directory (See the NitrOS-9 System Programmer's Guide for
-more information about device driver and descriptor modules). This
+module directory. See the NitrOS-9 System Programmer's Guide for
+more information about device driver and descriptor modules. This
 directory is automatically set up during NitrOS-9's system start up
 sequence, and updated as modules are added or deleted while the system
 is running.
@@ -4025,8 +4025,8 @@ omitted, no password is required by the specific use.
 3. User index (ID) number (from 0 to 65535, 0 is superuser). 
 The file security system uses this number as the system-wide user
 ID to identify all processes initiated by. The system manager
-should assign a unique ID to each potential user. (See [The file
-security system](#the-file-security-system))
+should assign a unique ID to each potential user. See [The file
+security system](#the-file-security-system).
 4. Initial process (CPU time) priority: 1 - 255 (see [Process
 states](#process-states))
 5. Pathlist of initial execution directory (usually `/d0/CMDS`)
@@ -4069,8 +4069,8 @@ If desired, a file named `motd` appearing in the SYS directory will
 cause `login` to display it's contents on the user's terminal after
 successful login. This file is not required for `login` to operate.
 
-For more information, see `tsmon`, [Setting up timesharing system
-procedure files](#setting-up-timesharing-system-procuedure-files), [The file security system](#the-file-security-system), and
+For more information, see [TSMON](#tsmon), [Setting up timesharing system
+procedure files](#setting-up-timesharing-system-procedure-files), [The file security system](#the-file-security-system), and
 [Creation of new processes](#creation-of-new-processes).
 
 #### Examples
