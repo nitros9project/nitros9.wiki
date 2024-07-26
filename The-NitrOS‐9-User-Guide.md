@@ -39,10 +39,10 @@ descriptions in later sections, and have fun experimenting!
 
 # Getting started
 
-NitrOS-9 supports a variety of platforms. Choose the platform below to get started.
+NitrOS-9 supports a variety of platforms; choose the guide below to read about how to get started.
 
-* [TRS-80 Color Computer, TRS-80/Tandy Color Computer 2, or Tandy Color Computer 3](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer).
-* [Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256).
+* [Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
+* [Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
 
 ### Using the keyboard and disks
 
