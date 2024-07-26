@@ -2414,7 +2414,7 @@ You may also redirect the standard input path to a file:
     ? The powers of the NitrOS-9
     ? operating system are truly
     ? fantastic.
-    ? [RETURN]
+    ? 
 
     OS9: list newfile
 
@@ -3673,7 +3673,7 @@ files](#text-files).
     ? elephant
     ? bird
     ? fish
-    ? [RETURN]
+    ? 
 
     OS9: list animals
     cat
@@ -4013,7 +4013,7 @@ As above, but automatically by redirecting `os9gen` standard input:
     ? /d0/os9boot            (enter first file name)
     ? /d0/tape.driver        (enter second file name)
     ? /d2/video.driver       (enter third file name)
-    ? [RETURN]               (terminate build)
+    ?                        (terminate build)
     OS9: os9gen /d1 </d0/bootlist  (run os9gen with redirected input)
 
 ### PRINTERR
