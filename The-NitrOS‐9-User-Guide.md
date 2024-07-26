@@ -59,40 +59,41 @@ device names.
 
 ### Initial explorations
 
-When NitrOS-9 first starts, it displays a welcome message, and then asks
-you to enter the date and time. This allows NitrOS-9 to maintain the
-creation date and time of new files and disks. Enter the current date
-and time in the following manner:
+When NitrOS-9 first starts, it displays a welcome message. Depending on
+the platform, it may ask you to for the date and time. If it does, respond
+like this:
 
                  yyyy/mm/dd hh:mm:ss
          Time ?  2024 01 01 14 20
 
 In the example above, the date entered is January 1, 2004. NitrOS-9 uses
-24-hour time, so the date entered is 1420 hours or 2:20 PM. Next,
-NitrOS-9 prints the shell prompt to let you know it's ready for you to
+24-hour time, so the date entered is 1420 hours or 2:20 PM.
+
+NitrOS-9 then prints the shell prompt to let you know it's ready for you to
 type in a command.
 
 Now you're ready to try some commands. A good first command is `dir`
-(for *dir*ectory). This displays a list of the files on the System
-Disk. Type:
+(for *dir*ectory). This displays a list of the files on the system
+drive:
 
     dir
 
-followed by ENTER. NitrOS-9 responds with a listing of file names
+Press ENTER. All commands require that you press ENTER when you finished entering
+them on the command line. NitrOS-9 responds with a listing of file names
 that look something like this:
 
       Directory of .
     OS9Boot         CMDS            SYS             DEFS            sysgo
     startup         
 
-The file `OS9Boot` contains the NitrOS-9 program in 6809 machine
-language that was loaded into memory during boot.
+The file `OS9Boot` contains the NitrOS-9 operating system in 6809 machine
+language that loads into memory during the boot process.
 
-The file `sysgo` is only located on the NitrOS-9 Level 2 System Disk.
+The file `sysgo` is only located on NitrOS-9 Level 2 system drives.
 It's the first program run on the system, and kick-starts the initial
 application (usually, the shell).
 
-The file `startup` is a command file which automatically runs when
+The file `startup` is a procedure file that automatically runs when
 the system starts up. It contains the commands that print the welcome
 message and ask for the time. You can replace this startup file with
 your own customized version. To see the contents of this file, type
@@ -105,9 +106,9 @@ contain binary data such as machine language programs. These files are
 called binary files, and attempts to list them results in a
 jumbled, meaningless display.
 
-As you may have surmised by now, the way you ask NitrOS-9 to run a
-program or command (they're really the same thing) is to simply type
-its name. Some commands like `list` require one or more names of files
+As you can see, the way you ask NitrOS-9 to run a
+program or command (they're the same thing) is to type
+the name. Some commands like `list` require one or more names of files
 or options. If so, type them on the same line using spaces to separate
 each item.
 
@@ -116,8 +117,8 @@ on the disk than may be obvious. `dir` displayed the disk's
 *root directory* - so named because the NitrOS-9 file system resembles a
 tree. Growing out of the root directory are three branches - files
 which are additional directories of file names instead of programs or
-data. They in turn can have even more branches - ad infinitum. If
-you draw a map on paper of how this works it does look like a tree. The
+data. They, in turn, can have even more branches. If
+you draw a map on paper of how this works, it resembles a tree. The
 directory files on your system disk are called `CMDS`, `SYS`, and
 `DEFS`. The file `CMDS` is a directory that contains all the system
 commands such as `dir`, `list`, `format`, and others. To see the files
@@ -125,117 +126,29 @@ in this directory, enter:
 
     dir cmds
 
-which tells `dir` to show files on the directory file `CMDS` instead of
+`dir` shows files on the directory file `CMDS` instead of
 the root directory. After you type this, a long list of file names
 appears. These are the complete set of command programs that come with
-NitrOS-9 and perform a myriad of functions. Chapter Seven explains each
-one in detail. `dir` also has a handy option to display the
-`CMDS` directory with less typing:
+NitrOS-9 and perform a myriad of functions. [System command descriptions](#System-command-descriptions) explains each
+one in detail.
+
+`dir` also has a handy option to display the `CMDS` directory with less typing:
 
     dir -x
 
-Use this command Whenever you want a list of available commands.
+Use this command whenever you want a list of available commands.
 `dir` has options that can give you more detailed information
 about each file.
-
-## Making a backup of the system disk
-
-Before getting too much more involved in further experimentation, now is
-the time to make one or more exact copies of your system disk. Making a
-backup involves two steps: formatting a blank disk and running a backup
-program.
-
-### Formatting blank disks
-
-Before starting the actual backup procedure (or any fresh diskette is
-used for any purpose), you must initialize the backup disk using 
-`format`.
-
-If you have only one disk drive, you must be careful not to accidentally
-FORMAT your system disk. Type:
-
-    format /d0
-
-When you see the message
-
-    COLOR COMPUTER FORMATTER
-    Formatting drive /d0
-    y (yes) or n (no)
-    Ready?
-
-immediately remove your system disk and insert a blank disk *before* you
-type \"Y\". If you have two disk drives, place the blank disk in drive
-one and type:
-
-    format /d1
-
-With the blank disk inserted, type \"Y\", then ENTER. This initiates
-the formatting process. IF THE CORRECT DEVICE NAME (/d1) IS NOT
-DISPLAYED: TYPE N RIGHT NOW and start over, OR YOU MAY ERASE your system
-disk.
-
-When prompted for a disk name, type any letter, then press ENTER. The
-name you give isn't important. If you have only one drive, replace the
-system disk after `format` finishes. If any errors occur, try again.
-Backup disks can't have any errors. You're now ready to run
-`backup.
-
-It takes several minutes for `format` to run. During its second phase,
-the hexadecimal number of each track appear while checking for bad
-sectors. If any are found, an error message for each bad sector appears.
-
-### Running the backup program
-
-`backup` makes an exact duplicate of a disk. You can use
-this command even if you only have one disk drive.
-
-If you have one drive, type
-
-    backup /d0 #32k
-
-`backup` prompts you to alternately insert the source disk (the system
-disk) and the destination disk (the formatted disk).
-
-If you have two drives, type
-
-    backup #32K
-
-`backup` responds with
-
-    Ready to backup from /d0 to /d1?
-
-Now enter Y for yes. It then asks:
-
-    X is being scratched
-    Ok ?:
-
-Answer \"Y\" for yes again, and the backup process begins.
-
-`backup` has two phases: the first phase copies everything
-from drive zero to drive one, and checks for read errors while reading
-from the master. The second phase is the verify pass; it ensures
-everything is copied onto the new disk correctly. If any errors occur
-during the first (copy) pass, it indicates a problem with the master
-disk or its drive. If errors occur during the second (verify) pass, it
-indicates a problem with the new disk, and you shoudl run `backup`
-again. If `backup` repeatedly fails on the second pass, reformat the
-disk and try `backup` again. If the process fails again, the disk is
-physically defective.
-
-After making the backup disk, turn the Color Computer off and restart
-the system with the copy. If it works, store it in a safe place in case
-you need it later. Always have a backup copy of your system disk and all
-other important disks.
 
 # Basic interactive functions
 
 ## Running commands and basic shell operation
 
-The `shell` is a the part of NitrOS-9 that accepts commands from your
-keyboard. It was designed to provide a convenient, flexible, and
+The `shell` is a program that accepts commands from your
+keyboard. It's designed to provide a convenient, flexible, and
 easy-to-use interface between you and the powerful functions of the
-operating system. The shell is automatically entered after NitrOS-9 is
-started up. You can tell when the shell is waiting for input because it
+operating system. The shell automatically starts after NitrOS-9 completes boot.
+You can tell when the shell is waiting for input because it
 displays the shell prompt. This prompt indicates that the shell is
 active and awaiting a command from your keyboard. It makes no difference
 whether you use upper-case letters, lower-case letters, or a combination
@@ -256,23 +169,19 @@ and runs.
 When processing the command line, the shell searches for a program
 having the name specified in the following sequence:
 
-1. If the program named is already in memory, it's run.
-2. The execution directory, usually `CMDS`, is searched. If a file
-    having the name given is found, it's loaded and run.
-3. The user's data directory is searched. If a file having the
-    name given is found, it's processed as a procedure file which
-    means that the file is assumed to contain one or more command lines
-    which are processed by the shell in the same manner as if they had
-    manually typed in one by one.
+1. Memory. If the program named is already in memory, it executes from there.
+2. The execution directory, usually `CMDS`. If a file
+    of the given name exists, the operating system loads and executes it.
+3. The data directory. If a file of the given name exists, it's processed as a procedure file.
+    A procedure file contains one or more commands
+    that the shell processes in a similar fashion to typing them at the prompt.
 
-Mention is made above of the data directory and the execution
-directory. At all times each user is associated with two file
-directories. A more detailed explanation of directories is presented
-later. The execution directory (usually `CMDS`) includes files which are
-executable programs.
+Every process has two associated directories: the execution directory and the data directory.
+A more detailed explanation of directories appears later. The execution directory (usually `CMDS`)
+includes files that contain executable programs.
 
-The name given in the command line may be optionally followed by one or
-more parameters which are passed to the program called by the shell.
+Optionally, one or more parameters can follow the name given in the command line. The shell
+passes these parameters to the program when it launches, or *forks* it.
 
 For example, in the command line:
 
