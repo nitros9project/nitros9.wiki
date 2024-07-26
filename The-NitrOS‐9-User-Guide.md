@@ -348,7 +348,7 @@ unintelligble random graphics. You can reverse the above command:
 #### Screen pause
 
 The screen pause feature stops programs after a number of screen lines appear.
-Output continues when you hit any key. Here's how to toggle this feature:
+Output continues when you press any key. Here's how to toggle this feature:
 
     tmode pau=0              turns pause mode off
     tmode pau=1              turns pause mode on
@@ -385,7 +385,7 @@ For example, to generate the character for CTRL-D press and hold the CTRL key, t
 #### CTRL-A
 
 Repeat the previous input line. The last line entered reappears with the cursor positioned at the
-    end of the line. You can hit ENTER to perform the command, or edit the
+    end of the line. You can press ENTER to perform the command, or edit the
     line by backspacing, typing over characters to correct them, and
     entering CTRL-A again to redisplay the edited line.
 
