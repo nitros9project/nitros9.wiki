@@ -1,8 +1,10 @@
 # Getting started
 
+Current as of July 2024
+
 **Foenix OS-9 Installation**
 
-Current as of July 2024
+Another resource is the [f256foenix.com Wiki page](http://wiki.f256foenix.com/index.php?title=OS-9).
 
 ***
 
