@@ -5138,7 +5138,7 @@ functions.
 
 | Control Code   | Name/Function.                                       |
 | -------------- | -----------------------------------------------------|
-|  01            | HOME - return cursor to upper left hand corner of screen
+|  01            | HOME - return cursor to upper left hand corner of screen. |
 |  02            | CURSOR XY - move cursor to character X of line Y. The binary value minus 32 of the two characters following the control character are used as the X and Y coordinates. For example, to position the cursor at character 5 of line 10, you must give X=37 and Y42. |
 |  03            | ERASE LINE - erases all characters on the cursor's line. |
 |  06            | CURSOR RIGHT - move cursor right one character position. |
