@@ -37,7 +37,8 @@ and enjoyment of NitrOS-9.
 But if you can't wait, at least read the next section, scan the command
 descriptions in later sections, and have fun experimenting!
 
-# Getting started
+<span style="background-color: #FFFF00">
+# Getting started on the Tandy Color Computer
 
 ## What you need to run NitrOS-9
 
@@ -85,6 +86,7 @@ To start up NitrOS-9 from a floppy drive, follow these steps:
     controller has DOS 1.0 and you'll need to upgrade to DOS 1.1.
 * If the `NITROS9 BOOT` message appears but nothing else happens, you
     may have a corrupted system disk.
+</span>
 
 ### Using the keyboard and disks
 
@@ -2373,24 +2375,23 @@ line before it's passed to the program being called.
 
 ### ATTR
 
-Change file security attributes
+Modify a file's security attributes.
 
-Usage: attr path {permission abbreviations}
+Usage: attr <path> {attributes}
 
 #### Description
 
-This command is used to examine or change the security permissions of a
-file. To enter the command, type `attr` followed by the pathlist for the
-file who's security permissions are to be changed, followed by a list
-of permissions which are to be turned on or off. A permission is turned
-on by giving its abbreviation, or turned off by preceding its
-abbreviation with a minus sign. Permissions not explicitly named are not
-affected. If no permissions are given the current file attributes will
-be printed. You can not change the attributes of a file which you do not
-own (except for user zero, who can change the attributes of any file in
-the system).
+Use this command to examine or change the security attributes of a
+file. Type `attr` followed by the pathlist and the attributes to
+turn on or off.
 
-The file permission abbreviations are:
+Turn on an attribute with its abbreviation, or turn it off off by preceding its
+abbreviation with a minus sign. Permissions not explicitly named aren't
+affected. If you don't supply any attributes, the current attributes are shown.
+If you're user 0, you can change attributes of any file; otherwise, you can
+only change the attributes of files that you own.
+
+Here are the file attributes:
 
      d = Directory file
      s = Sharable file
@@ -2401,11 +2402,9 @@ The file permission abbreviations are:
     pw = Write permit to public
     pe = Execute permit to public
 
-`attr` may be used to change a directory file to a
-non-directory file if all entries have been deleted from it. Since `del` only deletes
- non-directory files, this is the only way a
-directory may be deleted. You cannot change a non-directory file to a
-directory file with this command (see [MAKDIR](#makdir).
+You can use `attr` to change a directory file to a
+non-directory file once the directory is empty. Since `del` only deletes
+ non-directory files, this is the only way to delete a directory.
 
 For more information, see [The file security system](#the-file-security-system) and
 [Examining and changing file attributes](#examining-and-changing-file-attributes).
@@ -2416,40 +2415,38 @@ For more information, see [The file security system](#the-file-security-system) 
 
     attr myfile r w e pr rw pe
 
-
     attr datalog
     -s-wr-wr
 
 ### BACKUP
 
-Make a backup copy of a disk
+Make a backup copy of a disk.
 
-Usage: backup e s -v devname devname
+Usage: backup <opts> <devname> <devname>
 
 #### Description
 
-This command is used to physically copy all data from one device to
-another. A physical copy is performed sector by sector without regard to
-file structures. In almost all cases the devices specified must have
+This command copies all data from one device to
+another, sector by sector, without regard to
+file structures. In almost all cases, the specified devices must have
 the exact same format such as size and density, and must not have defective
 sectors.
 
-If both device name are omitted the names `/d0` and `/d1` are
-assumed. If the second device name is omitted, a single unit backup will
-be performed on the drive specified.
+If you omit both device names, the command assumes `/d0` and `/d1`.
+If you omit only the second device name, the command attempts a single unit backup.
 
 The options are:
 
-      E = Exit if any read error occurs.
-      S = Print single drive prompt message.
-     -V = Do not verify.
-    #nK = more memory makes backup run faster
+      e = Exit if any read error occurs
+      s = Print the single drive prompt message
+     -v = Don't verify
+    #nK = More memory makes backup run faster
 
 #### Examples
 
-    backup /D2 /D3
+    backup /d2 /d3
 
-    backup -V
+    backup -v
 
     OS9: backup
 
@@ -2461,13 +2458,13 @@ The options are:
     Number of sectors verified: $04D0
     OS9:
 
-Below is an example of a single drive backup. `backup` reads a
-portion of the source disk into memory, you remove the source disk and
-place the destination disk into the drive, `backup` writes on the
-destination disk, you remove the destination disk and place the source
-disk into the drive. This continues until the entire disk has been
-copied. Giving `backup` as much memory as possible causes fewer disk
-exchanges to be required.
+Below is an example of a single drive backup that reads a
+portion of the source disk into memory. When you remove the source disk and
+place the destination disk into the drive, `backup` writes to the
+destination disk. Then you remove the destination disk and place the source
+disk into the drive. This continues until the entire disk is
+copied. Give `backup` as much memory as possible to reduce the number of
+required disk exchanges.
 
 For more information, see [Running the backup program](#running-the-backup-program).
 
@@ -2491,65 +2488,63 @@ For more information, see [Running the backup program](#running-the-backup-progr
 
 ### BINEX
 
-Convert Binary To S-Record File
+Convert binary To S-Record file.
 
-Usage: binex path1 path2
+Usage: binex <path1> <path2>
 
 #### Description
 
 S-Record files are a type of text file that contains records that
-represent binary data in hexadecimal character form. This
+represent binary data in hexadecimal characters. This
 Motorola-standard format is often directly accepted by commercial PROM
-programmers, emulators, logic analyzers and similar devices that are
-interfaced RS-232 interfaces. It can also be useful for transmitting
-files over data links that can only handle character-type data; or to
+programmers, emulators, logic analyzers and similar devices that
+interface to RS-232 ports. You can also use it for transmitting
+files over data links that can only handle character-type data, or to
 convert NitrOS-9 assembler or compiler-generated programs to load on
 non-NitrOS-9 systems.
 
 `Binex` converts path1, a NitrOS-9 binary format file, to a new file
 named path2 in S-Record format. If invoked on a non-binary load
-module file, a warning message is printed and the user is asked if
-`binex` should proceed anyway. A \"Y\" response means yes; any other
+module file, a warning message appears and the command prompts the user
+to proceed anyway. A \"Y\" response means yes; any other
 answer terminates the program. S-Records have a header record to
 store the program name for informational purposes and each data record
-has an absolute memory address which is not meaningful to NitrOS-9 since
+has an absolute memory address that's not meaningful to NitrOS-9 since
 it uses position-independent-code. However, the S-Record format requires
-them so `binex` prompts the user for a program name and starting
+them, so `binex` prompts the user for a program name and starting
 load address:
 
-    binex /d0/cmds/scanner scanner.S1
+    binex /d0/cmds/scanner scanner.s1
     Enter starting address for file: $100
     Enter name for header record: scanner
 
 To download the program to a device such as a PROM programmer (for
-example using serial port `t1`) type:
+example using serial port `/t1`) type:
 
-    list scanner.S1 >/T1
+    list scanner.s1 >/t1
 
 ### BUILD
 
-Build a text file from standard input
+Build a text file from standard input.
 
-Usage: build path
+Usage: build <path>
 
 #### Description
 
-This command is used to build short text files by copying the standard
-input path into the file specified by \<path\>. `Build` creates a file
+This command builds short text files by copying the standard
+input path into the file specified by \<path\>. `build` creates a file
 according to the pathlist parameter, then displays a `?` prompt to
-request an input line. Each line entered is written to the output path
-(file). Entering a line consisting of a carriage return only causes
-`build` to terminate.
+request an input line. Each line entered is written to the output path.
+Enter a blank line to stop the input.
 
 #### Example:
 
     build small_file
     build /p                  (copies keyboard to printer)
 
-The standard input path may also be redirected to a file. Below is an
-example:
+You may also redirect the standard input path to a file:
 
-    build <mytext /T2      (copies file "mytext" to terminal T2)
+    build <mytext /t2      (copies file "mytext" to terminal 22)
 
     OS9: build newfile
 
@@ -2566,23 +2561,23 @@ example:
 
 ### CHD/CHX
 
-Change working data directory / Change working execution directory
+Change the working data or execution directory.
 
 Usage: chd pathlist
 Usage: chx pathlist
 
 #### Description
 
-These are shell built in commands used to change NitrOS-9's working
-data directory or working execution directory. Many commands in NitrOS-9
-work with user data such as text files and programs. These commands
+These are built-in shell commands that change NitrOS-9's
+data directory or execution directory. Many commands in NitrOS-9
+work with user data, such as text files and programs. These commands
 assume that a file is located in the working data directory. Other
 NitrOS-9 commands assume that a file is in the working execution
 directory.
 
 > [!NOTE]  
-> These commands do not appear in the CMDS directory as they are
-built-in to the shell.
+> These commands don't appear in the `CMDS` directory because they're
+built into the shell.
 
 For more information, see [Using and changing working
 directories](#using-and-changing-working-directories) and [Changing current working directories](#changing-current-working-directories).
@@ -2599,20 +2594,18 @@ directories](#using-and-changing-working-directories) and [Changing current work
 
 ### CMP
 
-File Comparison Utility
+Compare the contents of two files.
 
 Usage: cmp file1 file2
 
 #### Description
 
-Opens two files and performs a comparison of the binary values of the
-corresponding data bytes of the files. If any differences are
-encountered, the file offset (address) and the values of the bytes from
-each file are displayed in hexadecimal.
+This command opens two files and performs a comparison of the binary values of the
+contents. If there are any differences, the file offset (address) and the values of the bytes from
+each file appear in hexadecimal.
 
-The comparison ends when end-of-file is encountered on either file. A
-summary of the number of bytes compared and the number of differences
-found is then displayed.
+The comparison ends when an end-of-file is encountered on either file. The command then displays a
+summary of the number of bytes compared and the number of differences found.
 
 #### Examples
 
@@ -2641,28 +2634,20 @@ found is then displayed.
 
 ### COBBLER
 
-Make a bootstrap file
+Make a bootstrap file.
 
-Usage: cobbler device name
+Usage: cobbler <devname>
 
 #### Description
 
-`Cobbler` is used to create the `OS9Boot` file required on any disk from
-which NitrOS-9 is to be bootstrapped. The boot file consists of the
-*same modules which were loaded into memory during the most recent
-boostrap.* To add modules to the bootstrap file use the `OS9Gen`
-command. `Cobbler` also writes the NitrOS-9 kernel on the eighteen
+This command creates the `OS9Boot` file required on any disk that 
+NitrOS-9 boots from. The boot file consists of the
+same modules that are loaded into memory during the most recent
+boostrap. To add modules to the bootstrap file, use the `os9gen`
+command. `cobbler` also writes the NitrOS-9 kernel on the 18
 sectors of track 34, and excludes these sectors from the disk allocation
 map. If any files are present on these sectors, `cobbler` displays an
 error message.
-
-> [!NOTE]  
-> The boot file must fit into one contiguous block on the
-mass-storage device. For this reason `cobbler` is normally used on a
-freshly formatted disk. If `cobbler` is used on a disk and there is not
-a contiguous block of storage large enough to hold the boot file, the
-old boot file may have been destroyed and NitrOS-9 won't be able to
-boot from that disk until it's reformatted.
 
 For more information, see [Running the backup program](#running-the-backup-program) and [The
 OS9Boot file](#the-os9boot-file).
