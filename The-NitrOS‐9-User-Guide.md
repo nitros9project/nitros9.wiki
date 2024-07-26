@@ -5148,8 +5148,7 @@ functions.
 |  12            | CLEAR SCREEN - erase entire screen and home cursor. |
 |  13            | RETURN - return cursor to leftmost character of line. |
 |  14            | DISPLAY ALPHA - switch screen from graphic mode to alpha numeric mode. |
-
-: Alpha Mode Command Codes
+[Alpha Mode Command Codes]
 
 ## Graphics Mode Display
 
