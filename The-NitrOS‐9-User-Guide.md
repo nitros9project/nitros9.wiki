@@ -153,7 +153,7 @@ its name. Some commands like `list` require one or more names of files
 or options. If so, type them on the same line using spaces to separate
 each item.
 
-Where did the `list` and `dir` programs come from? There are more files
+Where did `list` and `dir` come from? There are more files
 on the disk than may be obvious. `dir` displayed the disk's
 *root directory* - so named because the NitrOS-9 file system resembles a
 tree. Growing out of the root directory are three branches - files
@@ -219,8 +219,8 @@ disk.
 When prompted for a disk name, type any letter, then press ENTER. The
 name you give isn't important. If you have only one drive, replace the
 system disk after `format` finishes. If any errors occur, try again.
-Backup disks can't have any errors. You're now ready to run the
-`backup` program.
+Backup disks can't have any errors. You're now ready to run
+`backup.
 
 It takes several minutes for `format` to run. During its second phase,
 the hexadecimal number of each track appear while checking for bad
@@ -228,7 +228,7 @@ sectors. If any are found, an error message for each bad sector appears.
 
 ### Running the backup program
 
-The `backup` program makes an exact duplicate of a disk. You can use
+`backup` makes an exact duplicate of a disk. You can use
 this command even if you only have one disk drive.
 
 If you have one drive, type
@@ -454,7 +454,7 @@ NitrOS-9 has many features to expand the capability of the keyboard and
 video display. The video display has screen pause, upper/lower case, and
 graphics functions. The keyboard can generate all ASCII characters and
 has a type-ahead feature that permits you to enter data before a program requests
-it. [Key Definitions With Hexadecimal Values](#key-definitions-with-hexadecimal-values)
+it. [Key definitions with hexadecimal values](#key-definitions-with-hexadecimal-values)
 contains a list of the characters and codes that the
 keyboard generates. You address the keyboard/video display using its device name: `/term`.
 
@@ -499,7 +499,7 @@ is normally locked. The keyboard's shift lock may be reversed by
 depressing the control key and 0 keys simultaneously. The shift lock
 only affects the letter (A-Z) keys. When the keyboard is locked, these
 keys generate upper case letters, and lower case only if the SHIFT key
-is depressed. When the keyboard is unlocked, the reverse is true, e.g.,
+is depressed. When the keyboard is unlocked, the reverse is true:
 lower case letters are generated unless the SHIFT key is depressed at
 the same time as a letter key.
 
@@ -1013,7 +1013,7 @@ are:
 `.` refers to the present working directory
 
 `..` refers to the directory that contains the name of the present
-directory (e.g., the next highest level directory)
+directory (the next highest level directory)
 
 `...` refers to directory two levels up, and so on
 
@@ -1551,21 +1551,21 @@ created by using `procs`:
 
     OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
-Because they were followed by `&` separators, the `dir`, `list`, and
-`copy` programs run concurrently, but the `del` program won't
-run until the `copy` program has terminated because sequential execution
-(`;`) was specified.
+Because they are followed by `&` separators, `dir`, `list`, and
+`copy` run concurrently, but `del` doesn't
+run until `copy` terminates because sequential execution
+(`;`) is specified.
 
 ### Pipes and filters
 
-The third kind of separator is the `!` character which is used to
+The third kind of separator is the `!` character. You use it to
 construct pipelines. Pipelines consist of two or more concurrent
 programs whose standard input and/or output paths connect to each other
-using pipes.
+using *pipes*.
 
-Pipes are the primary means-by which data is transferred from process to
-process (interprocess communications). Pipes are first-in, first-out
-buffers that behave like mass-storage files.
+Pipes are the primary means to transfer data from one process to
+another process, also known as *interprocess communication*.
+Pipes are first-in, first-out buffers that behave like mass-storage files.
 
 I/O transfers using pipes are automatically buffered and synchronized. A
 single pipe may have several readers and several writers.
@@ -1575,31 +1575,30 @@ attempt is made to read from a pipe but there are no writers available
 to send data. Conversely, a write error occurs if an attempt is made
 to write to a pipe having no readers.
 
-Pipelines are created by the shell when an input line having one or more
-`!` separators is processed. For each `!`, the standard output of
-the program named to the left of the `!` is redirected via a pipe to
-the standard input of the program named to the right of the `!`.
-Individual pipes are created for each `!` present:
+The shell creates pipelines it processes one or more input lines with
+`!` separators. For each `!`, the shell redirects the standard output of
+the program on the left of the `!` to
+the standard input of the program on the right of the `!`.
+Each instance of `!` causes the shell to create a new pipe:
 
     OS9: update <master_file ! sort ! write_report >/p
 
-In the example above, the program `update` has its input redirected from
+In the example above, `update` has its input redirected from
 a path called `master_file`. Its standard output becomes the standard
 input for the program `sort`. Its output, in turn, becomes the standard
 input for the program `write_report`, which has its standard output
 redirected to the printer.
 
-All programs in a pipeline are executed concurrently. The pipes
+The shell executes all programs in a pipeline concurrently. The pipes
 automatically synchronize the programs so the output of one never gets
-ahead of the input request of the next program in the pipeline. This
+ahead of the input request of the next program. This
 implies that data cannot flow through a pipeline any faster than the
 slowest program can process it. Some of the most useful applications of
-pipelines are jobs like character set conversion, print file formatting,
-data compression/decompression, etc. Programs which are designed to
+pipelines are jobs like character set conversion, print file formatting, and
+data compression/decompression. Programs that are designed to
 process data as components of a pipeline are often called filters.
-`tee`, which uses pipes to allow data to be simultaneously
-broadcast from a single input path to several output paths, is a
-useful filter.
+`tee` is such a filter. It uses pipes to allow data to be simultaneously
+broadcast from a single input path to several output paths.
 
 ## Command grouping
 
@@ -2090,7 +2089,7 @@ being loaded repeatedly.
 The opposite of `load` is `unlink`, which decreases a
 program module's link count by one. Recall that when this count becomes
 zero (indicating the module in no longer in use), the
-module is deleted, e.g., its memory is deallocated and its name is
+module is deleted, its memory is deallocated, and its name is
 removed from the module directory. `unlink` is generally
 used in conjunction with `load` (programs loaded by fork are
 automatically unlinked when the program terminates).
@@ -2139,7 +2138,7 @@ full.
 
 Even though PIC programs can be initially loaded at any address where
 free memory is available, program modules cannot be relocated
-dynamically afterwards, e.g., once a program is loaded it must remain at
+dynamically afterwards. Once a program is loaded it must remain at
 the address at which it was originally loaded (however Level Two systems
 can load (map) memory resident programs at different addresses in
 each process' address space). This characteristic can lead to a
@@ -3114,7 +3113,7 @@ A `q` response aborts the command before action is taken.
 
 The directory to be deleted may include directory files, which may
 themselves include directory files, etc. In this case, `deldir` operates
-recursively (e.g., it calls itself) so all lower-level directories are
+recursively, so all lower-level directories are
 deleted as well. In this case the lower-level directories are processed
 first.
 
@@ -4130,8 +4129,7 @@ Usage: mdir -e
 
 #### Description
 
-Displays the present module names in the system module directory, i.e.,
-all modules currently resident in memory:
+Displays the present module names in the system module directory:
 
     OS9: mdir
 
@@ -4474,7 +4472,7 @@ This command sets the system date and time, then activates the real time
 clock. The date and time can be entered as parameters, or if no
 parameters are given, `setime`  issues a prompt. Numbers are one or
 two decimal digits using space, colon, semicolon or slash delimiters.
-OS-9 system time uses the 24 hour clock, i.e., 1520 is 3:20 PM.
+OS-9 system time uses the 24 hour clock. For example, 1520 is 3:20 PM.
 
 > [!IMPORTANT]  
 > This command must be executed before OS-9 can perform multitasking
@@ -5069,7 +5067,7 @@ etc. A common use is to change baud rates, control key definitions, etc.
 open paths so its effect is temporary. `Xmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
-If `xmode` is used to change parameter(s) and the `cobbler` program is
+If `xmode` is used to change parameter(s) and `cobbler` is
 used to make a new system disk, the changed parameter is
 permanently reflected on the new system disk.
 
@@ -5307,8 +5305,8 @@ more details.
 
   \$F8     248      MEDIA FULL - insufficient free space on media.
 
-  \$F9     249      WRONG TYPE - attempt to read incompatible media (i.e.
-                    attempt to read double-side disk on single-side
+  \$F9     249      WRONG TYPE - attempt to read incompatible media (for
+                    example, attempt to read double-side disk on single-side
                     drive)
 
   \$FA     250      DEVICE BUSY - non-sharable device is in use
@@ -5657,7 +5655,7 @@ GET JOYSTICK VALUES:
 
   : Display Control Codes Condensed Summary
 
-# Key Definitions With Hexadecimal Values
+# Key definitions with hexadecimal values
 
     NORM  SHFT   CTRL     NORM  SHFT   CTRL     NORM  SHFT   CTRL
     ----  ----  ------    ----  ----  ------    ----  ----  ------
