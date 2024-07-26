@@ -5136,36 +5136,19 @@ character is set it's assumed to be a \"Semigraphic 6\" graphics box.
 See the Color Computer manual for an explanation of semigraphics
 functions.
 
-  -----------------------------------------------------------------------
-  Control   Name/Function
-  Code      
-  --------- -------------------------------------------------------------
-  01        HOME - return cursor to upper left hand corner of screen
-
-  02        CURSOR XY - move cursor to character X of line Y. The binary
-            value minus 32 of the two characters following the control
-            character are used as the X and Y coordinates. For example,
-            to position the cursor at character 5 of line 10, you must
-            give X=37 and Y42
-
-  03        ERASE LINE - erases all characters on the cursor's line.
-
-  06        CURSOR RIGHT - move cursor right one character position
-
-  08        CURSOR LEFT - move cursor left one character position
-
-  09        CURSOR UP - move cursor up one line
-
-  10        CURSOR DOWN (linefeed) move cursor down one line
-
-  12        CLEAR SCREEN - erase entire screen and home cursor
-
-  13        RETURN - return cursor to leftmost character of line
-
-  14        DISPLAY ALPHA - switch screen from graphic mode to alpha
-            numeric mode
-  -----------------------------------------------------------------------
-
+| Control Code   | Name/Function.                                       |
+| -------------- | -----------------------------------------------------|
+|  01            | HOME - return cursor to upper left hand corner of screen
+|  02            | CURSOR XY - move cursor to character X of line Y. The binary value minus 32 of the two characters following the control character are used as the X and Y coordinates. For example, to position the cursor at character 5 of line 10, you must give X=37 and Y42. |
+|  03            | ERASE LINE - erases all characters on the cursor's line. |
+|  06            | CURSOR RIGHT - move cursor right one character position. |
+|  08            | CURSOR LEFT - move cursor left one character position. |
+|  09            | CURSOR UP - move cursor up one line. |
+|  10            | CURSOR DOWN (linefeed) move cursor down one line. |
+|  12            | CLEAR SCREEN - erase entire screen and home cursor. |
+|  13            | RETURN - return cursor to leftmost character of line. |
+|  14            | DISPLAY ALPHA - switch screen from graphic mode to alpha numeric mode. |
+ 
   : Alpha Mode Command Codes
 
 ## Graphics Mode Display
