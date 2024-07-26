@@ -13,7 +13,6 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 
 ## Foenix F256
 - [NitrOS-9 on the Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
-- [Foenix F256 OS-9 Wiki](http://wiki.f256foenix.com/index.php?title=OS-9)
 
 # How To Documents
 - [[Writing your first C Program for NitrOS‐9]]
