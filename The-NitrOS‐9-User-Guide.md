@@ -220,7 +220,7 @@ To change any of these type XMODE followed by the new value. For
 example, to set the printer port for automatic line feeds at the end of
 every line, enter:
 
-    xmode /p lf=1
+    xmode /p alf=1
 
 ## Shell command line parameters
 
@@ -4548,12 +4548,12 @@ operating parameter (see the System Programmer's Manual).
                  echo Input characters echoed back to terminal
                  (default)
 
-  echo=0         No echo
+  eko=0          No echo
 
-  lf=1           Auto line feed on: line feeds automatically echoed to
+  alf=1          Auto line feed on: line feeds automatically echoed to
                  terminal on input and output carriage returns (default).
 
-  lf=0           Auto line feed off.
+  alf=0          Auto line feed off.
 
   pau=1          Screen pause on: output suspended upon full screen. See
                  `pag` parameter for definition of screen size. Output
@@ -4561,7 +4561,7 @@ operating parameter (see the System Programmer's Manual).
 
   pau=0          Screen pause mode off.
 
-  null=n         Set null count: number of null (\$00) characters
+  nul=n          Set null count: number of null (\$00) characters
                  transmitted after carriage returns for return delay. The
                  number is decimal, default = 0.
 
@@ -4604,16 +4604,16 @@ operating parameter (see the System Programmer's Manual).
   quit=h         Quit character (normally [Control+ +E]{.keycombo}).
                  Numeric value of character in hexadecimal.
 
-  baud=d         Set baud rate for software-controllable interface.
+  bau=d          Set baud rate for software-controllable interface.
                  Numeric code for baud rate: 0=110 1=300 2=600 3=1200
                  4=2400 5=4800 6=9600 7=19200
   -------------- --------------------------------------------------------
 
 #### Examples
 
-    tmode upc=1 lf=1 null=4 bselF pause=1
+    tmode upc=1 alf=1 nul=4 bselF pau=1
 
-    tmode pag=24 pause bsl -echo bsp=8 bsl=C
+    tmode pag=24 pau=0 bsl -echo bsp=8 bsl=C
 
 > [!NOTE]  
 > If you use `tmode` in a procedure file, it's necessary to
@@ -4828,12 +4828,12 @@ parameters can be given, and are separated by spaces or commas.
                  echo Input characters echoed back to terminal
                  (default)
 
-  echo=0         No echo
+  eko=0          No echo
 
-  lf=1           Auto line feed on: line feeds automatically echoed to
+  alf=1          Auto line feed on: line feeds automatically echoed to
                  terminal on input and output carriage returns (default).
 
-  lf=0           Auto line feed off.
+  alf=0          Auto line feed off.
 
   pau=1          Screen pause on: output suspended upon full screen. See
                  `pag` parameter for definition of screen size. Output
@@ -4841,7 +4841,7 @@ parameters can be given, and are separated by spaces or commas.
 
   pau=0          Screen pause mode off.
 
-  null=n         Set null count: number of null (\$00) characters
+  nul=n          Set null count: number of null (\$00) characters
                  transmitted after carriage returns for return delay. The
                  number is decimal, default = 0.
 
@@ -4884,18 +4884,18 @@ parameters can be given, and are separated by spaces or commas.
   quit=h         Quit character (normally [Control+ +E]{.keycombo}).
                  Numeric value of character in hexadecimal.
 
-  baud=d         Set baud rate for software-controllable interface.
+  bau=d          Set baud rate for software-controllable interface.
                  Numeric code for baud rate: 0=110 1=300 2=600 3=1200
                  4=2400 5=4800 6=9600 7=19200
   -------------- --------------------------------------------------------
 
 #### Examples
 
-    xmode /term upc=0 lf=1 null=4 bse=1F pause
+    xmode /term upc=0 alf=1 nul=4 bse=1F pau=1
 
-    xmode /t1 pag=24 pau=1 bsl=1 echo=0 bsp=8 bsl=C
+    xmode /t1 pag=24 pau=1 bsl=1 eko=0 bsp=8 bsl=C
 
-    xmode /p baud=3 lf=0
+    xmode /p bau=3 alf=0
 
 # OS-9 Error Codes
 
