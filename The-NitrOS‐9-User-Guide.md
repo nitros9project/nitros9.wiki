@@ -3264,7 +3264,7 @@ converts to pure binary form on a new file called `path2`. The load
 addresses of each data record must describe continguous data in
 ascending order.
 
-`Exbin` doesn't generate or check for the proper NitrOS-9 module
+`exbin` doesn't generate or check for the proper NitrOS-9 module
 headers or CRC check value required to load the binary file.
 The IDENT or VERIFY commands can be used to check the validity of the
 modules if they are to be loaded or run. Example:
@@ -3301,7 +3301,7 @@ The formatting process works as follows:
     are written to the first few sectors of track zero. These sectors
     *cannot* be defective.
 
-`Format` prompts for a disk volume name, which can be up to 32
+`format` prompts for a disk volume name, which can be up to 32
 characters long and may include spaces or punctuation. This name can
 later be displayed using the FREE command.
 
