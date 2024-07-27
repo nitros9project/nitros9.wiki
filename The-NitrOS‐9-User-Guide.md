@@ -444,7 +444,7 @@ Some of the advantages of the unified I/O system are:
 	alter the program.
 * It's easy to create new or special device driver routines that the user installs.
 
-## Pathlists: how paths are named
+## Pathlists
 
 Whenever a path is established (or opened), NitrOS-9 must be given a
 description of the routing of the path. This description is given in
@@ -655,7 +655,7 @@ Use `build` again to create two more text files:
 
 To make a new directory in this directory, use `makdir NEWDIR`.
 Throughout this guide, directory names are always capitalized. This is *not* a
-requirement of NitrOS-9 (see [Pathlists: how paths are named](#pathlists:-how-paths-are-named)).
+requirement of NitrOS-9 (see [Pathlists](#pathlist)).
 It's a practice popular with many NitrOS-9 users because it
 allows easy identification of directory files at all times since non-directory files are
 typically a  mix of upper-case and lower-case letters.
