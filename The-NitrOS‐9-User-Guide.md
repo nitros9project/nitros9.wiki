@@ -2201,7 +2201,6 @@ Modify a file's security attributes.
 
 ```
 attr <path> {options}
-
     s = Set sharable file
    -s = Inhibit sharable file
     r = Set owner read
@@ -2261,7 +2260,13 @@ For more information, see [The file security system](#the-file-security-system) 
 
 Make a backup copy of a disk.
 
-Usage: backup <opts> <devname> <devname>
+```
+backup <opts> <devname> <devname>
+    e = Exit if any read error occurs
+    s = Print the single drive prompt message
+   -v = Don't verify
+  #nK = More memory makes backup run faster
+```
 
 #### Description
 
@@ -2273,13 +2278,6 @@ sectors.
 
 If you omit both device names, the command assumes `/d0` and `/d1`.
 If you omit only the second device name, the command attempts a single unit backup.
-
-The options are:
-
-      e = Exit if any read error occurs
-      s = Print the single drive prompt message
-     -v = Don't verify
-    #nK = More memory makes backup run faster
 
 #### Examples
 
@@ -2329,7 +2327,9 @@ For more information, see [Running the backup program](#running-the-backup-progr
 
 Convert a binary file to an S-Record file.
 
-Usage: binex <path1> <path2>
+```
+binex <path1> <path2>
+```
 
 #### Description
 
@@ -2366,7 +2366,9 @@ example using serial port `/t1`) type:
 
 Build a text file from standard input.
 
-Usage: build <path>
+```
+build <path>
+```
 
 #### Description
 
@@ -2402,8 +2404,10 @@ You may also redirect the standard input path to a file:
 
 Change the working data or execution directory.
 
-Usage: chd pathlist
-Usage: chx pathlist
+```
+chd <pathlist>
+chx <pathlist>
+```
 
 #### Description
 
@@ -2435,7 +2439,9 @@ directories](#using-and-changing-working-directories) and [Changing current work
 
 Compare the contents of two files.
 
-Usage: cmp file1 file2
+```
+cmp <pathlist1> <pathlist2>
+```
 
 #### Description
 
@@ -2475,7 +2481,9 @@ summary of the number of bytes compared and the number of differences found.
 
 Create a bootstrap file.
 
-Usage: cobbler <devname>
+```
+cobbler <devname>
+```
 
 #### Description
 
@@ -2498,7 +2506,15 @@ OS9Boot file](#the-os9boot-file).
 
 Copy data from one path to another.
 
-    copy path path -a -p -r -s -w=\<dir\> -x
+```
+copy <srcpathlist> <dstpathlist> {options}
+  -a = abort if error received
+  -p = don't echo filenames when copying
+  -r = rewrite the destination
+  -s = perform a single drive copy
+  -w=<dir> = copy to <dir>
+  -x=<dir> = execution-relative directory.
+```
 
 #### Description
 
