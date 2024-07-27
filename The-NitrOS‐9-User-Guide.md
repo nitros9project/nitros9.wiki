@@ -338,7 +338,7 @@ These are described in detail in [Display codes](#display-codes).
 
 ### Keyboard shift and control functions
 
-Shift and CTRL keys can be combined with other keys to change their
+You can combine the Shift and CTRL keys with other keys to change their
 meaning. The SHIFT KEY selects between upper case and lower case letters
 or punctuation, and the CLEAR key generates control
 characters.
@@ -466,7 +466,7 @@ Names describe three kinds of things:
 * Regular files.
 * Directory files.
 
-Names can have one to 29 characters and can be composed of any combination of the following characters:
+Names can have one to 29 characters and are composed of any combination of the following characters:
 
 * Uppercase letters: A - Z.
 * Lowercase letters: a - z.
@@ -606,7 +606,7 @@ pathlist having three names to describe the `from` file:
 It's possible to create a virtually unlimited number of levels of
 directories on a mass storage device using `makdir`.
 Directories are a special type of file (see [Examining and changing file
-attributes](#examining-and-changing-file-attributes)). They can be processed by the same I/O functions
+attributes](#examining-and-changing-file-attributes)). They are processed by the same I/O functions
 used to access regular files which makes directory-related processing
 fairly simple.
 
@@ -818,7 +818,7 @@ are not assumed to be executable.
 
 ### Changing current working directories
 
-The built-in shell commands `chd` and `chx` can be used to independently
+You can use the built-in shell commands `chd` and `chx` to independently
 change the current working data and execution directories, respectively.
 These command names must be followed by a pathlist that describes the
 new directory file. You must have permission to access the directory
@@ -884,16 +884,16 @@ Usage and security functions use attributes, which define
 how and by whom the file can be accessed. There are a total of seven
 attributes; you can turn each on or off independently.
 The \"d\" attribute indicates (when on) that the file is a
-directory file. The other six attributes control whether the file can be
+directory file. The other six attributes control whether the file is
 read, written to, or executed, by either the owner or by the public
 (all other users). Specifically, these six attributes are:
 
 WRITE PERMISSION FOR OWNER: If on, the owner may write to the file or
-delete it. This permission can be used to protect important files from
+delete it. This permission is used to protect important files from
 accidental deletion or modification.
 
 READ PERMISSION FOR OWNER: If on, the owner is allowed to read from the
-file. This can be used to prevent binary files from being used as
+file. This is used to prevent binary files from being used as
 text files.
 
 EXECUTE PERMISSION FOR OWNER: If on, the owner can load the file into
@@ -960,7 +960,7 @@ The directory attribute behaves somewhat differently than the read,
 write, and execute attributes. This is because it would be quite
 dangerous to be able to change directory files to normal files, and
 creation of a directory requires special initialization. Therefore, `attr` *cannot* be used to turn the directory (d) attribute on
-(only `makdir` can), and can be used to turn it off *only* if the
+(only `makdir` can), and is used to turn it off *only* if the
 directory is empty.
 
 ## Reading and writing files
@@ -1033,7 +1033,7 @@ The file is organized as an ordered sequence of records. Each record
 has exactly the same length, so given a record's numerical index, the
 record's beginning address within the file can be computed by
 multiplying the record number by the number of bytes used for each
-record. Thus, records can be directly accessed in any order.
+record. Thus, records are directly accessible in any order.
 
 In most cases, the high-level language allows each record to be
 subdivided into fields. Each field generally has a fixed length and
@@ -1065,8 +1065,8 @@ In order for NitrOS-9 to load the program module(s) from a file, the
 file itself must have execute permission and each module must have a
 valid module header and CRC check value. If a program module is
 altered in any way, either as a file or in memory, its CRC check value
-becomes invalid, and NitrOS-9 refuses to load the module. `verify` can be used to check the correctness of the check
-values, and update them to corrected values if necessary.
+becomes invalid, and NitrOS-9 refuses to load the module. `verify` checks
+ the correctness of the check values, and update them to corrected values if necessary.
 
 On Level One systems, if a file has two or more modules, they are
 treated as independent entities after loading and reside at different
@@ -1074,14 +1074,14 @@ memory regions.
 
 Like other files that contain binary data, attempts to list
 program files results in the display of random characters on the
-terminal giving strange effects. `dump` can be used to
+terminal giving strange effects. `dump` can
 safely examine the contents of this kind of file in hexadecimal and
 controlled ASCII format.
 
 ### Directory files
 
 Directory files play a key role in the NitrOS-9 file system. They can
-only be created by `makdir`, and can be identified by the
+only be created by `makdir`, and are identified by the
 \"d\" attribute being set (see [Examining and changing file
 attributes](#examining-and-changing-file-attributes)). The file is organized into 32-byte records.
 Each record can be a directory entry. The first 29 bytes of the record
@@ -1235,7 +1235,7 @@ When command programs are invoked by the shell, they are allocated the
 minimum amount of working RAM memory specified in the program's module
 header. A module header is part of all executable programs and holds the
 program's name, size, memory requirements, and other values. Sometimes it's
-desirable to increase this default memory size. Memory can be assigned
+desirable to increase this default memory size. Memory is assignable
 in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
 The two examples below behave identically:
@@ -1307,7 +1307,7 @@ If you use `list` on the file `/d1/savelisting`, output from
        Directory of .   10:15:00
     myfile          savelisting       file1
 
-Redirection modifiers can be used before and/or after the program's
+You can place redirection modifiers before and/or after the program's
 parameters, but each modifier can only be used once.
 
 ## Command separators
@@ -1322,7 +1322,7 @@ execution and run simultaneously.
 ### Sequential execution
 
 Programs are executed sequentially when each is entered on a separate
-line. More than one program can be specified on a single shell command
+line. You can specify ,ore than one program on a single shell command
 line by separating each \<program name\> \<parameters\> from the next
 one with a `;` character:
 
@@ -1424,7 +1424,7 @@ broadcast from a single input path to several output paths.
 
 ## Command grouping
 
-Sections of shell input lines can be enclosed in parentheses which
+YOu can enclose sections of shell input lines in parentheses. This
 permits modifiers and separators to be applied to an entire set of
 programs. The shell processes them by calling itself recursively (as a
 new process) to execute the enclosed program list:
@@ -1439,9 +1439,8 @@ except for the subtle difference that the printer is kept
 continuously in the first example; in the second case another user could
 steal the printer in between `dir` invocations.
 
-Command grouping can be used to cause a group of programs to be executed
-sequentially, but also concurrently with respect to the shell that
-initiated them, such as:
+Use command grouping to cause a group of programs to execute
+sequentially or concurrently:
 
     OS9: (del file1; del file2; del file3)&
 
@@ -1452,7 +1451,7 @@ sequential and/or concurrent programs:
 
 Here's a very practical example of the use of pipelines. Recall that
 `dsave` generates a procedure file to copy all the files in
-a directory. The example below shows how the output of `dsave` can be
+a directory. The example below shows how the output of `dsave` is
 pipelined to a shell which executes the NitrOS-9 commands as they
 are generated by `dsave`. Assume that you want to copy all files from a
 directory called `WORKING` to a directory called `ARCHIVE`:
@@ -1464,10 +1463,9 @@ directory called `WORKING` to a directory called `ARCHIVE`:
 When processing input lines, the shell looks for several special names
 of commands or option switches that are built-in the shell. These
 commands are executed without loading a program and creating a new
-process, and generally affect how the shell operates. They can be used
+process, and generally affect how the shell operates. They are used
 at the beginning of a line, or following any program separator (`;`,
-`&`, or `!`). Two or more adjacent built-in commands can be
-separated by spaces or commas.
+`&`, or `!`). You can separate two or more adjacent built-in commands with spaces or commas.
 
 The built-in commands and their functions are:
 
@@ -1507,7 +1505,7 @@ The built-in commands and their functions are:
 The change directory commands switch the shell's working directory and,
 by inheritance, any subsequently created child process. Use `ex`
 when the shell needs to initiate execution of a program
-without the overhead of a suspended `shell` process. The name used is
+without the overhead of a suspended `shell` process. The name is
 processed according to standard shell operation, and modifiers can be
 used.
 
