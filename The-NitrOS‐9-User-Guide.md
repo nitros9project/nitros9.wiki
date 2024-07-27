@@ -2200,21 +2200,27 @@ line before it's passed to the program being called.
 Modify a file's security attributes.
 
 ```
-   attr <path> {attributes}
+attr <path> {options}
 
-   d = Directory file
-   s = Sharable file
-   r = Read permit to owner
-   w = Write permit to owner
-   e = Execute permit to owner
-  pr = Read permit to public
-  pw = Write permit to public
-  pe = Execute permit to public
+    s = Set sharable file
+   -s = Inhibit sharable file
+    r = Set owner read
+   -r = Inhibit owner read
+    w = Set owner write
+   -w = Inhibit owner write
+    e = Set owner execute
+   -e = Inhibit owner execute
+   pr = Set public read
+  -pr = Inhibit public read
+   pw = Set public write
+  -pw = Inhibit public write
+   pe = Set public execute
+  -pe = Inhibit public execute
 ```
 
 #### Description
 
-Use this command to examine or change the security attributes of a
+`attr` examines or changes the security attributes of a
 file. Type `attr` followed by the pathlist and the attributes to
 turn on or off.
 
@@ -2237,7 +2243,7 @@ Here are the file attributes:
 
 You can use `attr` to change a directory file to a
 non-directory file once the directory is empty. Since `del` only deletes
- non-directory files, this is the only way to delete a directory.
+non-directory files, this is the only way to delete a directory.
 
 For more information, see [The file security system](#the-file-security-system) and
 [Examining and changing file attributes](#examining-and-changing-file-attributes).
