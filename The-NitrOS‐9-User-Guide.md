@@ -2201,20 +2201,20 @@ Modify a file's security attributes.
 
 ```
 attr <path> {options}
-    s = Set sharable file
-   -s = Inhibit sharable file
-    r = Set owner read
-   -r = Inhibit owner read
-    w = Set owner write
-   -w = Inhibit owner write
-    e = Set owner execute
-   -e = Inhibit owner execute
-   pr = Set public read
-  -pr = Inhibit public read
-   pw = Set public write
-  -pw = Inhibit public write
-   pe = Set public execute
-  -pe = Inhibit public execute
+    s = set sharable file
+   -s = inhibit sharable file
+    r = set owner read
+   -r = inhibit owner read
+    w = set owner write
+   -w = inhibit owner write
+    e = set owner execute
+   -e = inhibit owner execute
+   pr = set public read
+  -pr = inhibit public read
+   pw = set public write
+  -pw = inhibit public write
+   pe = set public execute
+  -pe = inhibit public execute
 ```
 
 #### Description
@@ -2581,7 +2581,9 @@ required for single drive copies.
 
 Identify the CPU on the system.
 
-Usage: cputype
+```
+cputype
+```
 
 #### Description
 
@@ -2593,7 +2595,10 @@ Identifies the CPU as 6809 or 6309.
 
 Display the system date and time.
 
-Usage: date -t
+```
+date {options}
+  -t = show time along with date
+```
 
 #### Description
 
@@ -2623,7 +2628,15 @@ option is given, the current system time.
 
 Check an RBF device's file structure.
 
-Usage: dcheck -opts devnam
+```
+dcheck {options} <devname>
+  -b = suppress listing of unused clusters
+  -m = preserve allocation map work files
+  -o = print valid options
+  -p = print pathlists for questionable clusters
+  -s = display count of files and directories only
+  -w=<path> = pathlist to directory for work files
+```
 
 #### Description
 
@@ -2683,22 +2696,6 @@ allocated to another file later, overwriting the contents of the cluster
 with data from the newly allocated file. Any clusters that have been
 reported as previously allocated by `dcheck` as described above
 surely have this problem.
-
-Available `dcheck` options are:
-
-  --------------------- -------------------------------------------------
-  -w=\<path\>           pathlist to directory for work files
-
-  -p                    print pathlists for questionable clusters
-
-  -m                    save allocation map work files
-
-  -b                    suppress listing of unused clusters
-
-  -s                    display count of files and directories only
-
-  -o                    print `dcheck`'s valid options
-  --------------------- -------------------------------------------------
 
 The `-s` option causes `dcheck` to display a count of files and
 directories only; only FDs are checked for validity. The `-b` option
@@ -2790,7 +2787,9 @@ Programmer's Manual.
 
 Inspect memory and registers.
 
-Usage: debug
+```
+debug
+```
 
 #### Description
 
@@ -2828,7 +2827,9 @@ Interactive Debugger.
 
 Edit RBF files in hexadecimal interactively.
 
-Usage: ded pathlist
+```
+ded <pathlist>
+```
 
 #### Description
 
@@ -2842,12 +2843,12 @@ file, and executable modules can be located, linked to and verified.
 
 To use, type:
 
-    dEd pathlist
+    ded pathlist
 
 where \<pathlist\> is of the form: filename or dirname or /path/filename
 or /d0@ (edits entire disk)
 
-`dEd` reads in and display the first 256 bytes in the file (disk).
+`ded` reads in and display the first 256 bytes in the file (disk).
 This is Logical Sector Number (LSN) zero. You move through the file
 sector (LSN) by sector using the up and down arrow keys. The current LSN
 number is displayed in Hex and Decimal in the upper left corner of the
@@ -2861,15 +2862,16 @@ format. All commands are accessed by simply pressing the desired key.
 
 Delete a file.
 
-Usage: del -x path {path}
+```
+del {options} <pathlist> {<pathlist>}
+  -x = file is in execution directory
+```
 
 #### Description
 
 This command deletes the file(s) specified by the pathlist(s).
 The user must have write permission for the file(s). Directory files
 cannot be deleted unless their type is changed to non-directory. See [ATTR](#attr).
-
-If the -x option appears, the current *execution* directory is assumed.
 
 For more information, see [Deleting directory files](#deleting-directory-files) and
 [Examining and changing file attributes](#examining-and-changing-file-attributes).
@@ -2898,7 +2900,9 @@ For more information, see [Deleting directory files](#deleting-directory-files) 
 
 Delete all files in a directory file.
 
-Usage: deldir directory name
+```
+deldir <pathlist>
+```
 
 #### Description
 
@@ -2906,7 +2910,7 @@ This command is a convenient alternative to manually deleting
 directories and files they contain. It's only used when *all* files in
 the directory system are to be deleted.
 
-When `deldir` is run, it prints a prompt message like this:
+`deldir` prompts for deletion:
 
     OS9: deldir OLDFILES
     Deleting directory file.
@@ -2937,13 +2941,15 @@ they both must reside in the current execution directory.
 
 Show device table entries.
 
-Usage: devs
+```
+devs
+```
 
 #### Description
 
-Devs displays a list of the system's device table. The device table
-contains an entry for each active device known to NitrOS-9. devs does
-not display information for uninitialized devices. The devs display
+`devs` displays a list of the system's device table. The device table
+contains an entry for each active device known to NitrOS-9. `devs` does
+not display information for uninitialized devices. The
 header lists the system name, the NitrOS-9 version number, and the
 maximum number of devices allowed in the device table.
 
