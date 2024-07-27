@@ -135,11 +135,11 @@ of both because NitrOS-9 matches letters of either case.
 
 The command line always begins with a name of a program, such as:
 
-* a machine language program on disk
-* a machine language program already in memory
-* an executable program compiled by a high-level language
+* Machine language program on disk.
+* Machine language program already in memory.
+* Executable program compiled by a high-level language
     such as Basic09, Pascal, and Cobol.
-* a procedure file
+* Procedure file.
 
 If you're a beginner, you'll almost always use the first case, in which
 causes the program automatically loads from the `CMDS` directory
@@ -429,9 +429,9 @@ transfers are either bidirectional (read/write) or unidirectional
 is established.
 
 Data transferred through a path is considered to be a stream of 8-bit
-binary bytes that have no specific type or value: what the data actually
+binary bytes that have no specific type or value: what the data
 represents depends on how each program uses it. This is important
-because it means that NitrOS-9 doesn't require data to have any special
+because it means that NitrOS-9 doesn't require that data have any special
 format or meaning.
 
 Some of the advantages of the unified I/O system are:
@@ -462,17 +462,17 @@ is separated by slash \"/\" characters.
 
 Names describe three kinds of things:
 
-* physical I/O devices
-* regular files
-* directory files
+* Physical I/O devices.
+* Regular files.
+* Directory files.
 
 Names can have one to 29 characters and can be composed of any combination of the following characters:
 
-* uppercase letters: A - Z
-* lowercase letters: a - z
-* decimal digits: 0 - 9
-* underscore: \_
-* period: . (cannot be the first character)
+* Uppercase letters: A - Z.
+* Lowercase letters: a - z.
+* Decimal digits: 0 - 9.
+* Underscore: \_.
+* Period: . (cannot be the first character).
 
 Here are examples of *legal* names:
 
@@ -528,7 +528,7 @@ I/O devices are:
 
     /d1
 
-I/O device names are actually the names of the device descriptor
+I/O device names are the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
 module directory. See the NitrOS-9 System Programmer's Guide for
 more information about device driver and descriptor modules. This
@@ -894,11 +894,11 @@ accidental deletion or modification.
 
 READ PERMISSION FOR OWNER: If on, the owner is allowed to read from the
 file. This can be used to prevent binary files from being used as
-text files
+text files.
 
 EXECUTE PERMISSION FOR OWNER: If on, the owner can load the file into
 memory and execute it. The file *must* contain one or more
-valid NitrOS-9 format memory modules in order to actually load
+valid NitrOS-9 format memory modules in order to load.
 
 The following public permissions work the same way as the owner
 permissions above but are applied to processes having DIFFERENT user
@@ -1000,11 +1000,11 @@ particular file can be treated as having a different logical usage at
 different times by different programs. The main usage of files covered
 in this section are:
 
-* Text
-* Random access data
-* Executable program modules
-* Directories
-* Miscellaneous
+* Text.
+* Random access data.
+* Executable program modules.
+* Directories.
+* Miscellaneous.
 
 ### Text files
 
@@ -1018,7 +1018,7 @@ all high-level languages (such as Basic09 READ and WRITE statements).
 Even though is is possible to randomly access data at any location
 within a text file, it's rarely done in practice because each line is
 variable length and it's hard to locate the beginning of each line
-without actually reading the data to locate carriage return characters.
+without reading the data to locate carriage return characters.
 
 The content of text files may be examined using `list`.
 
@@ -1139,23 +1139,16 @@ two (2, 4, 8, and so on). One sector of each disk is allocated as a *bitmap*
 the disk. The bits are set and cleared to indicate which clusters are in
 use (or defective), and which are free for allocation to files.
 
-The Color Computer disk system uses the following format:
-
-* double density recording on two sides
-* 40 tracks per disk
-* 18 sectors per track
-* one sector per cluster
-
 Each file has a directory entry (see [Directory files](#directory-files)) which
 includes the file name and the logical sector number of the file's
 file descriptor sector, which contains a complete description of the
 file including:
 
-* attributes
-* owner
-* date and time created
-* size
-* segment list (description of data sector blocks)
+* Attributes.
+* Owner.
+* Date and time created.
+* Size.
+* Segment list (description of data sector blocks).
 
 Unless the file size is zero, the file has one or more
 sectors/clusters used to store data. The data sectors are grouped into
@@ -1169,11 +1162,11 @@ section the more advanced capabilities of the shell are discussed. In
 addition to basic command line processing, the shell has functions that
 facilitate:
 
-* I/O redirection (including filters)
-* Memory Allocation
-* Multitasking (concurrent execution)
-* Procedure File Execution (background processing)
-* Execution Control (built-in commands)
+* I/O redirection (including filters).
+* Memory allocation.
+* Multitasking (concurrent execution).
+* Procedure file execution (background processing).
+* Execution control (built-in commands).
 
 There is a virtually unlimited combination of ways these capabilities
 can be used, and it's impossible to give more than a representative set
@@ -1188,9 +1181,9 @@ time from its input path (usually your keyboard). Each line is first
 scanned (or parsed) in order to identify and process any of the
 following parts which may be present:
 
-* A program, procedure file, or built-in command name (verbs)
-* Parameters to be passed to the program
-* Execution modifiers to be processed by the shell
+* A program, procedure file, or built-in command name (verbs).
+* Parameters to be passed to the program.
+* Execution modifiers to be processed by the shell.
 
 Only the verb (the program or command name) need be present,
 the other parts are optional. After the verb is identified, the
@@ -1684,9 +1677,9 @@ interference, NitrOS-9 must perform many coordination and resource
 allocation functions. The major system resources managed by NitrOS-9
 are:
 
-* CPU Time
-* Memory
-* The input/output system
+* CPU Time.
+* Memory.
+* The input/output system.
 
 In order for the computer to have reasonable performance, these
 resources must be managed in the most efficient manner possible.
@@ -1825,13 +1818,13 @@ As part of the fork operation, NitrOS-9 automatically assigns:
 To summarize, the following items are given to or associated with new
 processes:
 
-* Primary Module (program module to be run)
-* Parameter(s) passed from parent to child
-* User Number
-* Standard I/O paths and working directories
-* Process Priority
-* Process ID
-* Memory
+* Primary module (program module to be run).
+* Parameter(s) passed from parent to child.
+* User number.
+* Standard I/O paths and working directories.
+* Process priority.
+* Process ID.
+* Memory.
 
 ## Basic memory management functions
 
@@ -2602,7 +2595,7 @@ Usage: dcheck -opts devnam
 #### Description
 
 It's possible for sectors on a disk to be marked as being allocated but
-in fact are not actually associated with a file or the disk's free
+in fact are not associated with a file or the disk's free
 space. This can happen if a disk is removed from a drive while files are
 still open, or if a directory which still contains files is deleted (see
 [Deleting directory files](#deleting-directory-files)). `Dcheck` is a diagnostic that can
@@ -3302,7 +3295,7 @@ addresses of each data record must describe continguous data in
 ascending order.
 
 `Exbin` doesn't generate or check for the proper NitrOS-9 module
-headers or CRC check value required to actually load the binary file.
+headers or CRC check value required to load the binary file.
 The IDENT or VERIFY commands can be used to check the validity of the
 modules if they are to be loaded or run. Example:
 
@@ -4753,7 +4746,7 @@ of any SCF-type device such as the video display, printer, or serial port.
 A common use is to change baud rates and control key definitions.
 
 `xmode` is very similar to `tmode`. `tmode` only operates on
-open paths so its effect is temporary. `xmode` actually updates the
+open paths so its effect is temporary. `xmode` updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
 If you use `xmode` to change parameters, then use `cobbler` to make a new system disk,
@@ -4768,29 +4761,27 @@ parameters can be given, and are separated by spaces or commas.
 
 | PARAMETER      | DESCRIPTION                                          |
 | -------------- | -----------------------------------------------------|
-|  upc           | Uppercase flag. <br/>1 = all characters convert to uppercase; 0 = upper and lowercase.|
-|  bsb           | Erase on backspace. 1 = backspace characters echoed as a backspace-space-backspace sequence; 0 = no erase on backspace, echoes single backspace only. |
-|  bsl           | Backspace over line. 1 = lines are deleted by sending backspace-space-backspace sequences to erase the same line (for video terminals); 0 = no backspace over line: lines are deleted by printing a new line sequence (for hard-copy terminals). |
-|  eko           | Echo input characters. 1 = characters echo back to the terminal; 0 = no echo. |
-|  alf           | Auto line feed. 1 = line feeds automatically echo to the terminal on input and output carriage returns; 0 = auto line feed is off. |
-|  pau           | Screen pause. 1 = output suspended upon full screen (see `pag` parameter for definition of screen size), output resumed by typing any key; 0 = screen pause off. |
-|  nul           | Set null count. number of null (\$00) characters transmitted after carriage returns for return delay. |
-|  pag           | Screen page length, used for \"pau\". |
-|  bsp           | Input backspace character. |
-|  bse           | Output backspace character. |
-|  del           | Input delete line character. |
-|  ovf           | Overflow (alert) output character. |
-|  eor           | End-of-record (carriage return) input character. |
-|  eof           | End-of-file input character. |
+|  upc           | Uppercase flag.<br/>1 = all characters convert to uppercase.<br/>0 = upper and lowercase (default).|
+|  bsb           | Erase on backspace.<br/>1 = backspace characters echoed as a backspace-space-backspace sequence (default).<br/>0 = no erase on backspace; echoes single backspace only. |
+|  bsl           | Backspace over line.<br/>1 = lines are deleted by sending backspace-space-backspace sequences to erase the same line (default).<br/>0 = no backspace over line: lines are deleted by printing a new line sequence (for hard-copy terminals). |
+|  eko           | Echo input characters (default).<br/>1 = characters echo back to the terminal.<br/>0 = no echo. |
+|  alf           | Auto line feed (default).<br/>1 = line feeds automatically echo to the terminal on input and output carriage returns.<br/>0 = auto line feed is off. |
+|  pau           | Screen pause.<br/>1 = output suspended upon full screen (see `pag` parameter for definition of screen size); output resumes when typing a key.<br/>0 = screen pause off. |
+|  nul           | Null count. The number of null (\$00) characters transmitted after carriage returns for return delay. Default is $00. |
+|  pag           | Screen page length. Used when `pau` is 1. |
+|  bsp           | Input backspace character. Default is $08 (CTRL-H). |
+|  bse           | Output backspace character. Default is $08 (CTRL-H). |
+|  del           | Input delete line character. Default is $18 (CTRL-X). |
+|  ovf           | Overflow (alert) output character. Default is $07 (CTRL-G). |
+|  eor           | End-of-record (carriage return) input character. Default is $0D (CTRL-M). |
+|  eof           | End-of-file input character. Default is $1B. |
 |  typ           | ACIA initialization value, sets parity, word size, and stop bits. |
 |  rpr           | Reprint line character. |
 |  dup           | Duplicate last input line character. |
 |  psc           | Pause character. |
-|  int           | Interrupt character. |
-|  qut           | Quit character. |
-|  bau           | Baud rate for software-controllable interface;
-                 numeric code mapping: 0=110 1=300 2=600 3=1200
-                 4=2400 5=4800 6=9600 7=19200. |
+|  int           | Interrupt character. Default is $03 (CTRL-C). |
+|  qut           | Quit character. Default is $05 (CTRL-E). |
+|  bau           | Baud rate for software-controllable interface.<br/>Numeric code mapping: 0=110 1=300 2=600 3=1200 4=2400 5=4800 6=9600 7=19200. |
 
 #### Examples
 
