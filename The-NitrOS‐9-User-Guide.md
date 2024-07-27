@@ -655,7 +655,7 @@ Use `build` again to create two more text files:
 
 To make a new directory in this directory, use `makdir NEWDIR`.
 Throughout this guide, directory names are always capitalized. This is *not* a
-requirement of NitrOS-9 (see [Pathlists](#pathlist)).
+requirement of NitrOS-9 (see [Pathlists](#pathlists)).
 It's a practice popular with many NitrOS-9 users because it
 allows easy identification of directory files at all times since non-directory files are
 typically a  mix of upper-case and lower-case letters.
