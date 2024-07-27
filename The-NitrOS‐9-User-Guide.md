@@ -4766,87 +4766,33 @@ parameters can be given, and are separated by spaces or commas.
 
 #### XMODE Parameter Names
 
-  -------------- --------------------------------------------------------
-  upc=1          Upper case only. Lower case characters are automatically
-                 converted to upper case.
-
-  upc=0          Upper case and lower case characters permitted
-                 (default).
-
-  bsb=1          Erase on backspace: backspace characters echoed as a
-                 backspace-space-backspace sequence (default).
-
-  bsb=0          No erase on backspace: echoes single backspace only
-
-  bsl=1          Backspace over line: lines are deleted by sending
-                 backspace-space-backspace sequences to erase the same
-                 line (for video terminals) (default).
-
-  bsl=0          No backspace over line: lines are deleted by
-                 printing a new line sequence (for hard-copy terminals).
-                 echo Input characters echoed back to terminal
-                 (default)
-
-  eko=0          No echo
-
-  alf=1          Auto line feed on: line feeds automatically echoed to
-                 terminal on input and output carriage returns (default).
-
-  alf=0          Auto line feed off.
-
-  pau=1          Screen pause on: output suspended upon full screen. See
-                 `pag` parameter for definition of screen size. Output
-                 can be resumed by typing any key.
-
-  pau=0          Screen pause mode off.
-
-  nul=n          Set null count: number of null (\$00) characters
-                 transmitted after carriage returns for return delay. The
-                 number is decimal, default = 0.
-
-  pag=n          Set video display page length to n (decimal) lines. Used
-                 for \"pause\" mode, see above.
-
-  bsp=h          Set input backspace character. Numeric value of
-                 character in hexadecimal. Default = 08.
-
-  bse=h          Set output backspace character. Numeric value of
-                 character in hexadecimal. Default = 08.
-
-  del=h          Set input delete line character. Numeric value of
-                 character in hexadecimal. Default = 18.
-
-  ovf=h          Set overflow (alert) output character. Numeric value of
-                 character in hexadecimal. Default = 07
-
-  eor=h          Set end-of-record (carriage return) input character.
-                 Numeric value of character in hexadecimal. Default = 0D
-
-  eof=h          Set end-of-file input character. Numeric value of
-                 character in hexadecimal. Default 1B.
-
-  typ=h          ACIA initialization value: sets parity, word size, and stop bits.
-                 Value in hexadecimal. Default 15
-
-  rpr=h          Reprint line character. Numeric value of character in
-                 hexadecimal.
-
-  dup=h          Duplicate last input line character. Numeric value of
-                 character in hexadecimal.
-
-  psc=h          Pause character. Numeric value of character in
-                 hexadecimal.
-
-  int=h          Interrupt character (normally CTRL-C).
-                 Numeric value of character in hexadecimal.
-
-  qut=h          Quit character (normally CTRL-E).
-                 Numeric value of character in hexadecimal.
-
-  bau=d          Set baud rate for software-controllable interface.
-                 Numeric code for baud rate: 0=110 1=300 2=600 3=1200
-                 4=2400 5=4800 6=9600 7=19200
-  -------------- --------------------------------------------------------
+| PARAMETER      | DESCRIPTION                                          |
+| -------------- | -----------------------------------------------------|
+|  upc           | Uppercase flag. 1 = all characters convert to uppercase; 0 = upper and lowercase.|
+|  bsb           | Erase on backspace. 1 = backspace characters echoed as a backspace-space-backspace sequence; 0 = no erase on backspace, echoes single backspace only. |
+|  bsl           | Backspace over line. 1 = lines are deleted by sending backspace-space-backspace sequences to erase the same line (for video terminals); 0 = no backspace over line: lines are deleted by printing a new line sequence (for hard-copy terminals). |
+|  eko           | Echo input characters. 1 = characters echo back to the terminal; 0 = no echo. |
+|  alf           | Auto line feed. 1 = line feeds automatically echo to the terminal on input and output carriage returns; 0 = auto line feed is off. |
+|  pau           | Screen pause. 1 = output suspended upon full screen (see
+                 `pag` parameter for definition of screen size), output
+                 resumed by typing any key; 0 = screen pause off. |
+|  nul           | Set null count. number of null (\$00) characters transmitted after carriage returns for return delay. |
+|  pag           | Screen page length, used for \"pau\". |
+|  bsp           | Input backspace character. |
+|  bse           | Output backspace character. |
+|  del           | Input delete line character. |
+|  ovf           | Overflow (alert) output character. |
+|  eor           | End-of-record (carriage return) input character. |
+|  eof           | End-of-file input character. |
+|  typ           | ACIA initialization value, sets parity, word size, and stop bits. |
+|  rpr           | Reprint line character. |
+|  dup           | Duplicate last input line character. |
+|  psc           | Pause character. |
+|  int           | Interrupt character. |
+|  qut           | Quit character. |
+|  bau           | Baud rate for software-controllable interface;
+                 numeric code mapping: 0=110 1=300 2=600 3=1200
+                 4=2400 5=4800 6=9600 7=19200. |
 
 #### Examples
 
