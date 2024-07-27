@@ -500,23 +500,21 @@ Here are examples of *illegal* names:
 
 ## I/O device names
 
-Each physical input/output device supported by the system must have a
-unique name. The actual names used are defined when the system is set up
-and cannot be changed while the system is running.
+Each physical input/output device supported by the system has a
+unique name. The actual names are defined when setting up the system,
+and can't be changed while the system is running.
 
-The device names used for the Color Computer are:
+Some common device names are:
 
-  ------------------ ----------------------------------------------------
-  term               Video display/keyboard
-
-  p                  Printer port
-
-  d0                 Disk drive unit zero
-
-  d1                 Disk drive unit one
-
-  pipe               Pipes
-  ------------------ ----------------------------------------------------
+| DEVICE NAME       | DESCRIPTION                       |
+| ----------------- | ----------------------------------|
+|  term             | Video display/keyboard            |
+|  p                | Printer port                      |
+|  d0               | Floppy drive unit zero            |
+|  d1               | Floppy drive unit one             |
+|  s0               | SD card drive unit zero           |
+|  s1               | SD card drive unit one            |
+|  pipe             | Iinterprocess communication       |
 
 Device names may only be used as the first name of a pathlist, and must
 be preceded by a slash \"/\" character to indicate that the name is that
