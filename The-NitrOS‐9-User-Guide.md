@@ -2310,7 +2310,7 @@ For more information, see [Running the backup program](#running-the-backup-progr
 
 ### BINEX
 
-Convert binary To S-Record file.
+Convert a binary file to an S-Record file.
 
 Usage: binex <path1> <path2>
 
@@ -2456,7 +2456,7 @@ summary of the number of bytes compared and the number of differences found.
 
 ### COBBLER
 
-Make a bootstrap file.
+Create a bootstrap file.
 
 Usage: cobbler <devname>
 
@@ -2479,7 +2479,7 @@ OS9Boot file](#the-os9boot-file).
 
 ### COPY
 
-Copy data from one path to another
+Copy data from one path to another.
 
     copy path path -a -p -r -s -w=\<dir\> -x
 
@@ -2513,7 +2513,7 @@ same name.
 
 The `-s` option causes `copy` to perform a single drive copy
 operation. The second pathlist must be a full pathlist if `-s` appears.
-`Copy` reads a portion of the source disk into memory, you remove
+`copy` reads a portion of the source disk into memory, you remove
 the source disk and place the destination disk into the drive, enter a
 `C` whereupon `copy` writes on the destination disk, this process
 continues until the entire file is copied.
@@ -2546,7 +2546,7 @@ required for single drive copies.
 
 ### CPUTYPE
 
-Identify the CPU
+Identify the CPU on the system.
 
 Usage: cputype
 
@@ -2558,7 +2558,7 @@ Identifies the CPU as 6809 or 6309.
 
 DATE
 
-Display system date and time
+Display the system date and time.
 
 Usage: date -t
 
@@ -2588,7 +2588,7 @@ option is given, the current system time.
 
 ### DCHECK
 
-Check Disk File Structure
+Check an RBF device's file structure.
 
 Usage: dcheck -opts devnam
 
@@ -2598,11 +2598,11 @@ It's possible for sectors on a disk to be marked as being allocated but
 in fact are not associated with a file or the disk's free
 space. This can happen if a disk is removed from a drive while files are
 still open, or if a directory which still contains files is deleted (see
-[Deleting directory files](#deleting-directory-files)). `Dcheck` is a diagnostic that can
+[Deleting directory files](#deleting-directory-files)). `dcheck` is a diagnostic that can
 be used to detect this condition, as well as the general integrity of
 the directory/file linkages.
 
-`Dcheck` is given as a parameter the name of the disk device to be
+`dcheck` is given as a parameter the name of the disk device to be
 checked. After verifying and printing some vital file structure
 parameters, `dcheck` follows pointers down the disk's file system tree
 to all directories and files on the disk. As it does so, it verifies the
@@ -2680,14 +2680,14 @@ pathlist to a *directory*. The directory `/d0` is used if
 located on the disk being `dcheck`ed if the disk's file structure
 integrity is in doubt.
 
-`Dcheck` builds its disk allocation map in a file called
+`dcheck` builds its disk allocation map in a file called
 \<pathlist\>/DCHECKppO, where \<pathlist\> is as specified by the
 `-w=` option and pp is the process number in hexadecimal. Each bit in
 this bitmap file corresponds to a cluster of sectors on the disk. If the
 `-p` option appears on the command line, `dcheck` creates a second
 bitmap file (\<pathlist\>/DCHECKpp1) that has a bit set for each cluster
 `dcheck` finds as \"previously allocated\" or \"in file structure but
-not in allocation map\" while building the allocation map. `Dcheck` them
+not in allocation map\" while building the allocation map. `dcheck` them
 makes another pass through the directory structure to determine the
 pathlists for these questionable clusters. These bitmap work files may
 be saved by specifying the `-m` option on the command line.
@@ -2697,7 +2697,7 @@ be saved by specifying the `-m` option on the command line.
 For best results, `dcheck` should have exclusive access to the disk
 being checked. Otherwise `dcheck` may be fooled if the disk allocation
 map changes while it's building its bitmap file from the changing file
-structure. `Dcheck` cannot process disks with a directory depth greater
+structure. `dcheck` cannot process disks with a directory depth greater
 than 39 levels.
 
 For more information, see [Physical file organization](#physical-file-organization),
@@ -2755,7 +2755,7 @@ Programmer's Manual.
 
 ### DEBUG
 
-Interactive Debugger
+Inspect memory and registers.
 
 Usage: debug
 
@@ -2765,65 +2765,35 @@ Interactive Debugger.
 
 #### Command Summary
 
-  ---------------------------- ------------------------------------------
-  \[SPACEBAR\]expression       Evaluate; display in hexadecimal and
-                               decimal form
-
-  .                            Display dot address and contents
-
-  ..                           Restore last dot address; display address
-                               and contents
-
-  .expression                  set dot to result of expression; display
-                               address and contents
-
-  =expression                  Set memory at dot to result of expression
-
-  \-                           Decrement dot; display address and
-                               contents
-
-  \[ENTER\]                    Increment dot; display address and
-                               contents
-
-  :                            Display all registers' contents
-
-  :register                    Display the specified register's contents
-
-  :register expression         Set register to the result of expression
-
-  E module-name                Prepare for execution
-
-  G                            Go to the program
-
-  G expression                 Goto the program at the address specified
-                               by the result of expression
-
-  L module-name                Link to the module named; display address
-
-  B                            Display all breakpoints
-
-  B expression                 Set a breakpoint at the result of the
-                               expression
-
-  K                            Kill all breakpoints
-
-  K expression                 Kill the breakpoint at address specified
-                               by expression
-
-  M expression1 expression2    Display memory dump in tabular form
-
-  C expression1 expression2    Clear and test memory
-
-  S expression1 expression2    Search memory for pattern
-
-  \$ command                   Call NitrOS-9 shell with optional command
-
-  Q                            Quit (exit) Debug
-  ---------------------------- ------------------------------------------
+|  COMMAND                    | FUNCTION |
+| --------------------------- | ------------------------------------------|
+|  \[SPACEBAR\]expression     | Evaluate; display in hexadecimal and decimal form. |
+|  .                          | Display dot address and contents. |
+|  ..                         | Restore last dot address; display address and contents. |
+|  .expression                | Set dot to result of expression; display address and contents. |
+|  =expression                | Set memory at dot to result of expression. |
+|  \-                         | Decrement dot; display address and contents. |
+|  \[ENTER\]                  | Increment dot; display address and contents. |
+|  :                          | Display all registers' contents. |
+|  :register                  | Display the specified register's contents. |
+|  :register expression       | Set register to the result of expression. |
+|  E module-name              | Prepare for execution. |
+|  G                          | Go to the program. |
+|  G expression               | Goto the program at the address specified by the result of expression. |
+|  L module-name              | Link to the module named; display address. |
+|  B                          | Display all breakpoints. |
+|  B expression               | Set a breakpoint at the result of the expression. |
+|  K                          | Kill all breakpoints. |
+|  K expression               | Kill the breakpoint at address specified by expression. |
+|  M expression1 expression2  | Display memory dump in tabular form. |
+|  C expression1 expression2  | Clear and test memory. |
+|  S expression1 expression2  | Search memory for pattern. |
+|  \$ command                 | Call NitrOS-9 shell with optional command. |
+|  Q                          | Quit (exit) Debug. |
 
 ### DED
 
-Disk Editor
+Edit RBF files in hexadecimal interactively.
 
 Usage: ded pathlist
 
@@ -2856,7 +2826,7 @@ format. All commands are accessed by simply pressing the desired key.
 
 ### DEL
 
-Delete a file
+Delete a file.
 
 Usage: del -x path {path}
 
@@ -2893,7 +2863,7 @@ For more information, see [Deleting directory files](#deleting-directory-files) 
 
 ### DELDIR
 
-Delete All Files In a Directory System
+Delete all files in a directory file.
 
 Usage: deldir directory name
 
@@ -2932,7 +2902,7 @@ they both must reside in the current execution directory.
 
 ### DEVS
 
-Show device table entries
+Show device table entries.
 
 Usage: devs
 
@@ -2946,13 +2916,13 @@ maximum number of devices allowed in the device table.
 
 Each line in the devs display contains five fields:
 
-  Name       Description
-  ---------- ------------------------------------------------
-  Device     Name of the device descriptor
-  Driver     Name of the device driver
-  File Mgr   Name of the file manager
-  Data Ptr   Address of the device driver's static storage
-  Links      Device use count
+|  Name      | Description |
+| ---------- | ------------------------------------------------ |
+|  Device    | Name of the device descriptor. |
+|  Driver    | Name of the device driver. |
+|  File Mgr  | Name of the file manager. |
+|  Data Ptr  | Address of the device driver's static storage. |
+|  Links     | Device use count. |
 
 > [!NOTE]  
 > Each time a user executes a chd to an RBF device, the use count of that
@@ -2961,7 +2931,7 @@ artificially high.
 
 ### DMODE
 
-Disk descriptor Editor
+Modify RBF device descriptors.
 
 Usage: dmode devicename filename options
 
@@ -3000,7 +2970,7 @@ number of sectors per track in track zero. Example:
 
 ### DIR
 
-Display the names of files contained in a directory
+Display the names of files contained in a directory.
 
 Usage: dir -e -x path
 
@@ -3036,7 +3006,7 @@ file attributes](#examining-and-changing-file-attributes).
 
 ### DISASM
 
-NitrOS-9 Module Disassembler
+Disassemble NitrOS-9 modules.
 
 Usage: disasm -m module name filename options
 
@@ -3077,7 +3047,7 @@ separating the options.
 
 ### DISPLAY
 
-Display Converted Characters
+Display raw characters from hexadecimal.
 
 Usage: display hex {hex}
 
@@ -3100,7 +3070,7 @@ and screen control codes) to terminals and other I/O devices.
 
 ### DSAVE
 
-Generate procedure file to copy files
+Generate a procedure file to copy files.
 
 Usage: dsave opts path
 
@@ -3162,7 +3132,7 @@ Example which copies all files on `d2` to `d1`:
 
 ### DUMP
 
-Formatted File Data Dump in Hexadecimal and ASCII
+Display file data in formatted hexadecimal and ASCII.
 
 Usage: dump -h -m -x path
 
@@ -3214,7 +3184,7 @@ correspond to the relative load addresses of memory-module files.
 
 ### ECHO
 
-Echo text to output path
+Echo text to an output path.
 
 Usage: echo text
 
@@ -3239,7 +3209,7 @@ include any of the punctuation characters that the shell uses.
 
 ### EX
 
-Execute program as overlay
+Execute a program as overlay.
 
 Usage: ex module name modifiers parameters
 
@@ -3274,7 +3244,7 @@ timesharing system procedure files](#setting-up-timesharing-system-procedure-fil
 
 ### EXBIN
 
-Convert S-Record To Binary File
+Convert an S-Record file to a binary file.
 
 Usage: exbin path2 path1
 
@@ -3303,7 +3273,7 @@ modules if they are to be loaded or run. Example:
 
 ### FORMAT
 
-Initialize disk media
+Initialize disk media.
 
 Usage: format devname
 
@@ -3339,7 +3309,7 @@ For more information, see [Physical file organization](#physical-file-organizati
 
 ### FREE
 
-Display free space remaining on mass-storage device
+Display free space remaining on mass-storage device.
 
 Usage: free devname
 
@@ -3374,7 +3344,7 @@ For more information, see [Physical file organization](#physical-file-organizati
 
 ### HELP
 
-Displays the usage and syntax of NitrOS-9 commands.
+Display the usage and syntax of NitrOS-9 commands.
 
 Usage: help {command}
 
@@ -3402,7 +3372,7 @@ available topics for you to choose from.
 
 ### IDENT
 
-Print NitrOS-9 module identification
+Print NitrOS-9 module information.
 
 Usage: ident -opts path -opts
 
@@ -3511,7 +3481,7 @@ initializes the p (printer) and t2 (terminal 2) devices.
 
 ### IRQS
 
-Show interrupt polling table
+Show the interrupt polling table.
 
 Usage: irqs
 
@@ -3527,7 +3497,7 @@ the maximum number of entries in the IRQ table.
 
 ### KILL
 
-Abort a process
+Abort a process.
 
 Usage: kill procID
 
@@ -3572,7 +3542,7 @@ options](#built-in-shell-commands-and-options), [Process states](#process-states
 
 ### LINK
 
-Link module into memory
+Link module into memory.
 
 Usage: link memory module name
 
@@ -3594,7 +3564,7 @@ programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragme
 
 ### LIST
 
-List the contents of a text file
+List the contents of a text file.
 
 Usage: list path {path}
 
@@ -3639,7 +3609,7 @@ files](#text-files).
 
 ### LOAD
 
-Load module(s) from file into memory
+Load module(s) from file into memory.
 
 Usage: load path
 
@@ -3682,7 +3652,7 @@ programs](#loading-multiple-programs).
 
 ### LOGIN
 
-Timesharing System Log-In
+Manage access to the system.
 
 Usage: login
 
@@ -3773,7 +3743,7 @@ procedure files](#setting-up-timesharing-system-procedure-files), [The file secu
 
 MAKDIR
 
-Create directory file
+Create a directory file.
 
 makdir
 
@@ -3807,7 +3777,7 @@ directory files](#deleting-directory-files), [Anonymous directory names](#anonym
 
 ### MDIR
 
-Display Module Directory
+Display the module directory.
 
 Usage: mdir -e
 
@@ -3852,7 +3822,7 @@ memory](#loading-program-modules-into-memory).
 
 ### MERGE
 
-Copy and Combine Files to Standard Output
+Combine files together.
 
 Usage: merge path {path}
 
@@ -3873,7 +3843,7 @@ a file or device.
 
 ### MFREE
 
-Display Free System RAM
+Display free system memory.
 
 Usage: mfree
 
@@ -3902,7 +3872,7 @@ For more information, see [Basic memory management functions](#basic-memory-mana
 
 ### OS9GEN
 
-Build and Link a Bootstrap File
+Build and link a boot file.
 
 Usage: os9gen device name
 
@@ -3972,7 +3942,7 @@ As above, but automatically by redirecting `os9gen` standard input:
 
 ### PRINTERR
 
-Print Full Text Error Messages
+Print full text error messages.
 
 Usage: printerr
 
@@ -4007,7 +3977,7 @@ directory](#the-sys-directory).
 
 ### PROCS
 
-Display Processes
+Display processes.
 
 Usage: procs -e
 
@@ -4041,7 +4011,7 @@ Level One Example:
 
 ### PWD/PXD
 
-Print Working Directory / Print Execution Directory
+Print the working or execution directory.
 
 Usage: pwd
 Usage: pxd
@@ -4071,7 +4041,7 @@ pathlist of the user's current execution directory.
 
 ### RENAME
 
-Change file name
+Change the name of a file.
 
 Usage: rename path new name
 
@@ -4100,7 +4070,7 @@ not possible to change the names of devices, `.`, or `..`
 
 ### RUNB
 
-Basic09 run time package
+Basic09 run time package.
 
 Usage: runb i-code module
 
@@ -4122,7 +4092,7 @@ quickly in comparison with interpreted BASICs.
 
 ### SAVE
 
-Save memory module(s) on a file
+Save memory module(s) on a file.
 
 Usage: save path modname {modname}
 
@@ -4146,7 +4116,7 @@ directory.
 
 ### SETIME
 
-Activate and set system clock
+Activate and set the system clock.
 
 Usage: setime y,m,d,h,m,s
 
@@ -4177,7 +4147,7 @@ need be given, the date and time is read from the clock.
 
 ### SETPR
 
-Set Process Priority
+Set a process' priority.
 
 Usage: setpr procID number
 
@@ -4218,7 +4188,7 @@ timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 
 ### SHELL
 
-OS-9 Command Interpreter
+OS-9 command interpreter.
 
 Usage: shell arglist
 
@@ -4454,7 +4424,7 @@ The example below broadcasts a message to four terminals:
 
 Change terminal operating mode
 
-Usage: tmode . pathnum arglist
+Usage: tmode {.} <pathnum> arglist
 
 #### Description
 
@@ -4469,16 +4439,12 @@ specify the path number to be affected. If none is given, the standard
 input path is affected.
 
 > [!NOTE]  
-> If you use this command in a shell procedure file, the option
-`.\<path num\>` must be used to specify one of the standard output
-paths (0, 1 or 2) to change the terminal's operating characteristics.
-The change remains in effect until the path is closed. To effect a
-permanent change to a device characteristic, the device descriptor must
-be changed.
-
-This command can work only if a path to the file/device has already been
-opened. You may alter the device descriptor to set a device's initial
-operating parameter (see the NitrOS-9 System Programmer's Guide).
+> If you use this command in a shell procedure file, use the
+`.<pathnum>` option to specify one of the standard output
+paths (0, 1 or 2) in order to change the terminal's operating characteristics.
+The change remains in effect until the path closes. To effect a
+permanent change to a device characteristic, change the device descriptor with `xmode` instead. This command works only if a path to the file/device is already
+open.
 
 ### Parameters
   
