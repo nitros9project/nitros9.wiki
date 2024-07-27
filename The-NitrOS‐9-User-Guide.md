@@ -1,45 +1,24 @@
 # Welcome to NitrOS-9!
 
-The foundation of any modern computer system is the *operating system*,
-a software package that interfaces to the computer's hardware, and
-provides a consistent interface for applications to access devices and
-services. Its responsibilities include performing input and output
-operations on behalf of programs, managing memory usage, and
-coordinating the scheduling of processes.
+A modern computer system relies on its operating system to interface with hardware and provide a consistent application interface. The OS handles input/output operations, memory management, and process scheduling.
 
-NitrOS-9 is an operating system for 6809-based computers. It brings
-order to the chaos of multiple devices, managing memory, and routing
-application service requests. While it's inspired by UNIX and has
-similar features, NitrOS-9 is an operating system with its own design
-principles and philosophy.
+NitrOS-9, an OS for 6809-based computers, organizes multiple devices, manages memory, and routes application service requests. Although inspired by UNIX, NitrOS-9 has its own unique design principles.
 
-Here are some of the advanced NitrOS-9 features you'll learn about:
+NitrOS-9 includes key features like:
 
-* multi-user and multi-tasking
-* extensive support for structured, modular programming
-* device-independent interrupt-driven input/output system
-* fast, random access, multi-level directory file system
-* expandable and adaptable design
+* Multi-user and multi-tasking.
+* Extensive support for structured, modular programming.
+* Device-independent interrupt-driven input/output system.
+* Fast, random access, multi-level directory file system.
+* Expandable and adaptable design.
 
-If you don't know what some of these thing mean yet, don't worry. As
-you explore NitrOS-9 you'll soon learn how they enhance the capability
-of your 6809-based computer, and make it so much easier to use in almost
-any application.
+As you explore NitrOS-9, you'll learn how these features enhance your 6809-based computer, making it easier to use for various applications.
 
-NitrOS-9 has many commands and functions. The best way to become an
-NitrOS-9 expert is to study this manual carefully, section-by-section,
-and take time to try out each command or function. Because many
-functions affect others, you'll find this guide extensively
-cross-referenced so you can skip ahead to help you understand a new
-topic. Take the time to study in order to increase your knowledge
-and enjoyment of NitrOS-9.
-
-But if you can't wait, at least read the next section, scan the command
-descriptions in later sections, and have fun experimenting!
+To master NitrOS-9, study this manual section by section, trying out each command or function. This guide is extensively cross-referenced to help you understand new topics quickly.
 
 # Getting started
 
-NitrOS-9 supports a variety of platforms; choose the guide below to read about how to get started.
+NitrOS-9 supports various platforms. Choose a guide below to get started:
 
 * [Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
 * [Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
