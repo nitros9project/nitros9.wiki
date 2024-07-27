@@ -2166,7 +2166,7 @@ descriptions that use the following notation:
 |--------------|--------------------------------------------------------|
 |  [ ]         | The enclosed item(s) are optional. |
 |  { }         | The enclosed item(s) can be omitted or repeated multiple times. |
-|  <path>      | Any legal pathlist. |
+|  \<path\>      | Any legal pathlist. |
 |  <devname>   | Any legal device name. |
 |  <modname>   | Any legal memory module name. |
 |  <procID>    | A process identifier. |
