@@ -4585,7 +4585,7 @@ can be used on an SCFMAN-type devices only). Example:
 
 ### TSMON
 
-Timesharing monitor
+Timesharing monitor.
 
 Usage: tsmon pathlist
 
@@ -4652,7 +4652,7 @@ system startup file to set the value using the `-s` option.
 
 ### UNLINK
 
-Unlink memory module
+Unlink memory modules.
 
 Usage: unlink modname {modname}
 
@@ -4699,7 +4699,7 @@ programs](#loading-multiple-programs).
 
 ### VERIFY
 
-Verify or update module header and CRC
+Verify or update module header and CRC values.
 
 Usage: verify -u
 
@@ -4742,7 +4742,7 @@ were computed.
 
 ### XMODE
 
-Examine or Change Device Initialization Mode
+Examine or change device initialization mode values.
 
 Usage: xmode devname arglist
 
@@ -4768,7 +4768,7 @@ parameters can be given, and are separated by spaces or commas.
 
 | PARAMETER      | DESCRIPTION                                          |
 | -------------- | -----------------------------------------------------|
-|  upc           | Uppercase flag. 1 = all characters convert to uppercase; 0 = upper and lowercase.|
+|  upc           | Uppercase flag. <br/>1 = all characters convert to uppercase; 0 = upper and lowercase.|
 |  bsb           | Erase on backspace. 1 = backspace characters echoed as a backspace-space-backspace sequence; 0 = no erase on backspace, echoes single backspace only. |
 |  bsl           | Backspace over line. 1 = lines are deleted by sending backspace-space-backspace sequences to erase the same line (for video terminals); 0 = no backspace over line: lines are deleted by printing a new line sequence (for hard-copy terminals). |
 |  eko           | Echo input characters. 1 = characters echo back to the terminal; 0 = no echo. |
