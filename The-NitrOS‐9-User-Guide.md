@@ -4773,9 +4773,7 @@ parameters can be given, and are separated by spaces or commas.
 |  bsl           | Backspace over line. 1 = lines are deleted by sending backspace-space-backspace sequences to erase the same line (for video terminals); 0 = no backspace over line: lines are deleted by printing a new line sequence (for hard-copy terminals). |
 |  eko           | Echo input characters. 1 = characters echo back to the terminal; 0 = no echo. |
 |  alf           | Auto line feed. 1 = line feeds automatically echo to the terminal on input and output carriage returns; 0 = auto line feed is off. |
-|  pau           | Screen pause. 1 = output suspended upon full screen (see
-                 `pag` parameter for definition of screen size), output
-                 resumed by typing any key; 0 = screen pause off. |
+|  pau           | Screen pause. 1 = output suspended upon full screen (see `pag` parameter for definition of screen size), output resumed by typing any key; 0 = screen pause off. |
 |  nul           | Set null count. number of null (\$00) characters transmitted after carriage returns for return delay. |
 |  pag           | Screen page length, used for \"pau\". |
 |  bsp           | Input backspace character. |
