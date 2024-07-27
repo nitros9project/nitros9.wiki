@@ -3745,9 +3745,7 @@ procedure files](#setting-up-timesharing-system-procedure-files), [The file secu
 
 Create a directory file.
 
-makdir
-
-path
+Usage: makdir <path>
 
 #### Description
 
