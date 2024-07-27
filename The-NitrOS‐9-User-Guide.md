@@ -547,9 +547,8 @@ device. The root directory is created automatically when the disk is
 initialized by `format`.
 
 Pathlists that refer to multifile devices may have more than one name.
-For example, to refer to the file mouse whose name appears in the
-root directory of device `D1` (disk drive one) the following pathlist
-is used:
+For example, refer to the file mouse whose name appears in the
+root directory of device `d1` (disk drive one) like this:
 
     /d1/mouse
 
@@ -790,7 +789,7 @@ directory, depending on the usage of the pathlist:
 load files into memory assumed to be executable programs. This means
 that programs to be run as commands or loaded into memory must be in the
 current execution directory.
-2. The data directory is used for all other file references, such
+2. It then searches the data directory for all other file references, such
 as text files.
 
 Immediately after startup, NitrOS-9 sets the data directory to be
@@ -844,34 +843,31 @@ file:
 
 ### Anonymous directory names
 
-Sometimes is useful to be able to refer to the current directory or the
-next higher-level directory, but its name (full pathlist) may not be
-known. Because of this, special name substitutes are available. They
-are:
+Sometimes is useful to refer to the current directory or the
+next higher-level directory, but you may not have the full pathlist.
+That's when you can use special name substitutes:
 
-`.` refers to the present working directory
+`.` refers to the present working directory.
 
 `..` refers to the directory that contains the name of the present
-directory (the next highest level directory)
+directory (the next highest level directory).
 
-`...` refers to directory two levels up, and so on
+`...` refers to directory two levels up, and so on.
 
-These can be used in place of pathlists and/or the first name in a
+Use these in place of complete pathlists and/or the first name in a
 pathlist. Here are some examples:
 
-  ----------------------- -----------------------------------------------
-  OS9: dir .              lists file names in the working data directory
+    OS9: dir .              List file names in the working data directory.
 
-  OS9: dir ..             lists names in the working data directory's
-                          parent directory.
+    OS9: dir ..             List names in the working data directory's
+                            parent directory.
 
-  OS9: del ../temp        deletes the file `temp` from the working data
-                          directory's parent directory.
-  ----------------------- -----------------------------------------------
+    OS9: del ../temp        Delete the file `temp` from the working data
+                            directory's parent directory.
 
-The substitute names refer to either the execution or data directories,
+The substitute names refer to either the execution or data directory,
 depending on the context. For example, if `..` is
- in a pathlist of a file that's loaded and/or executed, it
+in a pathlist of a file that's loaded and/or executed, it
 represents the parent directory of the execution directory.
 Likewise, if `.` is in a pathlist describing a program's input
 file, it represents the current data directory.
@@ -879,17 +875,15 @@ file, it represents the current data directory.
 ## The file security system
 
 Every file (including directory files) has properties called *ownership*
-and *attributes* which determine who may access the file and how it many
-be used.
+and *attributes* that determine who may access the file and how to use it.
 
-NitrOS-9 automatically stores with each file the user number associated
-with the process that created it. This user is considered to be the
-owner of the file.
+NitrOS-9 stores the user ID associated with the process that created it.
+This user ID is the owner of the file.
 
-Usage and security functions are based on attributes, which define
+Usage and security functions use attributes, which define
 how and by whom the file can be accessed. There are a total of seven
-attributes, each of which can be turned off or on independently.
-The \"d\" attribute is used to indicate (when on) that the file is a
+attributes; you can turn each on or off independently.
+The \"d\" attribute indicates (when on) that the file is a
 directory file. The other six attributes control whether the file can be
 read, written to, or executed, by either the owner or by the public
 (all other users). Specifically, these six attributes are:
@@ -926,10 +920,9 @@ not read, copy, delete, or alter it.
 
 ### Examining and changing file attributes
 
-`dir` may be used to examine the security permissions of the
-files in any particular directory when the `-e` option is used. An
-example using `dir -e` to show the detailed attributes of the
-files in the current working directory is:
+Use `dir -e` to examine the security permissions of the
+files in any directory. Here's an
+example that shows file attributes in the working directory:
 
        Directory of .   2003/03/04 10:20
 
@@ -944,20 +937,19 @@ This display is fairly self-explanatory. The \"attributes\" column shows
 which attributes are currently on by the presence or absence of
 associated characters in the following format:
 
-dsewrewr
+    dsewrewr
 
-The character positions correspond to from left to right: directory;
+The character positions correspond to directory;
 sharable; public execute; public write; public read; owner execute;
-owner write; owner read. `attr` is used to examine or change
-a file's attributes. Typing `attr` followed by a file name results
-in the present attributes to be displayed:
+owner write; owner read. Use `attr` to examine or change
+a file's attributes. Type `attr` followed by a file name to see
+the file's attributes without changing them:
 
     OS9: attr file2
     -s-wr-ewr
 
-If the command is used with a list of one or more attribute
-abbreviations, the file's attributes is changed accordingly (if
-legal). For example, the command:
+If you invoke the command with a list of one or more attribute
+abbreviations, it changes the file's attributes. For example, the command:
 
     OS9: attr file2 pw pr -e -pe
 
@@ -973,7 +965,7 @@ directory is empty.
 
 ## Reading and writing files
 
-A single file type and format is used for all mass storage files. Files
+A single file type and format applies to all mass storage files. Files
 store an ordered sequence of 8-bit bytes. NitrOS-9 isn't usually
 sensitive to the contents of files for most functions. A given file may
 store a machine language program, characters of text, or almost anything
@@ -1142,7 +1134,7 @@ Sectors are the smallest allocatable physical unit on a disk system,
 however, to increase efficiency on some larger-capacity disk. systems,
 NitrOS-9 uses uniform-sized groups of sectors, called *clusters*, as the
 smallest allocatable unit. Cluster sizes are always an integral power of
-two (2, 4, 8, and so on). One sector of each disk is used as a *bitmap*
+two (2, 4, 8, and so on). One sector of each disk is allocated as a *bitmap*
 (usually LSN 1), in which each data bit corresponds to one cluster on
 the disk. The bits are set and cleared to indicate which clusters are in
 use (or defective), and which are free for allocation to files.
@@ -1260,7 +1252,7 @@ The two examples below behave identically:
 
 ### I/O redirection modifiers
 
-The second kind of modifier is used to redirect the program's
+The second kind of modifier redirects the program's
 standard I/O paths to alternate files or devices. Well-written
 NitrOS-9 programs use these paths for routine I/O. Because the programs
 do not use specific file or device names, it's fairly simple to
@@ -1275,7 +1267,7 @@ keyboard to the program.
 STANDARD OUTPUT PATH: This path is normally used to output data from the
 program to the terminal's display.
 
-STANDARD ERROR OUTPUT PATH: This path is used to output routine status
+STANDARD ERROR OUTPUT PATH: This path outputs routine status
 messages such as prompts and errors to the terminal's display (defaults
 to the same device as the standard output path).
 
@@ -1288,8 +1280,8 @@ When new processes are created, they inherit their parent process'
 standard I/O paths. Therefore, when the shell creates new processes,
 they usually inherit its standard I/O paths. When you log-on the
 shell's standard input is the terminal keyboard; the standard output
-and error output is the terminal's display. When a redirection modifier
-is used on a shell command line, the shell opens the corresponding
+and error output is the terminal's display. When using a redirection modifier
+on a shell command line, the shell opens the corresponding
 paths and pass them to the new process as its standard I/O paths. There
 are three redirection modifiers as given below:
 
@@ -1316,8 +1308,8 @@ example, the output of `dir` is redirected to the file
 
     OS9: dir >/d1/savelisting
 
-If `list` is used on the file `/d1/savelisting`, output from
-`dir` appears as shown below:
+If you use `list` on the file `/d1/savelisting`, output from
+`dir` appears:
 
     OS9: list /d1/savelisting
 
@@ -1522,8 +1514,8 @@ The built-in commands and their functions are:
   --------------------- -------------------------------------------------
 
 The change directory commands switch the shell's working directory and,
-by inheritance, any subsequently created child process. `ex`
-is used where the shell is needed to initiate execution of a program
+by inheritance, any subsequently created child process. Use `ex`
+when the shell needs to initiate execution of a program
 without the overhead of a suspended `shell` process. The name used is
 processed according to standard shell operation, and modifiers can be
 used.
@@ -1755,7 +1747,7 @@ frequent. The states are:
 are the only processes assigned CPU time.
 
 *WAITING:* processes which have been suspended until another process
-terminates. This state is used to coordinate execution of sequential
+terminates. This state coordinates execution of sequential
 programs. The shell, for example, is in the waiting state during
 the time a command program it has initiated is running.
 
@@ -1820,7 +1812,7 @@ properties. These are:
 
 As part of the fork operation, NitrOS-9 automatically assigns:
 
-* A PROCESS ID: a number from 1 to 255, which is used to identify
+* A PROCESS ID: a number from 1 to 255, which identifies
     specific processes. Each process has a unique process ID number.
 * MEMORY: enough memory required for the new process to run. Level Two
     systems give each process a unique address space. In Level One
@@ -2690,7 +2682,7 @@ structure printing the pathlists for any clusters that `dcheck` finds as
 \"already allocated\" or \"in file structure but not in allocation
 map\". The `-w=` option tells `dcheck` where to locate it's
 allocation map work file(s). The pathlist specified must be a FULL
-pathlist to a *directory*. The directory `/d0` is used is used if
+pathlist to a *directory*. The directory `/d0` is used if
 `-w` isn't specified. It's recommended that this pathlist NOT be
 located on the disk being `dcheck`ed if the disk's file structure
 integrity is in doubt.
@@ -2877,7 +2869,7 @@ Usage: del -x path {path}
 
 #### Description
 
-This command is used to delete the file(s) specified by the pathlist(s).
+This command deletes the file(s) specified by the pathlist(s).
 The user must have write permission for the file(s). Directory files
 cannot be deleted unless their type is changed to non-directory. See [ATTR](#attr).
 
@@ -3121,12 +3113,12 @@ Usage: dsave opts path
 
 #### Description
 
-Dsave is used to backup or copy all files in one or more directories. It
+`dsave` performs a backup or copy of all files in one or more directories. It
 doesn't execute the commands; instead, it echos commands to standard
 output. This output can be redirected to a file and executed later as a
 procedure file.
 
-When `dsave` is executed, it writes copy commands to *standard output*
+When `dsave` executes, it writes copy commands to *standard output*
 to copy files from the current *data* directory to the directory
 specified by \<path\>. If `dsave` encounters a directory file, it will
 automatically include `makdir` and `chd` in the output before
@@ -3185,7 +3177,7 @@ Usage: dump -h -m -x path
 
 This command produces a formatted display of the physical data contents
 of the path specified which may be a mass storage file or any other I/O
-device. If a pathlist is omitted, the standard input path is used. The
+device. If a pathlist is omitted, it uses the standard input path. The
 output is written to standard output. This command is commonly used to
 examine the contents of non-text files.
 
@@ -3324,7 +3316,7 @@ Usage: format devname
 
 #### Description
 
-This command is used to physically initialize, verify, and establish an
+This command physically initializes, verifies, and establishes an
 initial file structure on a disk. All disks must be formatted before
 they can be used on an NitrOS-9 system.
 
@@ -3423,7 +3415,7 @@ Usage: ident -opts path -opts
 
 #### Description
 
-This command is used to display header information from NitrOS-9 memory
+This command displays header information from NitrOS-9 memory
 modules. `ident` displays the module size, CRC bytes (with
 verification), and for program and device driver modules, the execution
 offset and the permanent storage requirement bytes. `ident` prints
@@ -3593,10 +3585,9 @@ Usage: link memory module name
 
 #### Description
 
-This command is used to lock a previously loaded module into memory.
+This command locks a previously loaded module into memory.
 The link count of the module specified is incremented by one each time
-it's linked. `unlink` is used to unlock the module
-when it's no longer needed.
+it's linked. `unlink` unlocks the module when it's no longer needed.
 
 For more information, see [Basic memory management functions](#basic-memory-management-functions),
 [Loading program modules into memory](loading-program-modules-into-memory), [Loading multiple
@@ -3924,9 +3915,9 @@ Usage: os9gen device name
 
 #### Description
 
-`os9gen` is used to create and link the `OS9Boot` file required on any
-disk from which OS-9 is to be bootstrapped. `os9gen` is used to add
-modules to an existing boot or to create an entirely new boot file. If
+`os9gen` creates and links the `OS9Boot` file on any
+disk from that OS-9 boots from. `os9gen` adds
+modules to an existing boot, and can create an entirely new boot file. If
 an exact copy of the existing `OS9Boot` file is desired, the `cobbler`
 command should be used instead.
 
@@ -4474,7 +4465,7 @@ Usage: tmode . pathnum arglist
 
 #### Description
 
-This command is used to display or change the operating parameters of
+This command displays or changes the operating parameters of
 the user's terminal.
 
 If no arguments are given, the present values for each parameter are
@@ -4485,7 +4476,7 @@ specify the path number to be affected. If none is given, the standard
 input path is affected.
 
 > [!NOTE]  
-> If this command is used in a shell procedure file, the option
+> If you use this command in a shell procedure file, the option
 `.\<path num\>` must be used to specify one of the standard output
 paths (0, 1 or 2) to change the terminal's operating characteristics.
 The change remains in effect until the path is closed. To effect a
@@ -4600,7 +4591,7 @@ Usage: tsmon pathlist
 
 #### Description
 
-This command is used to supervise idle terminals and initiate the login
+This command supervises idle terminals and initiate the login
 sequence in timesharing applications. If a pathlist is given, standard
 I/O paths are opened for the device. When a carriage return is typed,
 `tsmon` automatically calls `login`. If the login fails
@@ -4714,7 +4705,7 @@ Usage: verify -u
 
 #### Description
 
-This command is used to verify that module header parity and CRC value
+This command verifies that module header parity and CRC value
 of one or more modules on a file (standard input) are correct. Module(s)
 are read from standard input, and messages are sent to the standard
 error path.
@@ -4757,7 +4748,7 @@ Usage: xmode devname arglist
 
 #### Description
 
-This command is used to display or change the initialization parameters
+This command displays or changes the initialization parameters
 of any SCF-type device such as the video display, printer, or serial port.
 A common use is to change baud rates and control key definitions.
 
@@ -4765,9 +4756,8 @@ A common use is to change baud rates and control key definitions.
 open paths so its effect is temporary. `xmode` actually updates the
 device descriptor so the change persists as long as the computer is
 running, even if paths to the device are repetitively opened and closed.
-If `xmode` is used to change parameter(s) and `cobbler` is
-used to make a new system disk, the changed parameter is
-permanently reflected on the new system disk.
+If you use `xmode` to change parameters, then use `cobbler` to make a new system disk,
+the changed parameter is permanently reflected on the new system disk.
 
 `xmode` requires a device name to be given. If no arguments are given,
 the present values for each parameter are displayed, otherwise, the
