@@ -264,7 +264,7 @@ specified.
     COPY filename1 filename2                   copy oldfile newfile
 
 Creates filename2 as a new file, then copies all data from `filename1`
-to it. `filename1` is not affected.
+to it. `filename1` isn't affected.
 
     DEL filename                               del oldstuff
 
@@ -487,7 +487,7 @@ Here are examples of *legal* names:
 Here are examples of *illegal* names:
 
   ------------------------------------------------- ---------------------------
-  max\*min                                          (\* is not a legal
+  max\*min                                          (\* isn't a legal
                                                     character)
 
   .data                                             (doesn't start with a
@@ -500,8 +500,8 @@ Here are examples of *illegal* names:
 
 ## I/O device names
 
-Each physical input/output device supported by the system has a
-unique name. The actual names are defined when setting up the system,
+Each physical input/output device has a
+unique name. The names are defined when setting up the system,
 and can't be changed while the system is running.
 
 Some common device names are:
@@ -516,10 +516,9 @@ Some common device names are:
 |  s1               | SD card drive unit one            |
 |  pipe             | Iinterprocess communication       |
 
-Device names may only be used as the first name of a pathlist, and must
-be preceded by a slash \"/\" character to indicate that the name is that
-of an I/O device. If the device is not a disk or similar device the
-device name is the only name allowed. This is true for devices such as
+Device names are the first element of a pathlist, and begin with  \"/\".
+If the device isn't a disk or similar device, the
+device name is the only name allowed. This is true for devices like
 terminals and printers. Some examples of of pathlists that refer to
 I/O devices are:
 
@@ -975,7 +974,7 @@ directory is empty.
 ## Reading and writing files
 
 A single file type and format is used for all mass storage files. Files
-store an ordered sequence of 8-bit bytes. NitrOS-9 is not usually
+store an ordered sequence of 8-bit bytes. NitrOS-9 isn't usually
 sensitive to the contents of files for most functions. A given file may
 store a machine language program, characters of text, or almost anything
 else. Data is written to and read from files exactly as given. The file
@@ -1503,7 +1502,7 @@ The built-in commands and their functions are:
 
   `w`                   wait for any process to terminate.
 
-  `* text`              comment: "text" is not processed.
+  `* text`              comment: "text" isn't processed.
 
   `kill <id>`           abort the process specified.
 
@@ -1613,7 +1612,7 @@ command has executed.
 ## Running compiled intermediate code programs
 
 Before the shell executes a program, it checks the program module's
-language type. If its type is not 6809 machine language, shell calls
+language type. If its type isn't 6809 machine language, shell calls
 the appropriate run-time system for that module. Versions of the shell
 supplied for various systems are capable of calling different run-time
 systems. Most versions of shell call Basic09 when appropriate, and Level
@@ -1808,7 +1807,7 @@ The new process also inherits copies of certain of its parent's
 properties. These are:
 
 * A USER NUMBER which the file security system uses 
-    to identify all processes belonging to a specific user. This is not
+    to identify all processes belonging to a specific user. This isn't
     the same as the process ID, which identifies a specific process.
     . This number is usually obtained from the system password file when
     a user logs on. The system manager always is user number zero.
@@ -1892,7 +1891,7 @@ automatically keeps track of how many processes are using each program
 module and deletes the module (freeing its memory for other uses) when
 all processes using the module have terminated.
 
-If the requested program module is not already in memory, the name is
+If the requested program module isn't already in memory, the name is
 used as a pathlist (file name) and an attempt is made to load the
 program from mass storage.
 
@@ -1908,9 +1907,9 @@ System Programmer's Manual\".
 
 Programs can also be explicitly loaded into memory using the `load`
 command. As with fork, the program loads only if it's
-not already in memory. If the module is not in memory, NitrOS-9 will
+not already in memory. If the module isn't in memory, NitrOS-9 will
 copy a candidate memory module from the file into memory, verify the
-CRC, and then, if the module is not already in the module directory, add
+CRC, and then, if the module isn't already in the module directory, add
 the module to the directory. This process is repeated until all the
 modules in the file are loaded, the 64K memory limit is exceeded, or
 until a module with an invalid format is encountered. NitrOS-9 always
@@ -2092,7 +2091,7 @@ desired.
 The file `startup` in the root directory is a shell procedure file which
 is automatically processed immediately after system startup. The user
 may include in `startup` any legal shell command line. Often this will
-include `setime` to start the system clock. If this file is not present
+include `setime` to start the system clock. If this file isn't present
 the system still starts correctly but the user must run `setime`
  manually.
 
@@ -2100,7 +2099,7 @@ the system still starts correctly but the user must run `setime`
 
 The directory `CMDS` is the system-wide command object code directory,
 which is normally shared by all users as their working execution
-directory. If `shell` is not part of the `OS9Boot` file (and it
+directory. If `shell` isnt' part of the `OS9Boot` file (and it
 shouldn't be in a Level 2 system), it must be present in this
 directory. The system startup process `sysgo` makes `CMDS` the initial
 execution directory.
@@ -2127,7 +2126,7 @@ directory are:
 
 ## Changing system disks
 
-The system disk is not usually removed while the system is running,
+The system disk isn't usually removed while the system is running,
 especially on multiuser systems. If it's, the `chx` and `chd` (if the
 working data directory was on the system disk) commands should be
 executed to reset the working directory pointers because the directories
@@ -2515,7 +2514,7 @@ preferred over `copy` when a file consisting of text is to be sent to a
 terminal or printer.
 
 The `-a` option forces `copy` to abort its operation if it
-receives an error during the copy of a file. If this option is not
+receives an error during the copy of a file. If this option isn't
 specified, copy continues to attempt to copy any other files
 specified on its command line.
 
@@ -2524,7 +2523,7 @@ copying (used in conjunction with -w).
 
 The `-r` option allows copy to rewrite the destination file if it
 matches the name of a source file that is being copied. If this option
-is not used, then the user is prompted to overwrite a file of the
+isn't used, then the user is prompted to overwrite a file of the
 same name.
 
 The `-s` option causes `copy` to perform a single drive copy
@@ -2692,7 +2691,7 @@ structure printing the pathlists for any clusters that `dcheck` finds as
 map\". The `-w=` option tells `dcheck` where to locate it's
 allocation map work file(s). The pathlist specified must be a FULL
 pathlist to a *directory*. The directory `/d0` is used is used if
-`-w` is not specified. It's recommended that this pathlist NOT be
+`-w` isn't specified. It's recommended that this pathlist NOT be
 located on the disk being `dcheck`ed if the disk's file structure
 integrity is in doubt.
 
@@ -3267,7 +3266,7 @@ from the shell to another program without creating another process, thus
 conserving system memory.
 
 This command is often used when the shell is called from another program
-to execute a specific program, after which the shell is not needed. For
+to execute a specific program, after which the shell isn't needed. For
 instance, applications which only use `basic09` need not waste memory
 space on `shell`.
 
@@ -3436,7 +3435,7 @@ module edition.
 `ident` displays all modules contained in a disk file. If the `-m`
 option appears, \<path\> is assumed to be a module in memory.
 
-If the `-v` option is specified, the module CRC is not verified.
+If the `-v` option is specified, the module CRC isn't verified.
 
 The `-x` option implies the pathlist begins in the execution
 directory.
@@ -3768,7 +3767,7 @@ character on a line.
 
 If desired, a file named `motd` appearing in the SYS directory will
 cause `login` to display it's contents on the user's terminal after
-successful login. This file is not required for `login` to operate.
+successful login. This file isn't required for `login` to operate.
 
 For more information, see [TSMON](#tsmon), [Setting up timesharing system
 procedure files](#setting-up-timesharing-system-procedure-files), [The file security system](#the-file-security-system), and
