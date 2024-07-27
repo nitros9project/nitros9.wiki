@@ -2199,17 +2199,18 @@ line before it's passed to the program being called.
 
 Modify a file's security attributes.
 
-Usage: attr <path> {attributes}
+<screen>
+   attr <path> {attributes}
 
-Options:      d = Directory file
-              s = Sharable file
-              r = Read permit to owner
-              w = Write permit to owner
-              e = Execute permit to owner
-             pr = Read permit to public
-             pw = Write permit to public
-             pe = Execute permit to public
-
+   d = Directory file
+   s = Sharable file
+   r = Read permit to owner
+   w = Write permit to owner
+   e = Execute permit to owner
+  pr = Read permit to public
+  pw = Write permit to public
+  pe = Execute permit to public
+</screen>
 
 #### Description
 
