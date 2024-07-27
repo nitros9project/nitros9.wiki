@@ -1276,15 +1276,13 @@ shell's standard input is the terminal keyboard; the standard output
 and error output is the terminal's display. When using a redirection modifier
 on a shell command line, the shell opens the corresponding
 paths and pass them to the new process as its standard I/O paths. There
-are three redirection modifiers as given below:
+are three redirection modifiers:
 
-  -------- --------------------------------------------------------------
-  \<       Redirect the standard input path
-
-  \>       Redirect the standard output path
-
-  \>\>     Redirect the standard error output path
-  -------- --------------------------------------------------------------
+|MODIFIER|BEHAVIOR                                  |
+|--------|------------------------------------------|
+|  <     | Redirect the standard input path.        |
+|  >     | Redirect the standard output path.       |
+|  >>    | Redirect the standard error output path. |
 
 When redirection modifiers are on a command line, they must be
 immediately followed by a pathlist describing the file or device the I/O
