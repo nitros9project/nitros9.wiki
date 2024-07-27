@@ -31,7 +31,7 @@ NitrOS-9 expert is to study this manual carefully, section-by-section,
 and take time to try out each command or function. Because many
 functions affect others, you'll find this guide extensively
 cross-referenced so you can skip ahead to help you understand a new
-topic. Taking the time to study will certainly increase your knowledge
+topic. Take the time to study in order to increase your knowledge
 and enjoyment of NitrOS-9.
 
 But if you can't wait, at least read the next section, scan the command
@@ -296,7 +296,7 @@ Deletes (destroys) the file specified.
 List names of files contained in a directory. If the `-x` option is
 used the files in the current *execution* directory are listed,
 othervise, if no directory name is given, the current *data* directory
-will be listed. The `-e` option selects the long format which shows
+is listed. The `-e` option selects the long format which shows
 detailed information about each file.
 
     FREE devicename                            free /d1
@@ -359,7 +359,7 @@ These are described in detail in [Display codes](#display-codes).
 
 ### Keyboard shift and control functions
 
-Two keys are used in combination with other keys to change their
+Shift and CTRL keys can be combined with other keys to change their
 meaning. The SHIFT KEY selects between upper case and lower case letters
 or punctuation, and the CLEAR key generates control
 characters.
@@ -426,28 +426,28 @@ Erase the entire line.
 
 # The NitrOS-9 file system
 
-NitrOS-9 has a unified input/output system in which data transfers to
-ALL I/O devices are performed in almost exactly the same manner,
+NitrOS-9 has a unified input/output system whereby data transfers to
+all I/O devices occur in the same manner,
 regardless of the particular hardware devices involved. It may seem that
 the different operational characteristics of the I/O devices might make
 this difficult. After all, line printers and disk drives behave much
-differently. However, these differences can mostly be overcome by
-defining a set of standardized *logical functions* for all devices and
-by making all I/O devices conform to these conventions, using software
+differently. However, these differences are overcome by
+defining a set of standardized *logical functions* for all devices.
+These functions enforce conventions that all I/O devices conform to, using software
 routines to eliminate hardware dependencies wherever possible. This
 produces a much simpler and more versatile input/output system.
 
 NitrOS-9's unified I/O system is based upon logical entities called
 I/O paths. Paths are analogous to software I/O channels which
-can be routed from a program to a mass-storage file, any other I/O
-device, or even another program. Another way to say the same thing is
+the system can route from a program to a mass-storage file, an I/O
+device, or even another program. Another way of saying the same thing is
 that paths are files, and all I/O devices behave as files.
 
-Data transferred through paths may be processed by NitrOS-9 to conform
-to the hardware requirements of the specific I/O device involved. Data
-transfers can be either bidirectional (read/write) or unidirectional
+NitrOS-9 processes data transfers through paths to conform
+to the hardware requirements of the specific I/O device involved. These
+transfers are either bidirectional (read/write) or unidirectional
 (read only or write only), depending on the device and/or how the path
-was established.
+is established.
 
 Data transferred through a path is considered to be a stream of 8-bit
 binary bytes that have no specific type or value: what the data actually
@@ -457,14 +457,13 @@ format or meaning.
 
 Some of the advantages of the unified I/O system are:
 
-* programs operate correctly regardless of the particular I/O
-    devices selected and used when the program is actually executed
-* programs are highly portable from one computer to another, even when
-    the computers have different kinds of I/O devices
-* I/O can be redirected to alternate files or devices when the program
-    is run, without having to alter the program
-* new or special device driver routines can easily be created and
-    installed by the user
+* Programs operate correctly regardless of the particular I/O
+    devices selected and used when the program executes.
+* Programs are highly portable from one computer to another, even when
+    the computers have different kinds of I/O devices.
+* I/O can be redirected to alternate files or devices without the need to
+	alter the program.
+* It's easy to create new or special device driver routines that the user installs.
 
 ## Pathlists: how paths are named
 
@@ -482,14 +481,13 @@ information required, a pathlist may include a device name, one or more
 directory file names and a data file name. Each name within a pathlist
 is separated by slash \"/\" characters.
 
-Names are used to describe three kinds of things:
+Names describe three kinds of things:
 
 * physical I/O devices
 * regular files
 * directory files
 
-Names can have one to 29 characters, all of which are used for matching.
-They may be composed of any combination of the following characters:
+Names can have one to 29 characters and can be composed of any combination of the following characters:
 
 * uppercase letters: A - Z
 * lowercase letters: a - z
@@ -896,10 +894,10 @@ pathlist. Here are some examples:
   ----------------------- -----------------------------------------------
 
 The substitute names refer to either the execution or data directories,
-depending on the context in which they are used. For example, if `..` is
-used in a pathlist of a file which is loaded and/or executed, it
-will represent the parent directory of the execution directory.
-Likewise, if `.` is used in a pathlist describing a program's input
+depending on the context. For example, if `..` is
+ in a pathlist of a file that's loaded and/or executed, it
+represents the parent directory of the execution directory.
+Likewise, if `.` is in a pathlist describing a program's input
 file, it represents the current data directory.
 
 ## The file security system
@@ -1044,7 +1042,7 @@ in this section are:
 
 These files contain variable-length sequences (lines) of ASCII
 characters. Each line is terminated by a carriage return character. Text
-files are used for program source code, procedure files, messages, and
+files are for program source code, procedure files, messages, and
 documentation. The Text Editor operates on this file format.
 
 Text files are usually read sequentially, and are supported by almost
@@ -1082,7 +1080,7 @@ random-access files.
 
 ### Executable program module files
 
-These files are used to hold program modules generated by the assembler
+These files hold program modules generated by the assembler
 or *compiled* by high-level languages. Each file may contain *one or
 more* program modules.
 
@@ -1097,9 +1095,9 @@ specific memory addresses.
 
 In order for NitrOS-9 to load the program module(s) from a file, the
 file itself must have execute permission and each module must have a
-valid module header and CRC check value. If a program module has been
+valid module header and CRC check value. If a program module is
 altered in any way, either as a file or in memory, its CRC check value
-will be incorrect And NitrOS-9 refuses to load the module. `verify` can be used to check the correctness of the check
+becomes invalid, and NitrOS-9 refuses to load the module. `verify` can be used to check the correctness of the check
 values, and update them to corrected values if necessary.
 
 On Level One systems, if a file has two or more modules, they are
@@ -1327,7 +1325,7 @@ are three redirection modifiers as given below:
   \>\>     Redirect the standard error output path
   -------- --------------------------------------------------------------
 
-When redirection modifiers are used on a command line, they must be
+When redirection modifiers are on a command line, they must be
 immediately followed by a pathlist describing the file or device the I/O
 is to be redirected to or from. For example, the standard output of
 `list` can be redirected to write to the system printer instead of the
@@ -1574,7 +1572,7 @@ batch or background processing.
 If the \<program name\> specified on a shell command line can not be
 found in memory or in the execution directory, shell searches the
 data directory for a file with the desired name. If one is found, shell
-will automatically execute it as a procedure file.
+automatically executes it as a procedure file.
 
 Execution of procedure files have a number of valuable applications. It
 can eliminate repetitive manual entry of commonly-used sequences of
@@ -2533,7 +2531,7 @@ device. Data may be of any type and is NOT modified in any way as it's
 copied.
 
 Data is transferred using large block reads and writes until end-of-file
-occurs on the input path. Because block transfers are used, normal
+occurs on the input path. Because the transfer uses block transfers, normal
 output processing of data doesn't occur on character-oriented devices
 such as terminals and printers. Therefore, `list` is
 preferred over `copy` when a file consisting of text is to be sent to a
@@ -3097,9 +3095,9 @@ Descriptors\... very useful for building a customized boot file.
 
 disasm -m \<module name\>
 
-:   links to module in memory - if not found,will load module from
-    exec directory and then link to it\...after disassembly,it will
-    attempt to unlink the module.
+:   links to module in memory - if not found, disasm loads the module from
+    the execution directory then links to it. After disassembly, it
+    unlinks the module.
 
 disasm \<pathlist/module name\>
 
@@ -3297,7 +3295,7 @@ instance, applications which only use `basic09` need not waste memory
 space on `shell`.
 
 Ensure that `ex` is the last command on a shell input line since any commands
-that follow it will never execute.
+that follow it never executes.
 
 > [!NOTE]  
 > Since this is a built-in shell command, it doesn't appear in
@@ -3475,11 +3473,7 @@ Type/Language byte
 
 Module CRC
 
-A `.` if the CRC verifies correctly, `?` if incorrect. (
-
-Ident
-
-will leave this field blank if the `-v` option appears.)
+A `.` if the CRC verifies correctly, or `?` if incorrect. (`ident` leaves this field blank when using the `-v` option.)
 
 Module name
 
@@ -4282,8 +4276,7 @@ special case is when the shell is called from another program, in which
 case it takes the parameter area (rest of the command line) as its
 first line of input. If this command line consists of built in
 commands only, more lines are read and processed; otherwise control
-will return to the calling program after the single command line is
-processed.
+returns to the calling program after the shell processes the single command line.
 
 The rest of this description is a technical specification of the shell
 syntax. Use of the `shell` is described fully in Chapters 2 and 4 of
