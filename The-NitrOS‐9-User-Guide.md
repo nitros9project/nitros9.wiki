@@ -2199,7 +2199,7 @@ line before it's passed to the program being called.
 
 Modify a file's security attributes.
 
-<screen>
+```
    attr <path> {attributes}
 
    d = Directory file
@@ -2210,7 +2210,7 @@ Modify a file's security attributes.
   pr = Read permit to public
   pw = Write permit to public
   pe = Execute permit to public
-</screen>
+```
 
 #### Description
 
