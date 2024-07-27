@@ -2551,11 +2551,11 @@ the source disk and place the destination disk into the drive, enter a
 `C` whereupon `copy` writes on the destination disk, this process
 continues until the entire file is copied.
 
-The `-w=\<dir\>` option allows you to specify a destination directory
+The `-w=<dir>` option allows you to specify a destination directory
 where all the files are copied to. Use this option when specifying
 multiple filenames on the command line.
 
-The `-x=\<dir\>` causes the files to be copied to an
+The `-x=<dir>` causes the files to be copied to an
 execution-relative directory.
 
 Using the shell's alternate memory size modifier to give a large memory
