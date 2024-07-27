@@ -2167,12 +2167,12 @@ descriptions that use the following notation:
 |  [ ]         | The enclosed item(s) are optional. |
 |  { }         | The enclosed item(s) can be omitted or repeated multiple times. |
 |  \<path\>      | Any legal pathlist. |
-|  <devname>   | Any legal device name. |
-|  <modname>   | Any legal memory module name. |
-|  <procID>    | A process identifier. |
-|  <opts>      | One or more options defined in the command description. |
-|  <arglist>   | A list of arguments (parameters). |
-|  <text>      | A character string terminated by an end-of-line character. |
+|  \<devname\>   | Any legal device name. |
+|  \<modname\>   | Any legal memory module name. |
+|  \<procID\>    | A process identifier. |
+|  \<opts\>      | One or more options defined in the command description. |
+|  \<arglist\>   | A list of arguments (parameters). |
+|  \<text\>      | A character string terminated by an end-of-line character. |
 
 > [!NOTE]  
 > The syntax of the commands given doesn't include the shell's
