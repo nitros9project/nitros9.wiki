@@ -3741,7 +3741,7 @@ procedure files](#setting-up-timesharing-system-procedure-files), [The file secu
     Process #07 logged on    2003/12/04 13:03:00
     Welcome!
 
-MAKDIR
+### MAKDIR
 
 Create a directory file.
 
