@@ -2556,7 +2556,7 @@ Identifies the CPU as 6809 or 6309.
 
 #### Examples
 
-DATE
+### DATE
 
 Display the system date and time.
 
