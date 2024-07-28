@@ -1284,55 +1284,50 @@ are three redirection modifiers:
 |  >     | Redirect the standard output path.       |
 |  >>    | Redirect the standard error output path. |
 
-When redirection modifiers are on a command line, they must be
-immediately followed by a pathlist describing the file or device the I/O
-is to be redirected to or from. For example, the standard output of
-`list` can be redirected to write to the system printer instead of the
-terminal:
+Following any redirection modifier on the command line is the name of
+the file or device that receives the I/O. For example, the standard output of
+`list` is being redirected to the printer:
 
     OS9: list correspondence >/p
 
-Files referenced by I/O redirection modifiers are automatically opened
-or created, and closed (as appropriate) by the shell. Here's another
-example, the output of `dir` is redirected to the file
-`/d1/savelisting`:
+The shell opens, creates, and closes files referenced by I/O redirection modifiers.
+Here, the output of `dir` is redirected to the file `/d1/savelisting`:
 
     OS9: dir >/d1/savelisting
 
-If you use `list` on the file `/d1/savelisting`, output from
-`dir` appears:
+Use `list` on the file `/d1/savelisting` to see the output:
 
     OS9: list /d1/savelisting
 
        Directory of .   10:15:00
     myfile          savelisting       file1
 
-You can place redirection modifiers before and/or after the program's
-parameters, but each modifier can only be used once.
+You can place redirection modifiers before or after the program's
+parameters, but you can use each modifier only once.
 
 ## Command separators
 
 A single shell input line can request execution of more than one
-program. These programs may be executed sequentially or concurrently.
+program. These programs execute either sequentially or concurrently.
 Sequential execution means that one program must complete its function
-and terminate before the next program is allowed to begin execution.
-Concurrent execution means that several programs are allowed to begin
+and terminate before the next program begins execution.
+Concurrent execution means that several programs begin
 execution and run simultaneously.
 
 ### Sequential execution
 
-Programs are executed sequentially when each is entered on a separate
-line. You can specify ,ore than one program on a single shell command
-line by separating each \<program name\> \<parameters\> from the next
-one with a `;` character:
+Programs execute sequentially when each one is staged on a separate
+line. You can specify more than one program on a single command
+line by separating each program name and its parameters from the next
+one with the `;` character:
 
     OS9: copy myfile /d1/newfile ; dir >/p
 
-This command line first executes `copy` and then `dir`.
+This command line executes `copy` first, then `dir`.
 
-If an error is returned by any program, subsequent commands on the same
-line are not executed (regardless of the state of the `x` option),
-otherwise, `;` and `return` are identical separators.
+If any program returns an error, subsequent commands on the same
+line don't execute, regardless of the state of the `x` option.
+Otherwise, `;` and `return` are identical separators.
 
 Here are some more examples:
 
@@ -1340,22 +1335,22 @@ Here are some more examples:
 
     OS9: dir >/d1/myfile ; list temp >/p; del temp
 
-All programs executed sequentially are in fact separate, child processes
-of the shell. After initiating execution of a program to be executed
-sequentially, the shell enters the wait state until execution of the
+All sequentially programs executed are separate child processes
+of the shell. After initiating sequential execution of a program,
+the shell enters the wait state until execution of the
 called program terminates.
 
 ### Concurrent execution
 
-The second kind of separator is the `&` which implies concurrent
-execution, meaning that the program is run (as a separate, child
-process), but the shell doesn't wait for it to complete before
+The second kind of separator is the `&` for concurrent
+execution. This alows programs to run as a separate, child
+process. The shell doesn't wait for the prcoess to complete before
 processing the next command.
 
-The concurrent execution separator is therefore the means by which
-multiprogramming (running two or more programs simultaneously) is
-accomplished. The number of programs that can run at the same time is
-not fixed: it depends upon the amount of free memory in the system
+The concurrent execution separator demonstrates
+multiprogramming (running two or more programs simultaneously).
+The number of programs you can run at the same time isn't fixed. 
+It depends upon the amount of free memory in the system
 versus the memory requirements of the specific programs. Here's an
 example:
 
@@ -1364,41 +1359,38 @@ example:
 
     OS9:
 
-This command line causes shell to start `dir` executing,
-print the process ID number (&007), and then immediately display the
-`OS9:` prompt and wait for another command to be entered. Meanwhile
-`dir` is busy sending a directory listing to the
-printer. You can display a status summary of all processes you have
-created by using `procs`:
+Here, the shell starts `dir` then prints the process ID number (&007),
+then immediately displays the `OS9:` prompt and waits for another command.
+Meanwhile `dir` is busy sending a directory listing to the
+printer. You can display a status summary of all processes you've
+created using `procs`:
 
     OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
-Because they are followed by `&` separators, `dir`, `list`, and
-`copy` run concurrently, but `del` doesn't
-run until `copy` terminates because sequential execution
-(`;`) is specified.
+Because `dir`, `list`, and `copy` are followed by `&` separators, they
+run concurrently. `del` doesn't run until `copy` terminates because of the sequential execution
+(`;`) character.
 
 ### Pipes and filters
 
-The third kind of separator is the `!` character. You use it to
-construct pipelines. Pipelines consist of two or more concurrent
+The third kind of separator is the `!` character for constructing pipelines.
+Pipelines consist of two or more concurrent
 programs whose standard input and/or output paths connect to each other
 using *pipes*.
 
-Pipes are the primary means to transfer data from one process to
-another process, also known as *interprocess communication*.
+Pipes are the primary means of transfering data from one process to
+another. This is known as *interprocess communication*.
 Pipes are first-in, first-out buffers that behave like mass-storage files.
 
-I/O transfers using pipes are automatically buffered and synchronized. A
-single pipe may have several readers and several writers.
+I/O transfers using pipes automatically buffer and synchronize their content.
+A single pipe may have several readers and several writers.
 Multiple writers send, and multiple readers accept, data to/from the
 pipe on a first-come, first-serve basis. An end-of-file occurs if an
-attempt is made to read from a pipe but there are no writers available
-to send data. Conversely, a write error occurs if an attempt is made
-to write to a pipe having no readers.
+attempt is made to read from a pipe when no writers are available
+to send data. Conversely, a write error occurs if a write is attempted
+to a pipe without readers.
 
-The shell creates pipelines it processes one or more input lines with
-`!` separators. For each `!`, the shell redirects the standard output of
+For each `!`, the shell redirects the standard output of
 the program on the left of the `!` to
 the standard input of the program on the right of the `!`.
 Each instance of `!` causes the shell to create a new pipe:
@@ -1424,7 +1416,7 @@ broadcast from a single input path to several output paths.
 
 ## Command grouping
 
-YOu can enclose sections of shell input lines in parentheses. This
+You can enclose sections of shell input lines in parentheses. This
 permits modifiers and separators to be applied to an entire set of
 programs. The shell processes them by calling itself recursively (as a
 new process) to execute the enclosed program list:
@@ -1449,11 +1441,11 @@ sequential and/or concurrent programs:
 
     OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
 
-Here's a very practical example of the use of pipelines. Recall that
+Here's a very practical example of the use of pipelines. 
 `dsave` generates a procedure file to copy all the files in
 a directory. The example below shows how the output of `dsave` is
 pipelined to a shell which executes the NitrOS-9 commands as they
-are generated by `dsave`. Assume that you want to copy all files from a
+are generated. Assume that you want to copy all files from a
 directory called `WORKING` to a directory called `ARCHIVE`:
 
     OS9: chd /d0/WORKING; dsave /d0/ARCHIVE ! shell -p
@@ -1469,39 +1461,22 @@ at the beginning of a line, or following any program separator (`;`,
 
 The built-in commands and their functions are:
 
-  --------------------- -------------------------------------------------
-  `chd <pathlist>`      change the working data directory to the
-                        directory specified by the pathlist.
-
-  `chx <pathlist>`      change the working execution directory to the
-                        directory specified by the pathlist.
-
-  `ex <name>`           directly execute the module named. This
-                        transforms the shell process so it ceases to
-                        exist and a new module begins execution in its
-                        place.
-
-  `w`                   wait for any process to terminate.
-
-  `* text`              comment: "text" isn't processed.
-
-  `kill <id>`           abort the process specified.
-
-  `setpr <id> <pri>`    changes process' priority.
-
-  `x`                  causes shell to abort on any error (default)
-
-  `-x`                 causes shell not to abort on error
-
-  `p`                  turns shell prompt and messages on (default)
-
-  `-p`                 inhibits shell prompt and messages
-
-  `t`                  makes shell copy all input lines to output
-
-  `-t`                 does not copy input lines to output (default)
-  --------------------- -------------------------------------------------
-
+|COMMAND              |FUNCTION                                         |
+|---------------------|-------------------------------------------------|
+|  `chd <pathlist>`   | Change the working data directory to the directory specified by the pathlist. |
+|  `chx <pathlist>`   | Change the working execution directory to the directory specified by the pathlist. |
+|  `ex <name>`        | Directly execute the module named. This transforms the shell process so it ceases to exist and a new module begins execution in its place. |
+|  `w`                | Wait for any process to terminate. |
+|  `* text`           | Comment; the shell ignores it. |
+|  `kill <id>`        | Abort the process specified. |
+|  `setpr <id> <pri>` | Change the process' priority. |
+|  `x`                | Cause the shell to abort on any error (default). |
+|  `-x`               | Cause the shell not to abort on error. |
+|  `p`                | Turn the shell prompt and messages on (default). |
+|  `-p`               | Inhibits shell prompt and messages. |
+|  `t`                | Make the shell copy all input lines to output. |
+|  `-t`               | Don't copy input lines to output (default). |
+ 
 The change directory commands switch the shell's working directory and,
 by inheritance, any subsequently created child process. Use `ex`
 when the shell needs to initiate execution of a program
