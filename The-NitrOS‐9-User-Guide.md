@@ -1972,113 +1972,60 @@ data directory.
 
 ## The OS9Boot file
 
-The file called `OS9Boot` loaded into RAM memory by the bootstrap
-routine located in the NitrOS-9 firmware. It includes file managers,
-device drivers and descriptors, and any other modules which are
-permanently resident in memory. The NitrOS-9 distribution disk's
-`OS9Boot` file contains the following modules:
+The `OS9Boot` file loads into RAM by routines on the computer's firmware.
+It includes file managers, device drivers and descriptors, and other modules that
+permanently reside in memory. Color Computer users can create new bootstrap files
+with [OS9GEN](#os9gen).
 
-  --------------------- -------------------------------------------------
-  KrnP2                 NitrOS-9 Kernel, Part 2
-
-  IOMan                 NitrOS-9 Input/Output Manager
-
-  Init                  Initialization Data Module
-
-  RBF                   Random Block (disk) File Manager
-
-  SCF                   Sequential Character (terminal) File Manager
-
-  PipeMan               Pipe File Manager
-
-  Piper                 Pipe Driver
-
-  Pipe                  Pipe Device Descriptor
-
-  CC3IO                 CoCo 3 Keyboard/Video Device Driver
-
-  WindInt               CoCo 3 Graphics Co-Module
-
-  VDGInt                CoCo 2 Compatible Graphics Co-Module
-
-  Term                  Terminal Device Descriptor
-
-  CC3Disk               CoCo 3 Disk Driver
-
-  DD, D0, D1            Disk Device Descriptors
-
-  Printer               Printer Device Driver
-
-  p                     Printer Device Descriptor
-
-  Clock                 Real-Time Clock Module
-
-  Clock2                Second Part of Real-Time Clock Module
-
-  SysGo                 System Startup Process
-  --------------------- -------------------------------------------------
-
-Users may create new bootstrap files which may include additional
-modules (see [OS9GEN](#os9gen). Any module loaded as part of the
-bootstrap cannot be unlinked and is stored in memory with a minimum of
-fragmentation. It may be advantageous to include in the OS9Boot file any
-module used constantly during normal system operation. This can be done
-with `os9gen`.
+Modules in the bootfile always remain in memory and can't be unlinked. 
 
 ## The SYS directory
 
 The directory `/d0/SYS` contains several important files:
 
-  -------------- --------------------------------------------------------
-  password       the system password file (see [LOGIN](#login))
+|FILE          |PURPOSE                                                 |
+|--------------|--------------------------------------------------------|
+| password     | System password file (see [LOGIN](#login)).            |
+| errmsg       | Error message file.                                    |
+| helpmsg      | Help database file.                                    |
 
-  errmsg         the error message file
-
-  helpmsg        the help database file
-  -------------- --------------------------------------------------------
-
-These files (and the `SYS` directory itself) are not absolutely required
-to boot NitrOS-9, they are needed if `login`, `tsmon`, or `help` is
-used. Users may add other system-wide files of similar nature if
-desired.
+These files and the `SYS` directory itself, aren't required
+to boot NitrOS-9. They are needed if you use `login`, `tsmon`, or `help.
+You can add other system-wide files into this directory if you wish.
 
 ## The startup file
 
-The file `startup` in the root directory is a shell procedure file which
-is automatically processed immediately after system startup. The user
-may include in `startup` any legal shell command line. Often this will
-include `setime` to start the system clock. If this file isn't present
-the system still starts correctly but the user must run `setime`
- manually.
+The `startup` file resides in the root directory and is a procedure file
+that the shell invokes at system startup. You
+can include any legal shell command line in `startup` such as
+`setime` to start the system clock or a custom message using `echo`.
+`startup` is an optional file, and if not present, the system still starts up
+correctly.
 
 ## The CMDS directory
 
-The directory `CMDS` is the system-wide command object code directory,
-which is normally shared by all users as their working execution
+The directory `CMDS` is the system-wide command object code directory.
+All users share it as their working execution
 directory. If `shell` isnt' part of the `OS9Boot` file (and it
-shouldn't be in a Level 2 system), it must be present in this
+shouldn't be in a Level 2 system), it must exist in this
 directory. The system startup process `sysgo` makes `CMDS` the initial
 execution directory.
 
 ## The DEFS directory
 
-The directory `DEFS` is a directory that contains assembly language
-source code files which contain common system-wide symbolic definitions,
-and are normally included in assembly language programs by means of the
-NitrOS-9 Assembler `use` directive. The presence and use of this
-directory is optional, but highly recommended for any system used for
+The directory `DEFS` contains assembly language
+source code that hold system-wide symbolic definitions.
+These files are needed for assembly language programs using the assembler.
+This directory is optional, but highly recommended for anyone writing
 assembly language programs. The files commonly contained in this
 directory are:
 
-  -------------- --------------------------------------------------------
-  OS9Defs        main system-wide definition file
-
-  RBFDefs        RBF file manager definition file
-
-  SCFDefs        SCF file manager definition file
-
-  Systype        System types definition file
-  -------------- --------------------------------------------------------
+|FILE          |PURPOSE                                                 |
+|--------------|--------------------------------------------------------|
+| OS9Defs      | System-wide definition file.                           |
+| RBFDefs      | RBF file manager definition file.                      |
+| SCFDefs      | SCF file manager definition file.                      |
+| Systype      | System types definition file.                          |
 
 ## Changing system disks
 
@@ -2102,7 +2049,7 @@ To make a system disk, the following steps must be performed:
 
 1. The new disk must be formatted.
 2. The `OS9Boot` file must be created and linked by `os9gen` or
-    `Cobbler`.
+    `cobbler`.
 3. The `startup` file must be created or copied.
 4. The `CMDS` and `SYS` directories and the files they contain must be
     copied.
