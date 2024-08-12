@@ -258,8 +258,7 @@ references a directory file name, the file *must* be a directory file.
 
     CHD filename                               chd DATA.DIR
 
-Changes the current *data* working directory to the *directory* file
-specified.
+Changes the current *data* working directory to the specified *directory*.
 
     COPY filename1 filename2                   copy oldfile newfile
 
@@ -272,11 +271,11 @@ Deletes (destroys) the file specified.
 
     DIR [filename] [-e] [-x]                   dir myfiles -e
 
-List names of files contained in a directory. If the `-x` option is
-used the files in the current *execution* directory are listed,
-othervise, if no directory name is given, the current *data* directory
-is listed. The `-e` option selects the long format which shows
-detailed information about each file.
+Lists names of files contained in a directory. Use the `-x` option
+to show files in the current *execution* directory, or leave it off
+to show the files in the current *data* directory.
+The `-e` option selects the long format and shows detailed
+information about each file.
 
     FREE devicename                            free /d1
 
@@ -284,11 +283,11 @@ Shows how much free space remains on the disk whose name is given.
 
     LIST filename                              list script
 
-Displays the (text) contents of the file on the terminal.
+Displays the contents of a text file on the terminal.
 
     MAKDIR filename                            makdir NEWFILES
 
-Creates a new directory file using the name given. Often followed by `chd` to make it the new working data directory.
+Creates a new directory file using the filename.
 
     RENAME filename1 filename2                 rename zip zap
 
@@ -306,9 +305,9 @@ keyboard generates. You address the keyboard/video display using its device name
 
 ### Video display functions
 
-#### Color Computers and uppercase
+#### Radio Shack Color Computers and uppercase
 
-Some of the early Color Computers can't render true lowercase. For those systems,
+Early Radio Shack Color Computers can't render true lowercase. For those systems,
 you can force uppercase only rendering on the terminal:
 
     tmode upc=1
@@ -429,7 +428,7 @@ transfers are either bidirectional (read/write) or unidirectional
 is established.
 
 Data transferred through a path is considered to be a stream of 8-bit
-binary bytes that have no specific type or value: what the data
+binary bytes that have no specific type or value; what the data
 represents depends on how each program uses it. This is important
 because it means that NitrOS-9 doesn't require that data have any special
 format or meaning.
