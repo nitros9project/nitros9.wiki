@@ -1237,10 +1237,10 @@ program's name, size, memory requirements, and other values. Sometimes it's
 desirable to increase this default memory size. Memory is assignable
 in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
-The two examples below behave identically:
+The two examples below both request 2048 bytes, each in different ways:
 
-    OS9: copy #8 file1 file2     (gives 8*256 = 2048 bytes)
-    OS9: copy #2K file1 file2    (gives 2*1024 = 2048 bytes)
+    OS9: copy #8 file1 file2
+    OS9: copy #2K file1 file2
 
 ### I/O redirection modifiers
 
@@ -1249,17 +1249,14 @@ standard I/O paths to alternate files or devices. Well-written
 NitrOS-9 programs use these paths for routine I/O. Because the programs
 do not use specific file or device names, it's fairly simple to
 redirect the I/O to any file or device without altering the program
-itself. Programs which normally receive input from a terminal or send
-output to a terminal use one or more of the standard I/O paths as
-defined below:
+itself. Programs that normally receive input from a terminal or send
+output to a terminal use one or more of the standard I/O paths:
 
-STANDARD INPUT: This path normally passes data from the terminal's
+- STANDARD INPUT: This path normally passes data from the terminal's
 keyboard to the program.
-
-STANDARD OUTPUT PATH: This path is normally used to output data from the
+- STANDARD OUTPUT PATH: This path is normally used to output data from the
 program to the terminal's display.
-
-STANDARD ERROR OUTPUT PATH: This path outputs routine status
+- STANDARD ERROR OUTPUT PATH: This path outputs routine status
 messages such as prompts and errors to the terminal's display (defaults
 to the same device as the standard output path).
 
