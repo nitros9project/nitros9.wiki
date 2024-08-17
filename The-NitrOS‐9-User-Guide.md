@@ -3404,7 +3404,7 @@ Module name
 Initialize a device.
 
 ```
-iniz devicename \[\...\]
+iniz devicename [...]
 ```
 
 #### Description
@@ -3416,9 +3416,7 @@ device is already installed, `iniz` doesn't reinitialize it.
 
 #### Options:
 
-devicename
-
-:   is the name of the device drivere you want to initialize. Specify as
+devicename is the name of the device drivere you want to initialize. Specify as
 	many device drivers as you wish with one `iniz`.
 
 #### Notes:
