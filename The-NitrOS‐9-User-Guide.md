@@ -3374,30 +3374,30 @@ Module name
 	Prog mod, 6809 obj, re-en        <Module type, Language, Attribute>
 
 	OS9: ident /d0/os9boot -s
-		1 $C0 $A366DC . KrnP2
-	   83 $C0 $7FC336 . Init
-		1 $11 $39BA94 . SysGo
-		1 $C1 $402573 . IOMan
-		3 $D1 $EE937A . RBF
-	   82 $F1 $526268 . DD
-	   82 $F1 $526268 . D0
-	   82 $F1 $D65245 . D1
-	   82 $F1 $E32FFE . D2
-		1 $D1 $F944D7 . SCF
-		2 $E1 $F9FE37 . VDGInt
-	   83 $F1 $765270 . Term
-		2 $D1 $BBC1EE . PipeMan
-		2 $E1 $5B2B56 . Piper
-	   80 $F1 $CC06AF . Pipe
-		2 $C1 $248B2C . Clock
-		2 $C1 $248B2C . Clock2
-		^  ^     ^    ^ ^
-		|  |     |    | |
-		|  |     |    | Module name
-		|  |     |    CRC check " " if -v, "." if OK, "?" if bad
-		|  |     CRC value
-		|  Type/Language byte
-		Edition byte (first byte after name)
+        1 $C0 $A366DC . KrnP2
+       83 $C0 $7FC336 . Init
+        1 $11 $39BA94 . SysGo
+        1 $C1 $402573 . IOMan
+        3 $D1 $EE937A . RBF
+       82 $F1 $526268 . DD
+       82 $F1 $526268 . D0
+       82 $F1 $D65245 . D1
+       82 $F1 $E32FFE . D2
+        1 $D1 $F944D7 . SCF
+        2 $E1 $F9FE37 . VDGInt
+       83 $F1 $765270 . Term
+        2 $D1 $BBC1EE . PipeMan
+        2 $E1 $5B2B56 . Piper
+       80 $F1 $CC06AF . Pipe
+        2 $C1 $248B2C . Clock
+        2 $C1 $248B2C . Clock2
+        ^  ^     ^    ^ ^
+        |  |     |    | |
+        |  |     |    | Module name
+        |  |     |    CRC check " " if -v, "." if OK, "?" if bad
+        |  |     CRC value
+        |  Type/Language byte
+        Edition byte (first byte after name)
 
 ### INIZ
 
