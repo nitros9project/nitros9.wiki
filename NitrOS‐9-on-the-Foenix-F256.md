@@ -188,9 +188,7 @@ Flash sector programmed...
 
 - This is just the bootloader, we need NitrOS-9 on SD card to boot the OS
 
-
-
-# Install NitrOS-9 Level2 on SD Card
+# Install NitrOS-9 Level 2 on SD Card
 
 - Get SD Card, insert into Macintosh
 - flash DSK image to SD using balenaetcher (you installed with Brew)
