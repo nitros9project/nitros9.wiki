@@ -478,27 +478,19 @@ Names can have one to 29 characters and are composed of any combination of the f
 
 Here are examples of *legal* names:
 
-  ----------------------------------- -----------------------------------
-  raw.data.2                          projectreview.backup
-
-  reconciliation.report               X042953
-
-  RJJones                             22search.bin
-  ----------------------------------- -----------------------------------
+* `raw.data.2`
+* `projectreview.backup`
+* `reconciliation.report`
+* `X042953`
+* `RJJones`
+* `22search.bin`
 
 Here are examples of *illegal* names:
 
-  ------------------------------------------------- ---------------------------
-  max\*min                                          (\* isn't a legal
-													character)
-
-  .data                                             (doesn't start with a
-													letter)
-
-  open orders                                       (cannot contain a space)
-
-  this.name.obviously.has.more.than.29.characters   (too long)
-  ------------------------------------------------- ---------------------------
+* `max\*min` (\* isn't a legal character)
+* `.data` (doesn't start with a letter)
+* `open orders` (cannot contain a space)
+* `this.name.obviously.has.more.than.29.characters` (too long)
 
 ## I/O device names
 
