@@ -880,15 +880,13 @@ directory file. The other six attributes control whether the file is
 read, written to, or executed, by either the owner or by the public
 (all other users). Specifically, these six attributes are:
 
-WRITE PERMISSION FOR OWNER: If on, the owner may write to the file or
+* WRITE PERMISSION FOR OWNER: If on, the owner may write to the file or
 delete it. This permission is used to protect important files from
 accidental deletion or modification.
-
-READ PERMISSION FOR OWNER: If on, the owner is allowed to read from the
+* READ PERMISSION FOR OWNER: If on, the owner is allowed to read from the
 file. This is used to prevent binary files from being used as
 text files.
-
-EXECUTE PERMISSION FOR OWNER: If on, the owner can load the file into
+* EXECUTE PERMISSION FOR OWNER: If on, the owner can load the file into
 memory and execute it. The file *must* contain one or more
 valid NitrOS-9 format memory modules in order to load.
 
@@ -896,13 +894,11 @@ The following public permissions work the same way as the owner
 permissions above but are applied to processes having DIFFERENT user
 numbers than the file's owner.
 
-WRITE PERMISSION FOR PUBLIC: If on, any other user may write to or
+* WRITE PERMISSION FOR PUBLIC: If on, any other user may write to or
 delete the file.
-
-READ PERMISSION FOR PUBLIC: If on, any other user may read (and possibly
+* READ PERMISSION FOR PUBLIC: If on, any other user may read (and possibly
 copy) the file.
-
-EXECUTE PERMISSION FOR PUBLIC: If on, any other user may execute the
+* EXECUTE PERMISSION FOR PUBLIC: If on, any other user may execute the
 file.
 
 For example, if a particular file had all permissions on except \"write
