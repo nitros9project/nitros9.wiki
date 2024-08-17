@@ -2070,8 +2070,10 @@ descriptions that use the following notation:
 |  <devname>   | Any legal device name. |
 |  <modname>   | Any legal memory module name. |
 |  <procID>    | A process identifier. |
+|  <number>    | A integer value. |
 |  <opts>      | One or more options defined in the command description. |
 |  <arglist>   | A list of arguments (parameters). |
+|  <hex>       | A two character hexadecimal value. |
 |  <text>      | A character string terminated by an end-of-line character. |
 
 > [!NOTE]  
@@ -2087,7 +2089,7 @@ line before it's passed to the program being called.
 Modify a file's security attributes.
 
 ```
-attr <path> <opts>
+attr <path> [<opts>]
     s = set sharable file
    -s = inhibit sharable file
     r = set owner read
@@ -2148,7 +2150,7 @@ For more information, see [The file security system](#the-file-security-system) 
 Make a backup copy of a disk.
 
 ```
-backup <opts> <devname> <devname>
+backup [<opts>] <devname> <devname>
     e = Exit if any read error occurs
     s = Print the single drive prompt message
    -v = Don't verify
@@ -2394,7 +2396,7 @@ OS9Boot file](#the-os9boot-file).
 Copy data from one path to another.
 
 ```
-copy <path1> <path2> <opts>
+copy <path1> <path2> [<opts>]
   -a = abort if error received
   -p = don't echo filenames when copying
   -r = rewrite the destination
@@ -2483,7 +2485,7 @@ Identifies the CPU as 6809 or 6309.
 Display the system date and time.
 
 ```
-date <opts>
+date [<opts>]
   -t = show time along with date
 ```
 
@@ -2516,7 +2518,7 @@ option is given, the current system time.
 Check an RBF device's file structure.
 
 ```
-dcheck <opts> <devname>
+dcheck [<opts>] <devname>
   -b = suppress listing of unused clusters
   -m = preserve allocation map work files
   -o = print valid options
@@ -2750,7 +2752,7 @@ format. All commands are accessed by simply pressing the desired key.
 Delete a file.
 
 ```
-del <opts> <path> {<path>}
+del [<opts>] <path> {<path>}
   -x = file is in execution directory
 ```
 
@@ -2860,7 +2862,7 @@ artificially high.
 Modify RBF device descriptors.
 
 ```
-dmode <devname> <path> <opts>
+dmode <devname> | <path> [<opts>]
 ```
 
 #### Description
@@ -2901,7 +2903,7 @@ number of sectors per track in track zero. Example:
 Display the names of files contained in a directory.
 
 ```
-dir <opts> <path>
+dir [<opts>] <path>
 ```
 
 #### Description
@@ -2939,7 +2941,7 @@ file attributes](#examining-and-changing-file-attributes).
 Disassemble NitrOS-9 modules.
 
 ```
-disasm <opts> [<modname> | <path>]
+disasm [<opts>] <modname> | <path>
 ```
 
 #### Description
@@ -3007,7 +3009,7 @@ and screen control codes) to terminals and other I/O devices.
 Generate a procedure file to copy files.
 
 ```
-dsave <opts> <path>
+dsave [<opts>] <path>
 ```
 
 #### Description
@@ -3049,7 +3051,7 @@ Available `dsave` options are:
   -r              forces the copy command to rewrite the file at its
 				  destination if it already exists
 
-  -s<integer>    set copy size parameter to <integer> K
+  -s<number>      set copy size parameter to <number> K
   --------------- --------------------------------------------------------
 
 For more information, see [Common command formats](#common-command-formats).
@@ -3071,7 +3073,7 @@ Example which copies all files on `d2` to `d1`:
 Display file data in formatted hexadecimal and ASCII.
 
 ```
-dump <opts> <path>
+dump [<opts>] <path>
 ```
 
 #### Description
@@ -3152,7 +3154,7 @@ include any of the punctuation characters that the shell uses.
 Execute a program as overlay.
 
 ```
-ex <modname> <opts>
+ex <modname> [<opts>]
 ```
 
 #### Description
@@ -3325,7 +3327,7 @@ available topics for you to choose from.
 Print NitrOS-9 module information.
 
 ```
-ident <opts> <path>
+ident [<opts>] <path>
 ```
 
 #### Description
@@ -3525,7 +3527,7 @@ programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragme
 List the contents of a text file.
 
 ```
-list <path> <opts>
+list <path> {<path>}
 ```
 
 #### Description
@@ -3744,7 +3746,7 @@ directory files](#deleting-directory-files), [Anonymous directory names](#anonym
 Display the module directory.
 
 ```
-mdir <opts>
+mdir [<opts>]
 ```
 
 #### Description
@@ -3954,7 +3956,7 @@ directory](#the-sys-directory).
 Display processes.
 
 ```
-procs <opts>
+procs [<opts>]
 ```
 
 #### Description
@@ -4136,7 +4138,7 @@ need be given, the date and time is read from the clock.
 Set a process' priority.
 
 ```
-setpr <procID> <priority>
+setpr <procID> <number>
 ```
 
 #### Description
@@ -4146,8 +4148,7 @@ with a process having the user's ID. The process number is a decimal
 number in the range of 1 (lowest) to 255. Use `procs` to obtain process ID numbers and present priority.
 
 > [!NOTE]  
-> This command doesn't appear in the `CMDS` directory as it's
-built-in to the shell.
+> This command doesn't appear in the `CMDS` directory as it's built-in to the shell.
 
 For more information, see [Processor time allocation and
 timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
@@ -4179,7 +4180,7 @@ timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 OS-9 command interpreter.
 
 ```
-shell <opts>
+shell [<opts>]
 ```
 
 #### Description
@@ -4302,7 +4303,7 @@ The example below broadcasts a message to four terminals:
 Change terminal operating mode
 
 ```
-tmode {.} <pathnum> <opts>
+tmode {.} <pathnum> [<opts>]
 ```
 
 #### Description
@@ -4405,7 +4406,7 @@ files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 Tune the printer port on the Color Computer.
 
 ```
-tuneport <opts>
+tuneport <devname> [<opts>]
 ```
 
 #### Description
@@ -4490,7 +4491,7 @@ programs](#loading-multiple-programs).
 Verify or update module header and CRC values.
 
 ```
-verify <opts>
+verify [<opts>]
 ```
 
 #### Description
@@ -4535,7 +4536,7 @@ were computed.
 Examine or change device initialization mode values.
 
 ```
-xmode <devname> <opts>
+xmode <devname> [<opts>]
 ```
 
 #### Description
