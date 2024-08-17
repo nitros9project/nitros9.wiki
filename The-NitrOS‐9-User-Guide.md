@@ -42,8 +42,8 @@ When NitrOS-9 first starts, it displays a welcome message. Depending on
 the platform, it may ask you to for the date and time. If it does, respond
 like this:
 
-                 yyyy/mm/dd hh:mm:ss
-         Time ?  2024 01 01 14 20
+				 yyyy/mm/dd hh:mm:ss
+		 Time ?  2024 01 01 14 20
 
 In the example above, the date entered is January 1, 2024. NitrOS-9 uses
 24-hour time, so the date entered is 1420 hours or 2:20 PM.
@@ -55,15 +55,15 @@ Now you're ready to try some commands. A good first command is `dir`
 (for *dir*ectory). This displays a list of the files on the system
 drive:
 
-    dir
+	dir
 
 Press ENTER. All commands require that you press ENTER when you finished entering
 them on the command line. NitrOS-9 responds with a listing of file names
 that look something like this:
 
-      Directory of .
-    OS9Boot         CMDS            SYS             DEFS            sysgo
-    startup         
+	  Directory of .
+	OS9Boot         CMDS            SYS             DEFS            sysgo
+	startup         
 
 The file `OS9Boot` contains the NitrOS-9 operating system in 6809 machine
 language that loads into memory during the boot process.
@@ -77,7 +77,7 @@ the system starts up. It contains the commands that print the welcome
 message and ask for the time. You can replace this startup file with
 your own customized version. To see the contents of this file, type
 
-    list startup
+	list startup
 
 `list` displays the contents of files that contain text such
 as alphabetic and numeric characters. Some files like the `OS9Boot` file
@@ -103,7 +103,7 @@ directory files on your system disk are called `CMDS`, `SYS`, and
 commands such as `dir`, `list`, `format`, and others. To see the files
 in this directory, enter:
 
-    dir cmds
+	dir cmds
 
 `dir` shows files on the directory file `CMDS` instead of
 the root directory. After you type this, a long list of file names
@@ -113,7 +113,7 @@ one in detail.
 
 `dir` also has a handy option to display the `CMDS` directory with less typing:
 
-    dir -x
+	dir -x
 
 Use this command whenever you want a list of available commands.
 `dir` has options that can give you more detailed information
@@ -138,7 +138,7 @@ The command line always begins with a name of a program, such as:
 * Machine language program on disk.
 * Machine language program already in memory.
 * Executable program compiled by a high-level language
-    such as Basic09, Pascal, and Cobol.
+	such as Basic09, Pascal, and Cobol.
 * Procedure file.
 
 If you're a beginner, you'll almost always use the first case, in which
@@ -150,10 +150,10 @@ having the name specified in the following sequence:
 
 1. Memory. If the program named is already in memory, it executes from there.
 2. The execution directory, usually `CMDS`. If a file
-    of the given name exists, the operating system loads and executes it.
+	of the given name exists, the operating system loads and executes it.
 3. The data directory. If a file of the given name exists, it's processed as a procedure file.
-    A procedure file contains one or more commands
-    that the shell processes in a similar fashion to typing them at the prompt.
+	A procedure file contains one or more commands
+	that the shell processes in a similar fashion to typing them at the prompt.
 
 Every process has two associated directories: the execution directory and the data directory.
 A more detailed explanation of directories appears later. The execution directory (usually `CMDS`)
@@ -165,7 +165,7 @@ a new process under NitrOS-9, and you'll see that term going forward.
 
 For example, in the command line:
 
-    list file1
+	list file1
 
 The program name is `list`, and its parameter is `file1`.
 
@@ -180,26 +180,26 @@ display. If your system supports a printer, you can redirect the
 output of any command on the shell to the printer device. To do this,
 include the following modifier to at the end of any command line:
 
-    >/p
+	>/p
 
 The `\>` character tells the shell to redirect output (see [Concurrent
 execution](#concurrent-execution)) to the printer using the printer port, which has
 the device name `/p` (see [I/O device names](#i/o-device-names)). For example,
 to redirect the output of `dir` to the printer, type:
 
-    dir >/p
+	dir >/p
 
 Use `xmode` to set the printer port's operating
 mode, such as auto line feed. For example, to examine the printer's
 current settings, type:
 
-    xmode /p
+	xmode /p
 
 To change any of these type XMODE followed by the new value. For
 example, to set the printer port for automatic line feeds at the end of
 every line, enter:
 
-    xmode /p alf=1
+	xmode /p alf=1
 
 ## Shell command line parameters
 
@@ -217,36 +217,36 @@ file is a parameter in the command line. To list
 the file called `startup` (the system initialization procedure file), 
 enter the command line:
 
-    list startup
+	list startup
 
 Some commands have two parameters. For example, `copy` makes an exact copy of a file.
 It requires two parameters: the
 name of the file to copy, and the name of the copy that's created.
 
-    copy startup newstartup
+	copy startup newstartup
 
 Other commands have parameters that select options.
 
-    dir
+	dir
 
 `dir` shows the names of the files in the user's data directory. Normally it
 only lists file names. However, the `-e` (for *e*ntire)
 option tells `dir` to display complete statistics for each file,
 such as the creation date and time, size, and attributes.
 
-    dir -e
+	dir -e
 
 `dir` also accepts a file name as a parameter; this
 specifies a directory file other than the default data directory.
 
 To list file names in the `SYS` directory, type:
 
-    dir sys
+	dir sys
 
 It's also possible to specify both a directory name parameter and the
 `-e` option together to give more information about files in that directory:
 
-    dir sys -e
+	dir sys -e
 
 ## Common command formats
 
@@ -256,20 +256,20 @@ Refer to the individual command descriptions for more detailed information and a
 Parameters or options shown in brackets are optional. Whenever a command
 references a directory file name, the file *must* be a directory file.
 
-    CHD filename                               chd DATA.DIR
+	CHD filename                               chd DATA.DIR
 
 Changes the current *data* working directory to the specified *directory*.
 
-    COPY filename1 filename2                   copy oldfile newfile
+	COPY filename1 filename2                   copy oldfile newfile
 
 Creates filename2 as a new file, then copies all data from `filename1`
 to it. `filename1` isn't affected.
 
-    DEL filename                               del oldstuff
+	DEL filename                               del oldstuff
 
 Deletes (destroys) the file specified.
 
-    DIR [filename] [-e] [-x]                   dir myfiles -e
+	DIR [filename] [-e] [-x]                   dir myfiles -e
 
 Lists names of files contained in a directory. Use the `-x` option
 to show files in the current *execution* directory, or leave it off
@@ -277,21 +277,21 @@ to show the files in the current *data* directory.
 The `-e` option selects the long format and shows detailed
 information about each file.
 
-    FREE devicename                            free /d1
+	FREE devicename                            free /d1
 
 Shows how much free space remains on the disk whose name is given.
 
-    LIST filename                              list script
+	LIST filename                              list script
 
 Displays the contents of a text file on the terminal.
 
-    MAKDIR filename                            makdir NEWFILES
+	MAKDIR filename                            makdir NEWFILES
 
-Creates a new directory file using the filename.
+Creates a new directory file using `filename`.
 
-    RENAME filename1 filename2                 rename zip zap
+	RENAME filename1 filename2                 rename zip zap
 
-Changes the name of filename1 to filename2.
+Changes the name of `filename1` to `filename2`.
 
 ## Using the keyboard and video display
 
@@ -310,26 +310,29 @@ keyboard generates. You address the keyboard/video display using its device name
 Early Radio Shack Color Computers can't render true lowercase. For those systems,
 you can force uppercase only rendering on the terminal:
 
-    tmode upc=1
+	tmode upc=1
 
 However, the Tandy Color Computer 3 and later models of the Color Computer 2
 support true lowercase on the 32x16 video display. To see if your
 Color Computer can do true lowercase, type the following command:
 
-    xmode /term typ=1; display e
+	xmode /term typ=1; display e
 
 If your Color Computer doesn't support true lower case, your screen shows
 unintelligble random graphics. You can reverse the above command:
 
-    xmode /term typ=0; display e
+	xmode /term typ=0; display e
 
 #### Screen pause
 
 The screen pause feature stops programs after a number of screen lines appear.
-Output continues when you press any key. Here's how to toggle this feature:
+Output continues when you press any key. Here's how to turn off this feature:
 
-    tmode pau=0              turns pause mode off
-    tmode pau=1              turns pause mode on
+	tmode pau=0
+	
+And here's how to turn it on:
+	
+	tmode pau=1
 
 The display system supports coodes that emulate
 commercial data terminals, plus a complete set of graphics commands.
@@ -363,9 +366,9 @@ For example, to generate the character for CTRL-D press and hold the CTRL key, t
 #### CTRL-A
 
 Repeat the previous input line. The last line entered reappears with the cursor positioned at the
-    end of the line. You can press ENTER to perform the command, or edit the
-    line by backspacing, typing over characters to correct them, and
-    entering CTRL-A again to redisplay the edited line.
+	end of the line. You can press ENTER to perform the command, or edit the
+	line by backspacing, typing over characters to correct them, and
+	entering CTRL-A again to redisplay the edited line.
 
 #### CTRL-D
 
@@ -391,8 +394,8 @@ Interrupts the current running program and reactivates the shell. The current pr
 #### CTRL-BREAK on CoCo
 
 Send an end-of-file to programs
-    that read input from the terminal.
-    This must be the first character on the line for the program to process it.
+	that read input from the terminal.
+	This must be the first character on the line for the program to process it.
 
 #### CTRL-H or &larr;
 
@@ -436,9 +439,9 @@ format or meaning.
 Some of the advantages of the unified I/O system are:
 
 * Programs operate correctly regardless of the particular I/O
-    devices selected and used when the program executes.
+	devices selected and used when the program executes.
 * Programs are highly portable from one computer to another, even when
-    the computers have different kinds of I/O devices.
+	the computers have different kinds of I/O devices.
 * I/O can be redirected to alternate files or devices without the need to
 	alter the program.
 * It's easy to create new or special device driver routines that the user installs.
@@ -487,10 +490,10 @@ Here are examples of *illegal* names:
 
   ------------------------------------------------- ---------------------------
   max\*min                                          (\* isn't a legal
-                                                    character)
+													character)
 
   .data                                             (doesn't start with a
-                                                    letter)
+													letter)
 
   open orders                                       (cannot contain a space)
 
@@ -521,11 +524,11 @@ device name is the only name allowed. This is true for devices like
 terminals and printers. Some examples of of pathlists that refer to
 I/O devices are:
 
-    /term
+	/term
 
-    /p
+	/p
 
-    /d1
+	/d1
 
 I/O device names are the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
@@ -549,9 +552,9 @@ Pathlists that refer to multifile devices may have more than one name.
 For example, refer to the file mouse whose name appears in the
 root directory of device `d1` (disk drive one) like this:
 
-    /d1/mouse
+	/d1/mouse
 
-When NitrOS-9 is asked to create a path, it uses the names in the
+When NitrOS-9 creates a path, it uses the names in the
 pathlist sequentially from left to right to search various directories
 to obtain the necessary routing information. These directories are
 organized as a tree-structured hierarchy. The highest-level directory is
@@ -566,23 +569,23 @@ ordinary file names are not. This is a customary (but not mandatory)
 practice which allows you to easily identify directory files using the
 short form of `dir`.
 
-                          System Device Directory
-                  +---------------------------------+
-                  !            !          !         !
-                  d0          term        p         d1
-                  !                                 !
-                  !                                 !
-                  !                                 !
-          d0 Root Directory                 d1 Root Directory
-      +----------------------+           +----------------------+
-      !           !          !           !          !           !
-    DEFS      startup      CMDS        file1      file2        file3
-      !                      !
-      !                      !
-      !                      !
-    --+--         +-----+----+-----+-----+ 
-      !           !     !    !     !     !
-    OS9Defs     copy  list  dir   del  backup
+						  System Device Directory
+				  +---------------------------------+
+				  !            !          !         !
+				  d0          term        p         d1
+				  !                                 !
+				  !                                 !
+				  !                                 !
+		  d0 Root Directory                 d1 Root Directory
+	  +----------------------+           +----------------------+
+	  !           !          !           !          !           !
+	DEFS      startup      CMDS        file1      file2        file3
+	  !                      !
+	  !                      !
+	  !                      !
+	--+--         +-----+----+-----+-----+ 
+	  !           !     !    !     !     !
+	OS9Defs     copy  list  dir   del  backup
 
 The device names in this example system are `term`, `p`, `d0` and
 `d1`. The root directory of device `d0` includes two directory
@@ -591,14 +594,14 @@ device `d1` has in its root directory three ordinary files. In order
 to access the file `file2` on device `d1`, a pathlist having two
 names must be used:
 
-    list /d1/file2
+	list /d1/file2
 
 To construct a pathlist to access the file `dir` on device `d0` it
 is necessary to include in the pathlist the name of the intermediate
 directory file `CMDS`. For example, to copy this file requires a
 pathlist having three names to describe the `from` file:
 
-    copy /d0/cmds/dir temp
+	copy /d0/cmds/dir temp
 
 ## Creating and using directories
 
@@ -616,41 +619,41 @@ only. Use `build` to create a text file on `d1`.
 It places each line in
 the text file until it detects an empty line with only a carriage return:
 
-    OS9: build /d1/file1
-    ? This is the first file that
-    ? I created.
-    ? 
+	OS9: build /d1/file1
+	? This is the first file that
+	? I created.
+	? 
 
 `dir` now indicates the existence of the new file:
 
-    OS9: dir /d1
+	OS9: dir /d1
 
-       Directory of /d1  15:45:29
-    file1
+	   Directory of /d1  15:45:29
+	file1
 
 Use `list` to display the text stored in the file:
 
-    OS9: list /d1/file1
+	OS9: list /d1/file1
 
-    This is the first file
-    that I created.
+	This is the first file
+	that I created.
 
 Use `build` again to create two more text files:
 
-    OS9: build /d1/file2
-    ? This is the second file
-    ? that I created.
-    ? 
+	OS9: build /d1/file2
+	? This is the second file
+	? that I created.
+	? 
 
-    OS9: build /d1/file3
-    ? This is another file.
-    ? 
+	OS9: build /d1/file3
+	? This is another file.
+	? 
 
 `dir` now shows three file names:
 
-    OS9: dir /d1
-       Directory of /d1  15:52:29
-    file1           file2           file3
+	OS9: dir /d1
+	   Directory of /d1  15:52:29
+	file1           file2           file3
 
 To make a new directory in this directory, use `makdir NEWDIR`.
 Throughout this guide, directory names are always capitalized. This is *not* a
@@ -659,39 +662,39 @@ It's a practice popular with many NitrOS-9 users because it
 allows easy identification of directory files at all times since non-directory files are
 typically a  mix of upper-case and lower-case letters.
 
-    OS9: makdir /d1/NEWDIR
+	OS9: makdir /d1/NEWDIR
 
 The directory file `NEWDIR` is now a file in the root
 directory of `/d1`:
 
-    OS9: dir /d1
+	OS9: dir /d1
 
-       Directory of /d1  16:04:31
-    file1           file2           file3          NEWDIR
+	   Directory of /d1  16:04:31
+	file1           file2           file3          NEWDIR
 
 Now create a new file and put in the new directory, using `copy` to duplicate `file1`:
 
-    OS9: copy /d1/file1 /d1/newdir/file1.copy
+	OS9: copy /d1/file1 /d1/newdir/file1.copy
 
 Observe that the second pathlist now has three names: the name of the
 root directory (`d1`), the name of the next lower directory
 (`NEWDIR`), then the actual file name (`file1.copy`). Here's what the
 directories look like now:
 
-              D1 Root Directory
-        +---------+--------+--------+
-        !         !        !        !
-      NEWDIR    file1    file2    file3
-        !
-        !
-    file1.copy
+			  D1 Root Directory
+		+---------+--------+--------+
+		!         !        !        !
+	  NEWDIR    file1    file2    file3
+		!
+		!
+	file1.copy
 
 `dir` reveals the files in the new directory:
 
-    OS9: dir /d1/NEWDIR
+	OS9: dir /d1/NEWDIR
 
-       Directory of /d1/NEWDIR
-    file1.copy
+	   Directory of /d1/NEWDIR
+	file1.copy
 
 It's possible to use `makdir` to create additional directories
 within `NEWDIR`, and so on, limited only by available disk space.
@@ -725,7 +728,7 @@ Here are some important characteristics relating to use of directory
 files:
 
 * Directories have the same ownership and security attributes and
-    rules as regular files.
+	rules as regular files.
 * The name of a given file appears in exactly one directory.
 * A file and the directory it resides in must be on the same device.
 
@@ -751,7 +754,7 @@ Notice that pathlists starting with a \"/\" must be complete; in other
 words, they must have all names required to trace the pathlist from the
 device directory down through all intermediate directories (if any):
 
-    /d2/JOE/WORKINGFILES/testresults
+	/d2/JOE/WORKINGFILES/testresults
 
 On the other hand, use of the current working directory allows all names
 in the file hierarchy tree to be implied instead of explicitly given.
@@ -760,20 +763,20 @@ files faster because (typically) fewer directories need be searched. For
 example, if the current working directory is `/d1/PETE/GAMES` and a
 pathlist is given such as:
 
-    baseball
+	baseball
 
 the actual pathlist *implied* is:
 
-    /d1/PETE/GAMES/baseball
+	/d1/PETE/GAMES/baseball
 
 Pathlists using working directories can also specify additional
 lower-level directories. Referring to the example above, the pathlist:
 
-    ACTION/racing
+	ACTION/racing
 
 implies the complete pathlist:
 
-    /d1/PETE/GAMES/ACTION/racing
+	/d1/PETE/GAMES/ACTION/racing
 
 ### Automatic selection of working directories
 
@@ -802,13 +805,13 @@ each user's information record stored in the system password file (see
 Here's an example of a `shell` statement using the default
 working directory notation, and its equivalent expansion:
 
-    copy file1 file2
+	copy file1 file2
 
 If the current execution directory is `/d0/CMDS` and the current data
 directory is `/d0/JONES`, the same command, fully expanded to show
 complete pathlists implied is:
 
-    OS9: /d0/CMDS/copy /d0/JONES/filel /d0/JONES/file2
+	OS9: /d0/CMDS/copy /d0/JONES/filel /d0/JONES/file2
 
 Notice that the first pathlist `copy` expands to the current working
 directory pathlist because it's assumed to be an executable program but
@@ -823,9 +826,9 @@ These command names must be followed by a pathlist that describes the
 new directory file. You must have permission to access the directory
 according to normal file security rules. Here are some examples:
 
-    OS9: chd /d1/MY.DATAFILES
+	OS9: chd /d1/MY.DATAFILES
 
-    OS9: chx /d0/TESTPROGRAMS
+	OS9: chx /d0/TESTPROGRAMS
 
 When using `chd` or `chx`, pathlists work the same as they
 do for regular files, except for the last name in the pathlist must be a
@@ -835,10 +838,10 @@ otherwise searching begins with the present directory. For example,
 the following sequence of commands set the working directory to the same
 file:
 
-    OS9: chd /d1/SARAH
-    OS9: chd PROJECT1
+	OS9: chd /d1/SARAH
+	OS9: chd PROJECT1
 
-    OS9: chd /d1/SARAH/PROJECT1    (same effect as above)
+	OS9: chd /d1/SARAH/PROJECT1    (same effect as above)
 
 ### Anonymous directory names
 
@@ -856,13 +859,13 @@ directory (the next highest level directory).
 Use these in place of complete pathlists and/or the first name in a
 pathlist. Here are some examples:
 
-    OS9: dir .              List file names in the working data directory.
+	OS9: dir .              List file names in the working data directory.
 
-    OS9: dir ..             List names in the working data directory's
-                            parent directory.
+	OS9: dir ..             List names in the working data directory's
+							parent directory.
 
-    OS9: del ../temp        Delete the file `temp` from the working data
-                            directory's parent directory.
+	OS9: del ../temp        Delete the file `temp` from the working data
+							directory's parent directory.
 
 The substitute names refer to either the execution or data directory,
 depending on the context. For example, if `..` is
@@ -923,20 +926,20 @@ Use `dir -e` to examine the security permissions of the
 files in any directory. Here's an
 example that shows file attributes in the working directory:
 
-       Directory of .   2003/03/04 10:20
+	   Directory of .   2003/03/04 10:20
 
-    Owner  Last Modified    Attributes Sector Bytecount Name
-    ----- ----------------- ---------- ------ --------- ----
-       1  2002/05/29 14:02   --e--e-r      47        42 file1
-       0  2002/10/12 02:15   ---wr-wr      48        43 file2
-       3  2002/04/29 23:35   -s----wr      51        22 file3
-       1  2003/01/06 16:19   d-ewrewr      6D       800 NEWDIR
+	Owner  Last Modified    Attributes Sector Bytecount Name
+	----- ----------------- ---------- ------ --------- ----
+	   1  2002/05/29 14:02   --e--e-r      47        42 file1
+	   0  2002/10/12 02:15   ---wr-wr      48        43 file2
+	   3  2002/04/29 23:35   -s----wr      51        22 file3
+	   1  2003/01/06 16:19   d-ewrewr      6D       800 NEWDIR
 
 This display is fairly self-explanatory. The \"attributes\" column shows
 which attributes are currently on by the presence or absence of
 associated characters in the following format:
 
-    dsewrewr
+	dsewrewr
 
 The character positions correspond to directory;
 sharable; public execute; public write; public read; owner execute;
@@ -944,13 +947,13 @@ owner write; owner read. Use `attr` to examine or change
 a file's attributes. Type `attr` followed by a file name to see
 the file's attributes without changing them:
 
-    OS9: attr file2
-    -s-wr-ewr
+	OS9: attr file2
+	-s-wr-ewr
 
 If you invoke the command with a list of one or more attribute
 abbreviations, it changes the file's attributes. For example, the command:
 
-    OS9: attr file2 pw pr -e -pe
+	OS9: attr file2 pw pr -e -pe
 
 enables public write and public read permissions and removes execute
 permission for both the owner and the public.
@@ -1198,7 +1201,7 @@ which causes the shell to terminate its own execution.
 
 Here's a sample shell line which calls the assembler:
 
-    asm sourcefile l -o >/p #12k
+	asm sourcefile l -o >/p #12k
 
 In this example:
 
@@ -1207,11 +1210,11 @@ In this example:
   `sourcefile l -o` are parameters passed to `asm`.
 
   `\>/p` is a modifier which redirects the output
-                               (listing) to the system's printer.
+							   (listing) to the system's printer.
 
   `#12K` is a modifier that requests the
-                               process be assigned 12K bytes of memory
-                               instead of its (smaller) default amount.
+							   process be assigned 12K bytes of memory
+							   instead of its (smaller) default amount.
 
 The verb must be the first name in the command line. After the shell scans
 the line, it checks if the line is a built-in command. If so, the shell immediately
@@ -1239,8 +1242,8 @@ in 256-byte pages using the modifier `#n` where n is the decimal
 number of pages, or in 1024 byte increments using the modifier `#nK`.
 The two examples below both request 2048 bytes, each in different ways:
 
-    OS9: copy #8 file1 file2
-    OS9: copy #2K file1 file2
+	OS9: copy #8 file1 file2
+	OS9: copy #2K file1 file2
 
 ### I/O redirection modifiers
 
@@ -1284,19 +1287,19 @@ Following any redirection modifier on the command line is the name of
 the file or device that receives the I/O. For example, the standard output of
 `list` is being redirected to the printer:
 
-    OS9: list correspondence >/p
+	OS9: list correspondence >/p
 
 The shell opens, creates, and closes files referenced by I/O redirection modifiers.
 Here, the output of `dir` is redirected to the file `/d1/savelisting`:
 
-    OS9: dir >/d1/savelisting
+	OS9: dir >/d1/savelisting
 
 Use `list` on the file `/d1/savelisting` to see the output:
 
-    OS9: list /d1/savelisting
+	OS9: list /d1/savelisting
 
-       Directory of .   10:15:00
-    myfile          savelisting       file1
+	   Directory of .   10:15:00
+	myfile          savelisting       file1
 
 You can place redirection modifiers before or after the program's
 parameters, but you can use each modifier only once.
@@ -1317,7 +1320,7 @@ line. You can specify more than one program on a single command
 line by separating each program name and its parameters from the next
 one with the `;` character:
 
-    OS9: copy myfile /d1/newfile ; dir >/p
+	OS9: copy myfile /d1/newfile ; dir >/p
 
 This command line executes `copy` first, then `dir`.
 
@@ -1327,9 +1330,9 @@ Otherwise, `;` and `return` are identical separators.
 
 Here are some more examples:
 
-    OS9: copy oldfile newfile; del oldfile; list newfile
+	OS9: copy oldfile newfile; del oldfile; list newfile
 
-    OS9: dir >/d1/myfile ; list temp >/p; del temp
+	OS9: dir >/d1/myfile ; list temp >/p; del temp
 
 All sequentially programs executed are separate child processes
 of the shell. After initiating sequential execution of a program,
@@ -1350,10 +1353,10 @@ It depends upon the amount of free memory in the system
 versus the memory requirements of the specific programs. Here's an
 example:
 
-    OS9: dir >/p&
-    &007
+	OS9: dir >/p&
+	&007
 
-    OS9:
+	OS9:
 
 Here, the shell starts `dir` then prints the process ID number (&007),
 then immediately displays the `OS9:` prompt and waits for another command.
@@ -1361,7 +1364,7 @@ Meanwhile `dir` is busy sending a directory listing to the
 printer. You can display a status summary of all processes you've
 created using `procs`:
 
-    OS9: dir >/p& list file1& copy file1 file2 ; del temp
+	OS9: dir >/p& list file1& copy file1 file2 ; del temp
 
 Because `dir`, `list`, and `copy` are followed by `&` separators, they
 run concurrently. `del` doesn't run until `copy` terminates because of the sequential execution
@@ -1391,7 +1394,7 @@ the program on the left of the `!` to
 the standard input of the program on the right of the `!`.
 Each instance of `!` causes the shell to create a new pipe:
 
-    OS9: update <master_file ! sort ! write_report >/p
+	OS9: update <master_file ! sort ! write_report >/p
 
 In the example above, `update` has its input redirected from
 a path called `master_file`. Its standard output becomes the standard
@@ -1417,11 +1420,11 @@ permits modifiers and separators to be applied to an entire set of
 programs. The shell processes them by calling itself recursively (as a
 new process) to execute the enclosed program list:
 
-    OS9: (dir /d0; dir /d1) >/p
+	OS9: (dir /d0; dir /d1) >/p
 
 gives the same result as:
 
-    OS9: dir /d0 >/p; dir /d1 >/p
+	OS9: dir /d0 >/p; dir /d1 >/p
 
 except for the subtle difference that the printer is kept
 continuously in the first example; in the second case another user could
@@ -1430,12 +1433,12 @@ steal the printer in between `dir` invocations.
 Use command grouping to cause a group of programs to execute
 sequentially or concurrently:
 
-    OS9: (del file1; del file2; del file3)&
+	OS9: (del file1; del file2; del file3)&
 
 A useful extension of this form is to construct pipelines consisting of
 sequential and/or concurrent programs:
 
-    OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
+	OS9: (dir CMDS; dir SYS) ! makeuppercase ! transmit
 
 Here's a very practical example of the use of pipelines. 
 `dsave` generates a procedure file to copy all the files in
@@ -1444,7 +1447,7 @@ pipelined to a shell which executes the NitrOS-9 commands as they
 are generated. Assume that you want to copy all files from a
 directory called `WORKING` to a directory called `ARCHIVE`:
 
-    OS9: chd /d0/WORKING; dsave /d0/ARCHIVE ! shell -p
+	OS9: chd /d0/WORKING; dsave /d0/ARCHIVE ! shell -p
 
 ## Built-in shell commands and options
 
@@ -1516,15 +1519,15 @@ your terminal at random times.
 
 Here are two simple ways to use the shell to create another shell:
 
-    OS9: shell <procfile
+	OS9: shell <procfile
 
-    OS9: procfile
+	OS9: procfile
 
 Both do exactly the same thing: execute the commands of the file
 `procfile`. To run the procedure file in a background mode you
 simply add the ampersand operator:
 
-    OS9: procfile&
+	OS9: procfile&
 
 NitrOS-9 doesn't have any constraints on the number of jobs that can be
 simultaneously executed as long as there is memory available. Also, the
@@ -1533,7 +1536,7 @@ of additional procedure files. Here's a more complex example of
 initiating two processing streams with redirection of each shell's
 output to files:
 
-    OS9: proc1 t >>stat1& proc2 t >>stat2&
+	OS9: proc1 t >>stat1& proc2 t >>stat2&
 
 The built-in command `t` (copy input lines to error output)
 was used above. They make the output file contain a record of all lines
@@ -1574,11 +1577,11 @@ Two versions of shell can also call the Pascal P-code interpreter
 For example, if you wanted to run a Basic09 I-code module called
 `adventure`, you could type the command given below:
 
-    OS9: basic09 adventure
+	OS9: basic09 adventure
 
 Or you could accomplish the same thing by typing the following:
 
-    OS9: adventure
+	OS9: adventure
 
 ## Setting up timesharing system procedure files
 
@@ -1599,13 +1602,13 @@ three tries, `login` aborts. Here's a sample
 procedure file for a 4-terminal timesharing system having terminals
 names `term`, `t1`, `t2`, and `t3`.
 
-    * system startup procedure file
-    echo Please Enter the Date and Time
-    setime </term
-    printerr
-    tsmon /t1&
-    tsmon /t2&
-    tsmon /t3&
+	* system startup procedure file
+	echo Please Enter the Date and Time
+	setime </term
+	printerr
+	tsmon /t1&
+	tsmon /t2&
+	tsmon /t3&
 
 > [!NOTE]  
 > This procedure won't work unless
@@ -1690,10 +1693,10 @@ process spends waiting for I/O devices. It can be roughly approximated
 by dividing the process's priority by the sum of the priority numbers
 of all processes:
 
-                         Process Priority
-    Process CPU Share = -------------------
-                         Sum of All Active
-                        Process' Priorities
+						 Process Priority
+	Process CPU Share = -------------------
+						 Sum of All Active
+						Process' Priorities
 
 ## Process states
 
@@ -1747,40 +1750,40 @@ When the parent issues a fork request to NitrOS-9, it must specify the
 following required information:
 
 * A PRIMARY MODULE, which is the name of the program to be executed by
-    the new process. The program can already be present in memory, or
-    NitrOS-9 may load it from a mass storage file having the same name.
+	the new process. The program can already be present in memory, or
+	NitrOS-9 may load it from a mass storage file having the same name.
 * PARAMETERS, which is data specified by the parent to be passed to
-    the new process. This data is copied to part of the
-    child process' memory area. Parameters are frequently used to pass
-    file names, initialization values, and other information. The shell passes command
-    line parameters this way.
+	the new process. This data is copied to part of the
+	child process' memory area. Parameters are frequently used to pass
+	file names, initialization values, and other information. The shell passes command
+	line parameters this way.
 
 The new process also inherits copies of certain of its parent's
 properties. These are:
 
 * A USER NUMBER which the file security system uses 
-    to identify all processes belonging to a specific user. This isn't
-    the same as the process ID, which identifies a specific process.
-    . This number is usually obtained from the system password file when
-    a user logs on. The system manager always is user number zero.
+	to identify all processes belonging to a specific user. This isn't
+	the same as the process ID, which identifies a specific process.
+	. This number is usually obtained from the system password file when
+	a user logs on. The system manager always is user number zero.
 * STANDARD INPUT AND OUTPUT PATHS: the three paths (input, output, and
-    error/status) used for routine input and output. Most
-    paths (files) may be shared simultaneously by two or more processes.
-    The two current working directories are also inherited.
+	error/status) used for routine input and output. Most
+	paths (files) may be shared simultaneously by two or more processes.
+	The two current working directories are also inherited.
 * PROCESS PRIORITY which determines what proportion of CPU time the
-    process receives with respect to others.
+	process receives with respect to others.
 
 As part of the fork operation, NitrOS-9 automatically assigns:
 
 * A PROCESS ID: a number from 1 to 255, which identifies
-    specific processes. Each process has a unique process ID number.
+	specific processes. Each process has a unique process ID number.
 * MEMORY: enough memory required for the new process to run. Level Two
-    systems give each process a unique address space. In Level One
-    systems, all processes share the single address space. A data
-    area, used for the program's parameters, variables, and stack is
-    allocated for the process' exclusive use. A second memory area may
-    also be required to load the program (primary module) if it's not
-    resident in memory.
+	systems give each process a unique address space. In Level One
+	systems, all processes share the single address space. A data
+	area, used for the program's parameters, variables, and stack is
+	allocated for the process' exclusive use. A second memory area may
+	also be required to load the program (primary module) if it's not
+	resident in memory.
 
 To summarize, the following items are given to or associated with new
 processes:
@@ -1806,21 +1809,21 @@ Within the address space, memory is assigned from higher addresses
 downward for program modules, and from lower addresses upward for data
 areas, as shown below:
 
-                    +---------------------------+  highest address
-                    !       program modules     !
-                    !         (RAM or ROM)      !
-                    !                           !
-                    ! - - - - - - - - - - - - - !
-                    !                           !
-                    !        unused space       !
-                    !       (RAM or empty)      !
-                    !                           !
-                    ! - - - - - - - - - - - - - !
-                    !                           !
-                    !         data areas        !
-                    !           (RAM)           !
-                    !                           !
-                    +---------------------------+  lowest address (0)
+					+---------------------------+  highest address
+					!       program modules     !
+					!         (RAM or ROM)      !
+					!                           !
+					! - - - - - - - - - - - - - !
+					!                           !
+					!        unused space       !
+					!       (RAM or empty)      !
+					!                           !
+					! - - - - - - - - - - - - - !
+					!                           !
+					!         data areas        !
+					!           (RAM)           !
+					!                           !
+					+---------------------------+  lowest address (0)
 
 ### Loading program modules into memory
 
@@ -1890,11 +1893,11 @@ in memory. Suppose `copy` is invoked five times. Normally,
 the copy command would be loaded each time `copy` is called.
 If you use `load` first, `copy` is locked into memory:
 
-    OS9: load copy
-    OS9: copy file1 file1a
-    OS9: copy file2 file2a
-    OS9: copy file3 file3a
-    OS9: unlink copy
+	OS9: load copy
+	OS9: copy file1 file1a
+	OS9: copy file2 file2a
+	OS9: copy file3 file3a
+	OS9: unlink copy
 
 It's important to use `unlink` after the program is no
 longer needed, or the program continues to occupy memory which
@@ -2031,8 +2034,8 @@ working data directory was on the system disk) commands should be
 executed to reset the working directory pointers because the directories
 may be at different addresses on the new disk:
 
-    chx /d0/cmds
-    chd /d0
+	chx /d0/cmds
+	chd /d0
 
 In general, it's unwise to remove a disk and replace it with another if
 any paths are open to files resident on the disk. It's *dangerous* to
@@ -2045,10 +2048,10 @@ To make a system disk, the following steps must be performed:
 
 1. The new disk must be formatted.
 2. The `OS9Boot` file must be created and linked by `os9gen` or
-    `cobbler`.
+	`cobbler`.
 3. The `startup` file must be created or copied.
 4. The `CMDS` and `SYS` directories and the files they contain must be
-    copied.
+	copied.
 5. For Level 2, the `sysgo` file in the root directory must be copied.
 
 Steps 2 through 5 may be performed manually, or automatically by any of
@@ -2104,13 +2107,13 @@ Modify a file's security attributes.
 
 ```
 attr <path> {options}
-    s = set sharable file
+	s = set sharable file
    -s = inhibit sharable file
-    r = set owner read
+	r = set owner read
    -r = inhibit owner read
-    w = set owner write
+	w = set owner write
    -w = inhibit owner write
-    e = set owner execute
+	e = set owner execute
    -e = inhibit owner execute
    pr = set public read
   -pr = inhibit public read
@@ -2134,14 +2137,14 @@ only change the attributes of files that you own.
 
 Here are the file attributes:
 
-     d = Directory file
-     s = Sharable file
-     r = Read permit to owner
-     w = Write permit to owner
-     e = Execute permit to owner
-    pr = Read permit to public
-    pw = Write permit to public
-    pe = Execute permit to public
+	 d = Directory file
+	 s = Sharable file
+	 r = Read permit to owner
+	 w = Write permit to owner
+	 e = Execute permit to owner
+	pr = Read permit to public
+	pw = Write permit to public
+	pe = Execute permit to public
 
 You can use `attr` to change a directory file to a
 non-directory file once the directory is empty. Since `del` only deletes
@@ -2152,12 +2155,12 @@ For more information, see [The file security system](#the-file-security-system) 
 
 #### Examples
 
-    attr myfile -pr -pw
+	attr myfile -pr -pw
 
-    attr myfile r w e pr rw pe
+	attr myfile r w e pr rw pe
 
-    attr datalog
-    -s-wr-wr
+	attr datalog
+	-s-wr-wr
 
 ### BACKUP
 
@@ -2165,8 +2168,8 @@ Make a backup copy of a disk.
 
 ```
 backup <opts> <devname> <devname>
-    e = Exit if any read error occurs
-    s = Print the single drive prompt message
+	e = Exit if any read error occurs
+	s = Print the single drive prompt message
    -v = Don't verify
   #nK = More memory makes backup run faster
 ```
@@ -2184,19 +2187,19 @@ If you omit only the second device name, the command attempts a single unit back
 
 #### Examples
 
-    backup /d2 /d3
+	backup /d2 /d3
 
-    backup -v
+	backup -v
 
-    OS9: backup
+	OS9: backup
 
-    Ready to BACKUP from /d0 to /d1 ?: Y
-    MYDISK is being scratched
-    OK ?: Y
-    Number of sectors copied: $04D0
-    Verify pass
-    Number of sectors verified: $04D0
-    OS9:
+	Ready to BACKUP from /d0 to /d1 ?: Y
+	MYDISK is being scratched
+	OK ?: Y
+	Number of sectors copied: $04D0
+	Verify pass
+	Number of sectors verified: $04D0
+	OS9:
 
 Below is an example of a single drive backup that reads a
 portion of the source disk into memory. When you remove the source disk and
@@ -2208,23 +2211,23 @@ required disk exchanges.
 
 For more information, see [Running the backup program](#running-the-backup-program).
 
-    OS9:backup /d0 #10k
+	OS9:backup /d0 #10k
 
-    Ready to BACKUP from /d0 to /d0 ?: Y
-    Ready DESTINATION, hit a key:
-    MYDISK is being scratched
-    OK ?: Y
-    Ready SOURCE, hit a key:
-    Ready DESTINATION, hit a key:
-    Ready SOURCE, hit a key:
-    Ready DESTINATION, hit a key:
+	Ready to BACKUP from /d0 to /d0 ?: Y
+	Ready DESTINATION, hit a key:
+	MYDISK is being scratched
+	OK ?: Y
+	Ready SOURCE, hit a key:
+	Ready DESTINATION, hit a key:
+	Ready SOURCE, hit a key:
+	Ready DESTINATION, hit a key:
 
-    (several repetitions)
+	(several repetitions)
 
-    Ready DESTINATION, hit a key:
-    Number of sectors copied: $4D0
-    Verify pass
-    Number of sectors verified: $4D0
+	Ready DESTINATION, hit a key:
+	Number of sectors copied: $4D0
+	Verify pass
+	Number of sectors verified: $4D0
 
 ### BINEX
 
@@ -2256,14 +2259,14 @@ it uses position-independent-code. However, the S-Record format requires
 them, so `binex` prompts the user for a program name and starting
 load address:
 
-    binex /d0/cmds/scanner scanner.s1
-    Enter starting address for file: $100
-    Enter name for header record: scanner
+	binex /d0/cmds/scanner scanner.s1
+	Enter starting address for file: $100
+	Enter name for header record: scanner
 
 To download the program to a device such as a PROM programmer (for
 example using serial port `/t1`) type:
 
-    list scanner.s1 >/t1
+	list scanner.s1 >/t1
 
 ### BUILD
 
@@ -2283,25 +2286,25 @@ Enter a blank line to stop the input.
 
 #### Example:
 
-    build small_file
-    build /p                  (copies keyboard to printer)
+	build small_file
+	build /p                  (copies keyboard to printer)
 
 You may also redirect the standard input path to a file:
 
-    build <mytext /t2      (copies file "mytext" to terminal 22)
+	build <mytext /t2      (copies file "mytext" to terminal 22)
 
-    OS9: build newfile
+	OS9: build newfile
 
-    ? The powers of the NitrOS-9
-    ? operating system are truly
-    ? fantastic.
-    ? 
+	? The powers of the NitrOS-9
+	? operating system are truly
+	? fantastic.
+	? 
 
-    OS9: list newfile
+	OS9: list newfile
 
-    The powers of the NitrOS-9
-    operating system are truly
-    fantastic.
+	The powers of the NitrOS-9
+	operating system are truly
+	fantastic.
 
 ### CHD/CHX
 
@@ -2330,13 +2333,13 @@ directories](#using-and-changing-working-directories) and [Changing current work
 
 #### Examples
 
-    chd /d1/PROGRAMS
+	chd /d1/PROGRAMS
 
-    chx ..
+	chx ..
 
-    chx binary_files/test_programs
+	chx binary_files/test_programs
 
-    chx /d0/CMDS; chd /d1
+	chx /d0/CMDS; chd /d1
 
 ### CMP
 
@@ -2357,28 +2360,28 @@ summary of the number of bytes compared and the number of differences found.
 
 #### Examples
 
-    OS9: cmp red blue
+	OS9: cmp red blue
 
-     Differences
+	 Differences
 
-    byte      #1 #2
-    ========  == ==
-    00000013  00 01
-    00000022  B0 B1
-    0000002A  9B AB
-    0000002B  3B 36
-    0000002C  6D 65
+	byte      #1 #2
+	========  == ==
+	00000013  00 01
+	00000022  B0 B1
+	0000002A  9B AB
+	0000002B  3B 36
+	0000002C  6D 65
 
-    Bytes compared:   0000002D
-    Bytes different:  00000005
+	Bytes compared:   0000002D
+	Bytes different:  00000005
 
-    OS9: cmp red red
+	OS9: cmp red red
 
-     Differences
-       None ...
+	 Differences
+	   None ...
 
-    Bytes compared:   0000002D
-    Bytes different:  00000000
+	Bytes compared:   0000002D
+	Bytes different:  00000000
 
 ### COBBLER
 
@@ -2403,7 +2406,7 @@ OS9Boot file](#the-os9boot-file).
 
 #### Examples
 
-    OS9: cobbler /d1
+	OS9: cobbler /d1
 
 ### COPY
 
@@ -2467,18 +2470,18 @@ required for single drive copies.
 
 #### Examples
 
-    copy file1 file2 #15k           (copies file1 to file2)
+	copy file1 file2 #15k           (copies file1 to file2)
 
-    copy /d1/joe/news /d0/peter/messages
+	copy /d1/joe/news /d0/peter/messages
 
-    copy /d1/joe/news /d1/joe/weather -w=/d0/PETER (where /d0/PETER is a directory)
+	copy /d1/joe/news /d1/joe/weather -w=/d0/PETER (where /d0/PETER is a directory)
 
-    copy /term /p                   (copies console to printer)
+	copy /term /p                   (copies console to printer)
 
-    copy /d0/cat /d0/animals/cat -s #32k
-    Ready DESTINATION, hit C to continue: c
-    Ready SOURCE, hit C to continue: c
-    Ready DESTINATION, hit C to continue:c
+	copy /d0/cat /d0/animals/cat -s #32k
+	Ready DESTINATION, hit C to continue: c
+	Ready SOURCE, hit C to continue: c
+	Ready DESTINATION, hit C to continue:c
 
 ### CPUTYPE
 
@@ -2510,22 +2513,22 @@ option is given, the current system time.
 
 #### Examples
 
-    date -t
+	date -t
 
-    date -t >/p (Output is redirected to printer)
+	date -t >/p (Output is redirected to printer)
 
-    OS9: setime
+	OS9: setime
 
-           yyyy/mm/dd hh:mm:ss
-    Time ? 2003/04/15 14:19:00
+		   yyyy/mm/dd hh:mm:ss
+	Time ? 2003/04/15 14:19:00
 
-    OS9:date
+	OS9:date
 
-    April 15, 2003
+	April 15, 2003
 
-    OS9:date -t
+	OS9:date -t
 
-    April 15, 2003  14:20:20
+	April 15, 2003  14:20:20
 
 ### DCHECK
 
@@ -2561,7 +2564,7 @@ segment list associated with each file. If any file descriptor sectors
 (FDs) describe a segment with a cluster not within the file structure of
 the disk, a message is reported like:
 
-    *** Bad FD segment ($xxxxxx-$yyyyyy) for file: pathlist
+	*** Bad FD segment ($xxxxxx-$yyyyyy) for file: pathlist
 
 This indicates that a segment starting at sector xxxxxx and ending at
 sector yyyyyy cannot really be on this disk. Because there is a good
@@ -2572,7 +2575,7 @@ While building the allocation map, `dcheck` also makes sure that each
 disk cluster appears only once and only once in the file structure. If
 this condition is detected, `dcheck` displays a message like:
 
-    Cluster $xxxxxx was previously allocated
+	Cluster $xxxxxx was previously allocated
 
 This message indicates that cluster xxxxxx was found at least once
 before in the file structure. The message may be printed more than once
@@ -2581,8 +2584,8 @@ if a cluster appears in a segment in more than one file.
 The newly created allocation map is then compared to the allocation map
 stored on the disk, and any differences are reported in messages like:
 
-    Cluster $xxxxxx in allocation map but not in file structure
-    Cluster $xxxxxx in file structure but not in allocation map
+	Cluster $xxxxxx in allocation map but not in file structure
+	Cluster $xxxxxx in file structure but not in allocation map
 
 The first message indicates sector number xxxxxx (hexadecimal) was found
 not to be part of the file system, but was marked as allocated in the
@@ -2639,52 +2642,52 @@ Programmer's Manual.
 
 #### Examples
 
-    OS9: dcheck /d2   (workfile is on /d0)
+	OS9: dcheck /d2   (workfile is on /d0)
 
-    Volume - 'My system disk' on device /d2
-    $009A bytes in allocation map
-    1 sector per cluster
-    $0004D0 total sectors on media
-    Sector $000002 is start of root directory FD
-    $0010 sectors used for id, allocation map and root directory
-    Building allocation map work file...
-    Checking allocation map file...
+	Volume - 'My system disk' on device /d2
+	$009A bytes in allocation map
+	1 sector per cluster
+	$0004D0 total sectors on media
+	Sector $000002 is start of root directory FD
+	$0010 sectors used for id, allocation map and root directory
+	Building allocation map work file...
+	Checking allocation map file...
 
 
-    'My system disk' file structure is intact
-    1 directory
-    2 files
+	'My system disk' file structure is intact
+	1 directory
+	2 files
 
-    OS9: dcheck -mpw=/d2 /d0
-    Volume - 'System disk' on device /d0
-    $0046 bytes in allocation map
-    1 sector per cluster
-    $00022A total sectors on media
-    Sector $000002 is start of root directory FD
-    $0010 sectors used for id, allocation map and root directory
-    Building allocation map work file...
-    Cluster $00040 was previously allocated
-    *** Bad FD segment ($111111-$23A6F0) for file: /d0/test/junky.file
-    Checking allocation map file...
-    Cluster $000038 in file structure but not in allocation map
-    Cluster $00003B in file structure but not in allocation map
-    Cluster $0001B9 in allocation map but not in file structure
-    Cluster $0001BB in allocation map but not in file structure
+	OS9: dcheck -mpw=/d2 /d0
+	Volume - 'System disk' on device /d0
+	$0046 bytes in allocation map
+	1 sector per cluster
+	$00022A total sectors on media
+	Sector $000002 is start of root directory FD
+	$0010 sectors used for id, allocation map and root directory
+	Building allocation map work file...
+	Cluster $00040 was previously allocated
+	*** Bad FD segment ($111111-$23A6F0) for file: /d0/test/junky.file
+	Checking allocation map file...
+	Cluster $000038 in file structure but not in allocation map
+	Cluster $00003B in file structure but not in allocation map
+	Cluster $0001B9 in allocation map but not in file structure
+	Cluster $0001BB in allocation map but not in file structure
 
-    Pathlists for questionable clusters:
-    Cluster $000038 in path: /d0/OS9boot
-    Cluster $00003B in path: /d0/OS9boot
-    Cluster $000040 in path: /d0/OS9boot
-    Cluster $000040 in path: /d0/test/double.file
+	Pathlists for questionable clusters:
+	Cluster $000038 in path: /d0/OS9boot
+	Cluster $00003B in path: /d0/OS9boot
+	Cluster $000040 in path: /d0/OS9boot
+	Cluster $000040 in path: /d0/test/double.file
 
-    1 previously allocated clusters found
-    2 clusters in file structure but not in allocation map
-    2 clusters in allocation map but not in file structure
-    1 bad file descriptor sector
+	1 previously allocated clusters found
+	2 clusters in file structure but not in allocation map
+	2 clusters in allocation map but not in file structure
+	1 bad file descriptor sector
 
-    'System disk' file structure is not intact
-    5 directories
-    25 files
+	'System disk' file structure is not intact
+	5 directories
+	25 files
 
 ### DEBUG
 
@@ -2746,7 +2749,7 @@ file, and executable modules can be located, linked to and verified.
 
 To use, type:
 
-    ded pathlist
+	ded pathlist
 
 where \<pathlist\> is of the form: filename or dirname or /path/filename
 or /d0@ (edits entire disk)
@@ -2781,23 +2784,23 @@ For more information, see [Deleting directory files](#deleting-directory-files) 
 
 #### Examples
 
-    del test_program old_test_program
+	del test_program old_test_program
 
-    del /d1/number_five
+	del /d1/number_five
 
-    OS9:dir /d1
+	OS9:dir /d1
 
-       Directory of /d1 14:29:46
-    myfile          newfile
+	   Directory of /d1 14:29:46
+	myfile          newfile
 
-    OS9:del /d1/newfile
-    OS9:dir /d1
+	OS9:del /d1/newfile
+	OS9:dir /d1
 
-       Directory of /d1 14:30:37
-    myfile
+	   Directory of /d1 14:30:37
+	myfile
 
-    OS9:del myprog -x
-    OS9:del -x CMDS.SUBDIR/file
+	OS9:del myprog -x
+	OS9:del -x CMDS.SUBDIR/file
 
 ### DELDIR
 
@@ -2815,9 +2818,9 @@ the directory system are to be deleted.
 
 `deldir` prompts for deletion:
 
-    OS9: deldir OLDFILES
-    Deleting directory file.
-    List directory, delete directory, or quit ? (l/d/q)
+	OS9: deldir OLDFILES
+	Deleting directory file.
+	List directory, delete directory, or quit ? (l/d/q)
 
 An `l` response causes `dir -e` to be run so you can
 have an opportunity to see the files in the directory before they are
@@ -2891,24 +2894,24 @@ Options may be prefixed with a `\$`. It's simply ignored.
 
 Typical `dmode` output:
 
-    OS9: dmode /dd  {enter}
+	OS9: dmode /dd  {enter}
 
-     drv=$00 stp=$00 typ=$80 dns=$01 cyl=$0334 sid=$06
-     vfy=$00 sct=$0021 tos=$0021 ilv=$00 sas=$20
+	 drv=$00 stp=$00 typ=$80 dns=$01 cyl=$0334 sid=$06
+	 vfy=$00 sct=$0021 tos=$0021 ilv=$00 sas=$20
 
 Now, let's say you want to change the number of cylinders this
 descripter shows. The following command lines would all be valid and
 accepted by the new `dmode`:
 
-    OS9:  dmode /dd CYL=276
-    -or-  dmode /dd Cyl=$276
-    -or-  dmode /dd cYL=276
+	OS9:  dmode /dd CYL=276
+	-or-  dmode /dd Cyl=$276
+	-or-  dmode /dd cYL=276
 
 Lastly, you may now specify either `TOS` or `T0S` to setup the
 number of sectors per track in track zero. Example:
 
-    OS9:  dmode /dd tos=21
-    -or-  dmode /dd t0s=21
+	OS9:  dmode /dd tos=21
+	-or-  dmode /dd t0s=21
 
 ### DIR
 
@@ -2934,17 +2937,17 @@ file attributes](#examining-and-changing-file-attributes).
 
 #### Examples
 
-    dir                  (display data directory)
+	dir                  (display data directory)
 
-    dir -x               (display execution directory)
+	dir -x               (display execution directory)
 
-    dir -x -e            (display entire description of execution dir)
+	dir -x -e            (display entire description of execution dir)
 
-    dir ..               (display parent of working data directory)
+	dir ..               (display parent of working data directory)
 
-    dir newstuff         (display newstuff directory)
+	dir newstuff         (display newstuff directory)
 
-    dir -e test_programs (display entire description of test_programs)
+	dir -e test_programs (display entire description of test_programs)
 
 ### DISASM
 
@@ -2969,8 +2972,8 @@ Descriptors\... very useful for building a customized boot file.
 disasm -m \<module name\>
 
 :   links to module in memory - if not found, disasm loads the module from
-    the execution directory then links to it. After disassembly, it
-    unlinks the module.
+	the execution directory then links to it. After disassembly, it
+	unlinks the module.
 
 disasm \<pathlist/module name\>
 
@@ -2979,9 +2982,9 @@ disasm \<pathlist/module name\>
 other options:
 
 :   o = display line number,address,object code & source code\... useful
-    for hard to crack modules with data embedded in the middle.
+	for hard to crack modules with data embedded in the middle.
 
-    x = look for module in execution directory.
+	x = look for module in execution directory.
 
 ANY combination of options is allowed (upper or lower case) but they
 \*must\* immediately follow the '-' and there must be no spaces
@@ -3002,13 +3005,13 @@ and screen control codes) to terminals and other I/O devices.
 
 #### Examples
 
-    display 0C 1F 02 7F
+	display 0C 1F 02 7F
 
 
-    display 15 >/p      (sends "form feed" to printer)
+	display 15 >/p      (sends "form feed" to printer)
 
-    OS9: display 41 42 43 44 45 46
-    ABCDEF
+	OS9: display 41 42 43 44 45 46
+	ABCDEF
 
 ### DSAVE
 
@@ -3041,10 +3044,10 @@ Available `dsave` options are:
 
   --------------- --------------------------------------------------------
   -b              make output disk a system disk by using source disk's
-                  `OS9Boot` file,. if present.
+				  `OS9Boot` file,. if present.
 
   -b=\<path\>     make output disk a system disk using \<path\> as source
-                  for the `OS9Boot` file.
+				  for the `OS9Boot` file.
 
   -i              indent for directory levels
 
@@ -3053,7 +3056,7 @@ Available `dsave` options are:
   -m              do not include `makdir` in procedure file
 
   -r              forces the copy command to rewrite the file at its
-                  destination if it already exists
+				  destination if it already exists
 
   -s\<integer\>   set copy size parameter to \<integer\> K
   --------------- --------------------------------------------------------
@@ -3064,13 +3067,13 @@ For more information, see [Common command formats](#common-command-formats).
 
 Example which copies all files on `d2` to `d1`:
 
-    chd /d0                          (select "from" directory)
-    dsave /d1 >/d0/makecopy       (make procedure file "makecopy")
-    /d0/makcopy                      (run procedure file)
+	chd /d0                          (select "from" directory)
+	dsave /d1 >/d0/makecopy       (make procedure file "makecopy")
+	/d0/makcopy                      (run procedure file)
 
-    chd /d0/MYFILES/STUFF
-    dsave -is32 /d1/BACKUP/STUFF >saver
-    /d0/MYFILES/STUFF/saver
+	chd /d0/MYFILES/STUFF
+	dsave -is32 /d1/BACKUP/STUFF >saver
+	/d0/MYFILES/STUFF/saver
 
 ### DUMP
 
@@ -3101,28 +3104,28 @@ correspond to the relative load addresses of memory-module files.
   -m             names on the command line are modules in memory
 
   -x             names on the command line are files relative to the
-                 execution directory
+				 execution directory
   -------------- --------------------------------------------------------
 
 #### Examples
 
-    dump              (display keyboard input in hex)
-    dump myfile >/p   (dump myfile to printer)
-    dump -m kernel    (dump the kernel module in memory)
+	dump              (display keyboard input in hex)
+	dump myfile >/p   (dump myfile to printer)
+	dump -m kernel    (dump the kernel module in memory)
 
 #### Sample Output
 
-       Address   0 1  2 3  4 5  6 7  8 9  A B  C D  E F   0 2 4 6 8 A C E
-       -------- ---- ---- ---- ---- ---- ---- ---- ----  ----------------
-       00000000 87CD 0038 002A P181 2800 2E00 3103 FFE0  .M.8.*q.(...1..'
-       00000010 0418 0000 0100 0101 0001 1808 180D 1B04  ................
-       00000020 0117 0311 0807 1500 002A 5445 S2CD 5343  .........*TERMSC
-       00000030 C641 4349 C10E 529E                      FACIA.R.
+	   Address   0 1  2 3  4 5  6 7  8 9  A B  C D  E F   0 2 4 6 8 A C E
+	   -------- ---- ---- ---- ---- ---- ---- ---- ----  ----------------
+	   00000000 87CD 0038 002A P181 2800 2E00 3103 FFE0  .M.8.*q.(...1..'
+	   00000010 0418 0000 0100 0101 0001 1808 180D 1B04  ................
+	   00000020 0117 0311 0807 1500 002A 5445 S2CD 5343  .........*TERMSC
+	   00000030 C641 4349 C10E 529E                      FACIA.R.
 
-            ^                     ^                              ^
+			^                     ^                              ^
 
-        starting       data bytes in hexadecimal           data bytes in
-        address                format                      ASCII format
+		starting       data bytes in hexadecimal           data bytes in
+		address                format                      ASCII format
 
 ### ECHO
 
@@ -3139,15 +3142,15 @@ include any of the punctuation characters that the shell uses.
 
 #### Examples
 
-    echo >/t2 Hello John how's it going &    (echo to t2)
+	echo >/t2 Hello John how's it going &    (echo to t2)
 
-    echo >/term ** warning ** disk about to be scratched 1
+	echo >/term ** warning ** disk about to be scratched 1
 
-    echo >/p Listing of Transaction File; list trans >/p
+	echo >/p Listing of Transaction File; list trans >/p
 
 
-    OS9: echo This is an important message!
-    This is an important message!
+	OS9: echo This is an important message!
+	This is an important message!
 
 ### EX
 
@@ -3180,9 +3183,9 @@ timesharing system procedure files](#setting-up-timesharing-system-procedure-fil
 
 #### Examples
 
-    ex basic09
+	ex basic09
 
-    tsmon /t1&; tsmon /t2&; ex tsmon /term
+	tsmon /t1&; tsmon /t2&; ex tsmon /term
 
 ### EXBIN
 
@@ -3211,7 +3214,7 @@ headers or CRC check value required to load the binary file.
 The IDENT or VERIFY commands can be used to check the validity of the
 modules if they are to be loaded or run. Example:
 
-    exbin program.S1 cmds/program
+	exbin program.S1 cmds/program
 
 ### FORMAT
 
@@ -3235,13 +3238,13 @@ The formatting process works as follows:
 1.  The disk surface is physically initialized and sectored.
 
 2.  Each sector is read back and verified. If the sector fails to verify
-    after several attempts, the offending sector is excluded from the
-    initial free space on the disk. As the verification is performed,
-    track numbers are displayed on the standard output device.
+	after several attempts, the offending sector is excluded from the
+	initial free space on the disk. As the verification is performed,
+	track numbers are displayed on the standard output device.
 
 3.  The disk allocation map, root directory, and identification sector
-    are written to the first few sectors of track zero. These sectors
-    *cannot* be defective.
+	are written to the first few sectors of track zero. These sectors
+	*cannot* be defective.
 
 `format` prompts for a disk volume name, which can be up to 32
 characters long and may include spaces or punctuation. This name can
@@ -3274,15 +3277,15 @@ For more information, see [Physical file organization](#physical-file-organizati
 
 #### Examples
 
-    OS9: free
-    BACKUP DATA DISK created on: 80/06/12
-    Capacity: 1,232 sectors (1-sector clusters)
-    1,020 free sectors, largest block 935 sectors
+	OS9: free
+	BACKUP DATA DISK created on: 80/06/12
+	Capacity: 1,232 sectors (1-sector clusters)
+	1,020 free sectors, largest block 935 sectors
 
-    OS9: free /d1
-    NitrOS-9 Documentation Disk created on: 81/04/13
-    Capacity: 1,232 sectors (1-sector clusters)
-    568 Free sectors, largest block 440 sectors
+	OS9: free /d1
+	NitrOS-9 Documentation Disk created on: 81/04/13
+	Capacity: 1,232 sectors (1-sector clusters)
+	568 Free sectors, largest block 440 sectors
 
 ### HELP
 
@@ -3301,16 +3304,16 @@ available topics for you to choose from.
 
 #### Examples:
 
-        help ex 
-        Syntax: Ex <modname>
-        Usage : Chain to the given module
+		help ex 
+		Syntax: Ex <modname>
+		Usage : Chain to the given module
 
-        help me 
-        me: no help available
+		help me 
+		me: no help available
 
-        help 
-        Help available on:
-            ASM     ATTR   [...]
+		help 
+		Help available on:
+			ASM     ATTR   [...]
 
 ### IDENT
 
@@ -3352,42 +3355,42 @@ Module name
 
 #### Examples
 
-    OS9: ident -m  ident
-    Header for:  Ident               <Module name>
-    Module size: $06A5    #1701      <Module size>
-    Module CRC:  $1CE78A (Good)      <Good or Bad>
-    Hdr parity:  $8B                 <Header parity>
-    Exec. off:   $0222    #546       <Execution offset>
-    Data size:   $0CA1    #3233      <Permanent storage requirement>
-    Edition:     $05      #5         <First byte after module name>
-    Ty/La At/Rv: $11 $81             <Type/Language Attribute/Revision>
-    Prog mod, 6809 obj, re-en        <Module type, Language, Attribute>
+	OS9: ident -m  ident
+	Header for:  Ident               <Module name>
+	Module size: $06A5    #1701      <Module size>
+	Module CRC:  $1CE78A (Good)      <Good or Bad>
+	Hdr parity:  $8B                 <Header parity>
+	Exec. off:   $0222    #546       <Execution offset>
+	Data size:   $0CA1    #3233      <Permanent storage requirement>
+	Edition:     $05      #5         <First byte after module name>
+	Ty/La At/Rv: $11 $81             <Type/Language Attribute/Revision>
+	Prog mod, 6809 obj, re-en        <Module type, Language, Attribute>
 
-    OS9: ident /d0/os9boot -s
-        1 $C0 $A366DC . KrnP2
-       83 $C0 $7FC336 . Init
-        1 $11 $39BA94 . SysGo
-        1 $C1 $402573 . IOMan
-        3 $D1 $EE937A . RBF
-       82 $F1 $526268 . DD
-       82 $F1 $526268 . D0
-       82 $F1 $D65245 . D1
-       82 $F1 $E32FFE . D2
-        1 $D1 $F944D7 . SCF
-        2 $E1 $F9FE37 . VDGInt
-       83 $F1 $765270 . Term
-        2 $D1 $BBC1EE . PipeMan
-        2 $E1 $5B2B56 . Piper
-       80 $F1 $CC06AF . Pipe
-        2 $C1 $248B2C . Clock
-        2 $C1 $248B2C . Clock2
-        ^  ^     ^    ^ ^
-        |  |     |    | |
-        |  |     |    | Module name
-        |  |     |    CRC check " " if -v, "." if OK, "?" if bad
-        |  |     CRC value
-        |  Type/Language byte
-        Edition byte (first byte after name)
+	OS9: ident /d0/os9boot -s
+		1 $C0 $A366DC . KrnP2
+	   83 $C0 $7FC336 . Init
+		1 $11 $39BA94 . SysGo
+		1 $C1 $402573 . IOMan
+		3 $D1 $EE937A . RBF
+	   82 $F1 $526268 . DD
+	   82 $F1 $526268 . D0
+	   82 $F1 $D65245 . D1
+	   82 $F1 $E32FFE . D2
+		1 $D1 $F944D7 . SCF
+		2 $E1 $F9FE37 . VDGInt
+	   83 $F1 $765270 . Term
+		2 $D1 $BBC1EE . PipeMan
+		2 $E1 $5B2B56 . Piper
+	   80 $F1 $CC06AF . Pipe
+		2 $C1 $248B2C . Clock
+		2 $C1 $248B2C . Clock2
+		^  ^     ^    ^ ^
+		|  |     |    | |
+		|  |     |    | Module name
+		|  |     |    CRC check " " if -v, "." if OK, "?" if bad
+		|  |     CRC value
+		|  Type/Language byte
+		Edition byte (first byte after name)
 
 ### INIZ
 
@@ -3407,7 +3410,7 @@ device is already installed, `iniz` doesn't reinitialize it.
 devicename
 
 :   is the name of the device drivere you want to initialize. Specify as
-    many device drivers as you wish with one `iniz`.
+	many device drivers as you wish with one `iniz`.
 
 #### Notes:
 
@@ -3417,7 +3420,7 @@ memory (to reduce memory fragmentation).
 
 #### Example
 
-        iniz p t2 
+		iniz p t2 
 
 initializes the p (printer) and t2 (terminal 2) devices.
 
@@ -3460,27 +3463,27 @@ options](#built-in-shell-commands-and-options), [Process states](#process-states
 
 #### Examples
 
-    kill 5
+	kill 5
 
-    kill 22
+	kill 22
 
-    OS9: procs
+	OS9: procs
 
-    User # Id pty  state   Mem Primary module
-    ----- --- --- -------- --- --------------
-       20  2   0   active   2  Shell <TERM
-       20  1   0   waiting  1  Sysgo <TERM
-       20  3   0  sleeping 20  Copy <TERM
+	User # Id pty  state   Mem Primary module
+	----- --- --- -------- --- --------------
+	   20  2   0   active   2  Shell <TERM
+	   20  1   0   waiting  1  Sysgo <TERM
+	   20  3   0  sleeping 20  Copy <TERM
 
-    OS9: kill 3
-    OS9: procs
+	OS9: kill 3
+	OS9: procs
 
-    User # Id pty  state   Mem Primary module
-    ----- --- --- -------- --- --------------
-       20  2   0   active   2  Shell <TERM
-       20  1   0   waiting  1  Sysgo <TERM
+	User # Id pty  state   Mem Primary module
+	----- --- --- -------- --- --------------
+	   20  2   0   active   2  Shell <TERM
+	   20  1   0   waiting  1  Sysgo <TERM
 
-    OS9:
+	OS9:
 
 ### LINK
 
@@ -3500,9 +3503,9 @@ programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragme
 
 #### Examples
 
-    OS9: LINK edit
+	OS9: LINK edit
 
-    OS9: LINK myprogram
+	OS9: LINK myprogram
 
 ### LIST
 
@@ -3525,29 +3528,29 @@ files](#text-files).
 
 #### Examples
 
-    list /d0/startup >/p &        (output is redirected to printer)
+	list /d0/startup >/p &        (output is redirected to printer)
 
-    list /d1/user5/document /d0/myfile /d0/Bob/text
+	list /d1/user5/document /d0/myfile /d0/Bob/text
 
-    list /term >/p                    (copy keyboard to printer - use
-                                      "escape" key to terminate input)
+	list /term >/p                    (copy keyboard to printer - use
+									  "escape" key to terminate input)
 
-    OS9: build animals
-    ? cat
-    ? cow
-    ? dog
-    ? elephant
-    ? bird
-    ? fish
-    ? 
+	OS9: build animals
+	? cat
+	? cow
+	? dog
+	? elephant
+	? bird
+	? fish
+	? 
 
-    OS9: list animals
-    cat
-    cow
-    dog
-    elephant
-    bird
-    fish
+	OS9: list animals
+	cat
+	cow
+	dog
+	elephant
+	bird
+	fish
 
 ### LOAD
 
@@ -3569,28 +3572,28 @@ programs](#loading-multiple-programs).
 
 #### Examples
 
-     load new_program
+	 load new_program
 
-    OS9:mdir
+	OS9:mdir
 
-       Module Directory at 13:36:47
-    DCB4        D0          D1          D2          D3
-    OS9P2       INIT        OS9         IOMAN       REF
-    SCF         ACIA        TERM        T1          T2
-    T3          P           PIA         CDS         H1
-    Sysgo       Clock       Shell       Tsmon       Copy
-    Mdir
+	   Module Directory at 13:36:47
+	DCB4        D0          D1          D2          D3
+	OS9P2       INIT        OS9         IOMAN       REF
+	SCF         ACIA        TERM        T1          T2
+	T3          P           PIA         CDS         H1
+	Sysgo       Clock       Shell       Tsmon       Copy
+	Mdir
 
-    OS9:load edit
-    OS9:mdir
+	OS9:load edit
+	OS9:mdir
 
-       Module Directory at 13:37:14
-    DCB4        D0          D1          D2          D3
-    OS9P2       INIT        OS9         IOMAN       REF
-    SCF         ACIA        TERM        T1          T2
-    T3          P           PIA         CDS         H1
-    Sysgo       Clock       Shell       Tsmon       Copy
-    Mdir        EDIT
+	   Module Directory at 13:37:14
+	DCB4        D0          D1          D2          D3
+	OS9P2       INIT        OS9         IOMAN       REF
+	SCF         ACIA        TERM        T1          T2
+	T3          P           PIA         CDS         H1
+	Sysgo       Clock       Shell       Tsmon       Copy
+	Mdir        EDIT
 
 ### LOGIN
 
@@ -3631,14 +3634,14 @@ states](#process-states))
 
 Here's a sample validation file:
 
-    superuser,secret,0,255,.,.,shell
-    steve,open sesame,3,128,.,/d1/STEVE,shell
-    sally,qwerty,10,100,/d0/BUSINESS,/d1/LETTERS,wordprocessor
-    bob,,4,128,.,/d1/BOB,Basic09
+	superuser,secret,0,255,.,.,shell
+	steve,open sesame,3,128,.,/d1/STEVE,shell
+	sally,qwerty,10,100,/d0/BUSINESS,/d1/LETTERS,wordprocessor
+	bob,,4,128,.,/d1/BOB,Basic09
 
 To use `login`, enter:
 
-    login
+	login
 
 This causes prompts for the user's name and (optionally) password
 to be displayed, and if answered correctly, the user is logged into the
@@ -3671,17 +3674,17 @@ procedure files](#setting-up-timesharing-system-procedure-files), [The file secu
 
 #### Examples
 
-    OS9: login
+	OS9: login
 
-    NitrOS-9/6309 Timesharing System
-    Level 2 V03.02.01
-        2003/12/04 13:02:22
+	NitrOS-9/6309 Timesharing System
+	Level 2 V03.02.01
+		2003/12/04 13:02:22
 
-    User name?: superuser
-    Password: secret
+	User name?: superuser
+	Password: secret
 
-    Process #07 logged on    2003/12/04 13:03:00
-    Welcome!
+	Process #07 logged on    2003/12/04 13:03:00
+	Welcome!
 
 ### MAKDIR
 
@@ -3709,11 +3712,11 @@ directory files](#deleting-directory-files), [Anonymous directory names](#anonym
 
 #### Examples
 
-    makdir /d1/STEVE/PROJECT
+	makdir /d1/STEVE/PROJECT
 
-    makdir DATAFILES
+	makdir DATAFILES
 
-    makdir ../SAVEFILES
+	makdir ../SAVEFILES
 
 ### MDIR
 
@@ -3725,32 +3728,32 @@ Usage: mdir -e
 
 Displays the present module names in the system module directory:
 
-    OS9: mdir
+	OS9: mdir
 
-     Module Directory at 14:44:35
-    D0      Pipe    OS9     OS9P2
-    Init    Boot    DDisk   D1
-    KBVDIO  TERM    IOMan   RBF
-    SCF     SysGo   Clock   Shell
-    PRINTER P       PipeMan Piper
-    Mdir
+	 Module Directory at 14:44:35
+	D0      Pipe    OS9     OS9P2
+	Init    Boot    DDisk   D1
+	KBVDIO  TERM    IOMan   RBF
+	SCF     SysGo   Clock   Shell
+	PRINTER P       PipeMan Piper
+	Mdir
 
 If the `-e` option is given, a full listing of the physical address,
 size, type, revision level, reentant attribute, user count, and name of
 each module is displayed. All numbers shown are in hexadecimal.
 
-    OS9: mdir -e
+	OS9: mdir -e
 
-    Module Directory at 10:55:04
+	Module Directory at 10:55:04
 
-    ADDR SIZE TY RV AT UC   NAME
-    ---- ---- -- -- -- -- --------
-    C305   2F F1  1 R     D0
-    F059  7EB C1  1 R     OS9
-    F852  4F4 C1  1 R     OS9P2
-    FD46   2E CO  1 R     INIT
-    C363  798 E1  1 R   2 KBVDIO
-    CAFB   38 F1  1 R   2 TERM
+	ADDR SIZE TY RV AT UC   NAME
+	---- ---- -- -- -- -- --------
+	C305   2F F1  1 R     D0
+	F059  7EB C1  1 R     OS9
+	F852  4F4 C1  1 R     OS9P2
+	FD46   2E CO  1 R     INIT
+	C363  798 E1  1 R   2 KBVDIO
+	CAFB   38 F1  1 R   2 TERM
 
 > [!IMPORTANT]  
 > Many of the modules listed by `mdir` are NitrOS-9 system modules and
@@ -3777,9 +3780,9 @@ a file or device.
 
 #### Examples
 
-    OS9: merge file1 file2 file3 file4 >combined.file
+	OS9: merge file1 file2 file3 file4 >combined.file
 
-    OS9: merge compile.list asm.list >/printer
+	OS9: merge compile.list asm.list >/printer
 
 ### MFREE
 
@@ -3800,15 +3803,15 @@ For more information, see [Basic memory management functions](#basic-memory-mana
 
 #### Examples
 
-    OS9: mfree
+	OS9: mfree
 
-     Address  pages
-    --------- -----
-     700- 7FF    1
-     B00-AEFF  164
-    B100-B1FF    1
+	 Address  pages
+	--------- -----
+	 700- 7FF    1
+	 B00-AEFF  164
+	B100-B1FF    1
 
-    Total pages free = 166
+	Total pages free = 166
 
 ### OS9GEN
 
@@ -3857,28 +3860,28 @@ file](#the-os9boot-file), and [Changing system disks](#changing-system-disks).
 To manually install a boot file on device `d1` which is an exact copy
 of the `OS9Boot` file on device `d0`:
 
-    OS9: os9gen /d1          (run os9gen)
-    /d0/os9boot              (enter file to be installed)
-    [ESCAPE]                 (enter end-of-file)
+	OS9: os9gen /d1          (run os9gen)
+	/d0/os9boot              (enter file to be installed)
+	[ESCAPE]                 (enter end-of-file)
 
 To manually install a boot file on device `d1` which is a copy of the
 `OS9Boot` file on device `d0` with the addition of modules stored in
 the files `/d0/tape.driver` and `/d2/video.driver`:
 
-    OS9: os9gen /d1          (run os9gen)
-    /d0/os9boot              (enter main boot file name)
-    /d0/tape.driver          (enter name of first file to be added)
-    /d2/video.driver         (enter name of second file to be added)
-    [ESCAPE]                 (enter end-of-file)
+	OS9: os9gen /d1          (run os9gen)
+	/d0/os9boot              (enter main boot file name)
+	/d0/tape.driver          (enter name of first file to be added)
+	/d2/video.driver         (enter name of second file to be added)
+	[ESCAPE]                 (enter end-of-file)
 
 As above, but automatically by redirecting `os9gen` standard input:
 
-    OS9: build /d0/bootlist  (use build to create file bootlist)
-    ? /d0/os9boot            (enter first file name)
-    ? /d0/tape.driver        (enter second file name)
-    ? /d2/video.driver       (enter third file name)
-    ?                        (terminate build)
-    OS9: os9gen /d1 </d0/bootlist  (run os9gen with redirected input)
+	OS9: build /d0/bootlist  (use build to create file bootlist)
+	? /d0/os9boot            (enter first file name)
+	? /d0/tape.driver        (enter second file name)
+	? /d2/video.driver       (enter third file name)
+	?                        (terminate build)
+	OS9: os9gen /d1 </d0/bootlist  (run os9gen with redirected input)
 
 ### PRINTERR
 
@@ -3913,7 +3916,7 @@ directory](#the-sys-directory).
 
 #### Examples
 
-    OS9: printerr
+	OS9: printerr
 
 ### PROCS
 
@@ -3941,13 +3944,13 @@ processes](#creation-of-new-processes).
 
 Level One Example:
 
-    User# Id pty  state   Mem Primary module
-    ---- --- --- -------- --- --------------
-       0   2   0  active    2 Shell
-       0   1   0  waiting   1 SysGo
-       1   3   1  waiting   2 Tsmon
-       1   4   1  waiting   4 Shell
-       1   5   1  active   64 Basic09
+	User# Id pty  state   Mem Primary module
+	---- --- --- -------- --- --------------
+	   0   2   0  active    2 Shell
+	   0   1   0  waiting   1 SysGo
+	   1   3   1  waiting   2 Tsmon
+	   1   4   1  waiting   4 Shell
+	   1   5   1  active   64 Basic09
 
 ### PWD/PXD
 
@@ -3966,18 +3969,18 @@ pathlist of the user's current execution directory.
 
 #### Examples
 
-    OS9: chd /d1/STEVE/TEXTFILES/MANUALS
-    OS9: pwd
-    /d1/STEVE/TEXTFILES/MANUALS
-    OS9: chd ..
-    OS9: pwd
-    /d1/STEVE/TEXTFILES
-    OS9: chd ..
-    OS9: pwd
-    /d1/STEVE
+	OS9: chd /d1/STEVE/TEXTFILES/MANUALS
+	OS9: pwd
+	/d1/STEVE/TEXTFILES/MANUALS
+	OS9: chd ..
+	OS9: pwd
+	/d1/STEVE/TEXTFILES
+	OS9: chd ..
+	OS9: pwd
+	/d1/STEVE
 
-    OS9: pxd
-    /d0/CMDS
+	OS9: pxd
+	/d0/CMDS
 
 ### RENAME
 
@@ -3993,20 +3996,20 @@ not possible to change the names of devices, `.`, or `..`
 
 #### Examples
 
-    rename blue purple
+	rename blue purple
 
-    rename /D3/user9/test temp
+	rename /D3/user9/test temp
 
-    OS9: dir
+	OS9: dir
 
-       Directory of .  16:22:53
-    myfile          animals
+	   Directory of .  16:22:53
+	myfile          animals
 
-    OS9:rename animals cars
-    OS9:dir
+	OS9:rename animals cars
+	OS9:dir
 
-       Directory of .  16:23:22
-    myfile          cars
+	   Directory of .  16:23:22
+	myfile          cars
 
 ### RUNB
 
@@ -4050,9 +4053,9 @@ directory.
 
 #### Examples
 
-    save wordcount wcount
+	save wordcount wcount
 
-    save /d1/mathpack add sub mul div
+	save /d1/mathpack add sub mul div
 
 ### SETIME
 
@@ -4079,11 +4082,11 @@ need be given, the date and time is read from the clock.
 
 #### Examples
 
-    OS9: setime 82,12,22,1545 (Set to: Dec. 12, 1981, 3:45 PM)
+	OS9: setime 82,12,22,1545 (Set to: Dec. 12, 1981, 3:45 PM)
 
-    OS9: setime 821222 154500 (Same as above)
+	OS9: setime 821222 154500 (Same as above)
 
-    OS9: setime 82            (For system with battery-backup clock)
+	OS9: setime 82            (For system with battery-backup clock)
 
 ### SETPR
 
@@ -4106,25 +4109,25 @@ timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 
 #### Examples
 
-    setpr 8 250       (change process #8 priority to 250)
+	setpr 8 250       (change process #8 priority to 250)
 
-    OS9: procs
+	OS9: procs
 
-    User # Id pty  state   Mem Primary module
-    ----- --- --- -------- --- --------------
-        0   3   0 waiting    2 Shell <TERM
-        0   2   0 waiting    2 Shell <TERM
-        0   1   0 waiting    1 Sysgo <TERM
+	User # Id pty  state   Mem Primary module
+	----- --- --- -------- --- --------------
+		0   3   0 waiting    2 Shell <TERM
+		0   2   0 waiting    2 Shell <TERM
+		0   1   0 waiting    1 Sysgo <TERM
 
 
-    OS9: setpr 3 128
-    OS9: procs
+	OS9: setpr 3 128
+	OS9: procs
 
-    User # Id pty  state   Mem Primary module
-    ----- --- --- -------- --- --------------
-        0   3 128 active     2 Shell <TERM
-        0   2   0 waiting    2 Shell <TERM
-        0   1   0 waiting    1 Sysgo <TERM
+	User # Id pty  state   Mem Primary module
+	----- --- --- -------- --- --------------
+		0   3 128 active     2 Shell <TERM
+		0   2   0 waiting    2 Shell <TERM
+		0   1   0 waiting    1 Sysgo <TERM
 
 ### SHELL
 
@@ -4330,7 +4333,7 @@ slide. A tick count of zero causes the process to sleep indefinitely
 
 #### Examples
 
-    OS9: sleep 25
+	OS9: sleep 25
 
 ### TEE
 
@@ -4349,16 +4352,16 @@ The example below uses a pipeline and `tee` to simultaneously send the
 output listing of `dir` to the terminal, printer, and a disk
 file:
 
-    dir e ! tee /printer /d0/dir.listing
+	dir e ! tee /printer /d0/dir.listing
 
 The following example sends the output of an assembler listing to a disk
 file and the printer:
 
-    asm pgm.src l ! tee pgm.list >/printer
+	asm pgm.src l ! tee pgm.list >/printer
 
 The example below broadcasts a message to four terminals:
 
-    echo WARNING System down in 10 minutes ! tee /t1 /t2 /t3 /t4
+	echo WARNING System down in 10 minutes ! tee /t1 /t2 /t3 /t4
 
 ### TMODE
 
@@ -4414,9 +4417,9 @@ open.
 
 #### Examples
 
-    tmode upc=1 alf=1 nul=4 bselF pau=1
+	tmode upc=1 alf=1 nul=4 bselF pau=1
 
-    tmode pag=24 pau=0 bsl -echo bsp=8 bsl=C
+	tmode pag=24 pau=0 bsl -echo bsp=8 bsl=C
 
 > [!NOTE]  
 > If you use `tmode` in a procedure file, it's necessary to
@@ -4424,7 +4427,7 @@ specify one of the standard output paths (.1 or .2) since the shell's
 standard input path is redirected to the disk file (`Tmode`
 can be used on an SCFMAN-type devices only). Example:
 
-    tmode .1 pag=24          (set lines/page on standard output)
+	tmode .1 pag=24          (set lines/page on standard output)
 
 ### TSMON
 
@@ -4456,8 +4459,8 @@ files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 
 #### Examples
 
-    OS9:tsmon /t1&
-    &005
+	OS9:tsmon /t1&
+	&005
 
 ### TUNEPORT
 
@@ -4472,7 +4475,7 @@ baud rate and select the best value for your printer or terminal.
 
 Examples
 
-        tuneport /p 
+		tuneport /p 
 
 Provides a text operation for your printer. After a short delay,
 `tuneport` displays the current baud rate and sends data to the printer to
@@ -4485,7 +4488,7 @@ closing message displays your new value.
 
 Use the same process to set a new delay loop value for /t1 terminal
 
-        tuneport /p -s=225 
+		tuneport /p -s=225 
 
 Sets the delay loop value for your printer at 225. Use such a command on
 future system boots to set the optimum delay value determined with
@@ -4518,27 +4521,27 @@ programs](#loading-multiple-programs).
 
 #### Examples
 
-    unlink pgml pgm5 pgm99
+	unlink pgml pgm5 pgm99
 
 
-    OS9: mdir
+	OS9: mdir
 
-       Module Directory at 11:26:22
-    DCB4        D0          D1          D2          D3
-    OS9P2       INIT        OS9         IOMAN       RBF
-    SCF         ACIA        TERM        T1          T2
-    T3          P           PIA         Sysgo       Clock
-    Shell       Tsmon       Edit
+	   Module Directory at 11:26:22
+	DCB4        D0          D1          D2          D3
+	OS9P2       INIT        OS9         IOMAN       RBF
+	SCF         ACIA        TERM        T1          T2
+	T3          P           PIA         Sysgo       Clock
+	Shell       Tsmon       Edit
 
-    OS9: unlink edit
-    OS9: mdir
+	OS9: unlink edit
+	OS9: mdir
 
-       Module Directory at 11:26:22
-    DCB4        D0          D1          D2          D3
-    OS9P2       INIT        OS9         IOMAN       RBF
-    SCF         ACIA        TERM        T1          T2
-    T3          P           PIA         Sysgo       Clock
-    Shell       Tsmon
+	   Module Directory at 11:26:22
+	DCB4        D0          D1          D2          D3
+	OS9P2       INIT        OS9         IOMAN       RBF
+	SCF         ACIA        TERM        T1          T2
+	T3          P           PIA         Sysgo       Clock
+	Shell       Tsmon
 
 ### VERIFY
 
@@ -4566,22 +4569,22 @@ were computed.
 
 #### Examples
 
-    OS9: verify <EDIT >NEWEDIT
+	OS9: verify <EDIT >NEWEDIT
 
-    Module's header parity is correct.
-    Calculated CRC matches module's.
+	Module's header parity is correct.
+	Calculated CRC matches module's.
 
-    OS9: verify <myprograml >myprogram2
+	OS9: verify <myprograml >myprogram2
 
-    Module's header parity is correct.
-    CRC does not match.
+	Module's header parity is correct.
+	CRC does not match.
 
-    OS9: verify <myprogram2
+	OS9: verify <myprogram2
 
-    Module's header parity is correct.
-    Calculated CRC matches module's.
+	Module's header parity is correct.
+	Calculated CRC matches module's.
 
-    OS9: verify -u <module >temp
+	OS9: verify -u <module >temp
 
 ### XMODE
 
@@ -4611,11 +4614,11 @@ The parameters for `xmode` are the same as `tmode`. Refer to [TMODE](#tmode) for
 
 #### Examples
 
-    xmode /term upc=0 alf=1 nul=4 bse=1F pau=1
+	xmode /term upc=0 alf=1 nul=4 bse=1F pau=1
 
-    xmode /t1 pag=24 pau=1 bsl=1 eko=0 bsp=8 bsl=C
+	xmode /t1 pag=24 pau=1 bsl=1 eko=0 bsp=8 bsl=C
 
-    xmode /p bau=3 alf=0
+	xmode /p bau=3 alf=0
 
 # OS-9 Error Codes
 
@@ -4690,35 +4693,35 @@ more details.
 
 # Key definitions with hexadecimal values
 
-    NORM  SHFT   CTRL     NORM  SHFT   CTRL     NORM  SHFT   CTRL
-    ----  ----  ------    ----  ----  ------    ----  ----  ------
-    0 30  0 30      --    @ 40  ' 60  NUL 00    P 50  p 70  DLE 10
-    1 31  1 21  |   7C    A 41  a 61  SOH 01    Q 51  q 71  DC1 11
-    2 32  " 22      00    B 42  b 62  STX 02    R 52  r 72  DC2 12
-    3 33  # 23  -   7E    C 43  c 63  ETX O3    S 53  s 73  DC3 13
-    4 34  $ 24      00    0 44  d 64  EOT 04    T 54  t 74  DC4 14
-    5 35  % 25      00    E 45  e 65  END O5    U 55  u 75  NAK 15
-    6 36  & 26      00    F 46  f 66  ACK 06    V 56  V 76  SYN 16
-    7 37  ' 27      5E    G 47  g 67  BEL O7    W 57  w 77  ETB 17
-    8 38  ( 28  [   5B    H 48  h 68  BSP 08    X 58  x 78  CAN 18
-    9 39  ) 29  ]   5D    I 49  i 69  HT  O9    Y 59  y 79  EM  19
-    : 3A  * 2A      00    J 4A  j 6A  LF  CA    Z 5A  z 7A  SUM 1A
-    ; 3B  + 2B      00    K 4B  k 6B  VT  OB
-    , 2C  < 3C  {   7B    L 4C  l 6C  FF  0C
-    - 2D  = 3D  -   5F    M 4D  m 6D  CR  00
-    . 2E  > 3E  }   7D    N 4E  n 6E  CO  CE
-    / 2F  ? 3F  \   5C    O 4F  o 6F  CI  OF
+	NORM  SHFT   CTRL     NORM  SHFT   CTRL     NORM  SHFT   CTRL
+	----  ----  ------    ----  ----  ------    ----  ----  ------
+	0 30  0 30      --    @ 40  ' 60  NUL 00    P 50  p 70  DLE 10
+	1 31  1 21  |   7C    A 41  a 61  SOH 01    Q 51  q 71  DC1 11
+	2 32  " 22      00    B 42  b 62  STX 02    R 52  r 72  DC2 12
+	3 33  # 23  -   7E    C 43  c 63  ETX O3    S 53  s 73  DC3 13
+	4 34  $ 24      00    0 44  d 64  EOT 04    T 54  t 74  DC4 14
+	5 35  % 25      00    E 45  e 65  END O5    U 55  u 75  NAK 15
+	6 36  & 26      00    F 46  f 66  ACK 06    V 56  V 76  SYN 16
+	7 37  ' 27      5E    G 47  g 67  BEL O7    W 57  w 77  ETB 17
+	8 38  ( 28  [   5B    H 48  h 68  BSP 08    X 58  x 78  CAN 18
+	9 39  ) 29  ]   5D    I 49  i 69  HT  O9    Y 59  y 79  EM  19
+	: 3A  * 2A      00    J 4A  j 6A  LF  CA    Z 5A  z 7A  SUM 1A
+	; 3B  + 2B      00    K 4B  k 6B  VT  OB
+	, 2C  < 3C  {   7B    L 4C  l 6C  FF  0C
+	- 2D  = 3D  -   5F    M 4D  m 6D  CR  00
+	. 2E  > 3E  }   7D    N 4E  n 6E  CO  CE
+	/ 2F  ? 3F  \   5C    O 4F  o 6F  CI  OF
 
 
-            FUNCTION KEYS
+			FUNCTION KEYS
 
-            NORM  SHFT  CTRL
-            ----  ----  ----
-     BREAK   05    03    1B
-     ENTER   0D    0D    0D
-     SPACE   20    20    20
-      <-     08    18    10
-      ->     09    19    11
-      v      0A    1A    12
-      ^      0C    1C    13
+			NORM  SHFT  CTRL
+			----  ----  ----
+	 BREAK   05    03    1B
+	 ENTER   0D    0D    0D
+	 SPACE   20    20    20
+	  <-     08    18    10
+	  ->     09    19    11
+	  v      0A    1A    12
+	  ^      0C    1C    13
 
