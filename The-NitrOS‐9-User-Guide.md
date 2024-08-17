@@ -4204,163 +4204,46 @@ this manual.
 
 #### Shell Input Line Formal Syntax
 
-pgm line
-
-:=
-
-pgm
-
-{
-
-pgm
-
-}
-
-pgm
-
-:= \[
-
-params
-
-\] \[
-
-name
-
-\[
-
-modif
-
-\] \[
-
-pgm params
-
-\] \[
-
-modif
-
-\] \] \[
-
-sep
-
-\] Program Specifications
-
-name
-
-:=
-
-module name
-
-:=
-
-pathlist
-
-:= (
-
-pgm list
-
-) Parameters
-
-params
-
-:=
-
-param
-
-{
-
-delim
-
-param
-
-}
-
-delim
-
-:= space or comma characters
-
-param
-
-:= ex
-
-name
-
-\[
-
-modif
-
-\] chain to program specified := chd
-
-pathlist
-
-change working directory := kill
-
-procID
-
-send abort signal to process := setpr
-
-procID
-
-pty
-
-change process priority := chx
-
-pathlist
-
-change execution directory := w wait for any process to die := p turn
-`OS9:` prompting on := -p turn prompting off := t echo input lines to
-std output := -t don't echo input lines := -x dont abort on error := x
-abort on error := \*
-
-text
-
-comment line: not processed
-
-sep
-
-:= ; sequential execution separator := & concurrent execution separator
-:= ! pipeline separator :=
-
-cr
-
-end-of-line (sequential execution separator) Modifiers
-
-modif
-
-:=
-
-mod
-
-{
-
-delim
-
-mod
-
-}
-
-mod
-
-:= \<
-
-pathlist
-
-redirect standard input := \>
-
-pathlist
-
-redirect standard output := \>\>
-
-pathlist
-
-redirect standard error output := \#
-
-integer
-
-set process memory size in pages := \#
-
-integer
-
-K set program memory size in 1K increments
+    pgm line := pgm {pgm}
+    pgm := [params] [name [modif] [pgm params] [modif] ] [sep]
+	
+Program Specifications
+
+    name := module name
+	     := pathlist
+		 := (pgm list)
+
+Parameters
+
+    params := param {delim param}
+    delim := space or comma characters
+	param := ex name [modif] chain to program specified
+	      := chd pathlist change working directory
+		  := kill procID send abort signal to process
+		  := setpr procID pty change process priority
+		  := chx pathlist change execution directory
+		  := w wait for any process to die
+		  := p turn `OS9:` prompting on
+		  := -p turn prompting off
+		  := t echo input lines to std output
+		  := -t don't echo input lines
+		  := -x dont abort on error
+		  := x abort on error
+		  := * text comment line: not processed
+
+    sep := ; sequential execution separator
+	    := & concurrent execution separator
+        := ! pipeline separator
+		:= cr end-of-line (sequential execution separator)
+		
+Modifiers
+
+    modif := mod { delim mod }
+    mod   := < pathlist redirect standard input
+	      := > pathlist redirect standard output
+		  := >> pathlist redirect standard error output
+		  := # integer set process memory size in pages
+		  := # integer K set program memory size in 1K increments
 
 ### SLEEP
 
