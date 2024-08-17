@@ -487,7 +487,7 @@ Here are examples of *legal* names:
 
 Here are examples of *illegal* names:
 
-* `max\*min` (\* isn't a legal character)
+* `max\*min` (`*` isn't a legal character)
 * `.data` (doesn't start with a letter)
 * `open orders` (cannot contain a space)
 * `this.name.obviously.has.more.than.29.characters` (too long)
@@ -516,11 +516,9 @@ device name is the only name allowed. This is true for devices like
 terminals and printers. Some examples of of pathlists that refer to
 I/O devices are:
 
-	/term
-
-	/p
-
-	/d1
+* `/term`
+* `/p`
+* `/d1`
 
 I/O device names are the names of the device descriptor
 modules kept by NitrOS-9 in an internal data structure called the
