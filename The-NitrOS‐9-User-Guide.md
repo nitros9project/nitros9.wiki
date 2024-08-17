@@ -1445,8 +1445,8 @@ The built-in commands and their functions are:
 
 |COMMAND              |FUNCTION                                         |
 |---------------------|-------------------------------------------------|
-|  `chd <pathlist>`   | Change the working data directory to the directory specified by the pathlist. |
-|  `chx <pathlist>`   | Change the working execution directory to the directory specified by the pathlist. |
+|  `chd <path>`       | Change the working data directory to the directory specified by the pathlist. |
+|  `chx <path>`       | Change the working execution directory to the directory specified by the pathlist. |
 |  `ex <name>`        | Directly execute the module named. This transforms the shell process so it ceases to exist and a new module begins execution in its place. |
 |  `w`                | Wait for any process to terminate. |
 |  `* text`           | Comment; the shell ignores it. |
@@ -2066,13 +2066,13 @@ descriptions that use the following notation:
 |--------------|--------------------------------------------------------|
 |  [ ]         | The enclosed item(s) are optional. |
 |  { }         | The enclosed item(s) can be omitted or repeated multiple times. |
-|  \<path\>      | Any legal pathlist. |
-|  \<devname\>   | Any legal device name. |
-|  \<modname\>   | Any legal memory module name. |
-|  \<procID\>    | A process identifier. |
-|  \<opts\>      | One or more options defined in the command description. |
-|  \<arglist\>   | A list of arguments (parameters). |
-|  \<text\>      | A character string terminated by an end-of-line character. |
+|  <path>      | Any legal pathlist. |
+|  <devname>   | Any legal device name. |
+|  <modname>   | Any legal memory module name. |
+|  <procID>    | A process identifier. |
+|  <opts>      | One or more options defined in the command description. |
+|  <arglist>   | A list of arguments (parameters). |
+|  <text>      | A character string terminated by an end-of-line character. |
 
 > [!NOTE]  
 > The syntax of the commands given doesn't include the shell's
@@ -2087,7 +2087,7 @@ line before it's passed to the program being called.
 Modify a file's security attributes.
 
 ```
-attr <path> {options}
+attr <path> <opts>
     s = set sharable file
    -s = inhibit sharable file
     r = set owner read
@@ -2229,7 +2229,7 @@ files over data links that can only handle character-type data, or to
 convert NitrOS-9 assembler or compiler-generated programs to load on
 non-NitrOS-9 systems.
 
-`Binex` converts path1, a NitrOS-9 binary format file, to a new file
+`binex` converts path1, a NitrOS-9 binary format file, to a new file
 named path2 in S-Record format. If invoked on a non-binary load
 module file, a warning message appears and the command prompts the user
 to proceed anyway. A \"Y\" response means yes; any other
@@ -2260,9 +2260,9 @@ build <path>
 #### Description
 
 This command builds short text files by copying the standard
-input path into the file specified by \<path\>. `build` creates a file
-according to the pathlist parameter, then displays a `?` prompt to
-request an input line. Each line entered is written to the output path.
+input path into the file specified by <path>. `build` creates a file
+according to the path parameter, then displays a `?` prompt to
+request an input line. It writes each line to the path.
 Enter a blank line to stop the input.
 
 #### Example:
@@ -2292,8 +2292,8 @@ You may also redirect the standard input path to a file:
 Change the working data or execution directory.
 
 ```
-chd <pathlist>
-chx <pathlist>
+chd <path>
+chx <path>
 ```
 
 #### Description
@@ -2327,7 +2327,7 @@ directories](#using-and-changing-working-directories) and [Changing current work
 Compare the contents of two files.
 
 ```
-cmp <pathlist1> <pathlist2>
+cmp <path1> <path2>
 ```
 
 #### Description
@@ -2394,7 +2394,7 @@ OS9Boot file](#the-os9boot-file).
 Copy data from one path to another.
 
 ```
-copy <srcpathlist> <dstpathlist> {options}
+copy <path1> <path2> <opts>
   -a = abort if error received
   -p = don't echo filenames when copying
   -r = rewrite the destination
@@ -2483,7 +2483,7 @@ Identifies the CPU as 6809 or 6309.
 Display the system date and time.
 
 ```
-date {options}
+date <opts>
   -t = show time along with date
 ```
 
@@ -2516,7 +2516,7 @@ option is given, the current system time.
 Check an RBF device's file structure.
 
 ```
-dcheck {options} <devname>
+dcheck <opts> <devname>
   -b = suppress listing of unused clusters
   -m = preserve allocation map work files
   -o = print valid options
@@ -2598,13 +2598,13 @@ located on the disk being `dcheck`ed if the disk's file structure
 integrity is in doubt.
 
 `dcheck` builds its disk allocation map in a file called
-\<pathlist\>/DCHECKppO, where \<pathlist\> is as specified by the
+<pathlist>/DCHECKppO, where <pathlist> is as specified by the
 `-w=` option and pp is the process number in hexadecimal. Each bit in
 this bitmap file corresponds to a cluster of sectors on the disk. If the
 `-p` option appears on the command line, `dcheck` creates a second
-bitmap file (\<pathlist\>/DCHECKpp1) that has a bit set for each cluster
-`dcheck` finds as \"previously allocated\" or \"in file structure but
-not in allocation map\" while building the allocation map. `dcheck` them
+bitmap file (<pathlist>/DCHECKpp1) that has a bit set for each cluster
+`dcheck` finds as "previously allocated" or "in file structure but
+not in allocation map" while building the allocation map. `dcheck` them
 makes another pass through the directory structure to determine the
 pathlists for these questionable clusters. These bitmap work files may
 be saved by specifying the `-m` option on the command line.
@@ -2715,7 +2715,7 @@ Interactive Debugger.
 Edit RBF files in hexadecimal interactively.
 
 ```
-ded <pathlist>
+ded <path>
 ```
 
 #### Description
@@ -2732,7 +2732,7 @@ To use, type:
 
 	ded pathlist
 
-where \<pathlist\> is of the form: filename or dirname or /path/filename
+where <pathlist> is of the form: filename or dirname or /path/filename
 or /d0@ (edits entire disk)
 
 `ded` reads in and display the first 256 bytes in the file (disk).
@@ -2750,7 +2750,7 @@ format. All commands are accessed by simply pressing the desired key.
 Delete a file.
 
 ```
-del {options} <pathlist> {<pathlist>}
+del <opts> <path> {<path>}
   -x = file is in execution directory
 ```
 
@@ -2788,7 +2788,7 @@ For more information, see [Deleting directory files](#deleting-directory-files) 
 Delete all files in a directory file.
 
 ```
-deldir <pathlist>
+deldir <path>
 ```
 
 #### Description
@@ -2860,7 +2860,7 @@ artificially high.
 Modify RBF device descriptors.
 
 ```
-dmode devicename filename options
+dmode <devname> <path> <opts>
 ```
 
 #### Description
@@ -2901,7 +2901,7 @@ number of sectors per track in track zero. Example:
 Display the names of files contained in a directory.
 
 ```
-dir -e -x path
+dir <opts> <path>
 ```
 
 #### Description
@@ -2939,7 +2939,7 @@ file attributes](#examining-and-changing-file-attributes).
 Disassemble NitrOS-9 modules.
 
 ```
-disasm -m module name filename options
+disasm <opts> [<modname> | <path>]
 ```
 
 #### Description
@@ -2956,25 +2956,25 @@ Descriptors\... very useful for building a customized boot file.
 
 #### Options
 
-disasm -m \<module name\>
+disasm -m <module name>
 
 :   links to module in memory - if not found, disasm loads the module from
 	the execution directory then links to it. After disassembly, it
 	unlinks the module.
 
-disasm \<pathlist/module name\>
+disasm <pathlist>/module name>
 
 :  'read's the module from the specified path without loading.
 
 other options:
 
-:   o = display line number,address,object code & source code\... useful
+:   o = display line number,address,object code & source code... useful
 	for hard to crack modules with data embedded in the middle.
 
 	x = look for module in execution directory.
 
 ANY combination of options is allowed (upper or lower case) but they
-\*must\* immediately follow the '-' and there must be no spaces
+*must* immediately follow the '-' and there must be no spaces
 separating the options.
 
 ### DISPLAY
@@ -2982,7 +2982,7 @@ separating the options.
 Display raw characters from hexadecimal.
 
 ```
-display hex {hex}
+display <hex> {<hex>}
 ```
 
 #### Description
@@ -3007,7 +3007,7 @@ and screen control codes) to terminals and other I/O devices.
 Generate a procedure file to copy files.
 
 ```
-dsave opts path
+dsave <opts> <path>
 ```
 
 #### Description
@@ -3019,7 +3019,7 @@ procedure file.
 
 When `dsave` executes, it writes copy commands to *standard output*
 to copy files from the current *data* directory to the directory
-specified by \<path\>. If `dsave` encounters a directory file, it will
+specified by <path>. If `dsave` encounters a directory file, it will
 automatically include `makdir` and `chd` in the output before
 generating copy commands for files in the subdirectory. Since `dsave` is
 recursive in operation, the procedure file exactly replicates all
@@ -3035,9 +3035,9 @@ Available `dsave` options are:
 
   --------------- --------------------------------------------------------
   -b              make output disk a system disk by using source disk's
-				  `OS9Boot` file,. if present.
+				  `OS9Boot` file, if present.
 
-  -b=\<path\>     make output disk a system disk using \<path\> as source
+  -b=<path>       make output disk a system disk using <path> as source
 				  for the `OS9Boot` file.
 
   -i              indent for directory levels
@@ -3049,7 +3049,7 @@ Available `dsave` options are:
   -r              forces the copy command to rewrite the file at its
 				  destination if it already exists
 
-  -s\<integer\>   set copy size parameter to \<integer\> K
+  -s<integer>    set copy size parameter to <integer> K
   --------------- --------------------------------------------------------
 
 For more information, see [Common command formats](#common-command-formats).
@@ -3071,7 +3071,7 @@ Example which copies all files on `d2` to `d1`:
 Display file data in formatted hexadecimal and ASCII.
 
 ```
-dump -h -m -x path
+dump <opts> <path>
 ```
 
 #### Description
@@ -3125,7 +3125,7 @@ correspond to the relative load addresses of memory-module files.
 Echo text to an output path.
 
 ```
-echo text
+echo <text>
 ```
 
 #### Description
@@ -3152,7 +3152,7 @@ include any of the punctuation characters that the shell uses.
 Execute a program as overlay.
 
 ```
-ex module name modifiers parameters
+ex <modname> <opts>
 ```
 
 #### Description
@@ -3189,7 +3189,7 @@ timesharing system procedure files](#setting-up-timesharing-system-procedure-fil
 Convert an S-Record file to a binary file.
 
 ```
-exbin path2 path1
+exbin <path2> <path1>
 ```
 
 #### Description
@@ -3220,7 +3220,7 @@ modules if they are to be loaded or run. Example:
 Initialize disk media.
 
 ```
-format devname
+format <devname>
 ```
 
 #### Description
@@ -3258,7 +3258,7 @@ For more information, see [Physical file organization](#physical-file-organizati
 Display free space remaining on mass-storage device.
 
 ```
-free devname
+free <devname>
 ```
 
 #### Description
@@ -3295,7 +3295,7 @@ For more information, see [Physical file organization](#physical-file-organizati
 Display the usage and syntax of NitrOS-9 commands.
 
 ```
-help {command}
+help {<command>}
 ```
 
 #### Description
@@ -3325,7 +3325,7 @@ available topics for you to choose from.
 Print NitrOS-9 module information.
 
 ```
-ident -opts path -opts
+ident <opts> <path>
 ```
 
 #### Description
@@ -3404,7 +3404,7 @@ Module name
 Initialize a device.
 
 ```
-iniz devicename [...]
+iniz <devname> {<devname>}
 ```
 
 #### Description
@@ -3441,11 +3441,11 @@ irqs
 
 #### Description
 
-Irqs displays a list of the system's IRQ polling table. The IRQ polling
+`irqs` displays a list of the system's IRQ polling table. The IRQ polling
 table contains a list of the service routines for each interrupt handler
 known by the system.
 
-The irqs display header lists the system name, the NitrOS-9 version
+The `irqs` display header lists the system name, the NitrOS-9 version
 number, the maximum number of devices allowed in the device table, and
 the maximum number of entries in the IRQ table.
 
@@ -3454,7 +3454,7 @@ the maximum number of entries in the IRQ table.
 Abort a process.
 
 ```
-kill procID
+kill <procID>
 ```
 
 #### Description
@@ -3501,7 +3501,7 @@ options](#built-in-shell-commands-and-options), [Process states](#process-states
 Link module into memory.
 
 ```
-link memory module name
+link <modname>
 ```
 
 #### Description
@@ -3525,7 +3525,7 @@ programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragme
 List the contents of a text file.
 
 ```
-list path {path}
+list <path> <opts>
 ```
 
 #### Description
@@ -3572,7 +3572,7 @@ files](#text-files).
 Load module(s) from file into memory.
 
 ```
-load path
+load <path> {<path>}
 ```
 
 #### Description
@@ -3744,7 +3744,7 @@ directory files](#deleting-directory-files), [Anonymous directory names](#anonym
 Display the module directory.
 
 ```
-mdir -e
+mdir <opts>
 ```
 
 #### Description
@@ -3791,7 +3791,7 @@ memory](#loading-program-modules-into-memory).
 Combine files together.
 
 ```
-merge path {path}
+merge <path> {<path>}
 ```
 
 #### Description
@@ -3845,7 +3845,7 @@ For more information, see [Basic memory management functions](#basic-memory-mana
 Build and link a boot file.
 
 ```
-os9gen device name
+os9gen <devname>
 ```
 
 #### Description
@@ -3954,7 +3954,7 @@ directory](#the-sys-directory).
 Display processes.
 
 ```
-procs -e
+procs <opts>
 ```
 
 #### Description
@@ -4022,7 +4022,7 @@ pathlist of the user's current execution directory.
 Change the name of a file.
 
 ```
-rename path new name
+rename <path1> <path2>
 ```
 
 #### Description
@@ -4053,7 +4053,7 @@ not possible to change the names of devices, `.`, or `..`
 Basic09 run time package.
 
 ```
-runb i-code module
+runb <modname>
 ```
 
 #### Description
@@ -4077,7 +4077,7 @@ quickly in comparison with interpreted BASICs.
 Save memory module(s) on a file.
 
 ```
-save path modname {modname}
+save <path> <modname> {<modname>}
 ```
 
 #### Description
@@ -4136,7 +4136,7 @@ need be given, the date and time is read from the clock.
 Set a process' priority.
 
 ```
-setpr procID number
+setpr <procID> <priority>
 ```
 
 #### Description
@@ -4179,7 +4179,7 @@ timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 OS-9 command interpreter.
 
 ```
-shell arglist
+shell <opts>
 ```
 
 #### Description
@@ -4250,7 +4250,7 @@ Modifiers
 Suspend process for period of time
 
 ```
-sleep tickcount
+sleep <ticks>
 ```
 
 #### Description
@@ -4272,7 +4272,7 @@ slide. A tick count of zero causes the process to sleep indefinitely
 Copy standard input to multiple output paths
 
 ```
-tee {path}
+tee {<path>}
 ```
 
 #### Description
@@ -4302,7 +4302,7 @@ The example below broadcasts a message to four terminals:
 Change terminal operating mode
 
 ```
-tmode {.} <pathnum> arglist
+tmode {.} <pathnum> <opts>
 ```
 
 #### Description
@@ -4370,7 +4370,7 @@ can be used on an SCFMAN-type devices only). Example:
 Timesharing monitor.
 
 ```
-tsmon pathlist
+tsmon <path>
 ```
 
 #### Description
@@ -4405,7 +4405,7 @@ files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 Tune the printer port on the Color Computer.
 
 ```
-tuneport -s=value
+tuneport <opts>
 ```
 
 #### Description
@@ -4441,7 +4441,7 @@ system startup file to set the value using the `-s` option.
 Unlink memory modules.
 
 ```
-unlink modname {modname}
+unlink <modname> {<modname>}
 ```
 
 #### Description
@@ -4490,7 +4490,7 @@ programs](#loading-multiple-programs).
 Verify or update module header and CRC values.
 
 ```
-verify -u
+verify <opts>
 ```
 
 #### Description
@@ -4535,7 +4535,7 @@ were computed.
 Examine or change device initialization mode values.
 
 ```
-xmode devname arglist
+xmode <devname> <opts>
 ```
 
 #### Description
