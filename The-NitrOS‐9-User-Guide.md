@@ -1676,10 +1676,10 @@ process spends waiting for I/O devices. It can be roughly approximated
 by dividing the process's priority by the sum of the priority numbers
 of all processes:
 
-						 Process Priority
-	Process CPU Share = -------------------
-						 Sum of All Active
-						Process' Priorities
+                         Process Priority
+    Process CPU Share = -------------------
+                         Sum of All Active
+                        Process' Priorities
 
 ## Process states
 
