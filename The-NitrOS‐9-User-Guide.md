@@ -1191,14 +1191,11 @@ Here's a sample shell line which calls the assembler:
 
 In this example:
 
-  `asm` is the verb.
-
-  `sourcefile l -o` are parameters passed to `asm`.
-
-  `\>/p` is a modifier which redirects the output
+* `asm` is the verb.
+* `sourcefile l -o` are parameters passed to `asm`.
+* `\>/p` is a modifier which redirects the output
 							   (listing) to the system's printer.
-
-  `#12K` is a modifier that requests the
+* `#12K` is a modifier that requests the
 							   process be assigned 12K bytes of memory
 							   instead of its (smaller) default amount.
 
