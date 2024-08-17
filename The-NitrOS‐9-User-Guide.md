@@ -2088,13 +2088,13 @@ Modify a file's security attributes.
 
 ```
 attr <path> {options}
-	s = set sharable file
+    s = set sharable file
    -s = inhibit sharable file
-	r = set owner read
+    r = set owner read
    -r = inhibit owner read
-	w = set owner write
+    w = set owner write
    -w = inhibit owner write
-	e = set owner execute
+    e = set owner execute
    -e = inhibit owner execute
    pr = set public read
   -pr = inhibit public read
@@ -2149,8 +2149,8 @@ Make a backup copy of a disk.
 
 ```
 backup <opts> <devname> <devname>
-	e = Exit if any read error occurs
-	s = Print the single drive prompt message
+    e = Exit if any read error occurs
+    s = Print the single drive prompt message
    -v = Don't verify
   #nK = More memory makes backup run faster
 ```
@@ -2859,7 +2859,9 @@ artificially high.
 
 Modify RBF device descriptors.
 
-Usage: dmode devicename filename options
+```
+dmode devicename filename options
+```
 
 #### Description
 
@@ -2898,7 +2900,9 @@ number of sectors per track in track zero. Example:
 
 Display the names of files contained in a directory.
 
-Usage: dir -e -x path
+```
+dir -e -x path
+```
 
 #### Description
 
@@ -2934,7 +2938,9 @@ file attributes](#examining-and-changing-file-attributes).
 
 Disassemble NitrOS-9 modules.
 
-Usage: disasm -m module name filename options
+```
+disasm -m module name filename options
+```
 
 #### Description
 
@@ -2975,7 +2981,9 @@ separating the options.
 
 Display raw characters from hexadecimal.
 
-Usage: display hex {hex}
+```
+display hex {hex}
+```
 
 #### Description
 
@@ -2998,7 +3006,9 @@ and screen control codes) to terminals and other I/O devices.
 
 Generate a procedure file to copy files.
 
-Usage: dsave opts path
+```
+dsave opts path
+```
 
 #### Description
 
@@ -3060,7 +3070,9 @@ Example which copies all files on `d2` to `d1`:
 
 Display file data in formatted hexadecimal and ASCII.
 
-Usage: dump -h -m -x path
+```
+dump -h -m -x path
+```
 
 #### Description
 
@@ -3112,7 +3124,9 @@ correspond to the relative load addresses of memory-module files.
 
 Echo text to an output path.
 
-Usage: echo text
+```
+echo text
+```
 
 #### Description
 
@@ -3137,7 +3151,9 @@ include any of the punctuation characters that the shell uses.
 
 Execute a program as overlay.
 
-Usage: ex module name modifiers parameters
+```
+ex module name modifiers parameters
+```
 
 #### Description
 
@@ -3172,7 +3188,9 @@ timesharing system procedure files](#setting-up-timesharing-system-procedure-fil
 
 Convert an S-Record file to a binary file.
 
-Usage: exbin path2 path1
+```
+exbin path2 path1
+```
 
 #### Description
 
@@ -3201,7 +3219,9 @@ modules if they are to be loaded or run. Example:
 
 Initialize disk media.
 
-Usage: format devname
+```
+format devname
+```
 
 #### Description
 
@@ -3237,7 +3257,9 @@ For more information, see [Physical file organization](#physical-file-organizati
 
 Display free space remaining on mass-storage device.
 
-Usage: free devname
+```
+free devname
+```
 
 #### Description
 
@@ -3272,7 +3294,9 @@ For more information, see [Physical file organization](#physical-file-organizati
 
 Display the usage and syntax of NitrOS-9 commands.
 
-Usage: help {command}
+```
+help {command}
+```
 
 #### Description
 
@@ -3300,7 +3324,9 @@ available topics for you to choose from.
 
 Print NitrOS-9 module information.
 
-Usage: ident -opts path -opts
+```
+ident -opts path -opts
+```
 
 #### Description
 
@@ -3377,7 +3403,9 @@ Module name
 
 Initialize a device.
 
-Usage: iniz devicename \[\...\]
+```
+iniz devicename \[\...\]
+```
 
 #### Description
 
@@ -3409,7 +3437,9 @@ initializes the p (printer) and t2 (terminal 2) devices.
 
 Show the interrupt polling table.
 
-Usage: irqs
+```
+irqs
+```
 
 #### Description
 
@@ -3425,7 +3455,9 @@ the maximum number of entries in the IRQ table.
 
 Abort a process.
 
-Usage: kill procID
+```
+kill procID
+```
 
 #### Description
 
@@ -3470,7 +3502,9 @@ options](#built-in-shell-commands-and-options), [Process states](#process-states
 
 Link module into memory.
 
-Usage: link memory module name
+```
+link memory module name
+```
 
 #### Description
 
@@ -3492,7 +3526,9 @@ programs](#loading-multiple-programs), and [Memory fragmentation](#memory-fragme
 
 List the contents of a text file.
 
-Usage: list path {path}
+```
+list path {path}
+```
 
 #### Description
 
@@ -3537,7 +3573,9 @@ files](#text-files).
 
 Load module(s) from file into memory.
 
-Usage: load path
+```
+load path
+```
 
 #### Description
 
@@ -3580,7 +3618,9 @@ programs](#loading-multiple-programs).
 
 Manage access to the system.
 
-Usage: login
+```
+login
+```
 
 #### Description
 
@@ -3671,7 +3711,9 @@ procedure files](#setting-up-timesharing-system-procedure-files), [The file secu
 
 Create a directory file.
 
-Usage: makdir <path>
+```
+makdir <path>
+```
 
 #### Description
 
@@ -3703,7 +3745,9 @@ directory files](#deleting-directory-files), [Anonymous directory names](#anonym
 
 Display the module directory.
 
-Usage: mdir -e
+```
+mdir -e
+```
 
 #### Description
 
@@ -3748,7 +3792,9 @@ memory](#loading-program-modules-into-memory).
 
 Combine files together.
 
-Usage: merge path {path}
+```
+merge path {path}
+```
 
 #### Description
 
@@ -3769,7 +3815,9 @@ a file or device.
 
 Display free system memory.
 
-Usage: mfree
+```
+mfree
+```
 
 #### Description
 
@@ -3798,7 +3846,9 @@ For more information, see [Basic memory management functions](#basic-memory-mana
 
 Build and link a boot file.
 
-Usage: os9gen device name
+```
+os9gen device name
+```
 
 #### Description
 
@@ -3868,7 +3918,9 @@ As above, but automatically by redirecting `os9gen` standard input:
 
 Print full text error messages.
 
-Usage: printerr
+```
+printerr
+```
 
 #### Description
 
@@ -3903,7 +3955,9 @@ directory](#the-sys-directory).
 
 Display processes.
 
-Usage: procs -e
+```
+procs -e
+```
 
 #### Description
 
@@ -3937,8 +3991,10 @@ Level One Example:
 
 Print the working or execution directory.
 
-Usage: pwd
-Usage: pxd
+```
+pwd
+pxd
+```
 
 #### Description
 
@@ -3967,7 +4023,9 @@ pathlist of the user's current execution directory.
 
 Change the name of a file.
 
-Usage: rename path new name
+```
+rename path new name
+```
 
 #### Description
 
@@ -3996,7 +4054,9 @@ not possible to change the names of devices, `.`, or `..`
 
 Basic09 run time package.
 
-Usage: runb i-code module
+```
+runb i-code module
+```
 
 #### Description
 
@@ -4018,7 +4078,9 @@ quickly in comparison with interpreted BASICs.
 
 Save memory module(s) on a file.
 
-Usage: save path modname {modname}
+```
+save path modname {modname}
+```
 
 #### Description
 
@@ -4042,7 +4104,9 @@ directory.
 
 Activate and set the system clock.
 
-Usage: setime y,m,d,h,m,s
+```
+setime y,m,d,h,m,s
+```
 
 #### Description
 
@@ -4073,7 +4137,9 @@ need be given, the date and time is read from the clock.
 
 Set a process' priority.
 
-Usage: setpr procID number
+```
+setpr procID number
+```
 
 #### Description
 
@@ -4114,7 +4180,9 @@ timeslicing](#processor-time-allocation-and-timeslicing), and [PROCS](#procs).
 
 OS-9 command interpreter.
 
-Usage: shell arglist
+```
+shell arglist
+```
 
 #### Description
 
@@ -4300,7 +4368,9 @@ K set program memory size in 1K increments
 
 Suspend process for period of time
 
-Usage: sleep tickcount
+```
+sleep tickcount
+```
 
 #### Description
 
@@ -4320,7 +4390,9 @@ slide. A tick count of zero causes the process to sleep indefinitely
 
 Copy standard input to multiple output paths
 
-Usage: tee {path}
+```
+tee {path}
+```
 
 #### Description
 
@@ -4348,7 +4420,9 @@ The example below broadcasts a message to four terminals:
 
 Change terminal operating mode
 
-Usage: tmode {.} <pathnum> arglist
+```
+tmode {.} <pathnum> arglist
+```
 
 #### Description
 
@@ -4414,7 +4488,9 @@ can be used on an SCFMAN-type devices only). Example:
 
 Timesharing monitor.
 
-Usage: tsmon pathlist
+```
+tsmon pathlist
+```
 
 #### Description
 
@@ -4447,7 +4523,9 @@ files](#setting-up-timesharing-system-procedure-files), and [LOGIN](#login).
 
 Tune the printer port on the Color Computer.
 
-Usage: tuneport -s=value
+```
+tuneport -s=value
+```
 
 #### Description
 
@@ -4481,7 +4559,9 @@ system startup file to set the value using the `-s` option.
 
 Unlink memory modules.
 
-Usage: unlink modname {modname}
+```
+unlink modname {modname}
+```
 
 #### Description
 
@@ -4528,7 +4608,9 @@ programs](#loading-multiple-programs).
 
 Verify or update module header and CRC values.
 
-Usage: verify -u
+```
+verify -u
+```
 
 #### Description
 
@@ -4571,7 +4653,9 @@ were computed.
 
 Examine or change device initialization mode values.
 
-Usage: xmode devname arglist
+```
+xmode devname arglist
+```
 
 #### Description
 
