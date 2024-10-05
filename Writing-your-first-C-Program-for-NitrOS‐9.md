@@ -63,12 +63,12 @@ Prepare a disk to host with drivewire:
 - mount hello.dsk in DriveWire Server
     (xcode app- run xcode, load project and then run it)
 
-- Connect Macintosh to Foexnix via USB to Serial Adapter
+- Connect Macintosh to Foenix via USB to Serial Adapter
 
-- boot F256, dir /x0
+- boot F256, `dir /x0` and you should see your hello program on the hosted disk image.
 
 
-# # To Do:
 
+# To Do:
 * Directions on how to host your apps on FujiNet Drivewire!
 
