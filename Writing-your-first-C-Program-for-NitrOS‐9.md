@@ -68,3 +68,7 @@ Prepare a disk to host with drivewire:
 - boot F256, dir /x0
 
 
+# # To Do:
+
+* Directions on how to host your apps on FujiNet Drivewire!
+
