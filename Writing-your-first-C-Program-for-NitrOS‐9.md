@@ -24,9 +24,24 @@ Building Hello World in C
 
 # Builing OS9 Apps
 
+### Create the input file:
 
-cmoc --os9 hello.c
+```
+#include <cmoc.h>
 
+main()
+	{printf("hello world\n");}
+
+```
+
+### Compile and link it:
+```
+$ cmoc -v
+cmoc (cmoc 0.1.86)
+
+$ cmoc --os9 hello.c
+
+```
 
 Prepare a disk to host with drivewire:
 
