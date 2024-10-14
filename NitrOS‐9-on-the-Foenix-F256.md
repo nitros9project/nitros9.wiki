@@ -25,6 +25,7 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 	- https://www.amazon.com/gp/product/B07BZMSZ3G
 	- https://earthpeopletechnology.com/?wpsc-product=ept-2232h-sp-s1
 
+>[!NOTE]
 > Personal Note here: I got the $9 "Altera Blaster" and wasted 4 hours reflashing it to no avail. Just get the EarthPeopleTech blaster and don't waste time on anything with a CH55x chip in it. The nice foenix wiki page does also make this warning and I consciously ignored it and wasted the time. Maybe you won't!
 
 - Buy 6809 chip (FNX6809)
@@ -57,6 +58,10 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 - download FEU tar
   - os9-FEU-June.zip
   - http://fujinet.diller.org/z_other/nitros9/os9-FEU-June.zip
+
+>[!NOTE]
+>*This FEU is going to be out of date! The most recent are located for now on the Foenix discord, in the os9-image-release - here is a direct invite and link into that channel: https://discord.gg/BpduF2fVRk*
+
 
 - download FPFA flash for 6809
 	- F256K_WBh_FNX6809_RC9_4B20_April19th.jic
