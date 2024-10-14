@@ -1,6 +1,6 @@
 # Getting started
 
-Current as of July 2024
+Current as of Fall 2024
 
 **Foenix OS-9 Installation**
 
