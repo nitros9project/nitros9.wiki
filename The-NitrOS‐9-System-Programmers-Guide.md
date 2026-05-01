@@ -177,10 +177,10 @@ OS-9 system.
 Notice that the diagram on the previous page indicates a multilevel
 organization.
 
-The first level is the KERNEL and the `CLOCK` MODULE. The kernel provide
+The first level is the kernel and the `clock` modules. The kernel provide
 basic system services such as multitasking, memory management, and links
-all other system modules. The `CLOCK` module is a software handler for the
-specific real-time-clock hardware. `INIT` is an initialization table used
+all other system modules. The `clock` module is a software handler for the
+specific real-time-clock hardware. `init` is an initialization table used
 by the kernel during system startup. It specifies initial table sizes,
 initial system device names, etc.
 
@@ -216,7 +216,7 @@ interpreter. It is technically a program and not part of the operating
 system itself, and is described fully in the OS-9 Users Manual.
 
 Even though all modules can be resident in ROM, generally only the
-KERNEL and `INIT` modules are ROMed in disk-based systems. All other
+kernel (`krn` / `krnp2`) and `init` modules are ROMed in disk-based systems. All other
 modules are loaded into RAM during system startup by a disk bootstrap
 module (not shown on diagram) which is also resident in ROM.
 
@@ -224,8 +224,8 @@ module (not shown on diagram) which is also resident in ROM.
 
 The nucleus of OS-9 is the "kernel", which serves as the system
 administrator, supervisor, and resource manager. It is about 3K bytes
-long and normally resides in two 2K byte ROMs: "P1" residing at
-addresses $F800 - $FFFF, and "P2", which is position-independent. P2
+long and normally resides in two 2K byte ROMs: `krn` residing at
+addresses $F800 - $FFFF, and `krnp2`, which is position-independent. `krnp2`
 only occupies about half (1K) of the ROM, the other space in the ROM is
 reserved for the disk bootstrap module.
 
@@ -249,8 +249,8 @@ passes I/O service requests directly to another the Input/Output Manager
 After a hardware reset, the kernel will initialize the system which
 involves: locating ROMs in memory, determining the amount of RAM
 available, loading any required modules not already in ROM from the
-bootstrap device, and running the system startup task (`SYSGO`). The
-`INIT` module is a table used during startup to specify initial table
+bootstrap device, and running the system startup task (`sysgo`). The
+`init` module is a table used during startup to specify initial table
 sizes and system device names.
 
 ## Kernel service request processing
@@ -705,7 +705,7 @@ the case when device drivers are executed).
 
 > [!NOTE]
 > The actual code for the interrupt polling system is located in the `ioman`
-> module. The kernel P1 and P2 modules contain the physical interrupt
+> module. The `krn` and `krnp2` modules contain the physical interrupt
 > processing routines.
 
 # Memory modules
@@ -1474,12 +1474,12 @@ by device driver.
 V.NDRV This location contains the number of drives that the controller
 can use. Defined by the device driver as the maximum number of drives
 that the controller can work with. `rbf` will assume that there is a
-drive table for each drive. Also see the driver `INIT` routine in this
+drive table for each drive. Also see the driver initialization routine in this
 section.
 
 TABLES This area contains one table for each drive that the controller
 will handle (`rbf` will assume that there are as many tables as
-indicated by V.NDRV). Some time after the driver `INIT` routine has been
+indicated by V.NDRV). Some time after the driver initialization routine has been
 called, `rbf` will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
@@ -1573,7 +1573,7 @@ follows:
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| **ENTRY** | LBRA | `INIT` | INITIALIZE DRIVE |
+| **ENTRY** | LBRA | INIT | INITIALIZE DRIVE |
 | **LBRA** | READ | READ SECTOR |  |
 | **LBRA** | WRITE | WRITE SECTOR |  |
 | **LBRA** | GETSTA | GET STATUS |  |
@@ -1586,9 +1586,9 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters, and its output
 parameters.
 
-### NAME: `INIT`
+### NAME: INIT
 
-| **NAME** | `INIT` |
+| **NAME** | INIT |
 | --- | --- |
 | **INPUT** | (U) = ADDRESS OF DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF THE DEVICE DESCRIPTOR MODULE |
 | **OUTPUT** | NONE |
@@ -1694,7 +1694,7 @@ transfer.
 back in and verify that it was written correctly. This usually does not
 involve a compare of the data.
 
-NOTE 1: If disk writes are to be verified, the `INIT` routine must request
+NOTE 1: If disk writes are to be verified, the INIT routine must request
 the buffer where the sector may be placed when it is read back in. Do
 not copy sector zero into the drive table when it is read back to be
 verified.
@@ -1753,7 +1753,7 @@ module becomes zero). The TERM routine must:
 
 3\. Remove the device from the IRQ polling list.
 
-4\. If the `INIT` routine reserved a 256 byte buffer for verifying disk
+4\. If the INIT routine reserved a 256 byte buffer for verifying disk
 writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) service request.
 
 ### NAME: IRQ SERVICE ROUTINE
@@ -2140,7 +2140,7 @@ a LBRA to the corresponding subroutine. The branch table is as follows:
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| **ENTRY** | LBRA | `INIT` | INITIALIZE DEVICE |
+| **ENTRY** | LBRA | INIT | INITIALIZE DEVICE |
 | **LBRA** | READ | READ CHARACTER |  |
 | **LBRA** | WRITE | WRITE CHARACTER |  |
 | **LBRA** | GETSTA | GET DEVICE STATUS |  |
@@ -2153,9 +2153,9 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters and its output
 parameters.
 
-### NAME: `INIT`
+### NAME: INIT
 
-| **NAME** | `INIT` |
+| **NAME** | INIT |
 | --- | --- |
 | **INPUT** | (U) = ADDRESS OF DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF DEVICE DESCRIPTOR MODULE |
 | **OUTPUT** | NONE |
@@ -2416,7 +2416,7 @@ a separate interrupt service routine.
 *The two routines are asynchronous and therefore must use signals for
 communications and coordination.*
 
-The `INIT` initialization subroutine within the driver package should
+The INIT initialization subroutine within the driver package should
 allocate static storage for the service routine, get the service routine
 address, and execute the [F$IRQ](#firq---add-or-remove-device-from-irq-table) system call to add it to the
 IRQ polling table.
@@ -2543,8 +2543,7 @@ printers. PROM programmers, etc.
 A group of OS-9 aficionados has over the years first written an
 alternative to OS-9 called NitrOS-9, then also disassembled all the
 original Microware code and commented the source code. The software is
-available on the Internet. You can find source code to the Kernel,
-Shell, `INIT`, `SYSGO`, device driver and descriptor modules, and a
+available on the Internet. You can find source code to all modules, and a
 selection of utility commands which can be useful when moving OS-9 to a
 new target system.
 
@@ -2562,7 +2561,7 @@ place of or in addition to these standard modules Device descriptor
 modules may also require adaptation to match device addresses and
 initialization required by the target system.
 
-A `CLOCK` module may be adapted from a standard version, or a new one may
+A `clock` module may be adapted from a standard version, or a new one may
 be created. All other component modules, such as `ioman`, `rbf`, `scf`,
 Shell, and utilities seldom require modification.
 
@@ -2576,7 +2575,7 @@ All the component modules of OS-9 (including all commands and utilities)
 are directly ROMable without modification. In some cases, particularly
 when the target system is to automatically execute an application
 program upon system start-up, it may be necessary to reassemble the two
-modules used during system startup, `INIT` and `SYSGO`.
+modules used during system startup, `init` and `sysgo`.
 
 The first step in designing a ROM-based system is to select which OS-9
 modules to include in ROM. The following checklist is designed to help
@@ -2598,25 +2597,25 @@ c.  If the target system is to perform I/O to character-oriented I/O
 d.  If the target system is to perform disk I/O, include `rbf`, and
     appropriate disk driver and device descriptor modules. As in (c)
     above, change device addresses and initialization if needed. If
-    `rbf` *will not* be included, the `INIT` and `SYSGO` modules *must* be
+    `rbf` *will not* be included, the `init` and `sysgo` modules *must* be
     altered to remove references to disk files.
 
 e.  If the target system requires multiprogramming, time-of-day, or
-    other time-related functions, include a `CLOCK` module for the target
+    other time-related functions, include a `clock` module for the target
     system's real-time clock. Also consider how the clock is to be
-    started,. You may want to ROM the `setime` command, or have `SYSGO`
+    started,. You may want to ROM the `setime` command, or have `sysgo`
     start the clock.
 
 f.  It the target system will receive commands manually, or if any
     application program uses Shell functions, include the SHELL and
-    `SYSGO` modules, otherwise include a modified `SYSGO` module which calls
+    `sysgo` modules, otherwise include a modified `sysgo` module which calls
     your application program instead of Shell.
 
 ## Adapting the initialization module
 
-`INIT` is a module that contains system startup parameters. It *must* be
+`init` is a module that contains system startup parameters. It *must* be
 in ROM in any OS-9 system (it usually resides in the same ROM as the
-kernel). It is a non-executable module named `INIT` and has type
+kernel). It is a non-executable module named `init` and has type
 "system" (code $C). It is scanned once during the system startup. It
 begins with the standard header followed by:
 
@@ -2625,7 +2624,7 @@ begins with the standard header followed by:
 | **$9,$A,$B     Th** | is location contains an upper limit RAM memory address used to override OS-9's automatic end-of-RAM search so that memory may be reserved for I/O device addresses or other special purposes. |
 | **$C** | Number of entries to create in the IRQ polling table. One entry is required for each interrupt- generating device control register. |
 | **$D** | Number of entries to create in the system device table. One entry is required for each device in the system. |
-| **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually `SYSGO`. There must always be a startup module. |
+| **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually `sysgo`. There must always be a startup module. |
 | **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., `rbf` will not be used) this offset *must*be zero. |
 | **$12,$13       O** | ffset to the initial standard path string (typically /TERM). This path is opened as the standard paths for the initial startup module. This offset *must* contain zero if there is none. |
 | **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find `ioman` in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
@@ -2633,20 +2632,20 @@ begins with the standard header followed by:
 
 ## Adapting the sysgo module
 
-`SYSGO` is a program which is the first process started after the system
+`sysgo` is a program which is the first process started after the system
 start-up sequence. Its function is threefold:
 
 -   It does additional high-level system initialization, for example,
-    disk system `SYSGO` call the shell to process the `Startup` shell
+    disk system `sysgo` call the shell to process the `Startup` shell
     procedure file.
 
 -   It starts the first "user" process.
 
 -   It thereafter remains in a "wait" state as insurance against all
     user processes terminating, thus leaving the system halted. If this
-    happens. `SYSGO` can restart the first user program.
+    happens. `sysgo` can restart the first user program.
 
-The standard `SYSGO` module for disk systems cannot be used on non-disk
+The standard `sysgo` module for disk systems cannot be used on non-disk
 based systems unless it is modified to:
 
 1.  Remove initialization of the working execution directory.
@@ -4779,7 +4778,7 @@ Allocates a Task number for the given process.
 | **OUTPUT** | none |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Links to the module named `Boot` or as specified in the `INIT` module;
+Links to the module named `Boot` or as specified in the `init` module;
 calls linked module; and expects the return of a pointer and size of an
 area which is then searched for new modules.
 
