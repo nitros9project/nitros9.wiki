@@ -1310,10 +1310,7 @@ of path descriptors used by RBFMAN.
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
-| **Universal** |  |  |  |
-| **Section (same** |  |  |  |
-| **for all file** |  |  |  |
-| **managers)** |  |  |  |
+| **Universal Section (same for all file managers)** |  |  |  |
 | **PD.PD** | $00 | 1 | Path number |
 | **PD.MOD** | $01 | 1 | Mode (read/write/update) |
 | **PD.CNT** | $02 | 1 | Number of open images |
@@ -1321,9 +1318,11 @@ of path descriptors used by RBFMAN.
 | **PD.CPR** | $05 | 1 | Current process ID |
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
-| **RBFMAN Path** |  |  |  |
-| **Descriptor** |  |  |  |
-| **Definitions** |  |  |  |
+
+RBFMAN Path Descriptor Definitions
+
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
 | **PD.SMF** | $0A | 1 | State flags (see next page) |
 | **PD.CP** | $0B | 4 | Current logical file position (byte addr) |
 | **PD.SIZ** | $0F | 4 | File size |
@@ -1332,12 +1331,11 @@ of path descriptors used by RBFMAN.
 | **PD.SSZ** | $19 | 2 | Segment size |
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
 | **PD.DTB** | $lD | 2 | Address of drive table |
-| **RBFMAN Option** |  |  |  |
-| **Section** |  |  |  |
-| **Definitions** |  |  |  |
-| **(Copied from** |  |  |  |
-| **device** |  |  |  |
-| **descriptor)** |  |  |  |
+
+RBFMAN Option Section Definitions (Copied from device descriptor)
+
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
 | **PD.DRV** | $21 | 1 | Drive number (0..N) |
 | **PD.STP** | $22 | 1 | Step rate |
 | **PD.TYV** | $23 | 1 | Device type |
@@ -1349,12 +1347,11 @@ of path descriptors used by RBFMAN.
 | **PD.T0S** | $2B | 2 | Default number of sectors/track (track 0) |
 | **PD.ILV** | $2D | 1 | Sector interleave factor |
 | **PD.SAS** | $2E | 1 | Segment allocation size |
-| **(the following** |  |  |  |
-| **values are** |  |  |  |
-| ***not* copied** |  |  |  |
-| **from the** |  |  |  |
-| **device** |  |  |  |
-| **descriptor)** |  |  |  |
+
+The following values are not copied from the device descriptor:
+
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
 | **PD.ATT** | $33 | 1 | File attributes (D S PE PW PR E W R) |
 | **PD.FD** | $34 | 3 | File descriptor PSN (physical sector #) |
 | **PD.DFD** | $37 | 3 | Directory file descriptor PSN |
