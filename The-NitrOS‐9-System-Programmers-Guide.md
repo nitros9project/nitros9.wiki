@@ -774,13 +774,13 @@ The first nine bytes of all module headers are identical:
 | **$0,$1** | Sync Bytes ($87,$CD). These two constant bytes are used to locate modules. |
 | **$2,$3** | Module Size. The overall size of the module in bytes (includes CRC). |
 | **$4,$5** | Offset to Module Name. The address of the module name string relative to the start (first sync byte) of the module. The name string can be located anywhere in the module and consists of a string of ASCII characters having the sign bit set on the last character. |
-| **$6** | Module Type/Language Type. See text. |
-| **$7** | Attributes/Revision Level. See text. |
-| **$8** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes |
+| **$6** | Module type/language type. |
+| **$7** | Attributes/revision level. |
+| **$8** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes. |
 
 ### Type/language byte
 
-The module type is coded into the tour most significant bits of byte 6
+The module type is coded into the four most significant bits of byte 6
 of the module header. Eight types are pre-defined by convention, some of
 which are for OS-9's internal use only. The type codes are:
 
@@ -791,10 +791,10 @@ which are for OS-9's internal use only. The type codes are:
 | **$3** | Multi-module (for future use) |
 | **$4** | Data module |
 | **$5-$B** | User-definable |
-| **$C** | OS-9 System module |
-| **$D** | OS-9 File Manager module |
-| **$E** | OS-9 Device Driver module |
-| **$F** | OS-9 Device Descriptor module |
+| **$C** | OS-9 system module |
+| **$D** | OS-9 file manager module |
+| **$E** | OS-9 device driver module |
+| **$F** | OS-9 device descriptor module |
 
 > [!NOTE]
 > 0 is not a legal type code.
@@ -804,8 +804,8 @@ more bytes in their headers defined as follows:
 
 | **MODULE OFFSET** | DESCRIPTION |
 | --- | --- |
-| **$9,$A** | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address |
-| **$B,$C** | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#ffork---create-a-new-process) and [F$Chain](#fchain---load-and-execute-a-new-primary-module) to allocate a process' data area<br>If the module will not be directly executed by a [F$Chain](#fchain---load-and-execute-a-new-primary-module) or [F$Fork](#ffork---create-a-new-process) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space |
+| **$9,$A** | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address. |
+| **$B,$C** | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#ffork---create-a-new-process) and [F$Chain](#fchain---load-and-execute-a-new-primary-module) to allocate a process' data area<br>If the module will not be directly executed by a [F$Chain](#fchain---load-and-execute-a-new-primary-module) or [F$Fork](#ffork---create-a-new-process) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space. |
 
 ## Executable memory module format
 
@@ -841,13 +841,13 @@ Address
  $0C    |                              |              |
         +------------------------------+              |
  $0D    |                              |              |
-        |  (Add&#39;l optional header      |              |
-        |   extensions located here    |              |
+        | (Additional optional header  |              |
+        |   extensions located here)   |              |
         |                              |              |
         |  .  .  .  .  .  .  .  .  .   |              |
         |                              |              |
         |                              |              |
-        |       Module Body            |              |
+        |         Module Body          |              |
         | object code, constants, etc. |              |
         |                              |              |
         |                              |              |
@@ -906,7 +906,7 @@ hierarchical, as illustrated below:
                +-----------------------+
                !                       !
                ! Input/Output Manager  !
-               !       (IOMAN)         !
+               !       (woman)         !
                !                       !
                +-----------------------+
                   !                 !
@@ -914,7 +914,7 @@ hierarchical, as illustrated below:
  +--------------------+       +--------------------+
  !                    !       !                    !
  ! Disk File Manager  !       ! Char. File Manager !    More
- !        (RBF)       !       !        (SCF)       ! -> opt.
+ !        (ref)       !       !        (sci)       ! -> opt.
  !                    !       !                    !
  +--------------------+       +--------------------+
       !          !                !           !
@@ -935,7 +935,7 @@ hierarchical, as illustrated below:
 
 ## The input/output manager (`ioman`)
 
-The Input/output Manager (`ioman`) module provides the first level of
+The input/output Manager (`ioman`) module provides the first level of
 service for I/O system calls by routing data on I/O paths from processes
 to/from the appropriate file managers and device drivers. It maintains
 two important internal OS-9 data structures: the device table and the
@@ -981,7 +981,7 @@ low-level I/O transfers to or from a specific type of I/O device
 hardware controller. These modules are reentrant so one copy of the
 module can simultaneously run several different devices which use
 identical I/O controllers. For example the device driver for 6850 serial
-interfaces is called `acia` and can communicate to any number of serial
+interfaces is called `sc6850` and can communicate to any number of serial
 terminals.
 
 Device driver modules use a standard module header and are given a
@@ -1025,7 +1025,7 @@ consists of a standard module header that has a type **device descriptor**
 | --- | --- |
 | **$9,$A** | File manager name string relative address. |
 | **$B,$C** | Device driver name string relative address |
-| **$D** | Mode/Capabilities. (D S PE PW PR E W R) |
+| **$D** | Mode/Capabilities. (`D` `S` `PE` `PW` `PR` `E` `W` `R`) |
 | **$E,$F,$10** | Device controller absolute physical (24-bit) address |
 | **$11** | Number of bytes (`n` bytes in initialization table) |
 | **$12,$12+n** | Initialization table |
@@ -1103,19 +1103,19 @@ $12,$12+N  |                             |              |
 ## Path descriptors
 
 Every open path is represented by a data structure called a path
-descriptor ("PD"). It contains the information required by the file
+descriptor. It contains the information required by the file
 managers and device drivers to perform I/O functions. Path descriptors
 are exactly 64 bytes long and are dynamically allocated and deallocated
 by `ioman` as paths are opened and closed.
 
-PDs are INTERNAL data structures that are not normally referenced from
+Path descriptors are internal data structures that are not normally referenced from
 user or applications programs. In fact, it is almost impossible to
-locate a path's PD when OS-9 is in user mode. The description of PDs is
+locate a path's descriptor when OS-9 is in user mode. The description of path descriptors is
 mostly of interest to, and presented here for those programmers who need
 to write custom file managers, device drivers, or other extensions to
 OS-9.
 
-PDs have three sections: the first 10-byte section is defined
+Path descriptors have three sections: the first 10-byte section is defined
 universally for all file managers and device drivers, as shown below.
 
 | **Name** | Addr | Size | Description |
@@ -1347,13 +1347,13 @@ The following values are not copied from the device descriptor:
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
-| **PD.ATT** | $33 | 1 | File attributes (D S PE PW PR E W R) |
+| **PD.ATT** | $33 | 1 | File attributes (`D` `S` `PE` `PW` `PR` `E` `W` `R`) |
 | **PD.FD** | $34 | 3 | File descriptor PSN (physical sector #) |
 | **PD.DFD** | $37 | 3 | Directory file descriptor PSN |
 | **PD.DCP** | $3A | 4 | File's directory entry pointer |
 | **PD.DVT** | $3E | 2 | Address of device table entry |
 
-State Flag (PD.SMF): the bits of this byte are defined as:
+State Flag (`PD.SMF`): the bits of this byte are defined as:
 
     bit 0 = set if current buffer has been altered
     bit 1 = set if current sector is in buffer
@@ -1451,23 +1451,23 @@ remainder in any manner. This static storage is used as follows:
 
 
 > [!NOTE]
-> V.PAGE through V.USER are predefined in the `os9defs` file.
-> V.NDRV, DRVBEG, DRVMEM are predefined in the `sc` file.
+> `V.PAGE` through `V.USER` are predefined in the `os9defs` file.
+> `V.NDRV`, `DRVBEG`, `DRVMEM` are predefined in the `scfdefs` file.
 
-V.PAGE, V.PORT These three bytes are defined by `ioman` as the 24-bit
+`V.PAGE`, `V.PORT` These three bytes are defined by `ioman` as the 24-bit
 device address.
 
-V.LPRC This location contains the process ID of the last process to use
+`V.LPRC` This location contains the process ID of the last process to use
 the device. Not used by `rbf`-type device drivers.
 
-V.BUSY This location contains the process ID of the process currently
+`V.BUSY` This location contains the process ID of the process currently
 using the device. Defined by `rbf`.
 
-V.WAKE This location contains the process-ID of any process that is
+`V.WAKE` This location contains the process-ID of any process that is
 waiting for the device to complete I/O (0 = NO PROCESS WAITING). Defined
 by device driver.
 
-V.NDRV This location contains the number of drives that the controller
+`V.NDRV` This location contains the number of drives that the controller
 can use. Defined by the device driver as the maximum number of drives
 that the controller can work with. `rbf` will assume that there is a
 drive table for each drive. Also see the driver initialization routine in this
@@ -1475,11 +1475,11 @@ section.
 
 TABLES This area contains one table for each drive that the controller
 will handle (`rbf` will assume that there are as many tables as
-indicated by V.NDRV). Some time after the driver initialization routine has been
+indicated by `V.NDRV`). Some time after the driver initialization routine has been
 called, `rbf` will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
-first part of the identification sector (up to DD.SIZ) into it, Also see
+first part of the identification sector (up to `DD.SIZ`) into it, Also see
 the [Identification Sector](#identification-sector) section of this manual. The
 format of each drive table is as given below:
 
@@ -1500,23 +1500,23 @@ format of each drive table is as given below:
 | **$17** | V.BMB | RMB 1 | Bit-map Use Flag |
 | **$18** | DRVMEM | EQU . | Size of Each Drive Table |
 
-DD.TOT This location contains the total number of sectors contained on
+`DD.TOT` This location contains the total number of sectors contained on
 the disk.
 
-DD.TKS This location contains the track size (in sectors).
+`DD.TKS` This location contains the track size (in sectors).
 
-DD.MAP This location contains the number of bytes in the disk allocation
+`DD.MAP` This location contains the number of bytes in the disk allocation
 bit map.
 
-DD.BIT This location contains the number of sectors that each bit
+`DD.BIT` This location contains the number of sectors that each bit
 represents in the disk allocation bit map.
 
-DD.DIR This location contains the logical sector number of the disk root
+`DD.DIR` This location contains the logical sector number of the disk root
 directory.
 
-DD.OWN This location contains the disk owner's user number.
+`DD.OWN` This location contains the disk owner's user number.
 
-DD.APT This location contains the disk access permission attributes as
+`DD.APT` This location contains the disk access permission attributes as
 defined below:
 
     BIT 7 - D (DIRECTORY IF SET)
@@ -1551,10 +1551,10 @@ value, specified by IT.T0S in the device descriptor).
 
 DD.RES RESERVED FOR FUTURE USE
 
-V.TRAK This location contains the current track which the head is on and
+`V.TRAK` This location contains the current track which the head is on and
 is updated by the driver.
 
-V.BMB This location is used by `rbf` to indicate whether or not the
+`V.BMB` This location is used by `rbf` to indicate whether or not the
 disk allocation bit map is currently in use (0 = not in use). The disk
 driver routines must not alter this location.
 
@@ -1596,10 +1596,10 @@ parameters.
     read back and verified after a write.
 
 2.  Initialize the device permanent storage. For floppy disk controller
-    typically this consists of initializing V.NDRV to the number of
+    typically this consists of initializing `V.NDRV` to the number of
     drives that the controller will work with, initializing DD.TOT in
     the drive table to a non-zero value so that sector zero may be read
-    or written to, and initializing V.TRAK to $FF so that the first
+    or written to, and initializing `V.TRAK` to $FF so that the first
     seek will find track zero.
 
 3.  Place the IRQ service routine on the IRQ polling list by using the
@@ -1610,7 +1610,7 @@ parameters.
 
 > [!NOTE]
 > Prior to being called, the device permanent storage will be
-> cleared (set to zero) except for V.PAGE and V.PORT which will contain
+> cleared (set to zero) except for `V.PAGE` and `V.PORT` which will contain
 > the 24 bit device address. The driver should initialize each drive table
 > appropriately for the type of disk the driver expects to be used on the
 > corresponding drive.
@@ -1627,9 +1627,9 @@ parameters.
 Read a sector from the disk and place it in the sector buffer (256
 byte). Below are the things that the disk driver must do:
 
-1\. Get the sector buffer address from PD.BUF in the path descriptor.
+1\. Get the sector buffer address from `PD.BUF` in the path descriptor.
 
-2\. Get the drive number from PD.,DRV in the path descriptor.
+2\. Get the drive number from `PD.DRV` in the path descriptor.
 
 3\. Compute the physical disk address from the logical sector.
 
@@ -1637,9 +1637,9 @@ number.
 
 4\. Initiate the read operation.
 
-5\. Copy V.BUSY to V.WAKE, then go to sleep and wait for the I/O to
+5\. Copy `V.BUSY` to `V.WAKE`, then go to sleep and wait for the I/O to
 complete (the IRQ service routine is responsible for sending a wake up
-signal). After awakening, test V.WAKE to see if it is clear, if not, go
+signal). After awakening, test `V.WAKE` to see if it is clear, if not, go
 back to sleep.
 
 If the disk controller can not be interrupt driven it will be necessary
@@ -1647,10 +1647,10 @@ to perform programmed I/O.
 
 NOTE 1: Whenever logical sector zero is read, the first part of this
 sector must be copied into the proper drive table (get the drive number
-from PD.DRV in the path descriptor). The number of bytes to copy is
-DD.SIZ.
+from `PD.DRV` in the path descriptor). The number of bytes to copy is
+`DD.SIZ`.
 
-NOTE 2: The drive number (PD.DRv) should be used to compute the offset
+NOTE 2: The drive number (`PD.DRV`) should be used to compute the offset
 to the corresponding drive table as follows:
 
     LDA PD.DRV.Y Get drive number
@@ -1671,22 +1671,22 @@ to the corresponding drive table as follows:
 Write the sector buffer (256 bytes) to the disk. Below are the things
 that a disk driver must do:
 
-1\. Get the sector buffer address from PD.BUF in the path descriptor.
+1\. Get the sector buffer address from `PD.BUF in the path descriptor.
 
-2\. Get the drive number from PD.DRV in the path descriptor.
+2\. Get the drive number from `PD.DRV` in the path descriptor.
 
 3\. Compute the physical disk address from the logical sector number.
 
 4\. Initiate the write operation.
 
-5\. Copy V.BUSY to V.WAKE, then go to sleep and wait for the I/O to
+5\. Copy `V.BUSY` to `V.WAKE`, then go to sleep and wait for the I/O to
 complete (the IRQ service routine is responsible for sending the wakeup
-signal). After awakening, test V.WAKE to see if it is clear, if it is
+signal). After awakening, test `V.WAKE` to see if it is clear, if it is
 not, then go back to sleep. If the disk controller can not be
 interrupt-driven, it will be necessary to perform a programmed I/O
 transfer.
 
-6\. If PD.VFY in the path descriptor is equal to zero, read the sector
+6\. If `PD.VFY` in the path descriptor is equal to zero, read the sector
 back in and verify that it was written correctly. This usually does not
 involve a compare of the data.
 
@@ -1695,7 +1695,7 @@ the buffer where the sector may be placed when it is read back in. Do
 not copy sector zero into the drive table when it is read back to be
 verified.
 
-NOTE 2: Use the drive number (PD.DRV) to compute the offset to the
+NOTE 2: Use the drive number (`PD.DRV`) to compute the offset to the
 corresponding drive table as shown for the READ routine.
 
 ### NAME: GETSTA PUTSTA
@@ -1714,7 +1714,7 @@ operating parameters as specified for the [I$GetStt](#igetstt---get-file-device-
 It may be necessary to examine or change the register stack which
 contains the values of MPU registers at the time of the
 [I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service request. The
-address of the register stack may be found in PD.RGS, which is located
+address of the register stack may be found in `PD.RGS`, which is located
 in the path descriptor, . The following offsets may be used to access
 any particular value in the register stack:
 
@@ -1766,9 +1766,9 @@ interrupt-driven device drivers. Its function is to:
 1\. Service device interrupts.
 
 2\. When the I/O is complete, the IRQ service routine should send a wake
-up signal to the process whose process ID is in V.WAKE
+up signal to the process whose process ID is in `V.WAKE`.
 
-Also clear V.WAKE as a flag to the mainline program that the IRQ has
+Also clear `V.WAKE` as a flag to the mainline program that the IRQ has
 indeed occurred.
 
 > [!NOTE]
@@ -1861,64 +1861,64 @@ in this mode will have the high order bit cleared.
 
 The following path descriptor values control the line editing functions:
 
-If PD.UPC \<\> 0 bytes input or output in the range `a..z` are made
+If `PD.UPC` \<\> 0 bytes input or output in the range `a..z` are made
 `A..Z`
 
-If PD.EKO \<\> 0, input bytes are echoed, except that undefined control
+If `PD.EKO` \<\> 0, input bytes are echoed, except that undefined control
 characters in the range $0..$1F print as `.`
 
-If PD.ALF \<\> 0, carriage returns are automatically followed by line
+If `PD.ALF` \<\> 0, carriage returns are automatically followed by line
 feeds.
 
-If PD.NUL \<\> 0, After each CR/LF a PD.NUL nulls (always $00) are
+If `PD.NUL` \<\> 0, After each CR/LF a `PD.NUL` nulls (always $00) are
 sent.
 
-If PD.PAU \<\> 0, Auto page pause will occur after every PD.PAU lines
+If `PD.PAU` \<\> 0, Auto page pause will occur after every `PD.PAU` lines
 since the last input.
 
-If PD.BSP \<\> 0, `scf` will recognize PD.BSP as the input backspace
-character, and will echo PD.BSE (the backspace echo character) if PD.BSO
-= 0, or PD.BSE, space, PD.BSE if PD.BSO \<\> 0.
+If `PD.BSP` \<\> 0, `scf` will recognize `PD.BSP` as the input backspace
+character, and will echo `PD.BSE` (the backspace echo character) if `PD.BSO`
+= 0, or `PD.BSE`, space, `PD.BSE` if `PD.BSO` \<\> 0.
 
-If PD.DEL \<\> 0, `scf` will recognize PD.DEL the delete line character
+If `PD.DEL` \<\> 0, `scf` will recognize `PD.DEL` the delete line character
 (on input), and echo the backspace sequence over the entire line if
-PD.DLO = 0, or echo CR/LF if PD.DLO \<\> 0.
+`PD.DLO` = 0, or echo CR/LF if `PD.DLO` \<\> 0.
 
-PD.EOR defines the end of record character. This is the last character
+`PD.EOR` defines the end of record character. This is the last character
 an each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and terminates the output
-([I$WritLn](#iwritln---write-line-of-text-with-editing)) when this character is sent. Normally PD.EOR
+([I$WritLn](#iwritln---write-line-of-text-with-editing)) when this character is sent. Normally `PD.EOR`
 will be set to $0D. If it is set to zero, `scf`'s [I$ReadLn](#ireadln---read-a-text-line-with-editing)
 will NEVER terminate, unless an EOF occurs.
 
-If PD.EOF \<\> 0, it defines the end of file character. `scf` will
+If `PD.EOF` \<\> 0, it defines the end of file character. `scf` will
 return an end-of-file error on [I$Read](#iread---read-data-from-a-file-or-device) or
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) if this is the first (and only) character input.
 It can be disabled by setting its value to zero.
 
-If PD.RPR \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
+If `PD.RPR` \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
 this character, echo a carriage return \[optional line feed\], and then
 reprint the current line.
 
-If PD.DUP \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
+If `PD.DUP` \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
 is in the input buffer through the first `PD.EOR` character.
 
-If PD.PSC \<\> 0, output is suspended before the next `PD.EOR` character
+If `PD.PSC` \<\> 0, output is suspended before the next `PD.EOR` character
 when this character is input. This will also delete any type ahead
 input for [I$ReadLn](#ireadln---read-a-text-line-with-editing).
 
-If PD.INT \<\> 0, and is received on input, a keyboard interrupt signal
+If `PD.INT` \<\> 0, and is received on input, a keyboard interrupt signal
 is sent to the last user of this path. Also it will terminate the
 current I/O request (it any) with an error identical to the keyboard
 interrupt signal code. This location normally is set to a [
 +control+C]{.keycombo} character.
 
-If PD.QUT \<\> 0, and is received on input, a keyboard abort signal is
+If `PD.QUT` \<\> 0, and is received on input, a keyboard abort signal is
 sent to the last user of this path. Also it will terminate the current
 I/O request (if any) with an error code identical to the keyboard
 interrupt signal code. This location is normally set to a [
 +control+Q]{.keycombo} character.
 
-If PD.OVF \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
+If `PD.OVF` \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
 its input byte count without finding a `PD.EOR` character.
 
 > [!NOTE]
@@ -2072,57 +2072,57 @@ This static storage is defined as:
 | **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
 | **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
 | **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
-| **$F** | V.`scf` | EQU . | END OF `scf` DEFINITIONS |
+| **$F** | V.SCF | EQU . | END OF scf DEFINITIONS |
 
-V.PAGE, V.PORT These three bytes are defined by `ioman` to be the 24 bit
+`V.PAGE`, `V.PORT` These three bytes are defined by `ioman` to be the 24 bit
 device address.
 
-V.LPRC This location contains the process ID of the last process to use
+`V.LPRC` This location contains the process ID of the last process to use
 the device. The IRQ service routine is responsible for sending this
 process the proper signal in case a `QUIT` character or an `INTERRUPT`
 character is received. Defined by `scf`.
 
-V. BUSY This location contains the process ID of the process currently
+`V.BUSY` This location contains the process ID of the process currently
 using the device (zero if it is not being used). This is used by `scf`
 to prevent more than one process from using the device at the same
 moment. Defined by `scf`.
 
-V.WAKE This location contains the process ID of any process that is
+`V.WAKE` This location contains the process ID of any process that is
 waiting for the device to complete I/O (or zero if there is none
 waiting). The interrupt service routine should check this location to
 see if a process is waiting and if so, send it a wake up signal. Defined
 by the device driver.
 
-V.TYPE This location contains any special characteristics of a device.
+`V.TYPE` This location contains any special characteristics of a device.
 It is typically used as a value to initialize the device control
 register, for parity etc. It is defined by `scf` which copies its value
-from PD.PAR in the path descriptor.
+from `PD.PAR` in the path descriptor.
 
-V.LINE This location contains the number of lines left till end of page.
+`V.LINE` This location contains the number of lines left till end of page.
 Paging is handled by `scf` and not by the device driver.
 
-V.PAUS This location is a flag used by `scf` to indicate that a pause
+`V.PAUS` This location is a flag used by `scf` to indicate that a pause
 character has been received. Setting its value to anything other than
 zero will cause `scf` to stop transmitting characters at the end of the
-next line. Device driver input routines must set V.PAUS in the ECHO
+next line. Device driver input routines must set `V.PAUS` in the ECHO
 device's static storage area. `scf` will check this value in the ECHO
 device's static storage when output is sent.
 
-V.DEV2 This location contains the address of the ECHO (attached)
+`V.DEV2` This location contains the address of the ECHO (attached)
 device's static storage area. Typically the device and the attached
 device are one and the same. However they may be different as in the
 case of a keyboard and a memory mapped video display. Defined by `scf`.
 
-V.INTR Keyboard interrupt character. It is defined by `scf`, which
-copies its value from PD.INT in the path descriptor.
+`V.INTR` Keyboard interrupt character. It is defined by `scf`, which
+copies its value from `PD.INT` in the path descriptor.
 
-V.QUIT Keyboard abort character. It is defined by `scf` which copies
-its value from PD.QUT in the path descriptor.
+`V.QUIT` Keyboard abort character. It is defined by `scf` which copies
+its value from `PD.QUT` in the path descriptor.
 
-V.PCHR Pause character. It is defined by `scf` which copies its value
-from PD.PSC in the path descriptor.
+`V.PCHR` Pause character. It is defined by `scf` which copies its value
+from `PD.PSC` in the path descriptor.
 
-V.ERR This location is used to accumulate I/O errors. Typically it is
+`V.ERR` This location is used to accumulate I/O errors. Typically it is
 used by the IRQ service routine to record errors so that they may be
 reported later when `scf` calls one of the device driver routines.
 
@@ -2167,7 +2167,7 @@ parameters.
 necessary).
 
 > [!NOTE]
-> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `ioman` and `SCFMAN`.
+> Prior to being called, the device static storage will be cleared (set to zero) except for `V.PAGE` and `V.PORT` which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `ioman` and `SCFMAN`.
 
 ### NAME: READ
 
@@ -2180,11 +2180,11 @@ necessary).
 
 This routine should get the next character from the input buffer. If
 there is no data ready, this routine should copy its process ID from
-V.BUSY into V.WAKE and then use the [F$Sleep](#fsleep---put-calling-process-to-sleep) service request
+`V.BUSY` into `V.WAKE` and then use the [F$Sleep](#fsleep---put-calling-process-to-sleep) service request
 to put itself to sleep.
 
 Later when data is received, the IRQ service routine will leave the data
-in a buffer, then check V.WAKE to see if any process is waiting for the
+in a buffer, then check `V.WAKE` to see if any process is waiting for the
 device to complete I/O. If so, the IRQ service routine should send a
 wakeup signal to it.
 
@@ -2202,11 +2202,11 @@ wakeup signal to it.
 
 This routine places a data byte into an output buffer and enables the
 device output interrupts. It the data buffer is already full, this
-routine should copy its process ID from V.BUSY into V.WAKE and then put
+routine should copy its process ID from `V.BUSY` into `V.WAKE` and then put
 itself to sleep.
 
 Later when the IRQ service routine transmits a character and makes room
-for more data in the buffer, it will check V.WAKE to see if there is a
+for more data in the buffer, it will check `V.WAKE` to see if there is a
 process waiting for the device to complete I/O. It there is, it will
 send a wake up signal to that process.
 
@@ -2233,7 +2233,7 @@ not defined by Microware will be passed to the device driver.
 It may be necessary to examine or change the register packet which
 contains the values of the 6809 registers at the time the service
 request was issued. The address of the register packet may be found in
-PD.RGS, which is located in the path descriptor. The following offsets
+`PD.RGS`, which is located in the path descriptor. The following offsets
 may be used to access any particular value in the register packet:
 
 | **OFFSET** | MNEMONIC | MPU REGISTER |  |  |
@@ -2287,15 +2287,15 @@ device drivers. The main things that it does are:
     buffers which are defined in the device static storage.
 
 2.  Wake up any process waiting for I/O to complete by checking to see
-    if there is a process ID in V.WAKE (non-zero) and it so send a
+    if there is a process ID in `V.WAKE` (non-zero) and it so send a
     wakeup signal to that process.
 
 3.  If the device is ready to send more data and the output buffer is
     empty, disable the device's "ready to transmit" interrupts.
 
-4.  If a pause character is received, set V.PAUS in the attached device
+4.  If a pause character is received, set `V.PAUS` in the attached device
     static storage to a non-zero value. The address of the attached
-    device static storage is in V.DEV2.
+    device static storage is in `V.DEV2`.
 
 When the IRQ service routine finishes servicing an interrupt, it must
 clear the carry and exit with an RTS instruction.
@@ -4135,7 +4135,7 @@ to backspace, line delete, echo automatic line feed, etc.
 
 `scf` requires that the last byte entered be an end-of-record character
 (normally carriage return). If more data is entered than the maximum
-specified, it will not be accepted and a PD.OVF character (normally
+specified, it will not be accepted and a `PD.OVF` character (normally
 bell) will be echoed.
 
 After all data in the file has been read, the next
