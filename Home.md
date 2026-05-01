@@ -13,10 +13,10 @@ The Color Computer (CoCo) platform encompasses three machines: the TRS-80 Color 
 
 - [NitrOS-9 on the Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
 
-## Foenix F256
-The [Foenix F256](www.c256foenix.com) is a modern retro-computing platform that has support for the 6809 microprocessor. OS-9 supports this platform with its own dedicated port.
+## Wildbits
+The Wildbits is a modern retro-computing platform that has support for the 6809 microprocessor. OS-9 supports this platform with its own dedicated port.
 
-- [NitrOS-9 on the Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
+- [NitrOS-9 on the Wildbits](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Wildbits)
 
 # How To Documents
 - [[Writing your first C Program for NitrOS‐9]]

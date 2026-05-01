@@ -2,7 +2,7 @@
 
 Current as of Fall 2024
 
-**Foenix OS-9 Installation**
+**Wildbits OS-9 Installation**
 
 Another resource is the [f256foenix.com Wiki page](http://wiki.f256foenix.com/index.php?title=OS-9).
 
@@ -16,7 +16,7 @@ You should watch this video as it has a good visual overview of most of the step
 - Windows Workstation - to install Quartus, connect to FPGA port and re-program FPGA for 6809
 - Macintosh workstation - connect via USB port (mini, NOT Micro) run fnxmgr to flash RAM with boot-loader, create SD card for OS-9
 
-You can use a Windows or Linux for this as well, I have not done that. I used a Windows 10 laptop and a Mac M3 running Sonoma to perform the follow steps to a Foenix F256K system.
+You can use a Windows or Linux for this as well, I have not done that. I used a Windows 10 laptop and a Mac M3 running Sonoma to perform the follow steps to a Wildbits system.
 
 # Purchases
 
@@ -34,7 +34,7 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
 
 # Installation
 
-- Open the F256
+- Open the Wildbits
 - Remove the 6502
 - Install FNX6809 - note pin 1 and orient properly 
 - install a battery - CR2032
@@ -60,7 +60,7 @@ You can use a Windows or Linux for this as well, I have not done that. I used a 
   - http://fujinet.diller.org/z_other/nitros9/os9-FEU-June.zip
 
 >[!NOTE]
->*This FEU is going to be out of date! The most recent are located for now on the Foenix discord, in the os9-image-release - here is a direct invite and link into that channel: https://discord.gg/BpduF2fVRk*
+>*This FEU is going to be out of date! The most recent are located for now on the Wildbits discord, in the os9-image-release - here is a direct invite and link into that channel: https://discord.gg/BpduF2fVRk*
 
 
 - download FPFA flash for 6809
@@ -81,29 +81,29 @@ On the Mac, use brew to install these as you may need them (to unarchive some fi
 - brew install --cask balenaetcher
 
 
-# Flashing F256K
+# Flashing Wildbits
 
 - Win10 boot
 - install Quartus 18
 - copy DLL into bin64 dir
-- Connect Flasher cable to Foenix bottom, connect to USB
-- Turn ON FOENIX
+- Connect Flasher cable to Wildbits bottom, connect to USB
+- Turn ON Wildbits
 - Let windows find driver and install (W10 should find and auto install)
 - Reboot
 - Run Programmer Quartus Prime 18.x
 - Add Hardware - your Flasher should appear
 - click on file and then start (see screenshots)
 - flash will complete, no errors
-- Turn off Foenix, disconnect flasher.
+- Turn off Wildbits, disconnect flasher.
 - Set aside W10
-- Foenix will have a black screen with green border - this is expected
+- Wildbits will have a black screen with green border - this is expected
 
 
 # Installing OS-9 Bootstrap (Level 1)
 
 - Boot Macintosh
-- connect USB cable from Mac to Foenix
-- Power on Foenix
+- connect USB cable from Mac to Wildbits
+- Power on Wildbits
 - use git to pull foenixManager repo
 - unzip os9-FEU-June.zip in the foenix Manager folder
 - Open terminal go to foenix Manager folder
@@ -128,7 +128,7 @@ total 80
 
 - you should see those 6 files.
 
-- Find your local Foenix device
+- Find your local Wildbits device
 
 ```
 $ ls -l /dev |grep cu
@@ -137,7 +137,7 @@ crw-rw-rw-  1 root     wheel      0x9000005 Jul  5 17:46 cu.usbmodemQ08208334611
 crw-rw-rw-  1 root     wheel      0x9000001 Jul  1 11:32 cu.wlan-debug
 ```
 
-- Foenix device will be like: cu.usbmodemQ08208334611
+- Wildbits device will be like: cu.usbmodemQ08208334611
 
 
 - Edit foenixmgr.ini
@@ -164,7 +164,7 @@ $ pwd
 [your paths]FoenixMgr/os9FEU-June
 ```
 
-- use fnxmgr to bulk-flash OS1 onto Foenix
+- use fnxmgr to bulk-flash OS1 onto Wildbits
 ```
 $ python ../FoenixMgr/fnxmgr.py --flash-bulk ./bulk.csv 
 
@@ -201,9 +201,9 @@ Flash sector programmed...
 	- choose SD card as target
 	- ignore its messages about partitions and just flash, it takes about 2 seconds)
 - eject card
-- insert card into Foenix
+- insert card into Wildbits
 
-## On Foenix FEU screen:
+## On Wildbits FEU screen:
 
 - type 'o' to boot OS-9
 - type 's' to boot from SD card
@@ -211,6 +211,5 @@ Flash sector programmed...
 - NitrOS-9 will load, bootscreen will appear and a shell is spawned.
 
 - You are done
-
 
 
