@@ -654,27 +654,27 @@ priority. This is accomplished by keeping the entries sorted by
 priority, which is a number between 0 (lowest) and 255 (highest). Each
 entry in the table has 6 variables:
 
-1.  POLLING ADDRESS: The address of the device's status register, which
+1.  **Polling address:** The address of the device's status register, which
     must have a bit or bits that indicate it is the source of an
     interrupt.
 
-2.  MASK BYTE; This byte selects one or more bits within the device
+2.  **Mask byte:** a byte that selects one or more bits within the device
     status register that are interrupt request flag(s). A set bit
     identifies the active bit(s).
 
-3.  FLIP BYTE: This byte selects whether the bits in the device status
+3.  **Flip byte:** a byte that selects whether the bits in the device status
     register are true when set or true when cleared. Cleared bits
     indicate active when set.
 
-4.  SERVICE ROUTINE ADDRESS: The user-supplied address of the device's
+4.  **Service routine address:** the user-supplied address of the device's
     interrupt service routine.
 
-5.  STATIC STORAGE ADDRESS: a user-supplied ter to the permanent storage
+5.  **Static storage address:** a user-supplied pointer to the permanent storage
     required by the device service routine.
 
-6.  PRIORITY; The device priority number: 0 to 255. This value
+6.  **Priority:** the device priority number: 0 to 255. This value
     determines the order in which the devices in the polling table will
-    be polled. Note: this is not the same as a process priority which is
+    be polled. This is not the same as a process priority which is
     used by the execution scheduler to decide which process gets the
     next time slice for MPU execution.
 
