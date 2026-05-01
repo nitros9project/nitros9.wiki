@@ -596,21 +596,14 @@ jump-extended-indirect instruction which vector the MPU to the actual
 interrupt service routine. A RAM vector table in page zero of memory
 contains the target addresses of the jump instructions as follows:
 
-  -----------------------------------------------------------------------
-  INTERRUPT                           ADDRESS
-  ----------------------------------- -----------------------------------
-  SWI3                                $002C
-
-  SWI2                                $002E
-
-  FIRQ                                $0030
-
-  IRQ                                 $0032
-
-  SWI                                 $0034
-
-  NMI                                 $0036
-  -----------------------------------------------------------------------
+| **INTERRUPT** | ADDRESS |
+| --- | --- |
+| **SWI3** | $002C |
+| **SWI2** | $002E |
+| **FIRQ** | $0030 |
+| **IRQ** | $0032 |
+| **SWI** | $0034 |
+| **NMI** | $0036 |
 
 OS-9 initializes each of these locations after reset to point to a
 specific service routine in the kernel. The SWI, SWI2, and SWI3 vectors
@@ -628,45 +621,27 @@ it is necessary to restore the original service routines after altering
 the RAM vectors. On the next page are the definitions of both the actual
 hardware interrupt vector table, and the secondary vector table:
 
-  -----------------------------------------------------------------------
-  VECTOR          ADDRESS         
-  --------------- --------------- ---------------------------------------
-  Secondary                       
-  Vector Table                    
-
-  TICK            $FFE0          Clock Tick Service Routine
-
-  SWI3            $FFE2          
-
-  SWI2            $FFE4          
-
-  FIRQ            $FFE6          
-
-  IRQ             $FFE8          
-
-  SWI             $FFEA          
-
-  NMI             $FFEC          
-
-  WARM            $FFEE          Reserved for warm-start
-
-  Hardware Vector                 
-  Table                           
-
-  SWI3            $FFF2          
-
-  SWI2            $FFF4          
-
-  FIRQ            $FFF6          
-
-  IRQ             $FFF8          
-
-  SWI             $FFFA          
-
-  NMI             $FFFC          
-
-  RESTART         $FFFE          
-  -----------------------------------------------------------------------
+| **VECTOR** | ADDRESS |  |
+| --- | --- | --- |
+| **Secondary** |  |  |
+| **Vector Table** |  |  |
+| **TICK** | $FFE0 | Clock Tick Service Routine |
+| **SWI3** | $FFE2 |  |
+| **SWI2** | $FFE4 |  |
+| **FIRQ** | $FFE6 |  |
+| **IRQ** | $FFE8 |  |
+| **SWI** | $FFEA |  |
+| **NMI** | $FFEC |  |
+| **WARM** | $FFEE | Reserved for warm-start |
+| **Hardware Vector** |  |  |
+| **Table** |  |  |
+| **SWI3** | $FFF2 |  |
+| **SWI2** | $FFF4 |  |
+| **FIRQ** | $FFF6 |  |
+| **IRQ** | $FFF8 |  |
+| **SWI** | $FFFA |  |
+| **NMI** | $FFFC |  |
+| **RESTART** | $FFFE |  |
 
 If it is necessary to alter the RAM vectors use the secondary vector
 table to exit the substitute routine. The technique of altering the IRQ
@@ -786,15 +761,12 @@ The module name string is included somewhere in this area. The last
 three bytes of the module are a three-byte Cyclic Redundancy Check (CRC)
 value used to verify the integrity of the module.
 
-  -----------------------------------------------------------------------
   MODULE HEADER
 
   PROGRAM OR CONSTANTS
 
   CRC
-  -----------------------------------------------------------------------
 
-  : Module format
 
 The 24-bit CRC is performed over the entire module from the first byte
 of the module header to the byte just before the CRC itself. The CRC
@@ -808,28 +780,14 @@ not have to be concerned with writing routines to generate them.
 
 The first nine bytes of all module headers are identical:
 
-  -----------------------------------------------------------------------
-  MODULE OFFSET DESCRIPTION
-  ------------- ---------------------------------------------------------
-      $0,$1 = Sync Bytes ($87,$CD). These two constant bytes are used
-                to locate modules.
-
-      $2,$3 = Module Size. The overall size of the module in bytes
-                (includes CRC).
-
-      $4,$5 = Offset to Module Name. The address of the module name
-                string relative to the start (first sync byte) of the
-                module. The name string can be located anywhere in the
-                module and consists of a string of ASCII characters
-                having the sign bit set on the last character.
-
-          $6 = Module Type/Language Type. See text.
-
-          $7 = Attributes/Revision Level. See text.
-
-          $8 = Header Check. The one's compliment of (the vertical
-                parity (exclusive OR) of) the previous eight bytes
-  -----------------------------------------------------------------------
+| **MODULE OFFSET** | DESCRIPTION |
+| --- | --- |
+| **$0,$1 = S** | ync Bytes ($87,$CD). These two constant bytes are used to locate modules. |
+| **$2,$3 = M** | odule Size. The overall size of the module in bytes (includes CRC). |
+| **$4,$5 = O** | ffset to Module Name. The address of the module name string relative to the start (first sync byte) of the module. The name string can be located anywhere in the module and consists of a string of ASCII characters having the sign bit set on the last character. |
+| **$6 =** | Module Type/Language Type. See text. |
+| **$7 =** | Attributes/Revision Level. See text. |
+| **$8 =** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes |
 
 ### Type/language byte
 
@@ -837,25 +795,17 @@ The module type is coded into the tour most significant bits of byte 6
 of the module header. Eight types are pre-defined by convention, some of
 which are for OS-9's internal use only. The type codes are:
 
-  ---------------- ------------------------------------------------------
-               $1 Program module
-
-               $2 Subroutine module
-
-               $3 Multi-module (for future use)
-
-               $4 Data module
-
-           $5-$B User-definable
-
-               $C OS-9 System module
-
-               $D OS-9 File Manager module
-
-               $E OS-9 Device Driver module
-
-               $F OS-9 Device Descriptor module
-  ---------------- ------------------------------------------------------
+|  |  |
+| --- | --- |
+| **$1** | Program module |
+| **$2** | Subroutine module |
+| **$3** | Multi-module (for future use) |
+| **$4** | Data module |
+| **$5-$B U** | ser-definable |
+| **$C** | OS-9 System module |
+| **$D** | OS-9 File Manager module |
+| **$E** | OS-9 Device Driver module |
+| **$F** | OS-9 Device Descriptor module |
 
 NOTE: 0 is not a legal type code.
 
@@ -1081,19 +1031,14 @@ and user (i.e. it is the device name given in pathlists}. Its format
 consists of a standard module header that has a type "device descriptor"
 (code $F). The rest of the device descriptor header consists of:
 
-  -------------- ---------------------------------------------------------
-       $9,$A = File manager name string relative address.
-
-       $B,$C = Device driver name string relative address
-
-           $D = Mode/Capabilities. (D S PE PW PR E W R)
-
-  $E,$F,$10 = Device controller absolute physical (24-bit) address
-
-          $11 = Number of bytes ( "n" bytes in intialization table)
-
-   $12,$12+n = Initialization table
-  -------------- ---------------------------------------------------------
+|  |  |
+| --- | --- |
+| **$9,$A = F** | ile manager name string relative address. |
+| **$B,$C = D** | evice driver name string relative address |
+| **$D =** | Mode/Capabilities. (D S PE PW PR E W R) |
+| **$E,$F,$10 = De** | vice controller absolute physical (24-bit) address |
+| **$11 =** | Number of bytes ( "n" bytes in intialization table) |
+| **$12,$12+n = I** | nitialization table |
 
 The initialization table is copied into the "option section" of the path
 descriptor when a path to the device is opened. The values in this table
@@ -1183,29 +1128,18 @@ OS-9.
 PDs have three sections: the first 10-byte section is defined
 universally for all file managers and device drivers, as shown below.
 
-  -----------------------------------------------------------------------
-  Name     Addr         Size Description
-  -------- -------- -------- --------------------------------------------
-  PD.PD    $00            1 Path number
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
+| **PD.PD** | $00 | 1 | Path number |
+| **PD.MOD** | $01 | 1 | Access mode: 1=read 2=write 3=update |
+| **PD.CNT** | $02 | 1 | Number of paths using this PD |
+| **PD.DEV** | $03 | 2 | Address of associated device table entry |
+| **PD.CPR** | $05 | 1 | Requester's process ID |
+| **PD.RGS** | $06 | 2 | Caller's MPU register stack address |
+| **PD.BUF** | $08 | 2 | Address of 236-byte data buffer (if used) |
+| **PD.FST** | $0A | 22 | Defined by file manager |
+| **PD.OPT** | $20 | 32 | Reserved for GETSTAT/SETSTAT options |
 
-  PD.MOD   $01            1 Access mode: 1=read 2=write 3=update
-
-  PD.CNT   $02            1 Number of paths using this PD
-
-  PD.DEV   $03            2 Address of associated device table entry
-
-  PD.CPR   $05            1 Requester's process ID
-
-  PD.RGS   $06            2 Caller's MPU register stack address
-
-  PD.BUF   $08            2 Address of 236-byte data buffer (if used)
-
-  PD.FST   $0A           22 Defined by file manager
-
-  PD.OPT   $20           32 Reserved for GETSTAT/SETSTAT options
-  -----------------------------------------------------------------------
-
-  : Universal path descriptor definitions
 
 The 22-byte section called "PD.FST" is reserved for and defined by each
 type of file manager for file pointers, permanent variables, etc.
@@ -1266,7 +1200,7 @@ files.
 
 The volume's root directory usually starts at logical sector two.
 
-### Identification sector {#ident-sector}
+### Identification sector
 
 Logical sector number zero contains a description of the physical and
 logical characteristics of the volume. These are established by the
@@ -1274,46 +1208,26 @@ logical characteristics of the volume. These are established by the
 gives the OS-9 mnemonic name, byte address, size, and description of
 each value stored in this sector.
 
-  ------------------------------------------------------------------------
-  Name              Addr         Size Description
-  ----------------- -------- -------- ------------------------------------
-  DD.TOT            $00            3 Total number of sectors on media
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
+| **DD.TOT** | $00 | 3 | Total number of sectors on media |
+| **DD.TKS** | $03 | 1 | Number of sectors per track |
+| **DD.MAP** | $04 | 2 | Number of bytes in allocation map |
+| **DD.BIT** | $06 | 2 | Number of sectors per cluster |
+| **DD.DIR** | $08 | 3 | Starting sector of root directory |
+| **DD.OWN** | $0B | 2 | Owner's user number |
+| **DD.ATT** | $0D | 1 | Disk attributes |
+| **DD.DSK** | $05 | 2 | Disk identification (for internal use) |
+| **DD.FMT** | $10 | 1 | Disk format: density, number of sides |
+| **DD.SPT** | $11 | 2 | Number of sectors per track |
+| **DD.RES** | $13 | 2 | Reserved for future use |
+| **DD.BT** | $15 | 3 | Starting sector of bootstrap file |
+| **DD.BSZ** | $18 | 2 | Size of bootstrap file (in bytes) |
+| **DD.DAT** | $1A | 5 | Time of creation: Y:M:D:H:M |
+| **DD.NAM** | $1F | 32 | Volume name: last char has sign bit set |
+| **DD.OPT** | $3F | 32 | Option area |
 
-  DD.TKS            $03            1 Number of sectors per track
-
-  DD.MAP            $04            2 Number of bytes in allocation map
-
-  DD.BIT            $06            2 Number of sectors per cluster
-
-  DD.DIR            $08            3 Starting sector of root directory
-
-  DD.OWN            $0B            2 Owner's user number
-
-  DD.ATT            $0D            1 Disk attributes
-
-  DD.DSK            $05            2 Disk identification (for internal
-                                      use)
-
-  DD.FMT            $10            1 Disk format: density, number of
-                                      sides
-
-  DD.SPT            $11            2 Number of sectors per track
-
-  DD.RES            $13            2 Reserved for future use
-
-  DD.BT             $15            3 Starting sector of bootstrap file
-
-  DD.BSZ            $18            2 Size of bootstrap file (in bytes)
-
-  DD.DAT            $1A            5 Time of creation: Y:M:D:H:M
-
-  DD.NAM            $1F           32 Volume name: last char has sign bit
-                                      set
-
-  DD.OPT            $3F           32 Option area
-  ------------------------------------------------------------------------
-
-### Disk allocation map sector {#lsn1}
+### Disk allocation map sector
 
 One sector (usually LSN 1) of the disk is used for the "disk allocation
 map" that specifies which clusters on the disk are available for
@@ -1337,23 +1251,15 @@ The first sector of every file is called a "file descriptor", which
 contains the logical and physical description of the file.. The table
 below describes the contents of the descriptor.
 
-  ------------------------------------------------------------------------
-  Name        Addr         Size Description
-  ----------- -------- -------- ------------------------------------------
-  FD.ATT      $0             1 File Attributes: D S PE PW PR E W R
-
-  FD.OWN      $1             2 Owner's User ID
-
-  FD.DAT      $3             5 Date Last Modified; Y M D H M
-
-  FD.LNK      $8             1 Link Count
-
-  FD.SIZ      $9             4 File Size (number of bytes)
-
-  FD.DCR      $D             3 Date Created: Y M D
-
-  FD.SEG      $10          240 Segment List: see below
-  ------------------------------------------------------------------------
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
+| **FD.ATT** | $0 | 1 | File Attributes: D S PE PW PR E W R |
+| **FD.OWN** | $1 | 2 | Owner's User ID |
+| **FD.DAT** | $3 | 5 | Date Last Modified; Y M D H M |
+| **FD.LNK** | $8 | 1 | Link Count |
+| **FD.SIZ** | $9 | 4 | File Size (number of bytes) |
+| **FD.DCR** | $D | 3 | Date Created: Y M D |
+| **FD.SEG** | $10 | 240 | Segment List: see below |
 
 The attribute byte contains the file permission bits. Bit 7 is set to
 indicate a directory file, bit 6 indicates a "sharable" file, bit 5 is
@@ -1406,99 +1312,58 @@ stored in the identification sector, as previously described.
 The table below describes the usage of the file-manager-reserved section
 of path descriptors used by RBFMAN.
 
-  ------------------------------------------------------------------------
-  Name           Addr         Size Description
-  -------------- -------- -------- ---------------------------------------
-  Universal                        
-  Section (same                    
-  for all file                     
-  managers)                        
-
-  PD.PD          $00            1 Path number
-
-  PD.MOD         $01            1 Mode (read/write/update)
-
-  PD.CNT         $02            1 Number of open images
-
-  PD.DEV         $03            2 Address of device table entry
-
-  PD.CPR         $05            1 Current process ID
-
-  PD.RGS         $06            2 Address of callers register stack
-
-  PD.BUF         $08            2 Buffer address
-
-  RBFMAN Path                      
-  Descriptor                       
-  Definitions                      
-
-  PD.SMF         $0A            1 State flags (see next page)
-
-  PD.CP          $0B            4 Current logical file position (byte
-                                   addr)
-
-  PD.SIZ         $0F            4 File size
-
-  PD.SBL         $13            3 Segment beginning logical sector number
-
-  PD.SBP         $16            3 Segment beginning physical sector
-                                   number
-
-  PD.SSZ         $19            2 Segment size
-
-  PD.DSK         $15            2 Disk ID (for internal use only)
-
-  PD.DTB         $lD            2 Address of drive table
-
-  RBFMAN Option                    
-  Section                          
-  Definitions                      
-  (Copied from                     
-  device                           
-  descriptor)                      
-
-                 $20            1 Device class 0= SCF 1=NSF 2=PIPE 3=SBF
-
-  PD.DRV         $21            1 Drive number (0..N)
-
-  PD.STP         $22            1 Step rate
-
-  PD.TYV         $23            1 Device type
-
-  PD.UNS         $24            1 Density capability
-
-  PD.CYL         $25            2 Number of cylinders (tracks)
-
-  PD.SID         $27            1 Number of sides (surfaces)
-
-  PD.VFY         $28            1 0 = verify disk writes
-
-  PD.SCT         $29            2 Default number of sectors/track
-
-  PD.T0S         $2B            2 Default number of sectors/track (track
-                                   0)
-
-  PD.ILV         $2D            1 Sector interleave factor
-
-  PD.SAS         $2E            1 Segment allocation size
-
-  (the following                   
-  values are                       
-  *not* copied                     
-  from the                         
-  device                           
-  descriptor)                      
-
-  PD.ATT         $33            1 File attributes (D S PE PW PR E W R)
-
-  PD.FD          $34            3 File descriptor PSN (physical sector #)
-
-  PD.DFD         $37            3 Directory file descriptor PSN
-
-  PD.DCP         $3A            4 File's directory entry pointer
-
-  PD.DVT         $3E            2 Address of device table entry
-  ------------------------------------------------------------------------
+| **Name** | Addr | Size | Description |
+| --- | --- | --- | --- |
+| **Universal** |  |  |  |
+| **Section (same** |  |  |  |
+| **for all file** |  |  |  |
+| **managers)** |  |  |  |
+| **PD.PD** | $00 | 1 | Path number |
+| **PD.MOD** | $01 | 1 | Mode (read/write/update) |
+| **PD.CNT** | $02 | 1 | Number of open images |
+| **PD.DEV** | $03 | 2 | Address of device table entry |
+| **PD.CPR** | $05 | 1 | Current process ID |
+| **PD.RGS** | $06 | 2 | Address of callers register stack |
+| **PD.BUF** | $08 | 2 | Buffer address |
+| **RBFMAN Path** |  |  |  |
+| **Descriptor** |  |  |  |
+| **Definitions** |  |  |  |
+| **PD.SMF** | $0A | 1 | State flags (see next page) |
+| **PD.CP** | $0B | 4 | Current logical file position (byte addr) |
+| **PD.SIZ** | $0F | 4 | File size |
+| **PD.SBL** | $13 | 3 | Segment beginning logical sector number |
+| **PD.SBP** | $16 | 3 | Segment beginning physical sector number |
+| **PD.SSZ** | $19 | 2 | Segment size |
+| **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
+| **PD.DTB** | $lD | 2 | Address of drive table |
+| **RBFMAN Option** |  |  |  |
+| **Section** |  |  |  |
+| **Definitions** |  |  |  |
+| **(Copied from** |  |  |  |
+| **device** |  |  |  |
+| **descriptor)** |  |  |  |
+| **PD.DRV** | $21 | 1 | Drive number (0..N) |
+| **PD.STP** | $22 | 1 | Step rate |
+| **PD.TYV** | $23 | 1 | Device type |
+| **PD.UNS** | $24 | 1 | Density capability |
+| **PD.CYL** | $25 | 2 | Number of cylinders (tracks) |
+| **PD.SID** | $27 | 1 | Number of sides (surfaces) |
+| **PD.VFY** | $28 | 1 | 0 = verify disk writes |
+| **PD.SCT** | $29 | 2 | Default number of sectors/track |
+| **PD.T0S** | $2B | 2 | Default number of sectors/track (track 0) |
+| **PD.ILV** | $2D | 1 | Sector interleave factor |
+| **PD.SAS** | $2E | 1 | Segment allocation size |
+| **(the following** |  |  |  |
+| **values are** |  |  |  |
+| ***not* copied** |  |  |  |
+| **from the** |  |  |  |
+| **device** |  |  |  |
+| **descriptor)** |  |  |  |
+| **PD.ATT** | $33 | 1 | File attributes (D S PE PW PR E W R) |
+| **PD.FD** | $34 | 3 | File descriptor PSN (physical sector #) |
+| **PD.DFD** | $37 | 3 | Directory file descriptor PSN |
+| **PD.DCP** | $3A | 4 | File's directory entry pointer |
+| **PD.DVT** | $3E | 2 | Address of device table entry |
 
 State Flag (PD.SMF): the bits of this byte are defined as:
 
@@ -1521,36 +1386,21 @@ determined by this table will default to zero.
 This section describes the definitions and use of the initialization
 table contained in device descriptor modules for RBF-type devices.
 
-  -------------------------------------------------------------------------
-  Module                       
-  Offset                       
-  ----------- -------- ------- --------------------------------------------
-  0-$11                       Standard Device Descriptor Module Header
-
-  $12        IT.DTP   RMB 1   DEVICE TYPE (0=SCF 1=RBF 2=PIPE 3=SBF)
-
-  $13        IT.DRV   RMB 1   DRIVE NUMBER
-
-  $14        IT.STP   RMB 1   STEP RATE
-
-  $15        IT.TYP   RMB 1   DEVICE TYPE (See RBFMAN path descriptor)
-
-  $16        IT.DNS   RMB 1   MEDIA DENSITY (0 - SINGLE, 1-DOUBLE)
-
-  $17        IT.CYL   RMB 2   NUMBER OF CYLINDERS (TRACKS)
-
-  $19        IT.SID   RMB 1   NUMBER OF SURFACES (SIDES)
-
-  $1A        IT.VFY   RMB 1   0 = VERIFY DISK WRITES
-
-  $1B        IT.SCT   RMB 2   Default Sectors/Track
-
-  $1D        IT.T0S   RMB 2   Default Sectors/Track (Track 0)
-
-  $1F        IT.ILV   RMB 1   SECTOR INTERLEAVE FACTOR
-
-  $20        IT.SAS   RMB 1   SEGMENT ALLOCATION SIZE
-  -------------------------------------------------------------------------
+| **Module Offset** |  |  |  |
+| --- | --- | --- | --- |
+| **0-$11** |  |  | Standard Device Descriptor Module Header |
+| **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=SCF 1=RBF 2=PIPE 3=SBF) |
+| **$13** | IT.DRV | RMB 1 | DRIVE NUMBER |
+| **$14** | IT.STP | RMB 1 | STEP RATE |
+| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See RBFMAN path descriptor) |
+| **$16** | IT.DNS | RMB 1 | MEDIA DENSITY (0 - SINGLE, 1-DOUBLE) |
+| **$17** | IT.CYL | RMB 2 | NUMBER OF CYLINDERS (TRACKS) |
+| **$19** | IT.SID | RMB 1 | NUMBER OF SURFACES (SIDES) |
+| **$1A** | IT.VFY | RMB 1 | 0 = VERIFY DISK WRITES |
+| **$1B** | IT.SCT | RMB 2 | Default Sectors/Track |
+| **$1D** | IT.T0S | RMB 2 | Default Sectors/Track (Track 0) |
+| **$1F** | IT.ILV | RMB 1 | SECTOR INTERLEAVE FACTOR |
+| **$20** | IT.SAS | RMB 1 | SEGMENT ALLOCATION SIZE |
 
 IT.DRV - This location is used to associate a one byte integer with each
 drive that a controller will handle. The drives for each controller
@@ -1564,19 +1414,12 @@ values stored depended on the specific disk controller and disk driver
 module used. Below are the values which are used by the popular Western
 Digital floppy disk controller IC:
 
-  ------------------------------------------------------------------------
-   Step Code           FD1771  FD179X Family                
-  ------------ -------------- -------------- -------------- --------------
-                          5\"            8\"            5\"            8\"
-
-       0                 40ms           20ms           30ms           15ms
-
-       1                 20ms           10ms           20ms           10ms
-
-       2                 12ms            6ms           12ms            6ms
-
-       3                 12ms            6ms            6ms            3ms
-  ------------------------------------------------------------------------
+| **Step Code** | FD1771 | FD179X Family |  |  |
+| --- | --- | --- | --- | --- |
+| **0** | 40ms | 20ms | 30ms | 15ms |
+| **1** | 20ms | 10ms | 20ms | 10ms |
+| **2** | 12ms | 6ms | 12ms | 6ms |
+| **3** | 12ms | 6ms | 6ms | 3ms |
 
     IT.TYP - Device type (All types)
         bit 0 -- 0 = 5" floppy disk
@@ -1608,33 +1451,16 @@ given in the device driver module header. Some of this storage area will
 be used by IOMAN and RBFMAN, the device driver is free to use the
 remainder in any manner. This static storage is used as follows:
 
-  ------------------------------------------------------------------------
-  Offset   ORG 0                       
-  -------- --------- ----------------- -----------------------------------
-  0        V.PAGE    RMB 1             PORT EXTENDED ADDRESS (A20 - A16)
+| **Offset** | ORG 0 |  |  |
+| --- | --- | --- | --- |
+| **0** | V.PAGE | RMB 1 | PORT EXTENDED ADDRESS (A20 - A16) |
+| **1** | V.PORT | RMB 2 | DEVICE BASE ADDRESS |
+| **3** | V.LPRC | RMB 1 | LAST ACTIVE PROCESS ID |
+| **4** | V.BUSY | RMB 1 | ACTIVE PROCESS ID (0 = NOT BUSY) |
+| **5** | V.WAKE | RMB 1 | PROCESS ID TO REAWAKEN |
+| **6** | V.NDRV | RMB 1 | NUMBER OF DRIVES |
+| **7** | TABLES | RMB DRVMEM\*N | RESERVE N DRIVE TABLES |
 
-  1        V.PORT    RMB 2             DEVICE BASE ADDRESS
-
-  3        V.LPRC    RMB 1             LAST ACTIVE PROCESS ID
-
-  4        V.BUSY    RMB 1             ACTIVE PROCESS ID (0 = NOT BUSY)
-
-  5        V.WAKE    RMB 1             PROCESS ID TO REAWAKEN
-
-           V.USER    EQU .             END OF OS9 DEFINITIONS
-
-  6        V.NDRV    RMB 1             NUMBER OF DRIVES
-
-           DRVBEG    EQU .             BEGINNING OF DRIVE TABLES
-
-  7        TABLES    RMB DRVMEM\*N     RESERVE N DRIVE TABLES
-
-                     RMB 1             
-
-           FREE      EQU               FREE FOR DRIVER TO USE
-  ------------------------------------------------------------------------
-
-  : Static storage definitions
 
 NOTE: V.PAGE through V.USER are predefined in the `OS9Defs` file.
 V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
@@ -1668,40 +1494,22 @@ first part of the identification sector (up to DD.SIZ) into it, Also see
 the "[Identification Sector](#ident-sector)" section of this manual. The
 format of each drive table is as given below:
 
-  ------------------------------------------------------------------------
-  Offset   ORG 0                       
-  -------- --------- ----------------- -----------------------------------
-  $00     DD.TOT    RMB 3             Total number of sectors on media
-
-  $03     DD.TKS    RMB 1             Number of sectors per track
-
-  $04     DD.MAP    RMB 2             Number of bytes in allocation map
-
-  $06     DD.BIT    RMB 2             Number of sectors per cluster
-
-  $08     DD.DIR    RMB 3             Starting sector of root directory
-
-  $0B     DD.OWN    RMB 2             Owner's user number
-
-  $0D     DD.ATT    RMB 1             Disk attributes
-
-  $05     DD.DSK    RMB 2             Disk identification
-
-  $10     DD.FMT    RMB 1             Disk format: density, number of
-                                       sides
-
-  $11     DD.SPT    RMB 2             Number of sectors per track
-
-  $13     DD.RES    RMB 2             Reserved for future use
-
-           DD.SIZ    EQU .             
-
-  $15     V.TRAK    RMB 2             Current Track Number
-
-  $17     V.BMB     RMB 1             Bit-map Use Flag
-
-  $18     DRVMEM    EQU .             Size of Each Drive Table
-  ------------------------------------------------------------------------
+| **Offset** | ORG 0 |  |  |
+| --- | --- | --- | --- |
+| **$00** | DD.TOT | RMB 3 | Total number of sectors on media |
+| **$03** | DD.TKS | RMB 1 | Number of sectors per track |
+| **$04** | DD.MAP | RMB 2 | Number of bytes in allocation map |
+| **$06** | DD.BIT | RMB 2 | Number of sectors per cluster |
+| **$08** | DD.DIR | RMB 3 | Starting sector of root directory |
+| **$0B** | DD.OWN | RMB 2 | Owner's user number |
+| **$0D** | DD.ATT | RMB 1 | Disk attributes |
+| **$05** | DD.DSK | RMB 2 | Disk identification |
+| **$10** | DD.FMT | RMB 1 | Disk format: density, number of sides |
+| **$11** | DD.SPT | RMB 2 | Number of sectors per track |
+| **$13** | DD.RES | RMB 2 | Reserved for future use |
+| **$15** | V.TRAK | RMB 2 | Current Track Number |
+| **$17** | V.BMB | RMB 1 | Bit-map Use Flag |
+| **$18** | DRVMEM | EQU . | Size of Each Drive Table |
 
 DD.TOT This location contains the total number of sectors contained on
 the disk.
@@ -1770,20 +1578,14 @@ a branch table that has six three byte entries. Each entry is typically
 a LBRA to the corresponding subroutine. The branch table is defined as
 follows:
 
-  -------------- -------------- -------------- ----------------------------
-  ENTRY          LBRA           INIT           INITIALIZE DRIVE
-
-  LBRA           READ           READ SECTOR    
-
-  LBRA           WRITE          WRITE SECTOR   
-
-  LBRA           GETSTA         GET STATUS     
-
-  LBRA           SETSTA         SET STATUS     
-
-  LBRA           TERM           TERMINATE      
-                                DEVICE         
-  -------------- -------------- -------------- ----------------------------
+|  |  |  |  |
+| --- | --- | --- | --- |
+| **ENTRY** | LBRA | INIT | INITIALIZE DRIVE |
+| **LBRA** | READ | READ SECTOR |  |
+| **LBRA** | WRITE | WRITE SECTOR |  |
+| **LBRA** | GETSTA | GET STATUS |  |
+| **LBRA** | SETSTA | SET STATUS |  |
+| **LBRA** | TERM | TERMINATE DEVICE |  |
 
 Each subroutine should exit with the condition code register C bit
 cleared if no error occurred. Otherwise the C bit should be set and an
@@ -1926,28 +1728,17 @@ address of the register stack may be found in PD.RGS, which is located
 in the path descriptor, . The following offsets may be used to access
 any particular value in the register stack:
 
-  ----------------------------------------------------------------------------
-  OFFSET    MNEMONIC     MPU             
-                         REGISTER        
-  --------- ------------ ---------- ---- -------------------------------------
-  $0       R$CC        RMB        1    CONDITIONS CODE REGISTER
-
-  $1       R$D         EQU        .    D REGISTER
-
-  $1       R$A         RMB        1    A REGISTER
-
-  $2       R$B         RMB        1    B REGISTER
-
-  $3       R$DP        RMB        1    DP REGISTER
-
-  $4       R$X         RMB        2    X REGISTER
-
-  $6       R$Y         RMB        2    Y REGISTER
-
-  $8       R$U         RMB        2    U REGISTER
-
-  $A       R$PC        RMB        2    PROGRAM COUNTER
-  ----------------------------------------------------------------------------
+| **OFFSET** | MNEMONIC | MPU REGISTER |  |  |
+| --- | --- | --- | --- | --- |
+| **$0** | R$CC        R | MB        1 | C | ONDITIONS CODE REGISTER |
+| **$1** | R$D         E | QU        . | D | REGISTER |
+| **$1** | R$A         R | MB        1 | A | REGISTER |
+| **$2** | R$B         R | MB        1 | B | REGISTER |
+| **$3** | R$DP        R | MB        1 | D | P REGISTER |
+| **$4** | R$X         R | MB        2 | X | REGISTER |
+| **$6** | R$Y         R | MB        2 | Y | REGISTER |
+| **$8** | R$U         R | MB        2 | U | REGISTER |
+| **$A** | R$PC        R | MB        2 | P | ROGRAM COUNTER |
 
 ### NAME: TERM
 
@@ -1973,11 +1764,10 @@ writes, return the memory with the [F$Mem](#f.mem) service request.
 
 ### NAME: IRQ SERVICE ROUTINE
 
-  ---------------------- ------------------------------------------------
-  NAME:                  IRQ SERVICE ROUTINE
-
-  FUNCTION:              SERVICE DEVICE INTERRUPTS
-  ---------------------- ------------------------------------------------
+|  |  |
+| --- | --- |
+| **NAME:** | IRQ SERVICE ROUTINE |
+| **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device driver module branch
 table and is not called directly by RBFMAN, it is an key routine in
@@ -2154,98 +1944,55 @@ for these values for specific devices.
 The table below describes the path descriptors used by SCFMAN and
 SCFMAN-type device drivers.
 
-  ---------------------------------------------------------------------------
-  Name          Offset     Size Description
-  ------------- -------- ------ ---------------------------------------------
-  Universal                     
-  Section (same                 
-  for all file                  
-  managers)                     
-
-  PD.PD         $00          1 Path number
-
-  PD.MOD        $01          1 Mode (read/write/update)
-
-  PD.CNT        $02          1 Number of open images
-
-  PD.DEV        $03          2 Address of device table entry
-
-  PD.CPR        $05          1 Current process ID
-
-  PD.RGS        $06          2 Address of callers register stack
-
-  PD.BUF        $08          2 Buffer address
-
-  SCFMAN Path                   
-  Descriptor                    
-  Definitions                   
-
-  PD.DV2        $0A          2 Device table addr of 2nd (echo) device
-
-  PD.RAW        $0C          1 Edit flag: 0=raw mode, 1=edit mode
-
-  PD.MAX        $0D          2 Headline maximum character count
-
-  PD.MIN        $0F          1 Devices are "mine" if cleared
-
-  PD.STS        $10          2 Status routine module address
-
-  PD.STM        $12          2 Reserved for status routine
-
-  SCFMAN Option                 
-  Section                       
-  Definition                    
-
-                $20          1 Device class 0=SCF 1=RBF 2=PIPE 3=SBF
-
-  PD.UPC        $21          1 Case (0=BOTH, 1=UPPER ONLY)
-
-  PD.BSO        $22          1 Backsp (0=BSE, 1=BSE SP BSE)
-
-  PD.DLO        $23          1 Delete (0 = BSE over line, 1=CR LF)
-
-  PD.EKO        $24          1 Echo (0=no echo)
-
-  PD.ALF        $25          1 Auto LF (0=no auto LF)
-
-  PD.NUL        $26          1 End of line null count
-
-  PD.PAU        $27          1 Pause (0= no end of page pause)
-
-  PD.PAG        $28          1 Lines per page
-
-  PD.BSP        $29          1 Backspace character
-
-  PD.DEL        $2A          1 Delete line character
-
-  PD.EOR        $25          1 End of record character (read only)
-
-  PD.EOF        $2C          1 End of file character (read only)
-
-  PD.RPR        $2D          1 Reprint line character
-
-  PD.DUP        $25          1 Duplicate last line character
-
-  PD.PSC        $2F          1 Pause character
-
-  PD.INT        $30          1 Keyboard interrupt character (CTL C)
-
-  PD.QUT        $31          1 Keyboard abort character (CTL Q)
-
-  PD.BSE        $32          1 Backspace echo character (BSE)
-
-  PD.OVF        $33          1 Line overflow character (bell)
-
-  PD.PAR        $34          1 Device initialization value (parity)
-
-  PD.BAU        $35          1 Software settable baud rate
-
-  PD.D2P        $36          2 Offset to 2nd device name string
-
-  PD.STN        $38          2 Offset of status routine name
-
-  PD.ERR        $3A          1 Most recent I/O error status
-  ---------------------------------------------------------------------------
+| **Name** | Offset | Size | Description |
+| --- | --- | --- | --- |
+| **Universal** |  |  |  |
+| **Section (same** |  |  |  |
+| **for all file** |  |  |  |
+| **managers)** |  |  |  |
+| **PD.PD** | $00 | 1 | Path number |
+| **PD.MOD** | $01 | 1 | Mode (read/write/update) |
+| **PD.CNT** | $02 | 1 | Number of open images |
+| **PD.DEV** | $03 | 2 | Address of device table entry |
+| **PD.CPR** | $05 | 1 | Current process ID |
+| **PD.RGS** | $06 | 2 | Address of callers register stack |
+| **PD.BUF** | $08 | 2 | Buffer address |
+| **SCFMAN Path** |  |  |  |
+| **Descriptor** |  |  |  |
+| **Definitions** |  |  |  |
+| **PD.DV2** | $0A | 2 | Device table addr of 2nd (echo) device |
+| **PD.RAW** | $0C | 1 | Edit flag: 0=raw mode, 1=edit mode |
+| **PD.MAX** | $0D | 2 | Headline maximum character count |
+| **PD.MIN** | $0F | 1 | Devices are "mine" if cleared |
+| **PD.STS** | $10 | 2 | Status routine module address |
+| **PD.STM** | $12 | 2 | Reserved for status routine |
+| **SCFMAN Option** |  |  |  |
+| **Section** |  |  |  |
+| **Definition** |  |  |  |
+| **PD.UPC** | $21 | 1 | Case (0=BOTH, 1=UPPER ONLY) |
+| **PD.BSO** | $22 | 1 | Backsp (0=BSE, 1=BSE SP BSE) |
+| **PD.DLO** | $23 | 1 | Delete (0 = BSE over line, 1=CR LF) |
+| **PD.EKO** | $24 | 1 | Echo (0=no echo) |
+| **PD.ALF** | $25 | 1 | Auto LF (0=no auto LF) |
+| **PD.NUL** | $26 | 1 | End of line null count |
+| **PD.PAU** | $27 | 1 | Pause (0= no end of page pause) |
+| **PD.PAG** | $28 | 1 | Lines per page |
+| **PD.BSP** | $29 | 1 | Backspace character |
+| **PD.DEL** | $2A | 1 | Delete line character |
+| **PD.EOR** | $25 | 1 | End of record character (read only) |
+| **PD.EOF** | $2C | 1 | End of file character (read only) |
+| **PD.RPR** | $2D | 1 | Reprint line character |
+| **PD.DUP** | $25 | 1 | Duplicate last line character |
+| **PD.PSC** | $2F | 1 | Pause character |
+| **PD.INT** | $30 | 1 | Keyboard interrupt character (CTL C) |
+| **PD.QUT** | $31 | 1 | Keyboard abort character (CTL Q) |
+| **PD.BSE** | $32 | 1 | Backspace echo character (BSE) |
+| **PD.OVF** | $33 | 1 | Line overflow character (bell) |
+| **PD.PAR** | $34 | 1 | Device initialization value (parity) |
+| **PD.BAU** | $35 | 1 | Software settable baud rate |
+| **PD.D2P** | $36 | 2 | Offset to 2nd device name string |
+| **PD.STN** | $38 | 2 | Offset of status routine name |
+| **PD.ERR** | $3A | 1 | Most recent I/O error status |
 
 The first section is universal for all file managers, the second and
 third section are specific for SCFMAN and SCFMAN-type device drivers.
@@ -2265,62 +2012,33 @@ Device descriptor modules for SCF-type devices contain the device
 address and an initialization table which defines initial values for the
 I/O editing features, as listed below.
 
-  -------------------------------------------------------------------------
-  MODULE              ORG    
-  OFFSET              $12   
-  -------- ---------- ------ ----------------------------------------------
-           TABLE      EQU .  BEGINING OF OPTION TABLE
-
-  $12     IT.DVC     RMB 1  DEVICE CLASS (0=SCF 1=RBF 2=PIPE 3=SBF)
-
-  $13     IT.UPC     RMB 1  CASE (0=BOTH, 1=UPPER ONLY)
-
-  $14     IT.BSO     RMB 1  BACK SPACE (0=BSE, 1=BSE,SP,BSE)
-
-  $15     IT.DLO     RMB 1  DELETE (0=BSE OVER LINE, 1=CR)
-
-  $16     IT.EKO     RMB 1  ECHO (0=NO ECHO)
-
-  $17     IT.ALF     RMB 1  AUTO LINE FEED (0= NO AUTO LF)
-
-  $18     IT.NUL     RMB 1  END OF LINE NULL COUNT
-
-  $19     IT.PAU     RMB 1  PAUSE (0= NO END OF PAGE PAUSE)
-
-  $1A     IT.PAG     RMB 1  LINES PER PAGE
-
-  $1B     IT.BSP     RMB 1  BACKSPACE CHARACTER
-
-  $1C     IT.DEL     RMB 1  DELETE LINE CHARACTER
-
-  $1D     IT.EOR     RMB 1  END OF RECORD CHARACTER
-
-  $1E     IT.EOF     RMB 1  END OF FILE CHARACTER
-
-  $1F     IT.RPR     RMB 1  REPRINT LINE CHARACTER
-
-  $20     IT.DUP     RMB 1  DUP LAST LINE CHARACTER
-
-  $21     IT.PSC     RMB 1  PAUSE CHARACTER
-
-  $22     IT.INT     RMB 1  INTERRUPT CHARACTER
-
-  $23     IT.QUT     RMB 1  QUIT CHARACTER
-
-  $24     IT.BSE     RMB 1  BACKSPACE ECHO CHARACTER
-
-  $25     IT.OVF     RMB 1  LINE OVERFLOW CHARACTER (BELL)
-
-  $26     IT.PAR     RMB 1  INITIALIZATION VALUE (PARITY)
-
-  $27     IT.BAU     RMB 1  BAUD RATE
-
-  $28     IT.D2P     RMB 2  ATTACHED DEVICE NAME STRING OFFSET
-
-  $2A     IT.STN     RMB 2  OFFSET TO STATUS ROUTINE
-
-  $2C     IT.ERR     RMB 1  INITIAL ERROR STATUS
-  -------------------------------------------------------------------------
+| **MODULE OFFSET** |  | ORG $12 |  |
+| --- | --- | --- | --- |
+| **$12** | IT.DVC | RMB 1 | DEVICE CLASS (0=SCF 1=RBF 2=PIPE 3=SBF) |
+| **$13** | IT.UPC | RMB 1 | CASE (0=BOTH, 1=UPPER ONLY) |
+| **$14** | IT.BSO | RMB 1 | BACK SPACE (0=BSE, 1=BSE,SP,BSE) |
+| **$15** | IT.DLO | RMB 1 | DELETE (0=BSE OVER LINE, 1=CR) |
+| **$16** | IT.EKO | RMB 1 | ECHO (0=NO ECHO) |
+| **$17** | IT.ALF | RMB 1 | AUTO LINE FEED (0= NO AUTO LF) |
+| **$18** | IT.NUL | RMB 1 | END OF LINE NULL COUNT |
+| **$19** | IT.PAU | RMB 1 | PAUSE (0= NO END OF PAGE PAUSE) |
+| **$1A** | IT.PAG | RMB 1 | LINES PER PAGE |
+| **$1B** | IT.BSP | RMB 1 | BACKSPACE CHARACTER |
+| **$1C** | IT.DEL | RMB 1 | DELETE LINE CHARACTER |
+| **$1D** | IT.EOR | RMB 1 | END OF RECORD CHARACTER |
+| **$1E** | IT.EOF | RMB 1 | END OF FILE CHARACTER |
+| **$1F** | IT.RPR | RMB 1 | REPRINT LINE CHARACTER |
+| **$20** | IT.DUP | RMB 1 | DUP LAST LINE CHARACTER |
+| **$21** | IT.PSC | RMB 1 | PAUSE CHARACTER |
+| **$22** | IT.INT | RMB 1 | INTERRUPT CHARACTER |
+| **$23** | IT.QUT | RMB 1 | QUIT CHARACTER |
+| **$24** | IT.BSE | RMB 1 | BACKSPACE ECHO CHARACTER |
+| **$25** | IT.OVF | RMB 1 | LINE OVERFLOW CHARACTER (BELL) |
+| **$26** | IT.PAR | RMB 1 | INITIALIZATION VALUE (PARITY) |
+| **$27** | IT.BAU | RMB 1 | BAUD RATE |
+| **$28** | IT.D2P | RMB 2 | ATTACHED DEVICE NAME STRING OFFSET |
+| **$2A** | IT.STN | RMB 2 | OFFSET TO STATUS ROUTINE |
+| **$2C** | IT.ERR | RMB 1 | INITIAL ERROR STATUS |
 
 NOTES:
 
@@ -2344,41 +2062,22 @@ storage area will be used by IOMAN and SCFMAN, the device driver is free
 to use the remainder in any way (typically as variables and butters).
 This static storage is defined as:
 
-  -----------------------------------------------------------------------
-  OFFSET                ORG 0     
-  -------- ------------ --------- ---------------------------------------
-  $0      V.PAGE       RMB 1     PORT EXTENDED ADDRESS
-
-  $1      V.PORT       RMB 2     DEVICE BASE ADDRESS
-
-  $3      V.LPRC       RMB 1     LAST ACTIVE PROCESS ID
-
-  $4      V.BUSY       RMB 1     ACTIVE PROCESS ID (0 NOT BUSY)
-
-  $5      V. WAKE      RMB 1     PROCESS ID TO REAWAKEN
-
-           V. USER      EQU .     END OF OS9 DEFINITIONS
-
-  $6      V.TYPE       RMB 1     DEVICE TYPE OR PARITY
-
-  $7      V.LINE       RMB 1     LINES LEFT TILL END OF PAGE
-
-  $8      V.PAUS       RMB 1     PAUSE REQUEST (0 = NO PAUSE)
-
-  $9      V.DEV2       RMB 2     ATTACHED DEVICE STATIC STORAGE
-
-  $B      V. INTR      RMB 1     INTERRUPT CHARACTER
-
-  $C      V.QUIT       RMB 1     QUIT CHARACTER
-
-  $D      V.PCHR       RMB 1     PAUSE CHARACTER
-
-  $E      V. ERR       RMB 1     ERROR ACCUMULATOR
-
-  $F      V.SCF        EQU .     END OF SCFMAN DEFINITIONS
-
-           FREE         EQU .     FREE FOR DEVICE DRIVER TO USE
-  -----------------------------------------------------------------------
+| **OFFSET** |  | ORG 0 |  |
+| --- | --- | --- | --- |
+| **$0** | V.PAGE | RMB 1 | PORT EXTENDED ADDRESS |
+| **$1** | V.PORT | RMB 2 | DEVICE BASE ADDRESS |
+| **$3** | V.LPRC | RMB 1 | LAST ACTIVE PROCESS ID |
+| **$4** | V.BUSY | RMB 1 | ACTIVE PROCESS ID (0 NOT BUSY) |
+| **$5** | V. WAKE | RMB 1 | PROCESS ID TO REAWAKEN |
+| **$6** | V.TYPE | RMB 1 | DEVICE TYPE OR PARITY |
+| **$7** | V.LINE | RMB 1 | LINES LEFT TILL END OF PAGE |
+| **$8** | V.PAUS | RMB 1 | PAUSE REQUEST (0 = NO PAUSE) |
+| **$9** | V.DEV2 | RMB 2 | ATTACHED DEVICE STATIC STORAGE |
+| **$B** | V. INTR | RMB 1 | INTERRUPT CHARACTER |
+| **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
+| **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
+| **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
+| **$F** | V.SCF | EQU . | END OF SCFMAN DEFINITIONS |
 
 V.PAGE, V.PORT These three bytes are defined by IOMAN to be the 24 bit
 device address.
@@ -2440,23 +2139,14 @@ executable memory module format with a module type of "device driver"
 a branch table that has six three byte entries. Each entry is typically
 a LBRA to the corresponding subroutine. The branch table is as follows:
 
-  -------------- -------------- -------------- ----------------------------
-  ENTRY          LBRA           INIT           INITIALIZE DEVICE
-
-  LBRA           READ           READ CHARACTER 
-
-  LBRA           WRITE          WRITE          
-                                CHARACTER      
-
-  LBRA           GETSTA         GET DEVICE     
-                                STATUS         
-
-  LBRA           SETSTA         SET DEVICE     
-                                STATUS         
-
-  LBRA           TERM           TERMINATE      
-                                DEVICE         
-  -------------- -------------- -------------- ----------------------------
+|  |  |  |  |
+| --- | --- | --- | --- |
+| **ENTRY** | LBRA | INIT | INITIALIZE DEVICE |
+| **LBRA** | READ | READ CHARACTER |  |
+| **LBRA** | WRITE | WRITE CHARACTER |  |
+| **LBRA** | GETSTA | GET DEVICE STATUS |  |
+| **LBRA** | SETSTA | SET DEVICE STATUS |  |
+| **LBRA** | TERM | TERMINATE DEVICE |  |
 
 Each subroutine should exit with the condition code register C bit
 cleared it no error occurred. Otherwise the C bit should be set and an
@@ -2556,28 +2246,17 @@ request was issued. The address of the register packet may be found in
 PD.RGS, which is located in the path descriptor. The following offsets
 may be used to access any particular value in the register packet:
 
-  ----------------------------------------------------------------------------
-  OFFSET    MNEMONIC   MPU             
-                       REGISTER        
-  --------- ---------- ---------- ---- ---------------------------------------
-  $0       R$CC      RMB        1    CONDITIONS CODE REGISTER
-
-  $1       R$D       EQU        .    D REGISTER
-
-  $1       R$A       RMB        1    A REGISTER
-
-  $2       R$B       RMB        1    B REGISTER
-
-  $3       R$DP      RMB        1    DP REGISTER
-
-  $4       R$X       RMB        2    X REGISTER
-
-  $6       R$Y       RMB        2    Y REGISTER
-
-  $8       R$U       RMB        2    U REGISTER
-
-  $A       R$PC      RMB        2    PROGRAM COUNTER
-  ----------------------------------------------------------------------------
+| **OFFSET** | MNEMONIC | MPU REGISTER |  |  |
+| --- | --- | --- | --- | --- |
+| **$0** | R$CC      R | MB        1 | C | ONDITIONS CODE REGISTER |
+| **$1** | R$D       E | QU        . | D | REGISTER |
+| **$1** | R$A       R | MB        1 | A | REGISTER |
+| **$2** | R$B       R | MB        1 | B | REGISTER |
+| **$3** | R$DP      R | MB        1 | D | P REGISTER |
+| **$4** | R$X       R | MB        2 | X | REGISTER |
+| **$6** | R$Y       R | MB        2 | Y | REGISTER |
+| **$8** | R$U       R | MB        2 | U | REGISTER |
+| **$A** | R$PC      R | MB        2 | P | ROGRAM COUNTER |
 
 ### NAME. TERM
 
@@ -2606,11 +2285,10 @@ will NEVER be terminated.
 
 ### NAME: IRQ SERVICE ROUTINE
 
-  ---------------------- ------------------------------------------------
-  NAME:                  IRQ SERVICE ROUTINE
-
-  FUNCTION:              SERVICE DEVICE INTERRUPTS
-  ---------------------- ------------------------------------------------
+|  |  |
+| --- | --- |
+| **NAME:** | IRQ SERVICE ROUTINE |
+| **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device drivers branch table
 and not called directly from SCFMAN, it is an important routine in
@@ -2669,11 +2347,11 @@ addresses of constants and tables using LEA instructions instead of load
 immediate instructions. If you use dispatch tables, use tables of
 RELATIVE, not absolute, addresses.
 
-  INCORRECT       CORRECT
-  --------------- -------------------------
-  LDX #CONSTANT   LEAX CONSTANT,PCR
-  JSR SUBR        BSR SUBR or LBSR SUBR
-  JMP LABEL       BRA LABEL or LBRA LABEL
+| **INCORRECT** | CORRECT |
+| --- | --- |
+| **LDX #CONSTANT** | LEAX CONSTANT,PCR |
+| **JSR SUBR** | BSR SUBR or LBSR SUBR |
+| **JMP LABEL** | BRA LABEL or LBRA LABEL |
 
 ## Addressing variables and data structures
 
@@ -2950,45 +2628,16 @@ kernel). It is a non-executable module named "INIT" and has type
 "system" (code $C). It is scanned once during the system startup. It
 begins with the standard header followed by:
 
-  -----------------------------------------------------------------------
-  MODULE OFFSET   
-  --------------- -------------------------------------------------------
-  $9,$A,$B     This location contains an upper limit RAM memory
-                  address used to override OS-9's automatic end-of-RAM
-                  search so that memory may be reserved for I/O device
-                  addresses or other special purposes.
-
-  $C             Number of entries to create in the IRQ polling table.
-                  One entry is required for each interrupt- generating
-                  device control register.
-
-  $D             Number of entries to create in the system device table.
-                  One entry is required for each device in the system.
-
-  $E,$F         Offset to a string which is the name of the first
-                  module to be executed after startup, usually "SYSGO".
-                  There must always be a startup module.
-
-  $10,$11       Offset to the default directory name string (normally
-                  /D0). This device is assumed when device names are
-                  omitted from pathlists. If the system will not use
-                  disks (e.g., RBFMAN will not be used) this offset
-                  *must*be zero.
-
-  $12,$13       Offset to the initial standard path string (typically
-                  /TERM). This path is opened as the standard paths for
-                  the initial startup module. This offset *must* contain
-                  zero if there is none.
-
-  $14,$15       Offset to bootstrap module name string. If OS-9 does
-                  not find IOMAN in ROM during the start-up module
-                  search, it will execute the bootstrap module named to
-                  load additional modules from a file on a mass-storage
-                  device.
-
-  $16 to N       All name strings referred to above go here. Each must
-                  have the sign bit (bit 7) of the last character set.
-  -----------------------------------------------------------------------
+| **MODULE OFFSET** |  |
+| --- | --- |
+| **$9,$A,$B     Th** | is location contains an upper limit RAM memory address used to override OS-9's automatic end-of-RAM search so that memory may be reserved for I/O device addresses or other special purposes. |
+| **$C** | Number of entries to create in the IRQ polling table. One entry is required for each interrupt- generating device control register. |
+| **$D** | Number of entries to create in the system device table. One entry is required for each device in the system. |
+| **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually "SYSGO". There must always be a startup module. |
+| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., RBFMAN will not be used) this offset *must*be zero. |
+| **$12,$13       O** | ffset to the initial standard path string (typically /TERM). This path is opened as the standard paths for the initial startup module. This offset *must* contain zero if there is none. |
+| **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find IOMAN in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
+| **$16 to N** | All name strings referred to above go here. Each must have the sign bit (bit 7) of the last character set. |
 
 ## Adapting the sysgo module
 
@@ -3015,11 +2664,11 @@ based systems unless it is modified to:
 3.  Possibly change the name of the first user program from Shell to the
     name of a applications program. Here are some example name strings:
 
-      ----------------------- ------------------------------------------------------------
-      fcs /userpqm/           (object code module "userpgm")
-      fcs /RunB userpgm/      (compiled Basie09 program using RunB run-time-only system)
-      fcs /Basic09 userpgm/   (compiled Basic09 program using Basic09)
-      ----------------------- ------------------------------------------------------------
+|  |  |
+| --- | --- |
+| **fcs /userpqm/** | (object code module "userpgm") |
+| **fcs /RunB userpgm/** | (compiled Basie09 program using RunB run-time-only system) |
+| **fcs /Basic09 userpgm/** | (compiled Basic09 program using Basic09) |
 
 # OS-9 service request descriptions
 
@@ -3095,7 +2744,7 @@ specified by the X register.
 Bit numbers range from 0..N-1, where N is the number of bits in the
 allocation bit map.
 
-## F$Chain - Load and execute a new primary module {#f.chain}
+## F$Chain - Load and execute a new primary module
 
 | **ASSEMBLER CALL** | OS9 F$Chain |
 | --- | --- |
@@ -3184,7 +2833,7 @@ in conjunction with "parsename".
 The second name must have the sign bit (bit 7) of the last character
 set.
 
-## F$CRC - Compute CRC {#f.crc}
+## F$CRC - Compute CRC
 
 | **ASSEMBLER CALL** | OS9 F$CRC |
 | --- | --- |
@@ -3244,7 +2893,7 @@ bit map pointed to by X.
 Bit numbers range from 0..N-1, where N is the number of bits in the
 allocation bit map.
 
-## F$Exit - Terminate the calling process {#f.exit}
+## F$Exit - Terminate the calling process
 
 | **ASSEMBLER CALL** | OS9 F$Exit |
 | --- | --- |
@@ -3264,7 +2913,7 @@ parent process (the shell assumes this), or can be used to pass a
 user-defined status value. Processes to be called directly by the shell
 should only return an OS-9 error code or zero if no error occurred.
 
-## F$Fork - Create a new process {#f.fork}
+## F$Fork - Create a new process
 
 | **ASSEMBLER CALL** | OS9 F$Fork |
 | --- | --- |
@@ -3343,7 +2992,7 @@ the [F$Fork](#f.fork) service request since another child may be
 created with each "incarnation". This will continue until the process
 table becomes full.
 
-## F$ICPT - Set up a signal intercept trap {#f.icpt}
+## F$ICPT - Set up a signal intercept trap
 
 | **ASSEMBLER CALL** | OS9 F$ICPT |
 | --- | --- |
@@ -3400,7 +3049,7 @@ The user ID is defined in the system password file, and is used by the
 file security system and a few other functions. Several processes can
 have the same user ID.
 
-## F$LINK - Link to memory module {#f.link}
+## F$LINK - Link to memory module
 
 | **ASSEMBLER CALL** | OS9 F$LINK |
 | --- | --- |
@@ -3452,7 +3101,7 @@ Possible errors: module directory full; memory full; plus errors that
 occur on [I$Open](#i.open), [I$Read](#i.read), [I$Close](#i.close)
 and [F$LINK](#f.link) system calls.
 
-## F$Mem - Resize data memory area {#f.mem}
+## F$Mem - Resize data memory area
 
 | **ASSEMBLER CALL** | OS9 F$Mem |
 | --- | --- |
@@ -3546,7 +3195,7 @@ bits) of the required length.
 If no block of the specified size exists, it returns with the carry set,
 beginning bit number and size of the largest block.
 
-## F$Send - Send a signal to another process {#f.send}
+## F$Send - Send a signal to another process
 
 | **ASSEMBLER CALL** | OS9 F$Send |
 | --- | --- |
@@ -3584,7 +3233,7 @@ for a few ticks before a retry to avoid wasting MPU time.
 For related information see the [F$ICPT](#f.icpt), [F$Wait](#f.wait)
 and [F$Sleep](#f.sleep) service request descriptions.
 
-## F$Sleep - Put calling process to sleep {#f.sleep}
+## F$Sleep - Put calling process to sleep
 
 | **ASSEMBLER CALL** | OS9 F$Sleep |
 | --- | --- |
@@ -3625,7 +3274,7 @@ Changes the process' priority to the new value given. $FF is the
 highest possible priority, $00 is the lowest. A process can change
 another process' priority only if it has the same user ID.
 
-## F$SSVC - Install function request {#f.ssvc}
+## F$SSVC - Install function request
 
 | **ASSEMBLER CALL** | OS9 F$SSVC |
 | --- | --- |
@@ -3699,14 +3348,10 @@ U --->  !  CC  !            $0      R$CC
 Function request codes are broken into the two categories as shown
 below:
 
-  --------------------- -------------------------------------------------
-  $00 - $27           User mode service request codes.
-
-  $29 - $34           Privileged system mode service request codes.
-                        When installing these service request, the sign
-                        bit should be set if it is to be placed into the
-                        system table only.
-  --------------------- -------------------------------------------------
+|  |  |
+| --- | --- |
+| **$00 - $27           U** | ser mode service request codes. |
+| **$29 - $34           P** | rivileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
 
 NOTE: These categories are defined by convention and not enforced by
 OS9.
@@ -3714,7 +3359,7 @@ OS9.
 Codes $25..$27, and $70..$7F will not be used by the operating
 system and are free for user definition.
 
-## F$SSWI - Set SWI vector {#f.sswi}
+## F$SSWI - Set SWI vector
 
 | **ASSEMBLER CALL** | OS9 F$SSWI |
 | --- | --- |
@@ -3752,21 +3397,14 @@ This service request is used to set the current system date/time and
 start the system real-time clock. The date and time are passed in a time
 packet as follows:
 
-  -----------------------------------------------------------------------
-  OFFSET                       VALUE
-  ---------------------------- ------------------------------------------
-  0                            year
-
-  1                            month
-
-  2                            day
-
-  3                            hours
-
-  4                            minutes
-
-  5                            seconds
-  -----------------------------------------------------------------------
+| **OFFSET** | VALUE |
+| --- | --- |
+| **0** | year |
+| **1** | month |
+| **2** | day |
+| **3** | hours |
+| **4** | minutes |
+| **5** | seconds |
 
 ## F$Time - Get system date and time
 
@@ -3781,21 +3419,14 @@ This returns the current system date and time in the form of a six byte
 packet (in binary). The packet is copied to the address passed in X. The
 packet looks like:
 
-  -----------------------------------------------------------------------
-  OFFSET                       VALUE
-  ---------------------------- ------------------------------------------
-  0                            year
-
-  1                            month
-
-  2                            day
-
-  3                            hours
-
-  4                            minutes
-
-  5                            seconds
-  -----------------------------------------------------------------------
+| **OFFSET** | VALUE |
+| --- | --- |
+| **0** | year |
+| **1** | month |
+| **2** | day |
+| **3** | hours |
+| **4** | minutes |
+| **5** | seconds |
 
 ## F$Unlink - Unlink a module
 
@@ -3817,7 +3448,7 @@ Device driver modules in use or certain system modules cannot he
 unlinked. ROMed modules can be unlinked but cannot be deleted from the
 module directory.
 
-## F$Wait - Wait for child process to die {#f.wait}
+## F$Wait - Wait for child process to die
 
 | **ASSEMBLER CALL** | OS9 F$Wait |
 | --- | --- |
@@ -3842,7 +3473,7 @@ if the caller has no children.
 
 See the [F$Exit](#f.exit) description for more related information.
 
-## F$All64 - Allocate a 64 byte memory block {#f.all64}
+## F$All64 - Allocate a 64 byte memory block
 
 | **ASSEMBLER CALL** | OS9 F$All64 |
 | --- | --- |
@@ -3966,7 +3597,7 @@ wakeup signal to the calling process.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$IRQ - Add or remove device from IRQ table {#f.irq}
+## F$IRQ - Add or remove device from IRQ table
 
 | **ASSEMBLER CALL** | OS9 F$IRQ |
 | --- | --- |
@@ -3994,15 +3625,12 @@ PACKET DEFINITIONS:
 
 ## F$NProc - Start next process
 
-  ------------------- ---------------------------------------------------
-  ASSEMBLER CALL:     OS9 F$NProc
-
-  MACHINE CODE:       103F 2D
-
-  INPUT:              None.
-
-  OUTPUT:             Control does not return to caller.
-  ------------------- ---------------------------------------------------
+|  |  |
+| --- | --- |
+| **ASSEMBLER CALL:** | OS9 F$NProc |
+| **MACHINE CODE:** | 103F 2D |
+| **INPUT:** | None. |
+| **OUTPUT:** | Control does not return to caller. |
 
 This system mode service request takes the next process out of the
 Active Process Queue and initiates its execution. If there is no process
@@ -4027,7 +3655,7 @@ as described in the [F$All64](#f.all64) service request.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRqMem - System memory request {#f.srqmem}
+## F$SRqMem - System memory request
 
 | **ASSEMBLER CALL** | OS9 F$SRqMem |
 | --- | --- |
@@ -4078,7 +3706,7 @@ established module.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## I$Attach - Attach a new device to the system {#i.attach}
+## I$Attach - Attach a new device to the system
 
 | **ASSEMBLER CALL** | OS9 I$Attach |
 | --- | --- |
@@ -4148,7 +3776,7 @@ If the access mode is read, write, or update the current data directory
 is changed. If the access mode is execute, the current execution
 directory is changed.
 
-## I$Close - Close a path to a file/device {#i.close}
+## I$Close - Close a path to a file/device
 
 | **ASSEMBLER CALL** | OS9 I$Close |
 | --- | --- |
@@ -4171,7 +3799,7 @@ request.
 Standard I/O paths are not typically closed except when it is desired to
 change the files/devices they correspond to.
 
-## I$Create - Create a path to a new file {#i.create}
+## I$Create - Create a path to a new file
 
 | **ASSEMBLER CALL** | OS9 I$Create |
 | --- | --- |
@@ -4233,7 +3861,7 @@ file must have write permission attributes (public write if not the
 owner), and reside on a multifile mass storage device. Attempts to
 delete devices will result in an error.
 
-## I$Detach - Remove a device from the system {#i.detach}
+## I$Detach - Remove a device from the system
 
 | **ASSEMBLER CALL** | OS9 I$Detach |
 | --- | --- |
@@ -4272,7 +3900,7 @@ numbers operate on the same file or device.
 NOTE: This only increments the "use count" of a path descriptor and
 returns the synonymous path number. The path descriptor is not copied.
 
-## I$GetStt - Get file device status {#i.getstt}
+## I$GetStt - Get file device status
 
 | **ASSEMBLER CALL** | OS9 I$GetStt |
 | --- | --- |
@@ -4298,23 +3926,14 @@ with the [I$SetStt](#i.setstt) service request which is used to set the
 device operating parameters. Below are presently defined function codes
 for [I$GetStt](#i.getstt):
 
-  -----------------------------------------------------------------------
-  MNEMONIC       CODE         FUNCTION
-  -------------- ------------ -------------------------------------------
-  SS.Opt         0            Read the 32 byte option section of the path
-                              descriptor.
-
-  SS.Ready       1            Test for data ready on SCFMAN-type device.
-
-  SS.Size        2            Return current file size (on RBFMAN-type
-                              devices).
-
-  SS.Pos         5            Get current file position.
-
-  SS.EOF         6            Test for end of file.
-
-  SS.ScSiz       38           Width of screen in characters.
-  -----------------------------------------------------------------------
+| **MNEMONIC** | CODE | FUNCTION |
+| --- | --- | --- |
+| **SS.Opt** | 0 | Read the 32 byte option section of the path descriptor. |
+| **SS.Ready** | 1 | Test for data ready on SCFMAN-type device. |
+| **SS.Size** | 2 | Return current file size (on RBFMAN-type devices). |
+| **SS.Pos** | 5 | Get current file position. |
+| **SS.EOF** | 6 | Test for end of file. |
+| **SS.ScSiz** | 38 | Width of screen in characters. |
 
 CODES 7-127 Reserved for future use.
 
@@ -4368,7 +3987,7 @@ the section of this manual on path descriptors.
 | **OUTPUT** | (X) = Wid th of screen in characters. Typically 32 or 80 |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-## I$MakDir - Make a new directory {#i.makdir}
+## I$MakDir - Make a new directory
 
 | **ASSEMBLER CALL** | OS9 I$MakDi |
 | --- | --- |
@@ -4398,7 +4017,7 @@ the B register, which has individual bits defined as follows:
     bit 6 = sharable file
     bit 7 = (don't care)
 
-## I$Open - Open a path to a file or device {#i.open}
+## I$Open - Open a path to a file or device
 
 | **ASSEMBLER CALL** | OS9 I$Open |
 | --- | --- |
@@ -4441,7 +4060,7 @@ with OS-9 Level II.
 Directory files may be read or written if the D bit (bit 7) is set in
 the access mode.
 
-## I$Read - Read data from a file or device {#i.read}
+## I$Read - Read data from a file or device
 
 | **ASSEMBLER CALL** | OS9 I$Read |
 | --- | --- |
@@ -4472,7 +4091,7 @@ The number of bytes requested will be read unless:
     B. An end-of-record occurs (SCFMAN only)
     C. An error condition occurs.
 
-## I$ReadLn - Read a text line with editing {#i.readln}
+## I$ReadLn - Read a text line with editing
 
 | **ASSEMBLER CALL** | OS9 I$ReadLn |
 | --- | --- |
@@ -4519,7 +4138,7 @@ operation.
 Seeks to non-random access devices are usually ignored and return
 without error.
 
-## I$SetStt - Set file/device status {#i.setstt}
+## I$SetStt - Set file/device status
 
 | **ASSEMBLER CALL** | OS9 I$SetStt |
 | --- | --- |
@@ -4544,28 +4163,17 @@ padding, paging, etc. It is commonly used in conjunction with the
 [I$GetStt](#i.getstt) service request which is used to read the device
 operating parameters. Below are presently defined function codes:
 
-  ------------------------------------------------------------------------
-  MNEMONIC        CODE       FUNCTION
-  --------------- ---------- ---------------------------------------------
-  SS.Opt          $0        Write the 32 byte option section of the path
-                             descriptor
-
-  SS.Size         $2        Set the file size (RBF)
-
-  SS.Reset        $3        Restore head to track zero (RBF)
-
-  SS.WRT          $4        Write (format) track (RBF)
-
-  SS.Feed         $9        Issue Form Feed (SCF)
-
-  SS.FRZ          $A        Freeze DD. Information (RBF)
-
-  SS.SPT          $B        Set Sectors per track (RBF)
-
-  SS.SQD          $C        Sequence down disk drive (RBF)
-
-  SS.Dcmd         $D        Direct command to hard disk controller (RBF)
-  ------------------------------------------------------------------------
+| **MNEMONIC** | CODE | FUNCTION |
+| --- | --- | --- |
+| **SS.Opt** | $0 | Write the 32 byte option section of the path descriptor |
+| **SS.Size** | $2 | Set the file size (RBF) |
+| **SS.Reset** | $3 | Restore head to track zero (RBF) |
+| **SS.WRT** | $4 | Write (format) track (RBF) |
+| **SS.Feed** | $9 | Issue Form Feed (SCF) |
+| **SS.FRZ** | $A | Freeze DD. Information (RBF) |
+| **SS.SPT** | $B | Set Sectors per track (RBF) |
+| **SS.SQD** | $C | Sequence down disk drive (RBF) |
+| **SS.Dcmd** | $D | Direct command to hard disk controller (RBF) |
 
 Codes 128 through 255 their parameter passing conventions are user
 definable (see the sections of this manual on writing device drivers).
@@ -4606,24 +4214,21 @@ For hard disks or floppy disks with a "format entire disk" command, this
 command should format the entire media only when the track number equals
 zero.
 
-  --------------------- -------------------------------------------------
-  SS.FRZ (code $A):    Freeze DD. Information
-
-  INPUT:                none
-
-  OUTPUT:               none
-  --------------------- -------------------------------------------------
+|  |  |
+| --- | --- |
+| **SS.FRZ (code $A):** | Freeze DD. Information |
+| **INPUT:** | none |
+| **OUTPUT:** | none |
 
 Inhibits the reading of identification sector (LSN 0) to DD.xxx
 variables (that define disk formats) so non-standard disks may be read.
 
-  --------------------- -------------------------------------------------
-  SS.SPT (code $B):    Set Sectors Per Track
+|  |  |
+| --- | --- |
+| **SS.SPT (code $B):** | Set Sectors Per Track |
+| **INPUT:** | X = new sectors per track |
 
-  INPUT:                X = new sectors per track
-  --------------------- -------------------------------------------------
-
-## I$Write - Write data to file or device {#i.write}
+## I$Write - Write data to file or device
 
 | **ASSEMBLER CALL** | OS9 I$Write |
 | --- | --- |
@@ -4640,7 +4245,7 @@ Data is written to the file or device without processing or editing. If
 data is written past the present end-of-file, the file is automatically
 expanded.
 
-## I$WritLn - Write line of text with editing {#i.writln}
+## I$WritLn - Write line of text with editing
 
 | **ASSEMBLER CALL** | OS9 I$WritLn |
 | --- | --- |
@@ -4824,309 +4429,174 @@ OFFSET
 
 # Standard floppy disk formats
 
-  ------------------------- ---------------------- ----------------------
-  SIZE                      5\"                    8\"
+|  |  |  |
+| --- | --- | --- |
+| **SIZE** | 5\" | 8\" |
+| **DENSITY** | SINGLE | SINGLE |
+| **#TRACKS** | 35 | 77 |
+| **#SECTORS/TRACK** | 10 | 16 |
+| **BYTES/TRACK (UNFORMATTED)** | 3125 | 5208 |
 
-  DENSITY                   SINGLE                 SINGLE
 
-  #TRACKS                   35                     77
+|  |  |  |
+| --- | --- | --- |
+| **SIZE** | 5\" | 8\" |
+| **DENSITY** | DOUBLE | DOUBLE |
+| **#TRACKS** | 35 | 77 |
+| **#SECTORS/TRACK** | 16 | 28 |
+| **BYTES/TRACK (UNFORMATTED)** | 6250 | 10,416 |
 
-  #SECTORS/TRACK            10                     16
-
-  BYTES/TRACK (UNFORMATTED) 3125                   5208
-  ------------------------- ---------------------- ----------------------
-
-  : Single density floppy disk format
-
-  ------------------------- ---------------------- ----------------------
-  SIZE                      5\"                    8\"
-
-  DENSITY                   DOUBLE                 DOUBLE
-
-  #TRACKS                   35                     77
-
-  #SECTORS/TRACK            16                     28
-
-  BYTES/TRACK (UNFORMATTED) 6250                   10,416
-  ------------------------- ---------------------- ----------------------
-
-  : Double density floppy disk format
 
 # Service request summary
 
-  ------------------------------------------------------------------------
-  Code          Mnemonic    Function                                Page
-  ------------- ----------- --------------------------------------- ------
-  103F 00       F$LINK     Link to memory module.                  
+| **Code** | Mnemonic | Function | Page |
+| --- | --- | --- | --- |
+| **103F 00** | F$LINK | Link to memory module. |  |
+| **103F 01** | F$LOAD | Load module(s) from a file. |  |
+| **103F 02** | F$Unlink | Unlink a module. |  |
+| **103F 03** | F$Fork | Create a new process. |  |
+| **103F 04** | F$Wait | Wait for child process to die. |  |
+| **103F 05** | F$Chain | Load and execute a new primary module |  |
+| **103F 06** | F$Exit | Terminate the calling process. |  |
+| **103F 07** | F$Mem | Resize data memory area, |  |
+| **103F 08** | F$Send | Send a signal to another process, |  |
+| **103F 09** | F$ICPT | Set up a signal intercept trap. |  |
+| **103F 0A** | F$Sleep | Put calling process to sleep. |  |
+| **103F 0C** | F$ID | Get process ID / user ID |  |
+| **103F 0D** | F$SPrior | Set process priority. |  |
+| **103F 0E** | F$SSWI | Set SWI vector. |  |
+| **103F 0F** | F$PErr | Print error message. |  |
+| **103F 10** | F$PrsNam | Parse a path name, |  |
+| **103F 11** | F$CmpNam | Compare two names |  |
+| **103F 12** | F$SchBit | Search bit map for a free area |  |
+| **103F 13** | F$AllBit | Set bits in an allocation bit map |  |
+| **103F 14** | F$DelBit | Deallocate in a bit map |  |
+| **103F 15** | F$Time | Get system date and time. |  |
+| **103F 16** | F$STime | Set system date and time. |  |
+| **103F 17** | F$CRC | Compute CRC |  |
+| **103F 18** | F$GPrDsc | Get Process Descriptor copy |  |
+| **103F 19** | F$GBlkMp | Get system Block Map copy |  |
+| **103F 1A** | F$GModDr | Get Module Directory copy |  |
+| **103F 1B** | F$CpyMem | Copy external Memory |  |
+| **103F 1C** | F$SUser | Set User ID number |  |
+| **103F 1D** | F$UnLoad | Unlink module by name |  |
+
+
+| **Code** | Mnemonic | Function | Page |
+| --- | --- | --- | --- |
+| **103F 28** | F$SRqMem | System memory request |  |
+| **103F 29** | F$SRtMem | System memory return |  |
+| **103F 2A** | F$IRQ | Add or remove device from IRQ table. |  |
+| **103F 2B** | F$IOQU | Enter I/O queue |  |
+| **103F 2C** | F$AProc | Insert process in active process queue |  |
+| **103F 2D** | F$NProc | Start next process |  |
+| **103F 2E** | F$VModul | Validate module |  |
+| **103F 2F** | F$Find64 | Find a 64 byte memory block |  |
+| **103F 30** | F$All64 | Allocate a 64 byte memory block |  |
+| **103F 31** | F$Ret64 | Deallocate a 64 byte memory block |  |
+| **103F 32** | F$SSVC | Install function request |  |
+| **103F 33** | F$IODel | Delete I/O device from system |  |
+| **103F 34** | F$SLink | System Link |  |
+| **103F 35** | F$Boot | Bootstrap system |  |
+| **103F 36** | F$BtMem | Bootstrap Memory request |  |
+| **103F 37** | F$GProcP | Get Process Pointer |  |
+| **103F 38** | F$Move | Move data (low bound first) |  |
+| **103F 39** | F$AllRAM | Allocate RAM blocks |  |
+| **103F 3A** | F$AllImg | Allocate Image RAM blocks |  |
+| **103F 3B** | F$DelImg | Deallocate Image RAM blocks |  |
+| **103F 3C** | F$SetImg | Set process DAT Image |  |
+| **103F 3D** | F$FreeLB | get Free Low block |  |
+| **103F 3E** | F$FreeHB | get Free High block |  |
+| **103F 3F** | F$AllTsk | Allocate process Task number |  |
+| **103F 40** | F$DelTsk | Deallocate process Task number |  |
+| **103F 41** | F$SetTsk | Set process Task DAT registers |  |
+| **103F 42** | F$ResTsk | Reserve Task number |  |
+| **103F 43** | F$RelTsk | Release Task number |  |
+| **103F 44** | F$DATLog | Convert DAT block/offset to Logical Addr |  |
+| **103F 45** | F$DATTmp | Make Temporary DAT image |  |
+| **103F 46** | F$LDAXY | Load A \[X, \[Y\] \] |  |
+| **103F 47** | F$LDAXYP | Load A \[X+, \[Y\] \] |  |
+| **103F 48** | F$LDDDXY | Load D \[D+X, \[Y\] \] |  |
+| **103F 49** | F$LDABX | Load A from 0,1 in task B |  |
+| **103F 4A** | F$STABX | Store A at 0,X in task B |  |
+| **103F 4B** | F$AllPrc | Allocate Process descriptor |  |
+| **103F 4C** | F$DelPrc | Deallocate Process descriptor |  |
+| **103F 4D** | F$ELink | Link using module directory Entry |  |
+| **103F 4E** | F$FModul | Find Module directory entry |  |
+| **103F 4F** | F$MapBlk | Map specific Block |  |
+| **103F 50** | F$ClrBlk | Clear specific Block |  |
+| **103F 51** | F$DelRam | Deallocate RAM blocks |  |
+
+
+| **Code** | Mnemonic | Function | Page |
+| --- | --- | --- | --- |
+| **103F 80** | I$Attach | Attach a new device to the system. |  |
+| **103F 81** | I$Detach | Remove a device from the system. |  |
+| **103F 82** | I$Dup | Duplicate a path. |  |
+| **103F 83** | I$Create | Create a path to a new file. |  |
+| **103F 84** | I$Open | Open a path to a file or device |  |
+| **103F 85** | I$MakDir | Make a new directory |  |
+| **103F 86** | I$ChgDir | Change working directory. |  |
+| **103F 87** | I$Delete | Delete a file. |  |
+| **103F 88** | I$Seek | Reposition the logical file pointer |  |
+| **103F 89** | I$Read | Read data from a file or device |  |
+| **103F 8A** | I$Write | Write Data to File or Device |  |
+| **103F 8B** | I$ReadLn | Read a text line with editing. |  |
+| **103F 8C** | I$WritLn | Write Line of Text with Editing |  |
+| **103F 8D** | I$GetStt | Get file device status. |  |
+| **103F 8E** | I$SetStt | Set file/device status |  |
+| **103F 8F** | I$Close | Close a path to a file/device. |  |
+| **103F 90** | I$DeletX | Delete a file |  |
 
-  103F 01       F$LOAD     Load module(s) from a file.             
 
-  103F 02       F$Unlink   Unlink a module.                        
-
-  103F 03       F$Fork     Create a new process.                   
-
-  103F 04       F$Wait     Wait for child process to die.          
-
-  103F 05       F$Chain    Load and execute a new primary module   
-
-  103F 06       F$Exit     Terminate the calling process.          
-
-  103F 07       F$Mem      Resize data memory area,                
-
-  103F 08       F$Send     Send a signal to another process,       
-
-  103F 09       F$ICPT     Set up a signal intercept trap.         
-
-  103F 0A       F$Sleep    Put calling process to sleep.           
-
-  103F 0C       F$ID       Get process ID / user ID                
-
-  103F 0D       F$SPrior   Set process priority.                   
-
-  103F 0E       F$SSWI     Set SWI vector.                         
-
-  103F 0F       F$PErr     Print error message.                    
-
-  103F 10       F$PrsNam   Parse a path name,                      
-
-  103F 11       F$CmpNam   Compare two names                       
-
-  103F 12       F$SchBit   Search bit map for a free area          
-
-  103F 13       F$AllBit   Set bits in an allocation bit map       
-
-  103F 14       F$DelBit   Deallocate in a bit map                 
-
-  103F 15       F$Time     Get system date and time.               
-
-  103F 16       F$STime    Set system date and time.               
-
-  103F 17       F$CRC      Compute CRC                             
-
-  103F 18       F$GPrDsc   Get Process Descriptor copy             
-
-  103F 19       F$GBlkMp   Get system Block Map copy               
-
-  103F 1A       F$GModDr   Get Module Directory copy               
-
-  103F 1B       F$CpyMem   Copy external Memory                    
-
-  103F 1C       F$SUser    Set User ID number                      
-
-  103F 1D       F$UnLoad   Unlink module by name                   
-  ------------------------------------------------------------------------
-
-  : User mode service requests
-
-  ------------------------------------------------------------------------
-  Code          Mnemonic    Function                                Page
-  ------------- ----------- --------------------------------------- ------
-  103F 28       F$SRqMem   System memory request                   
-
-  103F 29       F$SRtMem   System memory return                    
-
-  103F 2A       F$IRQ      Add or remove device from IRQ table.    
-
-  103F 2B       F$IOQU     Enter I/O queue                         
-
-  103F 2C       F$AProc    Insert process in active process queue  
-
-  103F 2D       F$NProc    Start next process                      
-
-  103F 2E       F$VModul   Validate module                         
-
-  103F 2F       F$Find64   Find a 64 byte memory block             
-
-  103F 30       F$All64    Allocate a 64 byte memory block         
-
-  103F 31       F$Ret64    Deallocate a 64 byte memory block       
-
-  103F 32       F$SSVC     Install function request                
-
-  103F 33       F$IODel    Delete I/O device from system           
-
-  103F 34       F$SLink    System Link                             
-
-  103F 35       F$Boot     Bootstrap system                        
-
-  103F 36       F$BtMem    Bootstrap Memory request                
-
-  103F 37       F$GProcP   Get Process Pointer                     
-
-  103F 38       F$Move     Move data (low bound first)             
-
-  103F 39       F$AllRAM   Allocate RAM blocks                     
-
-  103F 3A       F$AllImg   Allocate Image RAM blocks               
-
-  103F 3B       F$DelImg   Deallocate Image RAM blocks             
-
-  103F 3C       F$SetImg   Set process DAT Image                   
-
-  103F 3D       F$FreeLB   get Free Low block                      
-
-  103F 3E       F$FreeHB   get Free High block                     
-
-  103F 3F       F$AllTsk   Allocate process Task number            
-
-  103F 40       F$DelTsk   Deallocate process Task number          
-
-  103F 41       F$SetTsk   Set process Task DAT registers          
-
-  103F 42       F$ResTsk   Reserve Task number                     
-
-  103F 43       F$RelTsk   Release Task number                     
-
-  103F 44       F$DATLog   Convert DAT block/offset to Logical     
-                            Addr                                    
-
-  103F 45       F$DATTmp   Make Temporary DAT image                
-
-  103F 46       F$LDAXY    Load A \[X, \[Y\] \]                    
-
-  103F 47       F$LDAXYP   Load A \[X+, \[Y\] \]                   
-
-  103F 48       F$LDDDXY   Load D \[D+X, \[Y\] \]                  
-
-  103F 49       F$LDABX    Load A from 0,1 in task B               
-
-  103F 4A       F$STABX    Store A at 0,X in task B                
-
-  103F 4B       F$AllPrc   Allocate Process descriptor             
-
-  103F 4C       F$DelPrc   Deallocate Process descriptor           
-
-  103F 4D       F$ELink    Link using module directory Entry       
-
-  103F 4E       F$FModul   Find Module directory entry             
-
-  103F 4F       F$MapBlk   Map specific Block                      
-
-  103F 50       F$ClrBlk   Clear specific Block                    
-
-  103F 51       F$DelRam   Deallocate RAM blocks                   
-  ------------------------------------------------------------------------
-
-  : System mode privileged service requests
-
-  ------------------------------------------------------------------------
-  Code          Mnemonic    Function                                Page
-  ------------- ----------- --------------------------------------- ------
-  103F 80       I$Attach   Attach a new device to the system.      
-
-  103F 81       I$Detach   Remove a device from the system.        
-
-  103F 82       I$Dup      Duplicate a path.                       
-
-  103F 83       I$Create   Create a path to a new file.            
-
-  103F 84       I$Open     Open a path to a file or device         
-
-  103F 85       I$MakDir   Make a new directory                    
-
-  103F 86       I$ChgDir   Change working directory.               
-
-  103F 87       I$Delete   Delete a file.                          
-
-  103F 88       I$Seek     Reposition the logical file pointer     
-
-  103F 89       I$Read     Read data from a file or device         
-
-  103F 8A       I$Write    Write Data to File or Device            
-
-  103F 8B       I$ReadLn   Read a text line with editing.          
-
-  103F 8C       I$WritLn   Write Line of Text with Editing         
-
-  103F 8D       I$GetStt   Get file device status.                 
-
-  103F 8E       I$SetStt   Set file/device status                  
-
-  103F 8F       I$Close    Close a path to a file/device.          
-
-  103F 90       I$DeletX   Delete a file                           
-  ------------------------------------------------------------------------
-
-  : Input/Output service requests
-
-  ---------------------------
   0 = Standard Input
   1 = Standard Output
   2 = Standard Error Output
-  ---------------------------
 
-  : Standard I/O paths
 
-  ----------- -----------------------------------------------------------
-  $1         Program
+|  |  |
+| --- | --- |
+| **$1** | Program |
+| **$2** | Subroutine module |
+| **$3** | Multi-module |
+| **$4** | Data module |
+| **$C** | System Module |
+| **$D** | File Manager |
+| **$E** | Device Driver |
+| **$F** | Device Descriptor |
 
-  $2         Subroutine module
 
-  $3         Multi-module
+|  |  |
+| --- | --- |
+| **READ** | $01 |
+| **WRITE** | $02 |
+| **UPDATE** | READ + WRITE |
+| **EXEC** | $04 |
+| **PREAD** | $08 |
+| **PWRIT** | $10 |
+| **PEXEC** | $20 |
+| **SHARE** | $40 |
+| **DIR** | $80 |
 
-  $4         Data module
 
-  $C         System Module
+|  |  |
+| --- | --- |
+| **$0** | Data |
+| **$1** | 6809 Object code |
+| **$2** | BASIC09 I-code |
+| **$3** | Pascal P-Code |
+| **$4** | C I-code |
+| **$5** | Cobol I-code |
+| **$6** | Fortan I-code |
+| **$7** | 6309 Object code |
 
-  $D         File Manager
 
-  $E         Device Driver
+|  |  |
+| --- | --- |
+| **$8** | Reentrant |
 
-  $F         Device Descriptor
-  ----------- -----------------------------------------------------------
 
-  : Module types
-
-  ----------------------------- -----------------------------------------
-  READ                          $01
-
-  WRITE                         $02
-
-  UPDATE                        READ + WRITE
-
-  EXEC                          $04
-
-  PREAD                         $08
-
-  PWRIT                         $10
-
-  PEXEC                         $20
-
-  SHARE                         $40
-
-  DIR                           $80
-  ----------------------------- -----------------------------------------
-
-  : File access codes
-
-  ----------------- -----------------------------------------------------
-  $0               Data
-
-  $1               6809 Object code
-
-  $2               BASIC09 I-code
-
-  $3               Pascal P-Code
-
-  $4               C I-code
-
-  $5               Cobol I-code
-
-  $6               Fortan I-code
-
-  $7               6309 Object code
-  ----------------- -----------------------------------------------------
-
-  : Module languages
-
-  ----------- -----------------------------------------------------------
-  $8         Reentrant
-
-  ----------- -----------------------------------------------------------
-
-  : Module attributes
-
-# Error Codes {#errorcodes}
+# Error Codes
 
 ## OS-9 Error Codes
 
@@ -5134,110 +4604,47 @@ The error codes are shown both in hexadecimal (first column) and decimal
 (second column). Error codes other than those listed are generated by
 programming languages or user programs.
 
-  -----------------------------------------------------------------------
-  HEX      DEC      
-  -------- -------- -----------------------------------------------------
-  $C8     200      PATH TABLE FULL - The file cannot be opened because
-                    the system path table is currently full.
-
-  $C9     201      ILLEGAL PATH NUMBER - Number too large or for
-                    non-existant path.
-
-  $CA     202      INTERRUPT POLLING TABLE FULL
-
-  $CB     203      ILLEGAL MODE - attempt to perform I/O function of
-                    which the device or file is incapable.
-
-  $CC     204      DEVICE TABLE FULL - Can't add another device
-
-  $CD     205      ILLEGAL MODULE HEADER - module not loaded because its
-                    sync code, header parity, or CRC is incorrect.
-
-  $CE     206      MODULE DIRECTORY FULL - Can't add another module
-
-  $CF     207      MEMORY FULL - Level One: not enough contiquous RAM
-                    free. Level Two: process address space full
-
-  $D0     208      ILLEGAL SERVICE REQUEST - System call had an illegal
-                    code number
-
-  $D1     209      MODULE BUSY - non-sharable module is in use by
-                    another process.
-
-  $D2     210      BOUNDARY ERROR - Memory allocation or deallocation
-                    request not on a page boundary.
-
-  $D3     211      END OF FILE - End of file encountered on read.
-
-  $D4     212      RETURNING NON-ALLOCATED MEMORY - (NOT YOUR MEMORY)
-                    attempted to deallocate memory not previously
-                    assigned.
-
-  $D5     213      NON-EXISTING SEGMENT - device has damaged file
-                    structure.
-
-  $D6     214      NO PERMISSION - file attributes do not permit access
-                    requested.
-
-  $D7     215      BAD PATH NAME - syntax error in pathlist (illegal
-                    character, etc.).
-
-  $D8     216      PATH NAME NOT FOUND - can't find pathlist specified.
-
-  $D9     217      SEGMENT LIST FULL - file is too fragmented to be
-                    expanded further.
-
-  $DA     218      FILE ALREADY EXISTS - file name already appears in
-                    current directory.
-
-  $DB     219      ILLEGAL BLOCK ADDRESS - device's file structure has
-                    been damaged.
-
-  $DC     220      ILLEGAL BLOCK SIZE - device's file structure has
-                    been damaged.
-
-  $DD     221      MODULE NOT FOUND - request for link to module not
-                    found in directory.
-
-  $DE     222      SECTOR OUT OF RANGE - device file structure damaged
-                    or incorrectly formatted.
-
-  $DF     223      SUICIDE ATTEMPT - request to return memory where your
-                    stack is located.
-
-  $E0     224      ILLEGAL PROCESS NUMBER - no such process exists.
-
-  $E2     226      NO CHILDREN - can't wait because process has no
-                    children.
-
-  $E3     227      ILLEGAL SWI CODE - must be 1 to 3.
-
-  $E4     228      PROCESS ABORTED - process aborted by signal code 2.
-
-  $E5     229      PROCESS TABLE FULL - can't fork now.
-
-  $E6     230      ILLEGAL PARAMETER AREA - high and low bounds passed
-                    in fork call are incorrect.
-
-  $E7     231      KNOWN MODULE - for internal use only.
-
-  $E8     232      INCORRECT MODULE CRC - module has bad CRC value.
-
-  $E9     233      SIGNAL ERROR - receiving process has previous
-                    unprocessed signal pending.
-
-  $EA     234      NON-EXISTENT MODULE - unable to locate module.
-
-  $EB     235      BAD NAME - illegal name syntax.
-
-  $EC     236      BAD HEADER - module header parity incorrect
-
-  $ED     237      RAM FULL - no free system RAM available at this time
-
-  $EE     238      UNKNOWN PROCESS ID - incorrect process ID number
-
-  $EF     239      NO TASK NUMBER AVAILABLE - all task numbers in use
-  -----------------------------------------------------------------------
+| **HEX** | DEC |  |
+| --- | --- | --- |
+| **$C8** | 200 | PATH TABLE FULL - The file cannot be opened because the system path table is currently full. |
+| **$C9** | 201 | ILLEGAL PATH NUMBER - Number too large or for non-existant path. |
+| **$CA** | 202 | INTERRUPT POLLING TABLE FULL |
+| **$CB** | 203 | ILLEGAL MODE - attempt to perform I/O function of which the device or file is incapable. |
+| **$CC** | 204 | DEVICE TABLE FULL - Can't add another device |
+| **$CD** | 205 | ILLEGAL MODULE HEADER - module not loaded because its sync code, header parity, or CRC is incorrect. |
+| **$CE** | 206 | MODULE DIRECTORY FULL - Can't add another module |
+| **$CF** | 207 | MEMORY FULL - Level One: not enough contiquous RAM free. Level Two: process address space full |
+| **$D0** | 208 | ILLEGAL SERVICE REQUEST - System call had an illegal code number |
+| **$D1** | 209 | MODULE BUSY - non-sharable module is in use by another process. |
+| **$D2** | 210 | BOUNDARY ERROR - Memory allocation or deallocation request not on a page boundary. |
+| **$D3** | 211 | END OF FILE - End of file encountered on read. |
+| **$D4** | 212 | RETURNING NON-ALLOCATED MEMORY - (NOT YOUR MEMORY) attempted to deallocate memory not previously assigned. |
+| **$D5** | 213 | NON-EXISTING SEGMENT - device has damaged file structure. |
+| **$D6** | 214 | NO PERMISSION - file attributes do not permit access requested. |
+| **$D7** | 215 | BAD PATH NAME - syntax error in pathlist (illegal character, etc.). |
+| **$D8** | 216 | PATH NAME NOT FOUND - can't find pathlist specified. |
+| **$D9** | 217 | SEGMENT LIST FULL - file is too fragmented to be expanded further. |
+| **$DA** | 218 | FILE ALREADY EXISTS - file name already appears in current directory. |
+| **$DB** | 219 | ILLEGAL BLOCK ADDRESS - device's file structure has been damaged. |
+| **$DC** | 220 | ILLEGAL BLOCK SIZE - device's file structure has been damaged. |
+| **$DD** | 221 | MODULE NOT FOUND - request for link to module not found in directory. |
+| **$DE** | 222 | SECTOR OUT OF RANGE - device file structure damaged or incorrectly formatted. |
+| **$DF** | 223 | SUICIDE ATTEMPT - request to return memory where your stack is located. |
+| **$E0** | 224 | ILLEGAL PROCESS NUMBER - no such process exists. |
+| **$E2** | 226 | NO CHILDREN - can't wait because process has no children. |
+| **$E3** | 227 | ILLEGAL SWI CODE - must be 1 to 3. |
+| **$E4** | 228 | PROCESS ABORTED - process aborted by signal code 2. |
+| **$E5** | 229 | PROCESS TABLE FULL - can't fork now. |
+| **$E6** | 230 | ILLEGAL PARAMETER AREA - high and low bounds passed in fork call are incorrect. |
+| **$E7** | 231 | KNOWN MODULE - for internal use only. |
+| **$E8** | 232 | INCORRECT MODULE CRC - module has bad CRC value. |
+| **$E9** | 233 | SIGNAL ERROR - receiving process has previous unprocessed signal pending. |
+| **$EA** | 234 | NON-EXISTENT MODULE - unable to locate module. |
+| **$EB** | 235 | BAD NAME - illegal name syntax. |
+| **$EC** | 236 | BAD HEADER - module header parity incorrect |
+| **$ED** | 237 | RAM FULL - no free system RAM available at this time |
+| **$EE** | 238 | UNKNOWN PROCESS ID - incorrect process ID number |
+| **$EF** | 239 | NO TASK NUMBER AVAILABLE - all task numbers in use |
 
 ## Device Driver/Hardware Errors
 
@@ -5245,46 +4652,23 @@ The following error codes are generated by I/O device drivers, and are
 somewhat hardware dependent. Consult manufacturer's hardware manual for
 more details.
 
-  -----------------------------------------------------------------------
-  HEX      DEC      
-  -------- -------- -----------------------------------------------------
-  $F0     240      UNIT ERROR - device unit does not exist
-
-  $F1     241      SECTOR ERROR - sector number is out of range.
-
-  $F2     242      WRITE PROTECT - device is write protected.
-
-  $F3     243      CRC ERROR - CRC error on read or write verify
-
-  $F4     244      READ ERROR - Data transfer error during disk read
-                    operation, or SCF (terminal) input buffer overrun.
-
-  $F5     245      WRITE ERROR - hardware error during disk write
-                    operation.
-
-  $F6     246      NOT READY - device has \"not ready\" status.
-
-  $F7     247      SEEK ERROR - physical seek to non-existant sector.
-
-  $F8     248      MEDIA FULL - insufficient free space on media.
-
-  $F9     249      WRONG TYPE - attempt to read incompatible media (i.e.
-                    attempt to read double-side disk on single-side
-                    drive)
-
-  $FA     250      DEVICE BUSY - non-sharable device is in use
-
-  $FB     251      DISK ID CHANGE - Media was changed with files open
-
-  $FC     252      RECORD IS LOCKED-OUT - Another process is accessing
-                    the requested record.
-
-  $FD     253      NON-SHARABLE FILE BUSY - Another process is accessing
-                    the requested file.
-
-  $FE     254      I/O DEADLOCK ERROR - Two processes are attempting to
-                    use the same two disk areas simultaneously.
-  -----------------------------------------------------------------------
+| **HEX** | DEC |  |
+| --- | --- | --- |
+| **$F0** | 240 | UNIT ERROR - device unit does not exist |
+| **$F1** | 241 | SECTOR ERROR - sector number is out of range. |
+| **$F2** | 242 | WRITE PROTECT - device is write protected. |
+| **$F3** | 243 | CRC ERROR - CRC error on read or write verify |
+| **$F4** | 244 | READ ERROR - Data transfer error during disk read operation, or SCF (terminal) input buffer overrun. |
+| **$F5** | 245 | WRITE ERROR - hardware error during disk write operation. |
+| **$F6** | 246 | NOT READY - device has \"not ready\" status. |
+| **$F7** | 247 | SEEK ERROR - physical seek to non-existant sector. |
+| **$F8** | 248 | MEDIA FULL - insufficient free space on media. |
+| **$F9** | 249 | WRONG TYPE - attempt to read incompatible media (i.e. attempt to read double-side disk on single-side drive) |
+| **$FA** | 250 | DEVICE BUSY - non-sharable device is in use |
+| **$FB** | 251 | DISK ID CHANGE - Media was changed with files open |
+| **$FC** | 252 | RECORD IS LOCKED-OUT - Another process is accessing the requested record. |
+| **$FD** | 253 | NON-SHARABLE FILE BUSY - Another process is accessing the requested file. |
+| **$FE** | 254 | I/O DEADLOCK ERROR - Two processes are attempting to use the same two disk areas simultaneously. |
 
 # Level Two system service requests
 
@@ -5771,7 +5155,7 @@ semi-permanent system memory.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRtMem - System memory return {#f.srtmem}
+## F$SRtMem - System memory return
 
 | **ASSEMBLER CALL** | OS9 F$SRtMem |
 | --- | --- |
