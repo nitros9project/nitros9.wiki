@@ -177,10 +177,10 @@ OS-9 system.
 Notice that the diagram on the previous page indicates a multilevel
 organization.
 
-The first level is the KERNEL and the CLOCK MODULE. The kernel provide
+The first level is the KERNEL and the `CLOCK` MODULE. The kernel provide
 basic system services such as multitasking, memory management, and links
-all other system modules. The CLOCK module is a software handler for the
-specific real-time-clock hardware. INIT is an initialization table used
+all other system modules. The `CLOCK` module is a software handler for the
+specific real-time-clock hardware. `INIT` is an initialization table used
 by the kernel during system startup. It specifies initial table sizes,
 initial system device names, etc.
 
@@ -190,11 +190,11 @@ to be performed.
 
 The third level is the File Manager level. File managers perform I/O
 request processing for similar classes of I/O devices. The Random Block
-File Manager (RBF) processes all disk-type device functions, and the
-Sequential Character File Manager (SCF) handles all non-mass storage
+File Manager (`RBF`) processes all disk-type device functions, and the
+Sequential Character File Manager (`SCF`) handles all non-mass storage
 devices that basically operate a character at a time, such as terminals
 and printers. The user can add additional File Managers to handle
-classes of devices not covered by SCF or RBF.
+classes of devices not covered by `SCF` or `RBF`.
 
 The fourth level is the Device Driver Level. Device drivers handle basic
 physical I/O functions for specific I/O controller hardware. Standard
@@ -216,7 +216,7 @@ interpreter. It is technically a program and not part of the operating
 system itself, and is described fully in the OS-9 Users Manual.
 
 Even though all modules can be resident in ROM, generally only the
-KERNEL and INIT modules are ROMed in disk-based systems. All other
+KERNEL and `INIT` modules are ROMed in disk-based systems. All other
 modules are loaded into RAM during system startup by a disk bootstrap
 module (not shown on diagram) which is also resident in ROM.
 
@@ -244,13 +244,13 @@ The kernel's main functions are:
 Notice that input/output functions were not included in the list above;
 this is because the kernel does not directly process them. The kernel
 passes I/O service requests directly to another the Input/Output Manager
-(IOMAN) module for processing.
+(`IOMAN`) module for processing.
 
 After a hardware reset, the kernel will initialize the system which
 involves: locating ROMs in memory, determining the amount of RAM
 available, loading any required modules not already in ROM from the
-bootstrap device, and running the system startup task ("SYSGO"). The
-INIT module is a table used during startup to specify initial table
+bootstrap device, and running the system startup task (`SYSGO`). The
+`INIT` module is a table used during startup to specify initial table
 sizes and system device names.
 
 ## Kernel service request processing
@@ -278,7 +278,7 @@ is recognized and assembled as the equivalent to:
 Service requests are divided into two categories:
 
 - **I/O requests** perform various input/output functions. Requests of this
-  type are passed by the kernel to IOMAN for processing. The symbolic
+  type are passed by the kernel to `IOMAN` for processing. The symbolic
   names for this category have a "I$" prefix, for example, the "read"
   service request is called [I$Read](#iread---read-data-from-a-file-or-device).
 
@@ -573,7 +573,7 @@ opportunity to process the previously pending signal.
 Interrupt processing is another important function of the kernel. All
 hardware interrupts are vectored to specific processing routines. IRQ
 interrupts are handled by a prioritized polling system (actually part of
-IOMAN) which automatically identifies the source of the interrupt and
+`IOMAN`) which automatically identifies the source of the interrupt and
 dispatches to the associated user or system defined service routine. The
 real-time clock will generate IRQ interrupts. SWI, SWI2, and SWI3
 interrupts are vectored to user-definable addresses which are "local" to
@@ -704,7 +704,7 @@ request that can be executed only when OS-9 is in System Mode (which is
 the case when device drivers are executed).
 
 > [!NOTE]
-> The actual code for the interrupt polling system is located in the IOMAN
+> The actual code for the interrupt polling system is located in the `IOMAN`
 > module. The kernel P1 and P2 modules contain the physical interrupt
 > processing routines.
 
@@ -896,7 +896,7 @@ entered into the module directory.
 OS-9 has a unified I/O system that provides system-wide
 hardware-independent I/O services for user programs and OS-9 itself. All
 I/O service requests (system call) are received by the kernel and passed
-to the Input/Output Manager (IOMAN) module for processing IOMAN performs
+to the Input/Output Manager (`IOMAN`) module for processing `IOMAN` performs
 some processing (such as allocating data structures for the I/O path)
 and calls the file managers and device drivers to do much of the actual
 work. File manager, device driver, and device descriptor modules are
@@ -937,19 +937,19 @@ hierarchical, as illustrated below:
  RBF Device Descriptors        SCF Device Descriptors
 ```
 
-## The input/output manager (IOMAN)
+## The input/output manager (`IOMAN`)
 
-The Input/output Manager (IOMAN) module provides the first level of
+The Input/output Manager (`IOMAN`) module provides the first level of
 service for I/O system calls by routing data on I/O paths from processes
 to/from the appropriate file managers and device drivers. It maintains
 two important internal OS-9 data structures: the device table and the
 path table. This module is used in all OS-9 Level One systems and should
 never be modified.
 
-When a path is opened, IOMAN attempts to link to a memory module having
+When a path is opened, `IOMAN` attempts to link to a memory module having
 the device name given (or implied) in the pathlist. This module is the
 device's descriptor, which contains the names of the device driver and
-file manager for the device. This information is saved by IOMAN so
+file manager for the device. This information is saved by `IOMAN` so
 subsequent system calls can be routed to these modules.
 
 ## File managers
@@ -971,10 +971,10 @@ The file managers are reentrant and one file manager may be used for an
 entire class of devices having similar operational characteristics. The
 two standard OS-9 file managers are:
 
-RBF: The Random Block File Manager which operates random-access,
+`RBF`: The Random Block File Manager which operates random-access,
 block-structured devices such as disk systems, bubble memories, etc.
 
-SCF: Sequential Character File Manager which is used with
+`SCF`: Sequential Character File Manager which is used with
 single-character-oriented devices such as CRT or hardcopy terminals,
 printers, modems etc.
 
@@ -1110,7 +1110,7 @@ Every open path is represented by a data structure called a path
 descriptor ("PD"). It contains the information required by the file
 managers and device drivers to perform I/O functions. Path descriptors
 are exactly 64 bytes long and are dynamically allocated and deallocated
-by IOMAN as paths are opened and closed.
+by `IOMAN` as paths are opened and closed.
 
 PDs are INTERNAL data structures that are not normally referenced from
 user or applications programs. In fact, it is almost impossible to
@@ -1146,23 +1146,23 @@ be altered later by user programs by means of the [I$GetStt](#igetstt---get-file
 and [I$SetStt](#isetstt---set-filedevice-status) system calls.
 
 These two sections are defined each file manager's in the assembly
-language equate file (`SCFDefs` for SCF and `RBFDefs` for RBF).
+language equate file (`SCFDefs` for `SCF` and `RBFDefs` for `RBF`).
 
 # Random block file manager
 
-The Random Block File Manager (RBF) is a file manager module that
+The Random Block File Manager (`RBF`) is a file manager module that
 supports random access block-oriented mass storage devices such as disk
 systems, bubble memory systems, and high-performance tape systems.
-RBF can handle any number or type of such systems simultaneously. It
-is a reentrant subroutine package called by IOMAN for I/O service
+`RBF` can handle any number or type of such systems simultaneously. It
+is a reentrant subroutine package called by `IOMAN` for I/O service
 requests to random-access devices. It is responsible for maintaining the
 logical and physical file structures.
 
-In the course of normal operation, RBF requests allocation and
+In the course of normal operation, `RBF` requests allocation and
 deallocation of 256-byte data buffers; usually one is required for each
-open file. When physical I/O functions are necessary, RBF directly
+open file. When physical I/O functions are necessary, `RBF` directly
 calls the subroutines in the associated device drivers. All data
-transfers are performed using 256-byte data blocks. RBF does not
+transfers are performed using 256-byte data blocks. `RBF` does not
 directly deal with physical addresses such as tracks, cylinders, etc.
 Instead, it passes to device driver modules address parameters using a
 standard address called a "logical sector number", or "LSN". LSNs are
@@ -1170,7 +1170,7 @@ integers in the range of 0 to n-1, where n is the maximum number of
 sectors on the media. The driver is responsible for translating the
 logical sector number to actual cylinder/track/sector values.
 
-Because RBF is designed to support a wide range of devices having
+Because `RBF` is designed to support a wide range of devices having
 different performance and storage capacity, it is highly
 parameter-driven. The physical parameters it uses are stored on the
 media itself. On disk systems, this information is written on the first
@@ -1301,10 +1301,10 @@ Every mass-storage media must have a master directory called the "root
 directory". The beginning logical sector number of this directory is
 stored in the identification sector, as previously described.
 
-## RBF definitions of the path descriptor.
+## `RBF` definitions of the path descriptor.
 
 The table below describes the usage of the file-manager-reserved section
-of path descriptors used by RBF.
+of path descriptors used by `RBF`.
 
 Universal section (same for all file managers):
 
@@ -1318,7 +1318,7 @@ Universal section (same for all file managers):
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-RBF path descriptor definitions:
+`RBF` path descriptor definitions:
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1331,7 +1331,7 @@ RBF path descriptor definitions:
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
 | **PD.DTB** | $lD | 2 | Address of drive table |
 
-RBF option section definitions (copied from device descriptor):
+`RBF` option section definitions (copied from device descriptor):
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1364,27 +1364,27 @@ State Flag (PD.SMF): the bits of this byte are defined as:
     bit 2 = set if descriptor sector in buffer
 
 The first section of the path descriptor is universal for all file
-managers, the second and third sections are defined by RBF and
-RBF-type device drivers. The option section of the path descriptor
+managers, the second and third sections are defined by `RBF` and
+`RBF`-type device drivers. The option section of the path descriptor
 contains many device operating parameters which may be read and/or
 written by the OS9 [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
-service requests. This section is initialized by IOMAN which copies the
+service requests. This section is initialized by `IOMAN` which copies the
 initialization table of the device descriptor into the option section of
 the path descriptor when a path to a device is opened. Any values not
 determined by this table will default to zero.
 
-## RBF device descriptor modules
+## `RBF` device descriptor modules
 
 This section describes the definitions and use of the initialization
-table contained in device descriptor modules for RBF-type devices.
+table contained in device descriptor modules for `RBF`-type devices.
 
 | **Module Offset** |  |  |  |
 | --- | --- | --- | --- |
 | **0-$11** |  |  | Standard Device Descriptor Module Header |
-| **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=SCF 1=RBF 2=PIPE 3=SBF) |
+| **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=`SCF` 1=`RBF` 2=PIPE 3=SBF) |
 | **$13** | IT.DRV | RMB 1 | DRIVE NUMBER |
 | **$14** | IT.STP | RMB 1 | STEP RATE |
-| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See RBF path descriptor) |
+| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See `RBF` path descriptor) |
 | **$16** | IT.DNS | RMB 1 | MEDIA DENSITY (0 - SINGLE, 1-DOUBLE) |
 | **$17** | IT.CYL | RMB 2 | NUMBER OF CYLINDERS (TRACKS) |
 | **$19** | IT.SID | RMB 1 | NUMBER OF SURFACES (SIDES) |
@@ -1431,16 +1431,16 @@ Digital floppy disk controller IC:
 IT.SAS - This value specifies the minimum number of sectors to be
 allocated at any one time.
 
-## RBF-type device drivers
+## `RBF`-type device drivers
 
-An RBF type device driver module contains a package of subroutines that
+An `RBF` type device driver module contains a package of subroutines that
 perform sector oriented I/O to or from a specific hardware controller.
 These modules are usually reentrant so that one copy of the module can
 simultaneously run several different devices that use identical I/O
-controllers. IOMAN will allocate a static storage area for each device
+controllers. `IOMAN` will allocate a static storage area for each device
 (which may control several drives). The size of the storage area is
 given in the device driver module header. Some of this storage area will
-be used by IOMAN and RBF, the device driver is free to use the
+be used by `IOMAN` and `RBF`, the device driver is free to use the
 remainder in any manner. This static storage is used as follows:
 
 | **Offset** | ORG 0 |  |  |
@@ -1458,14 +1458,14 @@ remainder in any manner. This static storage is used as follows:
 > V.PAGE through V.USER are predefined in the `OS9Defs` file.
 > V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
 
-V.PAGE, V.PORT These three bytes are defined by IOMAN as the 24-bit
+V.PAGE, V.PORT These three bytes are defined by `IOMAN` as the 24-bit
 device address.
 
 V.LPRC This location contains the process ID of the last process to use
-the device. Not used by RBF-type device drivers.
+the device. Not used by `RBF`-type device drivers.
 
 V.BUSY This location contains the process ID of the process currently
-using the device. Defined by RBF.
+using the device. Defined by `RBF`.
 
 V.WAKE This location contains the process-ID of any process that is
 waiting for the device to complete I/O (0 = NO PROCESS WAITING). Defined
@@ -1473,14 +1473,14 @@ by device driver.
 
 V.NDRV This location contains the number of drives that the controller
 can use. Defined by the device driver as the maximum number of drives
-that the controller can work with. RBF will assume that there is a
-drive table for each drive. Also see the driver INIT routine in this
+that the controller can work with. `RBF` will assume that there is a
+drive table for each drive. Also see the driver `INIT` routine in this
 section.
 
 TABLES This area contains one table for each drive that the controller
-will handle (RBF will assume that there are as many tables as
-indicated by V.NDRV). Some time after the driver INIT routine has been
-called, RBF will issue a request for the driver to read the
+will handle (`RBF` will assume that there are as many tables as
+indicated by V.NDRV). Some time after the driver `INIT` routine has been
+called, `RBF` will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
 first part of the identification sector (up to DD.SIZ) into it, Also see
@@ -1558,13 +1558,13 @@ DD.RES RESERVED FOR FUTURE USE
 V.TRAK This location contains the current track which the head is on and
 is updated by the driver.
 
-V.BMB This location is used by RBF to indicate whether or not the
+V.BMB This location is used by `RBF` to indicate whether or not the
 disk allocation bit map is currently in use (0 = not in use). The disk
 driver routines must not alter this location.
 
-## RBF device drivers
+## `RBF` device drivers
 
-As with all device drivers, RBF-type device drivers use a standard
+As with all device drivers, `RBF`-type device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $E). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -1573,7 +1573,7 @@ follows:
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| **ENTRY** | LBRA | INIT | INITIALIZE DRIVE |
+| **ENTRY** | LBRA | `INIT` | INITIALIZE DRIVE |
 | **LBRA** | READ | READ SECTOR |  |
 | **LBRA** | WRITE | WRITE SECTOR |  |
 | **LBRA** | GETSTA | GET STATUS |  |
@@ -1586,9 +1586,9 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters, and its output
 parameters.
 
-### NAME: INIT
+### NAME: `INIT`
 
-| **NAME** | INIT |
+| **NAME** | `INIT` |
 | --- | --- |
 | **INPUT** | (U) = ADDRESS OF DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF THE DEVICE DESCRIPTOR MODULE |
 | **OUTPUT** | NONE |
@@ -1694,7 +1694,7 @@ transfer.
 back in and verify that it was written correctly. This usually does not
 involve a compare of the data.
 
-NOTE 1: If disk writes are to be verified, the INIT routine must request
+NOTE 1: If disk writes are to be verified, the `INIT` routine must request
 the buffer where the sector may be placed when it is read back in. Do
 not copy sector zero into the drive table when it is read back to be
 verified.
@@ -1753,7 +1753,7 @@ module becomes zero). The TERM routine must:
 
 3\. Remove the device from the IRQ polling list.
 
-4\. If the INIT routine reserved a 256 byte buffer for verifying disk
+4\. If the `INIT` routine reserved a 256 byte buffer for verifying disk
 writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) service request.
 
 ### NAME: IRQ SERVICE ROUTINE
@@ -1764,7 +1764,7 @@ writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) serv
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device driver module branch
-table and is not called directly by RBF, it is an key routine in
+table and is not called directly by `RBF`, it is an key routine in
 interrupt-driven device drivers. Its function is to:
 
 1\. Service device interrupts.
@@ -1779,18 +1779,18 @@ indeed occurred.
 > When the IRQ service routine finishes servicing an interrupt it
 > must clear the array and exit with an RTS instruction.
 
-### NAME: BOOT (Bootstrap Module)
+### NAME: `BOOT` (Bootstrap Module)
 
 | **NAME** | TERM |
 | --- | --- |
 | **INPUT** | None |
-| **OUTPUT** | (U) = SIZE OF THE BOOT FILE (in bytes)<br>(X) = ADDRE SS OF WHERE THE BOOT FILE WAS LOADED IN MEMORY |
+| **OUTPUT** | (U) = SIZE OF THE `BOOT` FILE (in bytes)<br>(X) = ADDRE SS OF WHERE THE `BOOT` FILE WAS LOADED IN MEMORY |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
-| **FUNCTION** | LOAD THE BOOT FILE INTO MEMORY FROM MASS-STORAGE |
+| **FUNCTION** | LOAD THE `BOOT` FILE INTO MEMORY FROM MASS-STORAGE |
 
 > [!NOTE]
-> The BOOT module is *not* part of the disk driver. It is a separate
-> module which is normally co-resident with the "OS9P2" module in the
+> The `BOOT` module is *not* part of the disk driver. It is a separate
+> module which is normally co-resident with the `OS9P2` module in the
 > system firmware.
 
 The bootstrap module contains one subroutine that loads the bootstrap
@@ -1804,7 +1804,7 @@ from the identification sector (LSN 0). OS-9 is called to allocate a
 memory area large enough for the boot file, and then it loads the boot
 file into this memory area.
 
-1\. Read the identification sector (sector zero) from the disk. BOOT
+1\. Read the identification sector (sector zero) from the disk. `BOOT`
 must pick its own buffer area. The identification sector contains the
 values for DD.BT (the 24 bit logical sector number of the bootstrap
 file), and DD.BSZ (the size of the bootstrap file in bytes). For a full
@@ -1827,24 +1827,24 @@ memory area where the boot file will be loaded into.
 
 # Sequential character file manager
 
-The Sequential Character File Manager (SCF) is the OS-9 file manager
+The Sequential Character File Manager (`SCF`) is the OS-9 file manager
 module that supports devices that operate on a character-by-character
-basis, such as terminals, printers, modems, etc. SCF can handle any
+basis, such as terminals, printers, modems, etc. `SCF` can handle any
 number or type of such devices. It is a reentrant subroutine package
-called by IOMAN for I/O service requests to sequential
+called by `IOMAN` for I/O service requests to sequential
 character-oriented devices. It includes the extensive input and output
 editing functions typical of line-oriented operation such as: backspace,
 line delete, repeat line, auto line feed. Screen pause, return delay
 padding, etc.
 
-Standard OS-9 systems are supplied with SCF and two SCF-type device
+Standard OS-9 systems are supplied with `SCF` and two `SCF`-type device
 driver modules: ACIA, which run 6850 serial interfaces, and PIA, which
 drives a 6821-type parallel interface for printers.
 
-## SCF line editing functions
+## `SCF` line editing functions
 
 [I$Read](#iread---read-data-from-a-file-or-device) and [I$Write](#iwrite---write-data-to-file-or-device) service requests (which
-correspond to Basic09 GET and PUT statements) to SCF-type devices
+correspond to Basic09 GET and PUT statements) to `SCF`-type devices
 pass data to/from the device without any modification, except that
 keyboard interrupt, keyboard abort, and pause character are filtered out
 of the input (editing is disabled if the corresponding character in the
@@ -1854,7 +1854,7 @@ bits are passed as sent/received.
 
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) and [I$WritLn](#iwritln---write-line-of-text-with-editing) service requests
 (which correspond to Basic09 INPUT, PRINT, READ and WRITE statements) to
-SCF-type devices perform full line editing of all functions enabled
+`SCF`-type devices perform full line editing of all functions enabled
 for the particular device. These functions are initialized when the
 device is first used by copying the option table from the device
 descriptor table associated with the specific device. They may be
@@ -1880,30 +1880,30 @@ sent.
 If PD.PAU \<\> 0, Auto page pause will occur after every PD.PAU lines
 since the last input.
 
-If PD.BSP \<\> 0, SCF will recognize PD.BSP as the "input" backspace
+If PD.BSP \<\> 0, `SCF` will recognize PD.BSP as the "input" backspace
 character, and will echo PD.BSE (the backspace echo character) if PD.BSO
 = 0, or PD.BSE, space, PD.BSE if PD.BSO \<\> 0.
 
-If PD.DEL \<\> 0, SCF will recognize PD.DEL the delete line character
+If PD.DEL \<\> 0, `SCF` will recognize PD.DEL the delete line character
 (on input), and echo the backspace sequence over the entire line if
 PD.DLO = 0, or echo CR/LF if PD.DLO \<\> 0.
 
 PD.EOR defines the end of record character. This is the last character
 an each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and terminates the output
 ([I$WritLn](#iwritln---write-line-of-text-with-editing)) when this character is sent. Normally PD.EOR
-will be set to $0D. If it is set to zero, SCF's [I$ReadLn](#ireadln---read-a-text-line-with-editing)
+will be set to $0D. If it is set to zero, `SCF`'s [I$ReadLn](#ireadln---read-a-text-line-with-editing)
 will NEVER terminate, unless an EOF occurs.
 
-If PD.EOF \<\> 0, it defines the end of file character. SCF will
+If PD.EOF \<\> 0, it defines the end of file character. `SCF` will
 return an end-of-file error on [I$Read](#iread---read-data-from-a-file-or-device) or
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) if this is the first (and only) character input.
 It can be disabled by setting its value to zero.
 
-If PD.RPR \<\> 0, SCF ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
+If PD.RPR \<\> 0, `SCF` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
 this character, echo a carriage return \[optional line feed\], and then
 reprint the current line.
 
-If PD.DUP \<\> 0, SCF ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
+If PD.DUP \<\> 0, `SCF` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
 is in the input buffer through the first "PD.EOR" character.
 
 If PD.PSC \<\> 0, output is suspended before the next "PD.EOR" character
@@ -1936,10 +1936,10 @@ its input byte count without finding a "PD.EOR" character.
 Device descriptors may be inspected to determine the default settings
 for these values for specific devices.
 
-## SCF definitions of the path descriptor
+## `SCF` definitions of the path descriptor
 
-The table below describes the path descriptors used by SCF and
-SCF-type device drivers.
+The table below describes the path descriptors used by `SCF` and
+`SCF`-type device drivers.
 
 Universal section (same for all file managers):
 
@@ -1953,7 +1953,7 @@ Universal section (same for all file managers):
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-SCF path descriptor definitions:
+`SCF` path descriptor definitions:
 
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
@@ -1964,7 +1964,7 @@ SCF path descriptor definitions:
 | **PD.STS** | $10 | 2 | Status routine module address |
 | **PD.STM** | $12 | 2 | Reserved for status routine |
 
-SCF option section definitions:
+`SCF` option section definitions:
 
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
@@ -1994,10 +1994,10 @@ SCF option section definitions:
 | **PD.ERR** | $3A | 1 | Most recent I/O error status |
 
 The first section is universal for all file managers, the second and
-third section are specific for SCF and SCF-type device drivers.
+third section are specific for `SCF` and `SCF`-type device drivers.
 The option section of the path descriptor contains many device operating
 parameters which may be read or written by the OS9
-[I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. IOMAN
+[I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. `IOMAN`
 initializes this section when a path is opened to a device by copying
 the corresponding device descriptor initialization table. Any values not
 determined by this table will default to zero.
@@ -2005,15 +2005,15 @@ determined by this table will default to zero.
 Special editing functions may be disabled by setting the corresponding
 control character value to zero.
 
-## SCF device descriptor modules
+## `SCF` device descriptor modules
 
-Device descriptor modules for SCF-type devices contain the device
+Device descriptor modules for `SCF`-type devices contain the device
 address and an initialization table which defines initial values for the
 I/O editing features, as listed below.
 
 | **MODULE OFFSET** |  | ORG $12 |  |
 | --- | --- | --- | --- |
-| **$12** | IT.DVC | RMB 1 | DEVICE CLASS (0=SCF 1=RBF 2=PIPE 3=SBF) |
+| **$12** | IT.DVC | RMB 1 | DEVICE CLASS (0=`SCF` 1=`RBF` 2=PIPE 3=SBF) |
 | **$13** | IT.UPC | RMB 1 | CASE (0=BOTH, 1=UPPER ONLY) |
 | **$14** | IT.BSO | RMB 1 | BACK SPACE (0=BSE, 1=BSE,SP,BSE) |
 | **$15** | IT.DLO | RMB 1 | DELETE (0=BSE OVER LINE, 1=CR) |
@@ -2041,23 +2041,23 @@ I/O editing features, as listed below.
 
 NOTES:
 
-SCF editing functions will be "turned off" if the corresponding special
+`SCF` editing functions will be "turned off" if the corresponding special
 character is a zero. For example, it IT.EOF was a zero, there would be
 no end of file character.
 
 IT.PAR is typically used to initialize the device's control register
 when a path is opened to it.
 
-## SCF device driver storage definitions
+## `SCF` device driver storage definitions
 
-An SCF-type device driver module contains a package of subroutines
+An `SCF`-type device driver module contains a package of subroutines
 that perform raw I/O transfers to or from a specific hardware
 controller. These modules are usually reentrant so that one copy of the
 module can simultaneously run several different devices that use
-identical I/O controllers. For each "incarnation" of the driver, IOMAN
+identical I/O controllers. For each "incarnation" of the driver, `IOMAN`
 will allocate a static storage area for that device. The size of the
 storage area is given in the device driver module header. Some of this
-storage area will be used by IOMAN and SCF, the device driver is free
+storage area will be used by `IOMAN` and `SCF`, the device driver is free
 to use the remainder in any way (typically as variables and butters).
 This static storage is defined as:
 
@@ -2076,20 +2076,20 @@ This static storage is defined as:
 | **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
 | **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
 | **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
-| **$F** | V.SCF | EQU . | END OF SCF DEFINITIONS |
+| **$F** | V.`SCF` | EQU . | END OF `SCF` DEFINITIONS |
 
-V.PAGE, V.PORT These three bytes are defined by IOMAN to be the 24 bit
+V.PAGE, V.PORT These three bytes are defined by `IOMAN` to be the 24 bit
 device address.
 
 V.LPRC This location contains the process ID of the last process to use
 the device. The IRQ service routine is responsible for sending this
 process the proper signal in case a "QUIT" character or an "INTERRUPT"
-character is received. Defined by SCF.
+character is received. Defined by `SCF`.
 
 V. BUSY This location contains the process ID of the process currently
-using the device (zero if it is not being used). This is used by SCF
+using the device (zero if it is not being used). This is used by `SCF`
 to prevent more than one process from using the device at the same
-moment. Defined by SCF.
+moment. Defined by `SCF`.
 
 V.WAKE This location contains the process ID of any process that is
 waiting for the device to complete I/O (or zero if there is none
@@ -2099,40 +2099,40 @@ by the device driver.
 
 V.TYPE This location contains any special characteristics of a device.
 It is typically used as a value to initialize the device control
-register, for parity etc. It is defined by SCF which copies its value
+register, for parity etc. It is defined by `SCF` which copies its value
 from PD.PAR in the path descriptor.
 
 V.LINE This location contains the number of lines left till end of page.
-Paging is handled by SCF and not by the device driver.
+Paging is handled by `SCF` and not by the device driver.
 
-V.PAUS This location is a flag used by SCF to indicate that a pause
+V.PAUS This location is a flag used by `SCF` to indicate that a pause
 character has been received. Setting its value to anything other than
-zero will cause SCF to stop transmitting characters at the end of the
+zero will cause `SCF` to stop transmitting characters at the end of the
 next line. Device driver input routines must set V.PAUS in the ECHO
-device's static storage area. SCF will check this value in the ECHO
+device's static storage area. `SCF` will check this value in the ECHO
 device's static storage when output is sent.
 
 V.DEV2 This location contains the address of the ECHO (attached)
 device's static storage area. Typically the device and the attached
 device are one and the same. However they may be different as in the
-case of a keyboard and a memory mapped video display. Defined by SCF.
+case of a keyboard and a memory mapped video display. Defined by `SCF`.
 
-V.INTR Keyboard interrupt character. It is defined by SCF, which
+V.INTR Keyboard interrupt character. It is defined by `SCF`, which
 copies its value from PD.INT in the path descriptor.
 
-V.QUIT Keyboard abort character. It is defined by SCF which copies
+V.QUIT Keyboard abort character. It is defined by `SCF` which copies
 its value from PD.QUT in the path descriptor.
 
-V.PCHR Pause character. It is defined by SCF which copies its value
+V.PCHR Pause character. It is defined by `SCF` which copies its value
 from PD.PSC in the path descriptor.
 
 V.ERR This location is used to accumulate I/O errors. Typically it is
 used by the IRQ service routine to record errors so that they may be
-reported later when SCF calls one of the device driver routines.
+reported later when `SCF` calls one of the device driver routines.
 
-## SCF device driver subroutines
+## `SCF` device driver subroutines
 
-As with all device drivers. SCF device drivers use a standard
+As with all device drivers. `SCF` device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $5). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -2140,7 +2140,7 @@ a LBRA to the corresponding subroutine. The branch table is as follows:
 
 |  |  |  |  |
 | --- | --- | --- | --- |
-| **ENTRY** | LBRA | INIT | INITIALIZE DEVICE |
+| **ENTRY** | LBRA | `INIT` | INITIALIZE DEVICE |
 | **LBRA** | READ | READ CHARACTER |  |
 | **LBRA** | WRITE | WRITE CHARACTER |  |
 | **LBRA** | GETSTA | GET DEVICE STATUS |  |
@@ -2153,9 +2153,9 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters and its output
 parameters.
 
-### NAME: INIT
+### NAME: `INIT`
 
-| **NAME** | INIT |
+| **NAME** | `INIT` |
 | --- | --- |
 | **INPUT** | (U) = ADDRESS OF DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF DEVICE DESCRIPTOR MODULE |
 | **OUTPUT** | NONE |
@@ -2171,7 +2171,7 @@ OS9 [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
 necessary).
 
 > [!NOTE]
-> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by IOMAN and SCFMAN.
+> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `IOMAN` and `SCFMAN`.
 
 ### NAME: READ
 
@@ -2231,7 +2231,7 @@ send a wake up signal to that process.
 This routine is a wild card call used to get (set) the device parameters
 specified in the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
 service requests. Currently all of the function codes defined by
-Microware for SCF-type devices are handled by IOMAN or SCF. Any codes
+Microware for `SCF`-type devices are handled by `IOMAN` or `SCF`. Any codes
 not defined by Microware will be passed to the device driver.
 
 It may be necessary to examine or change the register packet which
@@ -2283,7 +2283,7 @@ routine)
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device drivers branch table
-and not called directly from SCF, it is an important routine in
+and not called directly from `SCF`, it is an important routine in
 device drivers. The main things that it does are:
 
 1.  Service the device interrupts (receive data from device or send data
@@ -2416,7 +2416,7 @@ a separate interrupt service routine.
 *The two routines are asynchronous and therefore must use signals for
 communications and coordination.*
 
-The INIT initialization subroutine within the driver package should
+The `INIT` initialization subroutine within the driver package should
 allocate static storage for the service routine, get the service routine
 address, and execute the [F$IRQ](#firq---add-or-remove-device-from-irq-table) system call to add it to the
 IRQ polling table.
@@ -2544,7 +2544,7 @@ A group of OS-9 aficionados has over the years first written an
 alternative to OS-9 called NitrOS9, then also disassembled all the
 original Microware code and commented the source code. The software is
 available on the Internet. You can find source code to the Kernel,
-Shell, INIT, SYSGO, device driver and descriptor modules, and a
+Shell, `INIT`, `SYSGO`, device driver and descriptor modules, and a
 selection of utility commands which can be useful when moving OS-9 to a
 new target system.
 
@@ -2562,8 +2562,8 @@ place of or in addition to these standard modules Device descriptor
 modules may also require adaptation to match device addresses and
 initialization required by the target system.
 
-A CLOCK module may be adapted from a standard version, or a new one may
-be created. All other component modules, such as IOMAN, RBF, SCF,
+A `CLOCK` module may be adapted from a standard version, or a new one may
+be created. All other component modules, such as `IOMAN`, `RBF`, `SCF`,
 Shell, and utilities seldom require modification.
 
 ## Using OS-9 in ROM-based systems
@@ -2576,47 +2576,47 @@ All the component modules of OS-9 (including all commands and utilities)
 are directly ROMable without modification. In some cases, particularly
 when the target system is to automatically execute an application
 program upon system start-up, it may be necessary to reassemble the two
-modules used during system startup, INIT and SYSGO.
+modules used during system startup, `INIT` and `SYSGO`.
 
 The first step in designing a ROM-based system is to select which OS-9
 modules to include in ROM. The following checklist is designed to help
 you do so:
 
-a.  Include OS9P1, OS9P2, SYSGO, and INIT. These modules are required in
+a.  Include `OS9P1`, `OS9P2`, `SYSGO`, and `INIT`. These modules are required in
     any OS-9 system.
 
 b.  If the target system is perform any I/O or interrupt functions
-    include IOMAN.
+    include `IOMAN`.
 
 c.  If the target system is to perform I/O to character-oriented I/O
-    devices using ACIAs, PIAs, etc., include SCF, required device
+    devices using ACIAs, PIAs, etc., include `SCF`, required device
     drivers (such as ACIA and PIA, and/or your own), and device
     descriptors as needed (such as TERM, T1, P, and/or your own). If
     device addresses and/or initialization functions need to be changed,
     the device descriptor modules must be modified before being ROMed.
 
-d.  If the target system is to perform disk I/O, include RBF, and
+d.  If the target system is to perform disk I/O, include `RBF`, and
     appropriate disk driver and device descriptor modules. As in (c)
     above, change device addresses and initialization if needed. If
-    RBF *will not* be included, the INIT and SYSGO modules *must* be
+    `RBF` *will not* be included, the `INIT` and `SYSGO` modules *must* be
     altered to remove references to disk files.
 
 e.  If the target system requires multiprogramming, time-of-day, or
-    other time-related functions, include a CLOCK module for the target
+    other time-related functions, include a `CLOCK` module for the target
     system's real-time clock. Also consider how the clock is to be
-    started,. You may want to ROM the `setime` command, or have SYSGO
+    started,. You may want to ROM the `setime` command, or have `SYSGO`
     start the clock.
 
 f.  It the target system will receive commands manually, or if any
     application program uses Shell functions, include the SHELL and
-    SYSGO modules, otherwise include a modified SYSGO module which calls
+    `SYSGO` modules, otherwise include a modified `SYSGO` module which calls
     your application program instead of Shell.
 
 ## Adapting the initialization module
 
-INIT is a module that contains system startup parameters. It *must* be
+`INIT` is a module that contains system startup parameters. It *must* be
 in ROM in any OS-9 system (it usually resides in the same ROM as the
-kernel). It is a non-executable module named "INIT" and has type
+kernel). It is a non-executable module named `INIT` and has type
 "system" (code $C). It is scanned once during the system startup. It
 begins with the standard header followed by:
 
@@ -2625,28 +2625,28 @@ begins with the standard header followed by:
 | **$9,$A,$B     Th** | is location contains an upper limit RAM memory address used to override OS-9's automatic end-of-RAM search so that memory may be reserved for I/O device addresses or other special purposes. |
 | **$C** | Number of entries to create in the IRQ polling table. One entry is required for each interrupt- generating device control register. |
 | **$D** | Number of entries to create in the system device table. One entry is required for each device in the system. |
-| **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually "SYSGO". There must always be a startup module. |
-| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., RBF will not be used) this offset *must*be zero. |
+| **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually `SYSGO`. There must always be a startup module. |
+| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., `RBF` will not be used) this offset *must*be zero. |
 | **$12,$13       O** | ffset to the initial standard path string (typically /TERM). This path is opened as the standard paths for the initial startup module. This offset *must* contain zero if there is none. |
-| **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find IOMAN in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
+| **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find `IOMAN` in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
 | **$16 to N** | All name strings referred to above go here. Each must have the sign bit (bit 7) of the last character set. |
 
 ## Adapting the sysgo module
 
-SYSGO is a program which is the first process started after the system
+`SYSGO` is a program which is the first process started after the system
 start-up sequence. Its function is threefold:
 
 -   It does additional high-level system initialization, for example,
-    disk system SYSGO call the shell to process the `Startup` shell
+    disk system `SYSGO` call the shell to process the `Startup` shell
     procedure file.
 
 -   It starts the first "user" process.
 
 -   It thereafter remains in a "wait" state as insurance against all
     user processes terminating, thus leaving the system halted. If this
-    happens. SYSGO can restart the first user program.
+    happens. `SYSGO` can restart the first user program.
 
-The standard SYSGO module for disk systems cannot be used on non-disk
+The standard `SYSGO` module for disk systems cannot be used on non-disk
 based systems unless it is modified to:
 
 1.  Remove initialization of the working execution directory.
@@ -3587,7 +3587,7 @@ address is used to search the device table, and if found the use count
 is checked to see if it is zero. If it is not zero, an error condition
 is returned.
 
-This service request is used primarily by IOMAN and may be of limited or
+This service request is used primarily by `IOMAN` and may be of limited or
 no use for other applications.
 
 > [!NOTE]
@@ -3904,8 +3904,8 @@ driver and file manager modules associated with the device are unlinked
 
 The [I$Detach](#idetach---remove-a-device-from-the-system) service request must be used to un-attach
 devices that were attached with the [I$Attach](#iattach---attach-a-new-device-to-the-system) service
-request. Both of these are used mainly by IOMAN and are of limited (or
-no use) to the typical user. SCF also uses
+request. Both of these are used mainly by `IOMAN` and are of limited (or
+no use) to the typical user. `SCF` also uses
 [I$Attach](#iattach---attach-a-new-device-to-the-system)/[I$Detach](#idetach---remove-a-device-from-the-system) to setup its second (echo)
 device.
 
@@ -3957,8 +3957,8 @@ for [I$GetStt](#igetstt---get-file-device-status):
 | **MNEMONIC** | CODE | FUNCTION |
 | --- | --- | --- |
 | **SS.Opt** | 0 | Read the 32 byte option section of the path descriptor. |
-| **SS.Ready** | 1 | Test for data ready on SCF-type device. |
-| **SS.Size** | 2 | Return current file size (on RBF-type devices). |
+| **SS.Ready** | 1 | Test for data ready on `SCF`-type device. |
+| **SS.Size** | 2 | Return current file size (on `RBF`-type devices). |
 | **SS.Pos** | 5 | Get current file position. |
 | **SS.EOF** | 6 | Test for end of file. |
 | **SS.ScSiz** | 38 | Width of screen in characters. |
@@ -3987,18 +3987,18 @@ typically used to determine the current settings for echo, auto line
 feed, etc. For a complete description of the status packet, please see
 the section of this manual on path descriptors.
 
-| **SS.Ready (code 1):** | Test for data available on SCF supported devices |
+| **SS.Ready (code 1):** | Test for data available on `SCF` supported devices |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 1 |
 | **OUTPUT** |  |
 
-| **SS.Size (code 2):** | Get current file size (RBF supported devices only) |
+| **SS.Size (code 2):** | Get current file size (`RBF` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file size<br>(U) = L.S. 16 bits of current file size |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-| **SS.Pos (code 5):** | Get current file position (RBF supported devices only) |
+| **SS.Pos (code 5):** | Get current file position (`RBF` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 5 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file position<br>(U) = L.S. 16 bits of current file position |
@@ -4009,7 +4009,7 @@ the section of this manual on path descriptors.
 | **INPUT** | (A) = Path number<br>(B) = Function code 6 |
 | **OUTPUT** |  |
 
-| **SS.ScSiz (code 38):** | Return screen size for COCO (SCF supported devices only) |
+| **SS.ScSiz (code 38):** | Return screen size for COCO (`SCF` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 38 |
 | **OUTPUT** | (X) = Wid th of screen in characters. Typically 32 or 80 |
@@ -4111,7 +4111,7 @@ service request will return an end of file error.
 NOTES:
 
 The keyboard abort, keyboard interrupt, and end-of-file characters may
-be filtered out of the input data on SCF-type devices unless the
+be filtered out of the input data on `SCF`-type devices unless the
 corresponding entries in the path descriptor have been set to zero. It
 may be desirable to modify the device descriptor so that these values in
 the path descriptor are initialized to zero when the path is opened.
@@ -4119,7 +4119,7 @@ the path descriptor are initialized to zero when the path is opened.
 The number of bytes requested will be read unless:
 
     A. An end-of-file occurs
-    B. An end-of-record occurs (SCF only)
+    B. An end-of-record occurs (`SCF` only)
     C. An error condition occurs.
 
 ## I$ReadLn - Read a text line with editing
@@ -4135,10 +4135,10 @@ The number of bytes requested will be read unless:
 This system call is the same as [I$Read](#iread---read-data-from-a-file-or-device) except it reads data
 from the input file or device until a carriage return character is
 encountered or until the maximum byte count specified is reached, and
-that line editing will occur on SCF-type devices. Line editing refers
+that line editing will occur on `SCF`-type devices. Line editing refers
 to backspace, line delete, echo automatic line feed, etc.
 
-SCF requires that the last byte entered be an end-of-record character
+`SCF` requires that the last byte entered be an end-of-record character
 (normally carriage return). If more data is entered than the maximum
 specified, it will not be accepted and a PD.OVF character (normally
 bell) will be echoed.
@@ -4201,14 +4201,14 @@ operating parameters. Below are presently defined function codes:
 | **MNEMONIC** | CODE | FUNCTION |
 | --- | --- | --- |
 | **SS.Opt** | $0 | Write the 32 byte option section of the path descriptor |
-| **SS.Size** | $2 | Set the file size (RBF) |
-| **SS.Reset** | $3 | Restore head to track zero (RBF) |
-| **SS.WRT** | $4 | Write (format) track (RBF) |
-| **SS.Feed** | $9 | Issue Form Feed (SCF) |
-| **SS.FRZ** | $A | Freeze DD. Information (RBF) |
-| **SS.SPT** | $B | Set Sectors per track (RBF) |
-| **SS.SQD** | $C | Sequence down disk drive (RBF) |
-| **SS.Dcmd** | $D | Direct command to hard disk controller (RBF) |
+| **SS.Size** | $2 | Set the file size (`RBF`) |
+| **SS.Reset** | $3 | Restore head to track zero (`RBF`) |
+| **SS.WRT** | $4 | Write (format) track (`RBF`) |
+| **SS.Feed** | $9 | Issue Form Feed (`SCF`) |
+| **SS.FRZ** | $A | Freeze DD. Information (`RBF`) |
+| **SS.SPT** | $B | Set Sectors per track (`RBF`) |
+| **SS.SQD** | $C | Sequence down disk drive (`RBF`) |
+| **SS.Dcmd** | $D | Direct command to hard disk controller (`RBF`) |
 
 Codes 128 through 255 their parameter passing conventions are user
 definable (see the sections of this manual on writing device drivers).
@@ -4224,7 +4224,7 @@ from the 32 byte status packet pointed to by the X register. It is
 typically used to set the device operating parameters, such as echo,
 auto line feed, etc.
 
-| **SS.Size (code 2):** | Set the file size (RBF-type devices) |
+| **SS.Size (code 2):** | Set the file size (`RBF`-type devices) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2<br>(X) = M.S. 16 bits of desired file size<br>(U) = L.S. 16 bits of desired file size |
 | **OUTPUT** | None |
@@ -4779,7 +4779,7 @@ Allocates a Task number for the given process.
 | **OUTPUT** | none |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Links to the module named "Boot" or as specified in the INIT module;
+Links to the module named `Boot` or as specified in the `INIT` module;
 calls linked module; and expects the return of a pointer and size of an
 area which is then searched for new modules.
 
