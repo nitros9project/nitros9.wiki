@@ -347,45 +347,45 @@ upward.
    TYPICAL MEMORY MAP
 
 
-+-----------------------+  <- $FFFF
-|                       |
-| **OS-9 ROMS (4K)** |
-|                       |
-+-----------------------+  <- $F000
-|                       | 
++--------------------------+  <- $FFFF
+|                          |
+|    **OS-9 ROMS (4K)**    |
+|                          |
++--------------------------+  <- $F000
+|                          | 
 | **I/O DEVICE ADDRESSES** |
-|                       | 
-+-----------------------+  <- $E000
-|                       | 
-| **SPACE FOR MORE** |
-| **OPTIONAL ROMS** |
-|                       | 
-+-----------------------+  <- END OF RAM MEMORY
-|                       | 
-| **FILE MANAGERS** |
-| **DEVICE DRIVERS, ETC** |
-| **(APPROXIMATELY 6K)** |
-|                       |
-+-----------------------+
-|                       |
-| **SHELL (1K)** |
-|                       |
-+-----------------------+
-|                       |
+|                          | 
++--------------------------+  <- $E000
+|                          | 
+|    **SPACE FOR MORE**    |
+|    **OPTIONAL ROMS**     |
+|                          | 
++--------------------------+  <- END OF RAM MEMORY
+|                          | 
+|    **FILE MANAGERS**     |
+| **DEVICE DRIVERS, ETC**  |
+|  **(APPROXIMATELY 6K)**  |
+|                          |
++--------------------------+
+|                          |
+|      **SHELL (1K)**      |
+|                          |
++--------------------------+
+|                          |
 | **OS-9 DATA STRUCTURES** |
-| **(APPROXIMATELY 1K)** |
-|                       |
-+-----------------------+
-|                       |
-| **FREE MEMORY FOR** |
-| **GENERAL USE** |
-|                       |
-+-----------------------+ <- $0400
-|                       |
+|  **(APPROXIMATELY 1K)**  |
+|                          |
++--------------------------+
+|                          |
+|   **FREE MEMORY FOR**    |
+|     **GENERAL USE**      |
+|                          |
++--------------------------+ <- $0400
+|                          |
 | **OS-9 DATA STRUCTURES** |
-| **AND DIRECT PAGE** |
-|                       |
-+-----------------------+ <- $0000 BEGINNING OF RAM MEMORY
+|   **AND DIRECT PAGE**    |
+|                          |
++--------------------------+ <- $0000 BEGINNING OF RAM MEMORY
 ```
 
 The map above is for a "typical" system. Actual memory sizes and
