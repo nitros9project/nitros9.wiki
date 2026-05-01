@@ -4992,7 +4992,6 @@ Searches the DAT image for the lowest free block of given size.
 
 ## F$GBlkMp - Get system block map copy
 
-|  |  |
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GBlkMp |
 | **MACHINE CODE** | 103F 19 |
