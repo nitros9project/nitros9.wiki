@@ -1033,7 +1033,7 @@ consists of a standard module header that has a type "device descriptor"
 | **$B,$C** | Device driver name string relative address |
 | **$D** | Mode/Capabilities. (D S PE PW PR E W R) |
 | **$E,$F,$10** | Device controller absolute physical (24-bit) address |
-| **$11** | Number of bytes ( "n" bytes in intialization table) |
+| **$11** | Number of bytes ( "n" bytes in initialization table) |
 | **$12,$12+n** | Initialization table |
 
 The initialization table is copied into the "option section" of the path
@@ -4722,7 +4722,7 @@ more details.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllImg |
 | **MACHINE CODE** | 103F 3A |
-| **INPUT** | (A) = Beginning block number<br>(B) = Number of blocks<br>(X) = Process Descriptor pointe |
+| **INPUT** | (A) = Beginning block number<br>(B) = Number of blocks<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -4739,7 +4739,7 @@ contiguous.
 | **ASSEMBLER CALL** | OS9 F$AllPrc |
 | **MACHINE CODE** | 103F 4B |
 | **INPUT** | none |
-| **OUTPUT** | (U) = Process Descriptor pointe |
+| **OUTPUT** | (U) = Process Descriptor pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Allocates and initializes a 512-byte process descriptor.
@@ -4754,7 +4754,7 @@ Allocates and initializes a 512-byte process descriptor.
 | **ASSEMBLER CALL** | OS9 F$AllRAM |
 | **MACHINE CODE** | 103F 39 |
 | **INPUT** | (B) = Desired block count |
-| **OUTPUT** | (D) = Beginning RAM block numbe |
+| **OUTPUT** | (D) = Beginning RAM block number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Searches the Memory Block map for the desired number of contiguous free
@@ -4768,7 +4768,7 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllTsk |
 | **MACHINE CODE** | 103F 3F |
-| **INPUT** | (X) = Process Descriptor pointe |
+| **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -4857,8 +4857,8 @@ logical address.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DATTmp |
 | **MACHINE CODE** | 103F 45 |
-| **INPUT** | (D) = Block numbe |
-| **OUTPUT** | (Y) = DAT image pointe |
+| **INPUT** | (D) = Block number |
+| **OUTPUT** | (Y) = DAT image pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Builds a temporary DAT image to access the given memory block.
@@ -4871,7 +4871,7 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelImg |
 | **MACHINE CODE** | 103F 3B |
-| **INPUT** | (A) = Beginning block number<br>(B) = Block count<br>(X) = Process Descriptor pointe |
+| **INPUT** | (A) = Beginning block number<br>(B) = Block count<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -4916,7 +4916,7 @@ Marks blocks in system memory block map as unallocated.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelTsk |
 | **MACHINE CODE** | 103F 40 |
-| **INPUT** | (X) = Process Descriptor pointe |
+| **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -4964,8 +4964,8 @@ module name.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$FreeHB |
 | **MACHINE CODE** | 103F 3E |
-| **INPUT** | (B) = Block count<br>(Y) = DAT image pointe |
-| **OUTPUT** | (A) High block numbe |
+| **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
+| **OUTPUT** | (A) High block number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Searches the DAT image for the highest free block of given size.
@@ -4979,8 +4979,8 @@ Searches the DAT image for the highest free block of given size.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$FreeLB |
 | **MACHINE CODE** | 103F 3D |
-| **INPUT** | (B) = Block count<br>(Y) = DAT image pointe |
-| **OUTPUT** | (A) = Low block numbe |
+| **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
+| **OUTPUT** | (A) = Low block number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Searches the DAT image for the lowest free block of given size.
@@ -4994,8 +4994,8 @@ Searches the DAT image for the lowest free block of given size.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GBlkMp |
 | **MACHINE CODE** | 103F 19 |
-| **INPUT** | (X) = 1024 byte buffer pointe |
-| **OUTPUT** | (D) = Numbe r of bytes per block (MMU block size dependent)<br>(Y) = Size of system's memory block map |
+| **INPUT** | (X) = 1024 byte buffer pointer |
+| **OUTPUT** | (D) = Number of bytes per block (MMU block size dependent)<br>(Y) = Size of system's memory block map |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Copies the system's memory block map into the user's buffer for
@@ -5007,7 +5007,7 @@ inspection.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GModD |
 | **MACHINE CODE** | 103F 1A |
-| **INPUT** | (X) = 2048 byte buffer pointe |
+| **INPUT** | (X) = 2048 byte buffer pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Copies the system's module directory into the user's buffer for
@@ -5048,7 +5048,7 @@ in the system address space.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDABX |
 | **MACHINE CODE** | 103F 49 |
-| **INPUT** | (B) = Task number<br>(X) = Data pointe |
+| **INPUT** | (B) = Task number<br>(X) = Data pointer |
 | **OUTPUT** | (A) = Data byte at 0,X in task's address space |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5065,7 +5065,7 @@ current process's memory in a system state routine.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDAXY |
 | **MACHINE CODE** | 103F 46 |
-| **INPUT** | (X) = Block offset<br>(Y) = DAT image pointe |
+| **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = data byte at (X) offset of (Y) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5081,7 +5081,7 @@ Returns one data byte in the memory block specified by the DAT image in
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDAXYP |
 | **MACHINE CODE** | 103F 47 |
-| **INPUT** | (X) = Block offset<br>(Y) = DAT image pointe |
+| **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = Data byte at (X) offset of (Y)<br>(X) = incremented by one |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5097,7 +5097,7 @@ an offset in the memory block described by the DAT image at (Y).
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDDDXY |
 | **MACHINE CODE** | 103F 48 |
-| **INPUT** | (D) = Offset to offset<br>(X) = Offset<br>(Y) = DAT image pointe |
+| **INPUT** | (D) = Offset to offset<br>(X) = Offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (D) = bytes address by [D+X,Y] |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5129,7 +5129,7 @@ space.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Move |
 | **MACHINE CODE** | 103F 38 |
-| **INPUT** | (A) = Source Task number<br>(B) = Destination Task number<br>(X) = Source pointer<br>(Y) = Byte count<br>(U) = Destination pointe |
+| **INPUT** | (A) = Source Task number<br>(B) = Destination Task number<br>(X) = Source pointer<br>(Y) = Byte count<br>(U) = Destination pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5145,7 +5145,7 @@ System's to User's, or vice-versa.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$RelTsk |
 | **MACHINE CODE** | 103F 43 |
-| **INPUT** | (B) = Task numbe |
+| **INPUT** | (B) = Task number |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5163,7 +5163,7 @@ DAT task number.
 | **ASSEMBLER CALL** | OS9 F$ResTsk |
 | **MACHINE CODE** | 103F 42 |
 | **INPUT** | none |
-| **OUTPUT** | (B) = Task numbe |
+| **OUTPUT** | (B) = Task number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Finds a free DAT task number.
@@ -5177,7 +5177,7 @@ Finds a free DAT task number.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SetImg |
 | **MACHINE CODE** | 103F 3C |
-| **INPUT** | (A) = Beginning image block number<br>(B) = Block count<br>(X) = Process Descriptor pointer (U) New image pointe |
+| **INPUT** | (A) = Beginning image block number<br>(B) = Block count<br>(X) = Process Descriptor pointer (U) New image pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5191,7 +5191,7 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SetTsk |
 | **MACHINE CODE** | 103F 41 |
-| **INPUT** | (X) = Process Descriptor pointe |
+| **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5271,7 +5271,7 @@ current address space.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SUse |
 | **MACHINE CODE** | 103F 1C |
-| **INPUT** | (Y) = desired User ID numbe |
+| **INPUT** | (Y) = desired User ID number |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -5283,7 +5283,7 @@ Alters the current user ID to that specified, without error checking.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$UnLoad |
 | **MACHINE CODE** | 103F 1D |
-| **INPUT** | (A) = Module Type<br>(X) = Module Name pointe |
+| **INPUT** | (A) = Module Type<br>(X) = Module Name pointer |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
