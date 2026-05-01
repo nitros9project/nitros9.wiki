@@ -450,13 +450,9 @@ its primary module.
 
 At any instant, a process can be in one of three states:
 
-ACTIVE - The process is active and ready for execution.
-
-WAITING - The process is suspended until a child process terminates or a
-signal is received.
-
-SLEEPING - The process is suspended for a specific period of time or
-until a signal is received.
+- **Active** - The process is active and ready for execution.
+- **Waiting** - The process is suspended until a child process terminates or a signal is received.
+- **Sleeping** - The process is suspended for a specific period of time or until a signal is received.
 
 There is a queue for each process state. The queue is a linked list of
 the "process descriptors" of processes in the corresponding state. State
