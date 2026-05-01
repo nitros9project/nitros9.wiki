@@ -3817,10 +3817,11 @@ be performed to the file/device, unless another [I$Open](#iopen---open-a-path-to
 become available to other requesting processes. All OS-9 internally
 managed buffers and descriptors are deallocated.
 
-Note: Because the OS9 F$Exit service request automatically closes all
-open paths (except the standard I/O paths), it may not he necessary to
-close them individually with the OS9 [I$Close](#iclose---close-a-path-to-a-filedevice) service
-request.
+> [!NOTE]
+> Because the OS9 F$Exit service request automatically closes all
+> open paths (except the standard I/O paths), it may not be necessary to
+> close them individually with the OS9 [I$Close](#iclose---close-a-path-to-a-filedevice) service
+> request.
 
 Standard I/O paths are not typically closed except when it is desired to
 change the files/devices they correspond to.
