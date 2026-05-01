@@ -279,12 +279,12 @@ Service requests are divided into two categories:
 
 - **I/O requests** perform various input/output functions. Requests of this
   type are passed by the kernel to `ioman` for processing. The symbolic
-  names for this category have a "I$" prefix, for example, the read
+  names for this category have a `I$` prefix, for example, the read
   service request is called [I$Read](#iread---read-data-from-a-file-or-device).
 
 - **Function requests** perform memory management, multiprogramming, and
   miscellaneous functions. Most are processed by the kernel. The symbolic
-  names for this category begins with "F$".
+  names for this category begins with `F$`.
 
 ## Kernel memory management functions
 
@@ -1031,7 +1031,7 @@ consists of a standard module header that has a type **device descriptor**
 | **$B,$C** | Device driver name string relative address |
 | **$D** | Mode/Capabilities. (D S PE PW PR E W R) |
 | **$E,$F,$10** | Device controller absolute physical (24-bit) address |
-| **$11** | Number of bytes ("n" bytes in initialization table) |
+| **$11** | Number of bytes (`n` bytes in initialization table) |
 | **$12,$12+n** | Initialization table |
 
 The initialization table is copied into the option section of the path
@@ -1256,7 +1256,7 @@ below describes the contents of the descriptor.
 | **FD.SEG** | $10 | 240 | Segment List: see below |
 
 The attribute byte contains the file permission bits. Bit 7 is set to
-indicate a directory file, bit 6 indicates a "sharable" file, bit 5 is
+indicate a directory file, bit 6 indicates a sharable file, bit 5 is
 public execute, bit 4 is public write, etc.
 
 The segment list consists of up to 48 five-byte entries that have the
@@ -1287,7 +1287,7 @@ before writing any other data.
 
 ### Directory files
 
-Disk directories are files that have the "D" attribute set. Directory
+Disk directories are files that have the `D` attribute set. Directory
 files contain an integral number of directory entries each of which can
 bold the name and LSN of a single regular or directory file.
 
@@ -1484,7 +1484,7 @@ called, `rbf` will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
 first part of the identification sector (up to DD.SIZ) into it, Also see
-the "[Identification Sector](#identification-sector)" section of this manual. The
+the [Identification Sector](#identification-sector) section of this manual. The
 format of each drive table is as given below:
 
 | **Offset** | ORG 0 |  |  |
@@ -1865,22 +1865,22 @@ in this mode will have the high order bit cleared.
 
 The following path descriptor values control the line editing functions:
 
-If PD.UPC \<\> 0 bytes input or output in the range "a..z" are made
-"A..Z"
+If PD.UPC \<\> 0 bytes input or output in the range `a..z` are made
+`A..Z`
 
 If PD.EKO \<\> 0, input bytes are echoed, except that undefined control
-characters in the range $0..$1F print as "."
+characters in the range $0..$1F print as `.`
 
 If PD.ALF \<\> 0, carriage returns are automatically followed by line
 feeds.
 
-If PD.NUL \<\> 0, After each CR/LF a PD.NUL "nulls" (always $00) are
+If PD.NUL \<\> 0, After each CR/LF a PD.NUL nulls (always $00) are
 sent.
 
 If PD.PAU \<\> 0, Auto page pause will occur after every PD.PAU lines
 since the last input.
 
-If PD.BSP \<\> 0, `scf` will recognize PD.BSP as the "input" backspace
+If PD.BSP \<\> 0, `scf` will recognize PD.BSP as the input backspace
 character, and will echo PD.BSE (the backspace echo character) if PD.BSO
 = 0, or PD.BSE, space, PD.BSE if PD.BSO \<\> 0.
 
@@ -1904,10 +1904,10 @@ this character, echo a carriage return \[optional line feed\], and then
 reprint the current line.
 
 If PD.DUP \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
-is in the input buffer through the first "PD.EOR" character.
+is in the input buffer through the first `PD.EOR` character.
 
-If PD.PSC \<\> 0, output is suspended before the next "PD.EOR" character
-when this character is input. This will also delete any "type ahead"
+If PD.PSC \<\> 0, output is suspended before the next `PD.EOR` character
+when this character is input. This will also delete any type ahead
 input for [I$ReadLn](#ireadln---read-a-text-line-with-editing).
 
 If PD.INT \<\> 0, and is received on input, a keyboard interrupt signal
@@ -1923,7 +1923,7 @@ interrupt signal code. This location is normally set to a [
 +control+Q]{.keycombo} character.
 
 If PD.OVF \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
-its input byte count without finding a "PD.EOR" character.
+its input byte count without finding a `PD.EOR` character.
 
 > [!NOTE]
 > It is possible to disable most of these special editing functions
@@ -1960,7 +1960,7 @@ Universal section (same for all file managers):
 | **PD.DV2** | $0A | 2 | Device table addr of 2nd (echo) device |
 | **PD.RAW** | $0C | 1 | Edit flag: 0=raw mode, 1=edit mode |
 | **PD.MAX** | $0D | 2 | Headline maximum character count |
-| **PD.MIN** | $0F | 1 | Devices are "mine" if cleared |
+| **PD.MIN** | $0F | 1 | Devices are mine if cleared |
 | **PD.STS** | $10 | 2 | Status routine module address |
 | **PD.STM** | $12 | 2 | Reserved for status routine |
 
@@ -2041,7 +2041,7 @@ I/O editing features, as listed below.
 
 NOTES:
 
-`scf` editing functions will be "turned off" if the corresponding special
+`scf` editing functions will be turned off if the corresponding special
 character is a zero. For example, it IT.EOF was a zero, there would be
 no end of file character.
 
@@ -2054,7 +2054,7 @@ An `scf`-type device driver module contains a package of subroutines
 that perform raw I/O transfers to or from a specific hardware
 controller. These modules are usually reentrant so that one copy of the
 module can simultaneously run several different devices that use
-identical I/O controllers. For each "incarnation" of the driver, `ioman`
+identical I/O controllers. For each incarnation of the driver, `ioman`
 will allocate a static storage area for that device. The size of the
 storage area is given in the device driver module header. Some of this
 storage area will be used by `ioman` and `scf`, the device driver is free
@@ -2083,7 +2083,7 @@ device address.
 
 V.LPRC This location contains the process ID of the last process to use
 the device. The IRQ service routine is responsible for sending this
-process the proper signal in case a "QUIT" character or an "INTERRUPT"
+process the proper signal in case a `QUIT` character or an `INTERRUPT`
 character is received. Defined by `scf`.
 
 V. BUSY This location contains the process ID of the process currently
@@ -2215,7 +2215,7 @@ process waiting for the device to complete I/O. It there is, it will
 send a wake up signal to that process.
 
 > [!NOTE]
-> This routine must ensure that the IRQ service routine will start up when data is placed into the buffer. After an interrupt is generated the IRQ service routine will continue to transmit data until the data butter is empty, and then it will disable the device's "ready to transmit" interrupts.
+> This routine must ensure that the IRQ service routine will start up when data is placed into the buffer. After an interrupt is generated the IRQ service routine will continue to transmit data until the data butter is empty, and then it will disable the device's `ready to transmit` interrupts.
 
 > [!NOTE]
 > Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage.
@@ -2410,7 +2410,7 @@ processes. They are in effect subroutines called by OS-9 when an
 interrupt occurs.
 
 Therefore, all interrupt-driven device drivers have two basic parts: the
-"mainline" subroutines that execute as part of the calling process, and
+mainline subroutines that execute as part of the calling process, and
 a separate interrupt service routine.
 
 *The two routines are asynchronous and therefore must use signals for
@@ -2426,12 +2426,12 @@ interrupt, it should immediately execute a [F$Sleep](#fsleep---put-calling-proce
 request. This results in the process' deactivation. When the interrupt
 in question occurs, its service routine is executed after some random
 interval. It should then do the minimal amount of processing required,
-and send a "wakeup" signal to its associated process using the
+and send a wakeup signal to its associated process using the
 [F$Send](#fsend---send-a-signal-to-another-process) service request. It may also put some data in its
 static storage (I/O data and status) which is shared with its associated
-"sleeping" process.
+sleeping process.
 
-Some time later, the device driver "mainline" routine is awakened by the
+Some time later, the device driver mainline routine is awakened by the
 signal, and can process the data or status returned by the interrupt
 service routine.
 
@@ -2639,9 +2639,9 @@ start-up sequence. Its function is threefold:
     disk system `sysgo` call the shell to process the `Startup` shell
     procedure file.
 
--   It starts the first "user" process.
+-   It starts the first user process.
 
--   It thereafter remains in a "wait" state as insurance against all
+-   It thereafter remains in a wait state as insurance against all
     user processes terminating, thus leaving the system halted. If this
     happens. `sysgo` can restart the first user program.
 
@@ -2657,7 +2657,7 @@ based systems unless it is modified to:
 
 |  |  |
 | --- | --- |
-| **fcs /userpqm/** | (object code module "userpgm") |
+| **fcs /userpqm/** | (object code module `userpgm`) |
 | **fcs /RunB userpgm/** | (compiled Basie09 program using RunB run-time-only system) |
 | **fcs /Basic09 userpgm/** | (compiled Basic09 program using Basic09) |
 
@@ -2682,7 +2682,7 @@ appropriate parameters (if any), and executing a SWI2 instruction
 immediately followed by a constant byte which is the request code.
 Parameters (if any) will be returned in the MPU registers after OS-9 has
 processed the service request. A standard convention for reporting
-errors is used in all system calls; if an error occurred, the "C bit" of
+errors is used in all system calls; if an error occurred, the `C bit` of
 the condition code register will be set and accumulator B will contain
 the appropriate error code. This permits a BCS or BCC instruction
 immediately following the system call to branch on error/no error.
@@ -2695,7 +2695,7 @@ request:
     FCB $8B 
     BCS ERROR 
 
-Using the assembler's "os9" directive simplifies the call:
+Using the assembler's `os9` directive simplifies the call:
 
     LDA PATHNUM 
     os9 I$Close 
@@ -2703,15 +2703,15 @@ Using the assembler's "os9" directive simplifies the call:
 
 The I/O service requests are simpler to use than in many other operating
 systems because the calling program does not have to allocate and set up
-"file control blocks", "sector buffers", etc. Instead OS-9 will return a
+file control blocks, sector buffers, etc. Instead OS-9 will return a
 one byte path number when a path to a file/device is opened or created;
 then this path number may be used in subsequent I/O requests to identify
 the file/device until the path is closed. OS-9 internally allocates and
 maintains its own data structures and users never have to deal with
 them: in fact attempts to do so are memory violations.
 
-All system calls have a mnemonic name that starts with "F$" for system
-functions, or "I$" for I/O related requests. These are defined in the
+All system calls have a mnemonic name that starts with `F$` for system
+functions, or `I$` for I/O related requests. These are defined in the
 assembler-input equate file called `os9defs`.
 
 In the service request descriptions which follow, registers not
@@ -2746,7 +2746,7 @@ allocation bit map.
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 This system call is similar to [F$Fork](#ffork---create-a-new-process), but it does not
-create a new process. It effectively "resets" the calling process'
+create a new process. It effectively resets the calling process'
 program and data memory areas and begins execution of a new primary
 module. Open paths are not closed or otherwise affected.
 
@@ -2802,11 +2802,11 @@ equal zero. The minimum overall data area size is one page (256 bytes).
 > [!WARNING]
 > The hardware stack pointer (SP) should be located somewhere in the
 > direct page before the [F$Chain](#fchain---load-and-execute-a-new-primary-module) service request is executed
-> to prevent a "suicide attempt" error or an actual suicide (system
+> to prevent a suicide attempt error or an actual suicide (system
 > crash). This will prevent a suicide from occurring in case the new
 > module requires a smaller data area than what is currently being used.
 > You should allow approximately 200 bytes of stack space for execution of
-> the [F$Chain](#fchain---load-and-execute-a-new-primary-module) service request and other system "overhead".
+> the [F$Chain](#fchain---load-and-execute-a-new-primary-module) service request and other system overhead.
 
 For more information, please see the [F$Fork](#ffork---create-a-new-process) service request
 description.
@@ -2822,7 +2822,7 @@ description.
 
 Given the address and length of a string, and the address of a second
 string, compares them and indicates whether they match. Typically used
-in conjunction with "parsename".
+in conjunction with `parsename`.
 
 The second name must have the sign bit (bit 7) of the last character
 set.
@@ -2839,9 +2839,9 @@ set.
 
 This service request calculates the CRC (cyclic redundancy count) for
 use by compilers, assemblers, or other module generators. The CRC is
-calculated starting at the source address over "byte count" bytes, it is
+calculated starting at the source address over byte count bytes, it is
 not necessary to cover an entire module in one call, since the CRC may
-be "accumulated" over several calls. The CRC accumulator can be any
+be accumulated over several calls. The CRC accumulator can be any
 three byte memory location and must be initialized to $FFFFFF before
 the first F$CRC call.
 
@@ -2920,7 +2920,7 @@ should only return an OS-9 error code or zero if no error occurred.
 | **OUTPUT** | (X) = Updated past the name string<br>(A) = New process ID number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This system call creates a new process which becomes a "child" of the
+This system call creates a new process which becomes a child of the
 caller, and sets up the new process' memory and MPU registers.
 
 The system parses the name string of the new process' "primary
@@ -2983,7 +2983,7 @@ Shell will always pass at least an end of line character in the
 parameter area.
 
 > [!NOTE]
-> Both the child and parent process will execute concurrently. If the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the fork, it will wait until the child dies before it resumes execution. Caution should be exercised when recursively calling a program that uses the [F$Fork](#ffork---create-a-new-process) service request since another child may be created with each "incarnation". This will continue until the process table becomes full.
+> Both the child and parent process will execute concurrently. If the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the fork, it will wait until the child dies before it resumes execution. Caution should be exercised when recursively calling a program that uses the [F$Fork](#ffork---create-a-new-process) service request since another child may be created with each incarnation. This will continue until the process table becomes full.
 
 ## F$Icpt - Set up a signal intercept trap
 
@@ -3089,7 +3089,7 @@ added to the system module directory, and the first module read is
 LINKed. The parameters returned are the same as the [F$LINK](#flink---link-to-memory-module)
 call and apply only to the first module loaded.
 
-In order to be loaded, the file must have the "execute" permission and
+In order to be loaded, the file must have the `execute` permission and
 contain a module or modules that have a proper module header. The file
 will be loaded from the working execution directory unless a complete
 pathlist is given.
@@ -3123,7 +3123,7 @@ data area is always made contiguous, and memory requests by other
 processes may fragment free memory into smaller, scattered blocks that
 are not adjacent to the caller's present data area. Level Two systems
 do not have this restriction because of the availability of hardware for
-memory relocation, and because each process has its own "address space".
+memory relocation, and because each process has its own address space.
 
 ## F$PErr - Print error message
 
@@ -3190,7 +3190,7 @@ After the `F$PrsNam` call:
 | **OUTPUT** | (D) = Beginning bit number<br>(Y) = Bit count |
 
 This system mode service request searches the specified allocation bit
-map starting at the "beginning bit number" for a free block (cleared
+map starting at the beginning bit number for a free block (cleared
 bits) of the required length.
 
 If no block of the specified size exists, it returns with the carry set,
@@ -3206,7 +3206,7 @@ beginning bit number and size of the largest block.
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This system call sends a "signal" to the process specified. The signal
+This system call sends a signal to the process specified. The signal
 code is a single byte value of 1 - 255.
 
 If the signal's destination process is sleeping or waiting, it will be
@@ -3227,9 +3227,9 @@ Some of the signal codes have meanings defined by convention:
     4-255 = user defined
 
 If an attempt is made to send a signal to a process that has an
-unprocessed, previous signal pending, the current "send" request will be
+unprocessed, previous signal pending, the current send request will be
 cancelled and an error will be returned. An attempt can be made to
-re-send the signal later. It is good practice to issue a "sleep" call
+re-send the signal later. It is good practice to issue a sleep call
 for a few ticks before a retry to avoid wasting MPU time.
 
 For related information see the [F$Icpt](#ficpt---set-up-a-signal-intercept-trap), [F$Wait](#fwait---wait-for-child-process-to-die)
@@ -3493,7 +3493,7 @@ See the [F$Exit](#fexit---terminate-the-calling-process) description for more re
 
 This system mode service request is used to dynamically allocate 64 byte
 blocks of memory by splitting whole pages (256 byte) into tour sections.
-The first 64 bytes of the base page are used as a "page table", which
+The first 64 bytes of the base page are used as a page table, which
 contains the MSB of all pages in the memory structure. Passing a value
 of zero in the X register will cause the [F$All64](#fall64---allocate-a-64-byte-memory-block) service
 request to allocate a new base page and the first 64 byte memory block.
@@ -3749,7 +3749,7 @@ usually initializes the hardware).
 If the device has already been attached, it will not be reinitialized.
 
 An I$Attach system call is not required to perform routine I/O. It does
-*not* "reserve" the device in question - it just prepares it for
+*not* reserve the device in question - it just prepares it for
 subsequent use by any process. Most devices are automatically installed,
 so it is used mostly when devices are dynamically installed or to verify
 the existence of a device.
@@ -3844,11 +3844,11 @@ in the B register, which has individual bits defined as follows:
     bit 5 - public execute permit
     bit 6 = sharable file
 
-The access mode parameter passed in register A must be either "WRITE" or
-"UPDATE". This only affects the file until it is closed; it can be
+The access mode parameter passed in register A must be either `WRITE` or
+`UPDATE`. This only affects the file until it is closed; it can be
 reopened later in any access mode allowed by the file attributes (see
-[I$Open](#iopen---open-a-path-to-a-file-or-device)). Files open for "WRITE" may allow faster data
-transfer than "UPDATE", which sometimes needs to preread setors. These
+[I$Open](#iopen---open-a-path-to-a-file-or-device)). Files open for `WRITE` may allow faster data
+transfer than `UPDATE`, which sometimes needs to preread setors. These
 access codes are defined as given below:
 
     2 = Write only
@@ -3924,7 +3924,7 @@ it redirects I/O. Service requests using either the old or new path
 numbers operate on the same file or device.
 
 > [!NOTE]
-> This only increments the "use count" of a path descriptor and returns the synonymous path number. The path descriptor is not copied.
+> This only increments the use count of a path descriptor and returns the synonymous path number. The path descriptor is not copied.
 
 ## I$GetStt - Get file device status
 
@@ -3936,7 +3936,7 @@ numbers operate on the same file or device.
 | **OUTPUT** | (depends upon status code) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This system is a "wild card" call used to handle individual device
+This system is a wild card call used to handle individual device
 parameters that:
 
 a.  are not uniform on all devices
@@ -4030,9 +4030,9 @@ the pathlist. The new directory file contains no entries, except for an
 entry for itself (\".\") and its parent directory (\"..\")
 
 The caller is made the owner of the directory. [I$MakDir](#imakdir---make-a-new-directory)
-does not return a path number because directory files are not "opened"
+does not return a path number because directory files are not opened
 by this request (use [I$Open](#iopen---open-a-path-to-a-file-or-device) to do so). The new directory
-will automatically have its "directory" bit set in the access permission
+will automatically have its `directory` bit set in the access permission
 attributes. The remaining attributes are specified by the byte passed in
 the B register, which has individual bits defined as follows:
 
@@ -4070,7 +4070,7 @@ Update mode can be slightly slower because pre-reading of sectors may be
 required for random access of bytes within sectors. The access mode must
 conform to the access permission attributes associated with the file or
 device (see [I$Create](#icreate---create-a-path-to-a-new-file)). Only the owner may access a file
-unless the appropriate "public permit" bits are set.
+unless the appropriate public permit bits are set.
 
 Files can be opened by several processes (users) simultaneously. Devices
 have an attribute that specifies whether or not they are sharable on an
@@ -4158,14 +4158,14 @@ After all data in the file has been read, the next
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This system call repositions the path's "file pointer"; which is the
+This system call repositions the path's file pointer; which is the
 32-bit address of the next byte in the file to be read from or written
 to.
 
 A seek may be performed to any value even if the file is not large
 enough. Subsequent WRITEs will automatically expand the file to the
 required size (if possible), but READs will return an end-of-file
-condition. Note that a SEEK to address zero is the same as a "rewind"
+condition. Note that a SEEK to address zero is the same as a rewind
 operation.
 
 Seeks to non-random access devices are usually ignored and return
@@ -4181,7 +4181,7 @@ without error.
 | **OUTPUT** | (depends upon function code) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This system is a "wild card" call used to handle individual device
+This system is a wild card call used to handle individual device
 parameters that:
 
 a.  are not uniform on all devices
@@ -4244,7 +4244,7 @@ recovery.
 | **OUTPUT** | None |
 
 This code causes a format track (most floppy disks) operation to occur.
-For hard disks or floppy disks with a "format entire disk" command, this
+For hard disks or floppy disks with a format entire disk command, this
 command should format the entire media only when the track number equals
 zero.
 
@@ -4930,7 +4930,7 @@ Releases the Task number in use by the process.
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Performs a "Link" given a pointer to a module directory entry. Note that
+Performs a `Link` given a pointer to a module directory entry. Note that
 this call differs from F$Link in that a pointer to the module directory
 entry is supplied rather than a pointer to a module name.
 
@@ -5080,7 +5080,7 @@ Returns one data byte in the memory block specified by the DAT image in
 | **OUTPUT** | (A) = Data byte at (X) offset of (Y)<br>(X) = incremented by one |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Similar to the assembly instruction "LDA ,X+", except that (X) refers to
+Similar to the assembly instruction `LDA ,X+`, except that (X) refers to
 an offset in the memory block described by the DAT image at (Y).
 
 > [!NOTE]
@@ -5254,7 +5254,7 @@ it is no longer needed.
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-This is similar to the assembly instruction "STA 0,X", except that (X)
+This is similar to the assembly instruction `STA 0,X`, except that (X)
 refers to an address in the given task's address space rather than the
 current address space.
 
