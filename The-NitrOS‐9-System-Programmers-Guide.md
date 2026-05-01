@@ -1308,7 +1308,7 @@ stored in the identification sector, as previously described.
 The table below describes the usage of the file-manager-reserved section
 of path descriptors used by RBF.
 
-Universal Section (same for all file managers)
+Universal section (same for all file managers):
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1320,7 +1320,7 @@ Universal Section (same for all file managers)
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-RBF Path Descriptor Definitions
+RBF path descriptor definitions:
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1333,7 +1333,7 @@ RBF Path Descriptor Definitions
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
 | **PD.DTB** | $lD | 2 | Address of drive table |
 
-RBF Option Section Definitions (Copied from device descriptor)
+RBF option section definitions (copied from device descriptor):
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1938,12 +1938,10 @@ for these values for specific devices.
 The table below describes the path descriptors used by SCF and
 SCF-type device drivers.
 
+Universal section (same for all file managers):
+
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
-| **Universal** |  |  |  |
-| **Section (same** |  |  |  |
-| **for all file** |  |  |  |
-| **managers)** |  |  |  |
 | **PD.PD** | $00 | 1 | Path number |
 | **PD.MOD** | $01 | 1 | Mode (read/write/update) |
 | **PD.CNT** | $02 | 1 | Number of open images |
@@ -1951,18 +1949,22 @@ SCF-type device drivers.
 | **PD.CPR** | $05 | 1 | Current process ID |
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
-| ** SCF Path** |  |  |  |
-| **Descriptor** |  |  |  |
-| **Definitions** |  |  |  |
+
+SCF path descriptor definitions:
+
+| **Name** | Offset | Size | Description |
+| --- | --- | --- | --- |
 | **PD.DV2** | $0A | 2 | Device table addr of 2nd (echo) device |
 | **PD.RAW** | $0C | 1 | Edit flag: 0=raw mode, 1=edit mode |
 | **PD.MAX** | $0D | 2 | Headline maximum character count |
 | **PD.MIN** | $0F | 1 | Devices are "mine" if cleared |
 | **PD.STS** | $10 | 2 | Status routine module address |
 | **PD.STM** | $12 | 2 | Reserved for status routine |
-| ** SCF Option** |  |  |  |
-| **Section** |  |  |  |
-| **Definition** |  |  |  |
+
+SCF option section definitions:
+
+| **Name** | Offset | Size | Description |
+| --- | --- | --- | --- |
 | **PD.UPC** | $21 | 1 | Case (0=BOTH, 1=UPPER ONLY) |
 | **PD.BSO** | $22 | 1 | Backsp (0=BSE, 1=BSE SP BSE) |
 | **PD.DLO** | $23 | 1 | Delete (0 = BSE over line, 1=CR LF) |
