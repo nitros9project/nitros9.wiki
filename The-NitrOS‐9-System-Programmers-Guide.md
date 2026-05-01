@@ -545,13 +545,13 @@ its next time slice, the signal is processed.
 
 What happens next depends on whether or not the process had previously
 set up a "signal trap" (signal service routine) by executing an
-[F$ICPT](#ficpt---set-up-a-signal-intercept-trap) service request. If it had not, the process is
+[F$Icpt](#ficpt---set-up-a-signal-intercept-trap) service request. If it had not, the process is
 immediately aborted. It is also aborted if the signal code is zero. The
 abort will be deferred if the process is in system mode: the process
 dies upon its return to user state.
 
 If a signal intercept trap has been set up, the process resumes
-execution at the address given in the [F$ICPT](#ficpt---set-up-a-signal-intercept-trap) service
+execution at the address given in the [F$Icpt](#ficpt---set-up-a-signal-intercept-trap) service
 request. The signal code is passed to this routine, which should
 terminate with an RTI instruction to resume normal execution of the
 process.
@@ -2986,11 +2986,11 @@ parameter area.
 > [!NOTE]
 > Both the child and parent process will execute concurrently. If the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the fork, it will wait until the child dies before it resumes execution. Caution should be exercised when recursively calling a program that uses the [F$Fork](#ffork---create-a-new-process) service request since another child may be created with each "incarnation". This will continue until the process table becomes full.
 
-## F$ICPT - Set up a signal intercept trap
+## F$Icpt - Set up a signal intercept trap
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$ICPT |
+| **ASSEMBLER CALL** | OS9 F$Icpt |
 | **MACHINE CODE** | 103F 09 |
 | **INPUT** | (X) = Address of the intercept routine<br>(U) = Address of the intercept routine local storage |
 | **OUTPUT** | None |
@@ -3001,7 +3001,7 @@ contains the address of the signal handler routine, and U contains the
 base address of the routine's storage area. After a signal trap has
 been set, whenever the process receives a signal, its intercept routine
 will be executed. A signal will abort any process which has not used the
-[F$ICPT](#ficpt---set-up-a-signal-intercept-trap) service request to set a signal trap, and its
+[F$Icpt](#ficpt---set-up-a-signal-intercept-trap) service request to set a signal trap, and its
 termination status (B register) will be the signal code. Many
 interactive programs will set up an intercept routine to handle keyboard
 abort ([ +controlQ]{.keycombo}), and keyboard interrupt ([
@@ -3015,10 +3015,10 @@ U = Address of intercept routine local storage.
 B = Signal code.
 
 > [!NOTE]
-> The value of DP may not be the same as it was when the [F$ICPT](#ficpt---set-up-a-signal-intercept-trap) call was made.
+> The value of DP may not be the same as it was when the [F$Icpt](#ficpt---set-up-a-signal-intercept-trap) call was made.
 
 Whenever a signal is received. OS-9 will pass the signal code and the
-base address of its data area (which was defined by a [F$ICPT](#ficpt---set-up-a-signal-intercept-trap)
+base address of its data area (which was defined by a [F$Icpt](#ficpt---set-up-a-signal-intercept-trap)
 service request) to the signal intercept routine. The base address of
 the data area is selected by the user and is typically a pointer to the
 process' data area.
@@ -3213,7 +3213,7 @@ code is a single byte value of 1 - 255.
 If the signal's destination process is sleeping or waiting, it will be
 activated so that it may process the signal. The signal processing
 routine (intercept) will be executed if a signal trap was set up (see
-[F$ICPT](#ficpt---set-up-a-signal-intercept-trap)), otherwise the signal will abort the destination
+[F$Icpt](#ficpt---set-up-a-signal-intercept-trap)), otherwise the signal will abort the destination
 process, and the signal code becomes the exit status (see
 [F$Wait](#fwait---wait-for-child-process-to-die)). An exception is the WAKEUP signal, which activates
 a sleeping process but does not cause the signal intercept routine to be
@@ -3233,7 +3233,7 @@ cancelled and an error will be returned. An attempt can be made to
 re-send the signal later. It is good practice to issue a "sleep" call
 for a few ticks before a retry to avoid wasting MPU time.
 
-For related information see the [F$ICPT](#ficpt---set-up-a-signal-intercept-trap), [F$Wait](#fwait---wait-for-child-process-to-die)
+For related information see the [F$Icpt](#ficpt---set-up-a-signal-intercept-trap), [F$Wait](#fwait---wait-for-child-process-to-die)
 and [F$Sleep](#fsleep---put-calling-process-to-sleep) service request descriptions.
 
 ## F$Sleep - Put calling process to sleep
@@ -4497,7 +4497,7 @@ OFFSET
 | **103F 06** | F$Exit | Terminate the calling process. |  |
 | **103F 07** | F$Mem | Resize data memory area, |  |
 | **103F 08** | F$Send | Send a signal to another process, |  |
-| **103F 09** | F$ICPT | Set up a signal intercept trap. |  |
+| **103F 09** | F$Icpt | Set up a signal intercept trap. |  |
 | **103F 0A** | F$Sleep | Put calling process to sleep. |  |
 | **103F 0C** | F$ID | Get process ID / user ID |  |
 | **103F 0D** | F$SPrior | Set process priority. |  |
