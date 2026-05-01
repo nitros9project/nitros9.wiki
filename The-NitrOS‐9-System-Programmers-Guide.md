@@ -560,8 +560,9 @@ request. The signal code is passed to this routine, which should
 terminate with an RTI instruction to resume normal execution of the
 process.
 
-NOTE: "Wakeup" signals activate a sleeping process: they *do not* vector
-through the intercept routine.
+> [!NOTE]
+> "Wakeup" signals activate a sleeping process: they *do not* vector
+> through the intercept routine.
 
 If a process has a signal pending (usually because it has not been
 assigned a time slice since the signal was received), and some other
@@ -803,7 +804,8 @@ which are for OS-9's internal use only. The type codes are:
 | **$E** | OS-9 Device Driver module |
 | **$F** | OS-9 Device Descriptor module |
 
-NOTE: 0 is not a legal type code.
+> [!NOTE]
+> 0 is not a legal type code.
 
 "user-defined" types having type codes of 0 through 9. They have six
 more bytes in their headers defined as follows:
@@ -1456,8 +1458,9 @@ remainder in any manner. This static storage is used as follows:
 | **7** | TABLES | RMB DRVMEM\*N | RESERVE N DRIVE TABLES |
 
 
-NOTE: V.PAGE through V.USER are predefined in the `OS9Defs` file.
-V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
+> [!NOTE]
+> V.PAGE through V.USER are predefined in the `OS9Defs` file.
+> V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
 
 V.PAGE, V.PORT These three bytes are defined by IOMAN as the 24-bit
 device address.
@@ -1613,11 +1616,12 @@ parameters.
 4.  Initialize the device control registers (enable interrupts if
     necessary).
 
-NOTE: Prior to being called, the device permanent storage will be
-cleared (set to zero) except for V.PAGE and V.PORT which will contain
-the 24 bit device address. The driver should initialize each drive table
-appropriately for the type of disk the driver expects to be used on the
-corresponding drive.
+> [!NOTE]
+> Prior to being called, the device permanent storage will be
+> cleared (set to zero) except for V.PAGE and V.PORT which will contain
+> the 24 bit device address. The driver should initialize each drive table
+> appropriately for the type of disk the driver expects to be used on the
+> corresponding drive.
 
 ### NAME: READ
 
@@ -1775,8 +1779,9 @@ up signal to the process whose process ID is in V.WAKE
 Also clear V.WAKE as a flag to the mainline program that the IRQ has
 indeed occurred.
 
-NOTE: When the IRQ service routine finishes servicing an interrupt it
-must clear the array and exit with an RTS instruction.
+> [!NOTE]
+> When the IRQ service routine finishes servicing an interrupt it
+> must clear the array and exit with an RTS instruction.
 
 ### NAME: BOOT (Bootstrap Module)
 
@@ -1787,9 +1792,10 @@ must clear the array and exit with an RTS instruction.
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 | **FUNCTION** | LOAD THE BOOT FILE INTO MEMORY FROM MASS-STORAGE |
 
-NOTE: The BOOT module is *not* part of the disk driver. It is a separate
-module which is normally co-resident with the "OS9P2" module in the
-system firmware.
+> [!NOTE]
+> The BOOT module is *not* part of the disk driver. It is a separate
+> module which is normally co-resident with the "OS9P2" module in the
+> system firmware.
 
 The bootstrap module contains one subroutine that loads the bootstrap
 file and some related information into memory, it uses the standard
@@ -1923,12 +1929,13 @@ interrupt signal code. This location is normally set to a [
 If PD.OVF \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
 its input byte count without finding a "PD.EOR" character.
 
-NOTE: It is possible to disable most of these special editing functions
-by setting the corresponding control character in the path descriptor to
-zero by using the [I$SetStt](#isetstt---set-filedevice-status) service request, or by running
-the `tmode` utility. A more permanent solution may be had by setting the
-corresponding control character value in the device descriptor module to
-zero.
+> [!NOTE]
+> It is possible to disable most of these special editing functions
+> by setting the corresponding control character in the path descriptor to
+> zero by using the [I$SetStt](#isetstt---set-filedevice-status) service request, or by running
+> the `tmode` utility. A more permanent solution may be had by setting the
+> corresponding control character value in the device descriptor module to
+> zero.
 
 Device descriptors may be inspected to determine the default settings
 for these values for specific devices.
