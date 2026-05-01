@@ -726,27 +726,19 @@ interrupt.
 The device's static storage address and service routine address is read
 from the table and executed.
 
-:::: note
-::: title
-:::
-
-The interrupt service routine should terminate with an an *RTS*, not an
-RTI instruction.
-::::
+> [!NOTE]
+> The interrupt service routine should terminate with an an *RTS*, not an
+> RTI instruction.
 
 Entries can be made to the IRQ polling table by use of a special OS-9
 service request called [F$IRQ](#f.irq). This is a privileged service
 request that can be executed only when OS-9 is in System Mode (which is
 the case when device drivers are executed).
 
-:::: note
-::: title
-:::
-
-The actual code for the interrupt polling system is located in the IOMAN
-module. The kernel P1 and P2 modules contain the physical interrupt
-processing routines.
-::::
+> [!NOTE]
+> The actual code for the interrupt polling system is located in the IOMAN
+> module. The kernel P1 and P2 modules contain the physical interrupt
+> processing routines.
 
 # Memory modules
 
@@ -3287,18 +3279,14 @@ have a values at 256-byte page boundaries. If the parent does not
 specify a parameter area, Y, X, and SP will be the same, and D will
 equal zero. The minimum overall data area size is one page (256 bytes).
 
-:::: warning
-::: title
-:::
-
-The hardware stack pointer (SP) should be located somewhere in the
-direct page before the [F$Chain](#f.chain) service request is executed
-to prevent a "suicide attempt" error or an actual suicide (system
-crash). This will prevent a suicide from occurring in case the new
-module requires a smaller data area than what is currently being used.
-You should allow approximately 200 bytes of stack space for execution of
-the [F$Chain](#f.chain) service request and other system "overhead".
-::::
+> [!WARNING]
+> The hardware stack pointer (SP) should be located somewhere in the
+> direct page before the [F$Chain](#f.chain) service request is executed
+> to prevent a "suicide attempt" error or an actual suicide (system
+> crash). This will prevent a suicide from occurring in case the new
+> module requires a smaller data area than what is currently being used.
+> You should allow approximately 200 bytes of stack space for execution of
+> the [F$Chain](#f.chain) service request and other system "overhead".
 
 For more information, please see the [F$Fork](#f.fork) service request
 description.
@@ -4013,14 +4001,10 @@ vector according to the code number passed in A.
 When a process is created, all three vectors are initialized with the
 address of the OS-9 service call processor.
 
-:::: warning
-::: title
-:::
-
-Software built for OS-9 uses SWI2 to call OS-9. If you reset this vector
-these programs will not work. If you change all three vectors, you will
-not be able to call OS-9 at all.
-::::
+> [!WARNING]
+> Software built for OS-9 uses SWI2 to call OS-9. If you reset this vector
+> these programs will not work. If you change all three vectors, you will
+> not be able to call OS-9 at all.
 
 ## F$STime - Set system date and time
 
@@ -4203,12 +4187,8 @@ BASE PAGE  --->   +-------------+         +-------------+
                   +-------------+         +-------------+
 ```
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$AProc - Insert process in active process queue
 
@@ -4234,12 +4214,8 @@ system state, it is inserted after any other process's also in system
 state, but before any process in user state. If the process is in user
 state, it is inserted according to its age.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$Find64 - Find a 64 byte memory block
 
@@ -4264,12 +4240,8 @@ descriptors when given their number.
 
 Block numbers range from 1..N
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$IODel - Delete I/O device from system
 
@@ -4297,12 +4269,8 @@ is returned.
 This service request is used primarily by IOMAN and may be of limited or
 no use for other applications.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$IOQU - Enter I/O queue
 
@@ -4324,12 +4292,8 @@ queue of the specified process and performs an untimed sleep. It is
 assumed that routines associated with the specified process will send a
 wakeup signal to the calling process.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$IRQ - Add or remove device from IRQ table {#f.irq}
 
@@ -4382,12 +4346,8 @@ PACKET DEFINITIONS:
 |                    |             255 = highest                       |
 +--------------------+-------------------------------------------------+
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$NProc - Start next process
 
@@ -4406,12 +4366,8 @@ Active Process Queue and initiates its execution. If there is no process
 in the queue, OS-9 waits for an interrupt, and then checks the active
 process queue again.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$Ret64 - Deallocate a 64 byte memory block
 
@@ -4432,12 +4388,8 @@ This is a privileged system mode service request.
 This system mode service request deallocates a 64 byte block of memory
 as described in the [F$All64](#f.all64) service request.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SRqMem - System memory request {#f.srqmem}
 
@@ -4458,12 +4410,8 @@ This system mode service request allocates a block of memory from the
 top of available RAM of the specified size. The size requested is
 rounded to the next 256 byte page boundary.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SRtMem - Return system memory
 
@@ -4485,12 +4433,8 @@ This system mode service request is used to deallocate a block of
 contiguous 256 byte pages. The U register must point to an even page
 boundary.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$VModul - Verify module
 
@@ -4514,12 +4458,8 @@ the same name exists, the one with the highest revision level is
 retained in the module directory. Ties are broken in favor of the
 established module.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## I$Attach - Attach a new device to the system {#i.attach}
 
@@ -5942,12 +5882,8 @@ more details.
 Allocates RAM blocks for process DAT image. The blocks do not need to be
 contiguous.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$AllPrc - Allocate process descriptor
 
@@ -5966,12 +5902,8 @@ This is a privileged system mode service request.
 
 Allocates and initializes a 512-byte process descriptor.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$AllRAM - Allocate RAM blocks
 
@@ -6031,12 +5963,8 @@ Links to the module named "Boot" or as specified in the INIT module;
 calls linked module; and expects the return of a pointer and size of an
 area which is then searched for new modules.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$BtMem - Bootstrap memory request
 
@@ -6118,12 +6046,8 @@ in the system may be viewed in this way.
 Converts a DAT imaqe block number and block offset to its equivalent
 logical address.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$DATTmp - Make temporary DAT image
 
@@ -6163,12 +6087,8 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 Deallocated memory from the process' address space.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$DelPrc - Deallocate process descriptor
 
@@ -6187,12 +6107,8 @@ This is a privileged system mode service request.
 
 Returns process descriptor memory to system free memory pool.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$DelRam - Deallocate RAM blocks
 
@@ -6211,12 +6127,8 @@ This is a privileged system mode service request.
 
 Marks blocks in system memory block map as unallocated.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$DelTsk - Deallocate process task number
 
@@ -6235,12 +6147,8 @@ This is a privileged system mode service request.
 
 Releases the Task number in use by the process.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$ELink - Link using module directory entry
 
@@ -6262,12 +6170,8 @@ Performs a "Link" given a pointer to a module directory entry. Note that
 this call differs from F$Link in that a pointer to the module directory
 entry is supplied rather than a pointer to a module name.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$FModul - Find module directory entry
 
@@ -6292,12 +6196,8 @@ This is a privileged system mode service request.
 This call returns a pointer to the module directory entry given the
 module name.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$FreeHB - Get free high block
 
@@ -6317,12 +6217,8 @@ This is a privileged system mode service request.
 
 Searches the DAT image for the highest free block of given size.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$FreeLB - Get free low block
 
@@ -6342,12 +6238,8 @@ This is a privileged system mode service request.
 
 Searches the DAT image for the lowest free block of given size.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$GBlkMp - Get system block map copy
 
@@ -6422,12 +6314,8 @@ inspection There is no way to change data in a process descriptor.
 Translates a process ID number to the address of its process descriptor
 in the system address space.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$LDABX - Load A from 0,1 in task B
 
@@ -6450,12 +6338,8 @@ One byte is returned from the logical address in (X) in the given
 task's address space. This is typically used to get one byte from the
 current process's memory in a system state routine.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$LDAXY - Load A \[X, \[Y\] \]
 
@@ -6476,12 +6360,8 @@ This is a privileged system mode service request.
 Returns one data byte in the memory block specified by the DAT image in
 (Y), offset by (X).
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$LDAXYP - Load A \[X+, \[Y\] \]
 
@@ -6503,12 +6383,8 @@ This is a privileged system mode service request.
 Similar to the assembly instruction "LDA ,X+", except that (X) refers to
 an offset in the memory block described by the DAT image at (Y).
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$LDDDXY - Load D \[D+X, \[Y\] \]
 
@@ -6530,12 +6406,8 @@ This is a privileged system mode service request.
 Loads two bytes from the memory block described by the DAT image pointed
 to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$MapBlk - Map specific block
 
@@ -6556,12 +6428,8 @@ This is a privileged system mode service request.
 Maps specified block(s) into unallocated blocks of process address
 space.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$Move - Move data (low bound first)
 
@@ -6585,12 +6453,8 @@ This is a privileged system mode service request.
 Moves data bytes from one address space to another, usually from
 System's to User's, or vice-versa.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$RelTsk - Release task number
 
@@ -6609,12 +6473,8 @@ This is a privileged system mode service request.
 
 Releases the specified DAT Task number.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$ResTsk - Reserve task number
 
@@ -6635,12 +6495,8 @@ DAT task number.
 
 Finds a free DAT task number.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SetImg - Set process DAT image
 
@@ -6681,12 +6537,8 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 Sets the process Task DAT registers.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SLink - System link
 
@@ -6712,12 +6564,8 @@ This is a privileged system mode service request.
 Links a module whose name is outside the current (system) process'
 address space into the Address space that contains its name.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SRqMem - System memory request
 
@@ -6739,12 +6587,8 @@ Allocates the requested memory (rounded up to the nearest page) in the
 system's address space. Useful for allocating I/O buffers and other
 semi-permanent system memory.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SRtMem - System memory return {#f.srtmem}
 
@@ -6763,12 +6607,8 @@ This is a privileged system mode service request.
 Returns system memory (e.g., memory in the system address space) after
 it is no longer needed.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$STABX - Store A at 0,X in task B
 
@@ -6793,12 +6633,8 @@ This is similar to the assembly instruction "STA 0,X", except that (X)
 refers to an address in the given task's address space rather than the
 current address space.
 
-:::: note
-::: title
-:::
-
-This is a privileged system mode service request.
-::::
+> [!NOTE]
+> This is a privileged system mode service request.
 
 ## F$SUser Set user ID number
 
