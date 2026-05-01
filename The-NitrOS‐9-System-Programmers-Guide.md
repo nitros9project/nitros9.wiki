@@ -30,7 +30,7 @@ OS-9's design was modeled after Bell Telephone Laboratories' UNIX
 operating system, which is becoming widely recognized as a standard for
 mini and micro multiprogramming operating systems because of its
 versatility and relatively simple, yet elegant structure. Even though a
-"clone" of UNIX for the 6809 is relatively easy to implement, there are
+clone of UNIX for the 6809 is relatively easy to implement, there are
 a number of problems with this approach. UNIX was designed for fairly
 large-scale minicomputers (such as large PDP-11s) that have high CPU
 throughput, large fast disk storage devices and a static I/O
@@ -53,14 +53,14 @@ such as support of reentrant, position-independent software that can be
 shared by several users simultaneously to reduce overall memory
 requirements.
 
-Perhaps the most innovative part of OS-9 is its "memory module"
+Perhaps the most innovative part of OS-9 is its **memory module**
 management system, which provides extensive support for modular
 software, particularly ROMed software. This will play an increasingly
 important role in the future as a method of reducing software costs. The
-"memory module" and LINK capabilities of OS-9 permit modules to be
+memory module and link capabilities of OS-9 permit modules to be
 automatically identified, linked together, shared, updated or repaired.
 Individual modules in ROM which are defective may be repaired (without
-reprogramming the ROM) by placing a "fixed" module, with the same name,
+reprogramming the ROM) by placing a fixed module, with the same name,
 but a higher revision number into memory. Memory modules have many other
 advantages, for example, OS-9 can allow several programs to share a
 common math subroutine module. The same module could automatically be
@@ -77,13 +77,13 @@ OS-9. Here are some of the main differences between the two systems:
     environment and more effectively supports reentrant,
     position-independent code.
 
-3.  OS-9 introduces the "memory module" concept for organizing object
+3.  OS-9 introduces the memory module concept for organizing object
     code with built-in dynamic inter-module linkage.
 
 4.  OS-9 supports multiple file managers, which are modules that
     interface a class of devices to the file system.
 
-5.  "Fork" and "Execute" calls are faster and more memory efficient than
+5.  Fork and Execute calls are faster and more memory efficient than
     the UNIX equivalents.
 
 ## System hardware requirements
@@ -222,7 +222,7 @@ module (not shown on diagram) which is also resident in ROM.
 
 # Basic functions of the kernel
 
-The nucleus of OS-9 is the "kernel", which serves as the system
+The nucleus of OS-9 is the kernel, which serves as the system
 administrator, supervisor, and resource manager. It is about 3K bytes
 long and normally resides in two 2K byte ROMs: `krn` residing at
 addresses $F800 - $FFFF, and `krnp2`, which is position-independent. `krnp2`
@@ -279,7 +279,7 @@ Service requests are divided into two categories:
 
 - **I/O requests** perform various input/output functions. Requests of this
   type are passed by the kernel to `ioman` for processing. The symbolic
-  names for this category have a "I$" prefix, for example, the "read"
+  names for this category have a "I$" prefix, for example, the read
   service request is called [I$Read](#iread---read-data-from-a-file-or-device).
 
 - **Function requests** perform memory management, multiprogramming, and
@@ -290,13 +290,13 @@ Service requests are divided into two categories:
 
 Memory management is an important operating system function. OS-9
 manages both the physical assignment of memory to programs *and* the
-logical contents of memory, by using entities called "memory modules".
+logical contents of memory, by using entities called memory modules.
 All programs are loaded in memory module format, allowing OS-9 to
 maintain a directory which contains the name, address, and other related
 information about each module in memory. These structures are the
 foundation of OS-9's modular software environment. Some of its
-advantages are: automatic run-time "linking" of programs to libraries of
-utility modules; automatic "sharing" of reentrant programs; replacement
+advantages are: automatic run-time linking of programs to libraries of
+utility modules; automatic sharing of reentrant programs; replacement
 of small sections of large programs for update or correction (even when
 in ROM); etc.
 
@@ -309,7 +309,7 @@ by OS-9 for its own data structures at the top and bottom of memory. The
 exact amount depends on the sizes of system tables that are specified in
 the configuration module.
 
-All other RAM memory is pooled into a "free memory" space. Memory space
+All other RAM memory is pooled into a free memory space. Memory space
 is dynamically taken from and returned to this pool as it is allocated
 or deallocated for various purposes. The basic unit of memory allocation
 is the 256-byte page . Memory is always allocated in whole numbers of
@@ -384,20 +384,20 @@ upward.
 +--------------------------+ <- $0000 BEGINNING OF RAM MEMORY
 ```
 
-The map above is for a "typical" system. Actual memory sizes and
+The map above is for a typical system. Actual memory sizes and
 addresses may vary depending on the exact system configuration.
 
 ## Overview of multiprogramming
 
 OS-9 is a multiprogramming operating system, which allows several
-independent programs called "processes" can be executed simultaneously.
+independent programs called **processes** can be executed simultaneously.
 Each process can have access to any system resource by issuing
 appropriate service requests to OS-9. Multiprogramming functions use a
 hardware real-time clock that generates interrupts at a regular rate of
 about 10 times per second. MPU time is therefore divided into periods
 typically 100 milliseconds in duration. This basic time unit is called a
-tick . Processes that are "active" (meaning not waiting for some event)
-are run for a specific system-assigned period called a "time slice". The
+tick . Processes that are **active** (meaning not waiting for some event)
+are run for a specific system-assigned period called a **time slice**. The
 duration of the time slice depends on a process's priority value
 relative to the priority of all other active processes. Many OS-9
 service requests are available to create, terminate, and control
@@ -407,15 +407,15 @@ processes.
 
 New processes are created when an existing process executes a
 [F$Fork](#ffork---create-a-new-process) service request. Its main argument is the name of the
-program module (called the "primary module") that the new process is to
-initially execute. OS-9 first attempts to find the module in the "module
-directory", which includes the names of all program modules already
+program module (called the **primary module**) that the new process is to
+initially execute. OS-9 first attempts to find the module in the module
+directory, which includes the names of all program modules already
 present in memory. If the module cannot be found there. OS-9 usually
 attempts to load into memory a mass-storage file using the requested
 module name as a file name.
 
-Once the module has been located, a data structure called a "process
-descriptor" is assigned to the new process. The process descriptor is a
+Once the module has been located, a data structure called a **process
+descriptor** is assigned to the new process. The process descriptor is a
 64-byte package that contains information about the process, its state,
 memory allocations, priority, queue pointers, etc. The process
 descriptor is automatically initialized and maintained by OS-9. The
@@ -434,10 +434,10 @@ process is aborted, and the process that originated the
 [F$Fork](#ffork---create-a-new-process) is informed of the error. Otherwise, the new process
 is added to the active process queue for execution scheduling.
 
-The new process is also assigned a unique number called a "process ID"
+The new process is also assigned a unique number called a **process ID**
 which is used as its identifier. Other processes can communicate with it
 by referring to its ID in various system calls. The process also has
-associated with it a "user ID" which is used to identify all processes
+associated with it a **user ID** which is used to identify all processes
 and files belonging to a particular user. The user ID is inherited from
 the parent process.
 
@@ -455,12 +455,12 @@ At any instant, a process can be in one of three states:
 - **Sleeping** - The process is suspended for a specific period of time or until a signal is received.
 
 There is a queue for each process state. The queue is a linked list of
-the "process descriptors" of processes in the corresponding state. State
+the **process descriptors** of processes in the corresponding state. State
 changes are performed by moving a process descriptor to another queue.
 
 ### The active state
 
-This state includes all "runnable" processes, which are given time
+This state includes all runnable processes, which are given time
 slices for execution according to their relative priority with respect
 to all other active processes. The scheduler uses a pseudo-round-robin
 scheme that gives all active processes some CPU time, even if they have
@@ -487,10 +487,10 @@ CPU time to active processes. OS-9 uses a scheduling algorithm that
 ensures all processes get some execution time.
 
 All active processes are members of the active process queue, which is
-kept sorted by process "age". Age is a count of how many process
+kept sorted by process **age**. Age is a count of how many process
 switches have occurred since the process' last time slice. When a
 process is moved to the active process queue from another queue, its
-"age" is initialized by setting it to the process' assigned priority,
+age is initialized by setting it to the process' assigned priority,
 i.e., processes having relatively higher priority are placed in the
 queue with an artificially higher age. Also, whenever a new process is
 activated, the ages of all other processes are incremented.
@@ -513,7 +513,7 @@ decreases interrupt latency time.
 
 ## Signals
 
-"Signals" are an asynchronous control mechanism used for interprocess
+**Signals** are an asynchronous control mechanism used for interprocess
 communication and control. A signal behaves like a software interrupt in
 that it can cause a process to suspend a program, execute a specific
 routine, and afterward return to the interrupted program. Signals can be
@@ -521,7 +521,7 @@ sent from one process to another process (by means of the SEND service
 request), or they can be sent from OS-9 system routines to a process.
 
 Status information can be conveyed by the signal in the form of a
-one-byte numeric value. Some of the signal "codes" (values) have
+one-byte numeric value. Some of the signal codes (values) have
 predefined meanings, but all the rest are user-defined. The defined
 signal codes are:
 
@@ -544,7 +544,7 @@ execution according to the usual MPU scheduler criteria. When it gets
 its next time slice, the signal is processed.
 
 What happens next depends on whether or not the process had previously
-set up a "signal trap" (signal service routine) by executing an
+set up a signal trap (signal service routine) by executing an
 [F$Icpt](#ficpt---set-up-a-signal-intercept-trap) service request. If it had not, the process is
 immediately aborted. It is also aborted if the signal code is zero. The
 abort will be deferred if the process is in system mode: the process
@@ -557,13 +557,13 @@ terminate with an RTI instruction to resume normal execution of the
 process.
 
 > [!NOTE]
-> "Wakeup" signals activate a sleeping process: they *do not* vector
+> **Wakeup** signals activate a sleeping process: they *do not* vector
 > through the intercept routine.
 
 If a process has a signal pending (usually because it has not been
 assigned a time slice since the signal was received), and some other
 process attempts to send it another signal, the new signal is aborted
-and the "send" service request will return an error status. The sender
+and the send service request will return an error status. The sender
 should then execute a sleep service request for a few ticks before
 attempting to resend the signal, so the destination process has an
 opportunity to process the previously pending signal.
@@ -576,7 +576,7 @@ interrupts are handled by a prioritized polling system (actually part of
 `ioman`) which automatically identifies the source of the interrupt and
 dispatches to the associated user or system defined service routine. The
 real-time clock will generate IRQ interrupts. SWI, SWI2, and SWI3
-interrupts are vectored to user-definable addresses which are "local" to
+interrupts are vectored to user-definable addresses which are local to
 each procedure, except that SWI2 is normally used for OS-9 service
 requests calls. The NMI and FIRQ interrupts are not normally used and
 are vectored through a RAM address to an RTI instruction.
@@ -647,7 +647,7 @@ In OS-9 systems, most I/O devices use IRQ-type interrupts, so OS-9
 includes a sophisticated polling system that automatically identifies
 the source of the interrupt and dispatches to its associated
 user-defined service routine. The information required for IRQ polling
-is maintained in a data structure called the "IRQ polling table". The
+is maintained in a data structure called the **IRQ polling table**. The
 table has a 9-byte entry for each possible IRQ-generatinq device. The
 table size is static and defined by an initialization constant in the
 System Configuration Module.
@@ -717,7 +717,7 @@ memory. The basic idea is that all programs are individual, named
 objects.
 
 The operating system keeps track of modules which are in memory at all
-times by use of a "module directory" . It contains the addresses and a
+times by use of a module directory. It contains the addresses and a
 count of how many processes are using each module. When modules are
 loaded into memory, they are added to the directory. When they are no
 longer needed, their memory is deallocated and their name removed from
@@ -737,11 +737,11 @@ verify the integrity of a module.
 There are several different kinds of modules, each type having a
 different usage and function. Modules do not have to be complete
 programs, or even 6809 machine language. They may contain BASIC09
-"I-code", constants, single subroutines, subroutine packages, etc. The
+I-code, constants, single subroutines, subroutine packages, etc. The
 main requirements are that modules do not modify themselves arid that
 they be position-independent so OS-9 can load or relocate them wherever
 memory space is available. In this respect, the module format is the
-OS-9 equivalent of "load records" used in older-style operating systems.
+OS-9 equivalent of load records used in older-style operating systems.
 
 ## Memory module structure
 
@@ -803,7 +803,7 @@ which are for OS-9's internal use only. The type codes are:
 > [!NOTE]
 > 0 is not a legal type code.
 
-"user-defined" types having type codes of 0 through 9. They have six
+User-defined types having type codes of 0 through 9. They have six
 more bytes in their headers defined as follows:
 
 | **MODULE OFFSET** | DESCRIPTION |
@@ -873,7 +873,7 @@ byte pattern is detected, the header check is performed to verify a
 correct header. If this test succeeds, the module size is obtained from
 the header and a 24-bit CRC is performed over the entire module. If the
 CRC matches correctly, the module is considered valid, and it is entered
-into the module directory. The chances of detecting a "false module" are
+into the module directory. The chances of detecting a false module are
 virtually nil.
 
 In this manner all ROMed modules present in the system at startup are
@@ -985,11 +985,11 @@ low-level I/O transfers to or from a specific type of I/O device
 hardware controller. These modules are reentrant so one copy of the
 module can simultaneously run several different devices which use
 identical I/O controllers. For example the device driver for 6850 serial
-interfaces is called "ACIA" and can communicate to any number of serial
+interfaces is called `acia` and can communicate to any number of serial
 terminals.
 
 Device driver modules use a standard module header and are given a
-module type of "device driver" (code $E).The execution offset address
+module type of **device driver** (code $E).The execution offset address
 in the module header points to a branch table that has a minimum of six
 (three-byte) entries.Each entry is typically a LBRA to the corresponding
 subroutine. The File Managers call specific routines in the device
@@ -1022,7 +1022,7 @@ descriptor module must exist for each I/O device in the system.
 
 The name of the module is the name the device is known by to the system
 and user (i.e. it is the device name given in pathlists}. Its format
-consists of a standard module header that has a type "device descriptor"
+consists of a standard module header that has a type **device descriptor**
 (code $F). The rest of the device descriptor header consists of:
 
 |  |  |
@@ -1031,10 +1031,10 @@ consists of a standard module header that has a type "device descriptor"
 | **$B,$C** | Device driver name string relative address |
 | **$D** | Mode/Capabilities. (D S PE PW PR E W R) |
 | **$E,$F,$10** | Device controller absolute physical (24-bit) address |
-| **$11** | Number of bytes ( "n" bytes in initialization table) |
+| **$11** | Number of bytes ("n" bytes in initialization table) |
 | **$12,$12+n** | Initialization table |
 
-The initialization table is copied into the "option section" of the path
+The initialization table is copied into the option section of the path
 descriptor when a path to the device is opened. The values in this table
 may be used to define the operating parameters that are changeable by
 the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status) service
@@ -1135,10 +1135,10 @@ universally for all file managers and device drivers, as shown below.
 | **PD.OPT** | $20 | 32 | Reserved for GETSTAT/SETSTAT options |
 
 
-The 22-byte section called "PD.FST" is reserved for and defined by each
+The 22-byte section called `PD.FST` is reserved for and defined by each
 type of file manager for file pointers, permanent variables, etc.
 
-The 32-byte section called "PD.OPT" is used as an "option" area for
+The 32-byte section called `PD.OPT` is used as an option area for
 dynamically-alterable operating parameters for the file or device. These
 variables are initialized at the time the path is opened by copying the
 initialization table contained in the device descriptor module, and can
@@ -1165,7 +1165,7 @@ calls the subroutines in the associated device drivers. All data
 transfers are performed using 256-byte data blocks. `rbf` does not
 directly deal with physical addresses such as tracks, cylinders, etc.
 Instead, it passes to device driver modules address parameters using a
-standard address called a "logical sector number", or "LSN". LSNs are
+standard address called a **logical sector number** (LSN). LSNs are
 integers in the range of 0 to n-1, where n is the maximum number of
 sectors on the media. The driver is responsible for translating the
 logical sector number to actual cylinder/track/sector values.
@@ -1176,7 +1176,7 @@ parameter-driven. The physical parameters it uses are stored on the
 media itself. On disk systems, this information is written on the first
 few sectors of track number zero. The device drivers also use this
 information, particularly the physical parameters stored on sector 0.
-These parameters are written by the "format" program that initializes
+These parameters are written by the `format` program that initializes
 and tests the media.
 
 ## Logical and physical disk organization
@@ -1223,14 +1223,14 @@ each value stored in this sector.
 
 ### Disk allocation map sector
 
-One sector (usually LSN 1) of the disk is used for the "disk allocation
-map" that specifies which clusters on the disk are available for
+One sector (usually LSN 1) of the disk is used for the **disk allocation
+map** that specifies which clusters on the disk are available for
 allocation of file storage space The address of this sector is always
 assigned logical sector 1 by the format program DD.MAP specifies the
 number of bytes in this sector which are actually used in the map.
 
 Each bit in the map corresponds to a cluster of sectors on the disk. The
-number of sectors per cluster is specified by the "DD.BIT" variable in
+number of sectors per cluster is specified by the `DD.BIT` variable in
 the identification sector, and is always an integral power of two, i,e.,
 1, 2, 4, 8, 16, etc. There are a maximum of 4096 bits in the map, so
 media such as double-density double-sided floppy disks and hard disks
@@ -1241,7 +1241,7 @@ bitmap is initially created by the `format` utility program.
 
 ### File descriptor sectors
 
-The first sector of every file is called a "file descriptor", which
+The first sector of every file is called a **file descriptor**, which
 contains the logical and physical description of the file.. The table
 below describes the contents of the descriptor.
 
