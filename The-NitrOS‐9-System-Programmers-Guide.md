@@ -862,29 +862,10 @@ NOTE: 0 is not a legal type code.
 "user-defined" types having type codes of 0 through 9. They have six
 more bytes in their headers defined as follows:
 
-+------------+---------------------------------------------------------+
-| MODULE     | DESCRIPTION                                             |
-| OFFSET     |                                                         |
-+===========:+=========================================================+
-| $9,$A =  | Execution Offset. The program or subroutine's starting |
-|            | address, relative to the first byte of the sync code.   |
-|            | Modules having multiple entry points (cold start, warm  |
-|            | start, etc.) may have a branch table starting at this   |
-|            | address.                                                |
-+------------+---------------------------------------------------------+
-| $B,$C =  | Permanent Storage Requirement. This is the minimum      |
-|            | number of bytes of data storage required to run. This   |
-|            | is the number used by [F$Fork](#f.fork) and            |
-|            | [F$Chain](#f.chain) to allocate a process' data area. |
-|            |                                                         |
-|            | If the module will not be directly executed by a        |
-|            | [F$Chain](#f.chain) or [F$Fork](#f.fork) service      |
-|            | request (for instance a subroutine package), this entry |
-|            | is not used by OS-9. It is commonly used to specify the |
-|            | maximum stack size required by reentrant subroutine     |
-|            | modules. The calling program can check this value to    |
-|            | determine if the subroutine has enough stack space.     |
-+------------+---------------------------------------------------------+
+| MODULE OFFSET | DESCRIPTION |
+| --- | --- |
+| $9,$A = | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address. |
+| $B,$C = | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#f.fork) and [F$Chain](#f.chain) to allocate a process' data area.<br>If the module will not be directly executed by a [F$Chain](#f.chain) or [F$Fork](#f.fork) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space. |
 
 ## Executable memory module format
 
@@ -1812,20 +1793,12 @@ parameters.
 
 ### NAME: INIT
 
-+---------------------+------------------------------------------------+
-| NAME:               | INIT                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF DEVICE STATIC STORAGE     |
-|                     |                                                |
-|                     |  (Y) = ADDRESS OF THE DEVICE DESCRIPTOR MODULE |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | NONE                                           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | INITIALIZE DEVICE AND ITS STATIC STORAGE AREA  |
-+---------------------+------------------------------------------------+
+| NAME: | INIT |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF THE DEVICE DESCRIPTOR MODULE |
+| OUTPUT: | NONE |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | INITIALIZE DEVICE AND ITS STATIC STORAGE AREA |
 
 1.  If disk writes are verified, use the [F$SRqMem](#f.srqmem) service
     request to allocate a 256 byte buffer area where a sector may be
@@ -1852,21 +1825,12 @@ corresponding drive.
 
 ### NAME: READ
 
-+---------------------+------------------------------------------------+
-| NAME:               | READ                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF THE DEVICE STATIC STORAGE |
-|                     |     (Y) = ADDRESS OF THE PATH DESCRIPTOR       |
-|                     |     (B) = NSB OF DISK LOGICAL SECTOR NUMBER    |
-|                     |     (X) = LSB's OF DISK LOGICAL SECTOR NUMBER  |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | SECTOR IS RETURNED IN THE SECTOR BUFFER        |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | READ A 256 BYTE SECTOR                         |
-+---------------------+------------------------------------------------+
+| NAME: | READ |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF THE DEVICE STATIC STORAGE (Y) = ADDRESS OF THE PATH DESCRIPTOR (B) = NSB OF DISK LOGICAL SECTOR NUMBER (X) = LSB's OF DISK LOGICAL SECTOR NUMBER |
+| OUTPUT: | SECTOR IS RETURNED IN THE SECTOR BUFFER |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | READ A 256 BYTE SECTOR |
 
 Read a sector from the disk and place it in the sector buffer (256
 byte). Below are the things that the disk driver must do:
@@ -1905,21 +1869,12 @@ to the corresponding drive table as follows:
 
 ### NAME: WRITE
 
-+---------------------+------------------------------------------------+
-| NAME:               | WRITE                                          |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF THE DEVICE STATIC STORAGE |
-|                     |     (Y) = ADDRESS OF THE PATH DESCRIPTOR       |
-|                     |     (B) = MSB OF DISK LOGICAL SECTOR NUMBER    |
-|                     |     (X) = LSB's OF DISK LOGICAL SECTOR NUMBER  |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | THE SECTOR BUFFER IS WRITTEN OUT TO DISK       |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | WRITE A SECTOR                                 |
-+---------------------+------------------------------------------------+
+| NAME: | WRITE |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF THE DEVICE STATIC STORAGE (Y) = ADDRESS OF THE PATH DESCRIPTOR (B) = MSB OF DISK LOGICAL SECTOR NUMBER (X) = LSB's OF DISK LOGICAL SECTOR NUMBER |
+| OUTPUT: | THE SECTOR BUFFER IS WRITTEN OUT TO DISK |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | WRITE A SECTOR |
 
 Write the sector buffer (256 bytes) to the disk. Below are the things
 that a disk driver must do:
@@ -1953,21 +1908,12 @@ corresponding drive table as shown for the READ routine.
 
 ### NAME: GETSTA PUTSTA
 
-+---------------------+------------------------------------------------+
-| NAME:               | GETSTA/PUTSTA                                  |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (                                          |
-|                     | U) = ADDRESS OF THE DEVICE STATIC STORAGE AREA |
-|                     |     (Y) = ADDRESS OF THE PATH DESCRIPTOR       |
-|                     |     (A) = STATUS CODE                          |
-+---------------------+------------------------------------------------+
-| OUTPUT:             |     (DEPENDS UPON THE FUNCTION CODE)           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | GET/SET DEVICE STATUS                          |
-+---------------------+------------------------------------------------+
+| NAME: | GETSTA/PUTSTA |
+| --- | --- |
+| INPUT: | ( U) = ADDRESS OF THE DEVICE STATIC STORAGE AREA (Y) = ADDRESS OF THE PATH DESCRIPTOR (A) = STATUS CODE |
+| OUTPUT: | (DEPENDS UPON THE FUNCTION CODE) |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | GET/SET DEVICE STATUS |
 
 These routines are wild card calls used to get (set) the device's
 operating parameters as specified for the OS9 [I$GetStt](#i.getstt) and
@@ -2005,19 +1951,12 @@ any particular value in the register stack:
 
 ### NAME: TERM
 
-+---------------------+------------------------------------------------+
-| NAME:               | TERM                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |                                                |
-|                     |    (U) = ADDRESS OF DEVICE STATIC STORAGE AREA |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | NONE                                           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | TERMINATE DEVICE                               |
-+---------------------+------------------------------------------------+
+| NAME: | TERM |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE AREA |
+| OUTPUT: | NONE |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | TERMINATE DEVICE |
 
 This routine is called when a device is no longer in use in the system,
 which is defined to be when the link count of its device descriptor
@@ -2057,21 +1996,12 @@ must clear the array and exit with an RTS instruction.
 
 ### NAME: BOOT (Bootstrap Module)
 
-+---------------------+------------------------------------------------+
-| NAME:               | TERM                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              | None.                                          |
-+---------------------+------------------------------------------------+
-| OUTPUT:             |     (U) = SIZE OF THE BOOT FILE (in bytes)     |
-|                     |     (X) = ADDRE                                |
-|                     | SS OF WHERE THE BOOT FILE WAS LOADED IN MEMORY |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | LOAD THE BOOT FILE INTO MEMORY FROM            |
-|                     | MASS-STORAGE                                   |
-+---------------------+------------------------------------------------+
+| NAME: | TERM |
+| --- | --- |
+| INPUT: | None. |
+| OUTPUT: | (U) = SIZE OF THE BOOT FILE (in bytes) (X) = ADDRE SS OF WHERE THE BOOT FILE WAS LOADED IN MEMORY |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | LOAD THE BOOT FILE INTO MEMORY FROM MASS-STORAGE |
 
 NOTE: The BOOT module is *not* part of the disk driver. It is a separate
 module which is normally co-resident with the "OS9P2" module in the
@@ -2536,19 +2466,12 @@ parameters.
 
 ### NAME: INIT
 
-+---------------------+------------------------------------------------+
-| NAME:               | INIT                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF DEVICE STATIC STORAGE     |
-|                     |     (Y) = ADDRESS OF DEVICE DESCRIPTOR MODULE  |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | NONE                                           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | INITIALIZE DEVICE AND ITS STATIC STORAGE       |
-+---------------------+------------------------------------------------+
+| NAME: | INIT |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE (Y) = ADDRESS OF DEVICE DESCRIPTOR MODULE |
+| OUTPUT: | NONE |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | INITIALIZE DEVICE AND ITS STATIC STORAGE |
 
 1\. Initialize the device static storage.
 
@@ -2565,19 +2488,12 @@ storage used by IOMAN and SCFMAN.
 
 ### NAME: READ
 
-+---------------------+------------------------------------------------+
-| NAME:               | READ                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF DEVICE STATIC STORAGE     |
-|                     |     (Y) = ADDRESS OF PATH DESCRIPTOR           |
-+---------------------+------------------------------------------------+
-| OUTPUT:             |     (A) = CHARACTER READ                       |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | GET NEXT CHARACTER                             |
-+---------------------+------------------------------------------------+
+| NAME: | READ |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE (Y) = ADDRESS OF PATH DESCRIPTOR |
+| OUTPUT: | (A) = CHARACTER READ |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | GET NEXT CHARACTER |
 
 This routine should get the next character from the input buffer. If
 there is no data ready, this routine should copy its process ID from
@@ -2594,20 +2510,12 @@ they should be defined in the device's static storage area.
 
 ### NAME: WRITE
 
-+---------------------+------------------------------------------------+
-| NAME:               | WRITE                                          |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF DEVICE STATIC STORAGE     |
-|                     |     (Y) = ADDRESS OF THE PATH DESCRIPTOR       |
-|                     |     (A) = CHAR TO WRITE                        |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | NONE                                           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | OUTPUT A CHARACTER                             |
-+---------------------+------------------------------------------------+
+| NAME: | WRITE |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE (Y) = ADDRESS OF THE PATH DESCRIPTOR (A) = CHAR TO WRITE |
+| OUTPUT: | NONE |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | OUTPUT A CHARACTER |
 
 This routine places a data byte into an output buffer and enables the
 device output interrupts. It the data buffer is already full, this
@@ -2630,17 +2538,11 @@ they should be defined in the device's static storage.
 
 ### NAME: GETSTA/SETSTA
 
-+---------------------+------------------------------------------------+
-| NAME:               | GETSTA/SETSTA                                  |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = ADDRESS OF DEVICE STATIC STORAGE     |
-|                     |     (Y) = ADDRESS OF PATH DESCRIPTOR           |
-|                     |     (A) = STATUS CODE                          |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | DEPENDS UPON FUNCTION CODE                     |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | GET/SET DEVICE STATUS                          |
-+---------------------+------------------------------------------------+
+| NAME: | GETSTA/SETSTA |
+| --- | --- |
+| INPUT: | (U) = ADDRESS OF DEVICE STATIC STORAGE (Y) = ADDRESS OF PATH DESCRIPTOR (A) = STATUS CODE |
+| OUTPUT: | DEPENDS UPON FUNCTION CODE |
+| FUNCTION: | GET/SET DEVICE STATUS |
 
 This routine is a wild card call used to get (set) the device parameters
 specified in the [I$GetStt](#i.getstt) and [I$SetStt](#i.setstt)
@@ -2679,18 +2581,12 @@ may be used to access any particular value in the register packet:
 
 ### NAME. TERM
 
-+---------------------+------------------------------------------------+
-| NAME:               | TERM                                           |
-+---------------------+------------------------------------------------+
-| INPUT:              |     (U) = PTR TO DEVICE STATIC STORAGE         |
-+---------------------+------------------------------------------------+
-| OUTPUT:             | NONE                                           |
-+---------------------+------------------------------------------------+
-| ERROR OUTPUT:       |     (CC) = C bit set.                          |
-|                     |     (B) = Appropriate error code.              |
-+---------------------+------------------------------------------------+
-| FUNCTION:           | TERMINATE DEVICE                               |
-+---------------------+------------------------------------------------+
+| NAME: | TERM |
+| --- | --- |
+| INPUT: | (U) = PTR TO DEVICE STATIC STORAGE |
+| OUTPUT: | NONE |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
+| FUNCTION: | TERMINATE DEVICE |
 
 This routine is called when a device is no longer in use, defined as
 when its device descriptor module's link count becomes zero). It must
@@ -3186,20 +3082,12 @@ character.
 
 ## F$AllBit - Set bits in an allocation bit map
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AllBit                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 13                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Base address of allocation bit map.    |
-|                   |     (D) = Bit number of first bit to set.        |
-|                   |     (Y) = Bit count (number of bits to set)      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AllBit |
+| --- | --- |
+| MACHINE CODE: | 103F 13 |
+| INPUT: | (X) = Base address of allocation bit map. (D) = Bit number of first bit to set. (Y) = Bit count (number of bits to set) |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request sets bits in the allocation bit map
 specified by the X register.
@@ -3209,21 +3097,11 @@ allocation bit map.
 
 ## F$Chain - Load and execute a new primary module {#f.chain}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Chain                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 05                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of module name or file name    |
-|                   |     (Y) = Parameter area size (256 byte pages)   |
-|                   |     (U) = Beginning address of parameter area    |
-|                   |     (A) = Lanquage / type code                   |
-|                   |                                                  |
-|                   |   (B) = Optional data area size (256 byte pages) |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Chain |
+| --- | --- |
+| MACHINE CODE: | 103F 05 |
+| INPUT: | (X) = Address of module name or file name (Y) = Parameter area size (256 byte pages) (U) = Beginning address of parameter area (A) = Lanquage / type code<br>(B) = Optional data area size (256 byte pages) |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call is similar to [F$Fork](#f.fork), but it does not
 create a new process. It effectively "resets" the calling process'
@@ -3293,17 +3171,11 @@ description.
 
 ## F$CmpNam - Compare two names
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$CmpNam                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 11                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of first name.                 |
-|                   |     (B) = Length of first name.                  |
-|                   |     (Y) = Address of second name.                |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (CC) = C bit clear if the strings match.     |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$CmpNam |
+| --- | --- |
+| MACHINE CODE: | 103F 11 |
+| INPUT: | (X) = Address of first name. (B) = Length of first name. (Y) = Address of second name. |
+| OUTPUT: | (CC) = C bit clear if the strings match. |
 
 Given the address and length of a string, and the address of a second
 string, compares them and indicates whether they match. Typically used
@@ -3314,19 +3186,12 @@ set.
 
 ## F$CRC - Compute CRC {#f.crc}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$CRC                                       |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 17                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Starting byte address.                 |
-|                   |     (Y) = Byte count.                            |
-|                   |     (U) = Address of 3 byte CRC accumulator.     |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | CRC accumulator is updated.                      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     | None.                                            |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$CRC |
+| --- | --- |
+| MACHINE CODE: | 103F 17 |
+| INPUT: | (X) = Starting byte address. (Y) = Byte count. (U) = Address of 3 byte CRC accumulator. |
+| OUTPUT: | CRC accumulator is updated. |
+| ERROR OUTPUT: | None. |
 
 This service request calculates the CRC (cyclic redundancy count) for
 use by compilers, assemblers, or other module generators. The CRC is
@@ -3366,20 +3231,12 @@ Example C code of CRC algorithm (with 32-bit longs):
 
 ## F$DelBit - Deallocate in a bit map
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DelBit                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 14                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Base address of an allocation bit map. |
-|                   |     (D) = Bit number of first bit to clear.      |
-|                   |     (Y) = Bit count (number of bits to clear).   |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DelBit |
+| --- | --- |
+| MACHINE CODE: | 103F 14 |
+| INPUT: | (X) = Base address of an allocation bit map. (D) = Bit number of first bit to clear. (Y) = Bit count (number of bits to clear). |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request is used to clear bits in the allocation
 bit map pointed to by X.
@@ -3389,16 +3246,11 @@ allocation bit map.
 
 ## F$Exit - Terminate the calling process {#f.exit}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Exit                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 06                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) =                                        |
-|                   | Status code to be returned to the parent process |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | Process is terminated.                           |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Exit |
+| --- | --- |
+| MACHINE CODE: | 103F 06 |
+| INPUT: | (B) = Status code to be returned to the parent process |
+| OUTPUT: | Process is terminated. |
 
 This call kills the calling process and is the only means by which a
 process can terminate itself. Its data memory area is deallocated, and
@@ -3414,24 +3266,12 @@ should only return an OS-9 error code or zero if no error occurred.
 
 ## F$Fork - Create a new process {#f.fork}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Fork                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 03                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of module name or file name.   |
-|                   |     (Y) = Parameter area size.                   |
-|                   |                                                  |
-|                   |   (U) = Beginning address of the parameter area. |
-|                   |     (A) = Language / Type code.                  |
-|                   |     (B) = Optional data area size (pages).       |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Updated past the name string.          |
-|                   |     (A) = New process ID number.                 |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Fork |
+| --- | --- |
+| MACHINE CODE: | 103F 03 |
+| INPUT: | (X) = Address of module name or file name. (Y) = Parameter area size.<br>(U) = Beginning address of the parameter area. (A) = Language / Type code. (B) = Optional data area size (pages). |
+| OUTPUT: | (X) = Updated past the name string. (A) = New process ID number. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call creates a new process which becomes a "child" of the
 caller, and sets up the new process' memory and MPU registers.
@@ -3505,20 +3345,12 @@ table becomes full.
 
 ## F$ICPT - Set up a signal intercept trap {#f.icpt}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$ICPT                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 09                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the intercept routine.      |
-|                   |     (U) =                                        |
-|                   |  Address of the intercept routine local storage. |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$ICPT |
+| --- | --- |
+| MACHINE CODE: | 103F 09 |
+| INPUT: | (X) = Address of the intercept routine. (U) = Address of the intercept routine local storage. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call tells OS-9 to set a signal intercept trap, where X
 contains the address of the signal handler routine, and U contains the
@@ -3554,19 +3386,12 @@ processed, the handler routine should terminate with an RTI instruction.
 
 ## F$ID - Get process ID / user ID
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$ID                                        |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 0C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            | None                                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Process ID.                            |
-|                   |     (Y) = User ID.                               |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$ID |
+| --- | --- |
+| MACHINE CODE: | 103F 0C |
+| INPUT: | None |
+| OUTPUT: | (A) = Process ID. (Y) = User ID. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Returns the caller's process ID number, which is a byte value in the
 range of 1 to 255, and the user ID which is a integer in the range 0 to
@@ -3577,23 +3402,12 @@ have the same user ID.
 
 ## F$LINK - Link to memory module {#f.link}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LINK                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 00                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the module name string.     |
-|                   |     (A) = Module type / language byte.           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Advanced past the module name.         |
-|                   |     (Y) = Module entry point absolute address.   |
-|                   |     (U) = Module header absolute address.        |
-|                   |     (A) = Module type / language.                |
-|                   |     (B) = Module attributes / revision level.    |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LINK |
+| --- | --- |
+| MACHINE CODE: | 103F 00 |
+| INPUT: | (X) = Address of the module name string. (A) = Module type / language byte. |
+| OUTPUT: | (X) = Advanced past the module name. (Y) = Module entry point absolute address. (U) = Module header absolute address. (A) = Module type / language. (B) = Module attributes / revision level. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call causes OS-9 to search the module directory for a module
 having a name, language and type as given in the parameters. If found,
@@ -3616,24 +3430,12 @@ Possible errors:
 
 ## F$LOAD - Load module(s) from a file
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LOAD                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 01                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of pathlist (file name)        |
-|                   |                                                  |
-|                   |  (A) = Language / type (0 = any language / type) |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Advanced past pathlist                 |
-|                   |     (Y) = Primary module entry point address     |
-|                   |     (U) = Address of module header               |
-|                   |     (A; - Language / type                        |
-|                   |     (B) = Attributes / revision level            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LOAD |
+| --- | --- |
+| MACHINE CODE: | 103F 01 |
+| INPUT: | (X) = Address of pathlist (file name)<br>(A) = Language / type (0 = any language / type) |
+| OUTPUT: | (X) = Advanced past pathlist (Y) = Primary module entry point address (U) = Address of module header (A; - Language / type (B) = Attributes / revision level |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Opens a file specified by the pathlist, reads one or more memory modules
 from the file into memory, then closes the file. All modules loaded are
@@ -3652,19 +3454,12 @@ and [F$LINK](#f.link) system calls.
 
 ## F$Mem - Resize data memory area {#f.mem}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Mem                                       |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 07                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Desired new memory area size in bytes  |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Address of new memory area upper bound |
-|                   |     (D) = Actual new memory area size in bytes   |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Mem |
+| --- | --- |
+| MACHINE CODE: | 103F 07 |
+| INPUT: | (D) = Desired new memory area size in bytes |
+| OUTPUT: | (Y) = Address of new memory area upper bound (D) = Actual new memory area size in bytes |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Used to expand or contract the process' data memory area. The new size
 requested is rounded up to the next 256-byte page boundary. Additional
@@ -3685,19 +3480,12 @@ memory relocation, and because each process has its own "address space".
 
 ## F$PErr - Print error message
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$PErr                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 0F                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Output path number.                    |
-|                   |     (B) = Error code.                            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$PE |
+| --- | --- |
+| MACHINE CODE: | 103F 0F |
+| INPUT: | (A) = Output path number. (B) = Error code. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This is the system's error reporting utility. It writes an error
 message to the output path specified. Most OS-9 systems will display:
@@ -3710,22 +3498,12 @@ with a more elaborate reporting module. To replace this routine use the
 
 ## F$PrsNam - Parse a path name
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$PrsNam                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 10                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the pathlist                |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Updated past the optional /            |
-|                   |     (Y)                                          |
-|                   | = Address of the last character of the name + 1. |
-|                   |     (B) = Length of the name                     |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-|                   |     (X) = Updated past space characters.         |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$PrsNam |
+| --- | --- |
+| MACHINE CODE: | 103F 10 |
+| INPUT: | (X) = Address of the pathlist |
+| OUTPUT: | (X) = Updated past the optional / (Y) = Address of the last character of the name + 1. (B) = Length of the name |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. (X) = Updated past space characters. |
 
 Parses the input text string for a legal OS-9 name. The name is
 terminated by any character that is not a legal component character.
@@ -3755,19 +3533,11 @@ AFTER THE F$PrsNam CALL:
 
 ## F$SchBit - Search bit map for a free area
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SchBit                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 12                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Beginning address of a bit map.        |
-|                   |     (D) = Beginning bit number.                  |
-|                   |     (Y) = Bit count (free bit block size).       |
-|                   |     (U) = End of bit map address.                |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = Beginning bit number.                  |
-|                   |     (Y) = Bit count.                             |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SchBit |
+| --- | --- |
+| MACHINE CODE: | 103F 12 |
+| INPUT: | (X) = Beginning address of a bit map. (D) = Beginning bit number. (Y) = Bit count (free bit block size). (U) = End of bit map address. |
+| OUTPUT: | (D) = Beginning bit number. (Y) = Bit count. |
 
 This system mode service request searches the specified allocation bit
 map starting at the "beginning bit number" for a free block (cleared
@@ -3778,19 +3548,12 @@ beginning bit number and size of the largest block.
 
 ## F$Send - Send a signal to another process {#f.send}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Send                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 08                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Receiver's process ID number.          |
-|                   |      (B) = Signal code.                          |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Send |
+| --- | --- |
+| MACHINE CODE: | 103F 08 |
+| INPUT: | (A) = Receiver's process ID number. (B) = Signal code. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call sends a "signal" to the process specified. The signal
 code is a single byte value of 1 - 255.
@@ -3823,19 +3586,12 @@ and [F$Sleep](#f.sleep) service request descriptions.
 
 ## F$Sleep - Put calling process to sleep {#f.sleep}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Sleep                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 0A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Sleep time in ticks (0 = indefinitely) |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Decremented by                         |
-|                   | the number of ticks that the process was asleep. |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Sleep |
+| --- | --- |
+| MACHINE CODE: | 103F 0A |
+| INPUT: | (X) = Sleep time in ticks (0 = indefinitely) |
+| OUTPUT: | (X) = Decremented by the number of ticks that the process was asleep. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This call deactivates the calling process for a specified time, or
 indefinitely if X = 0. If X = 1, the effect is to have the caller give
@@ -3858,21 +3614,12 @@ will resume execution when it reaches the front of the queue.
 
 ## F$SPrior - Set process priority
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SPrior                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 0D                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Process ID number.                     |
-|                   |     (B) = Priority:                              |
-|                   |            0 = lowest                            |
-|                   |            255 - highest                         |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SPrio |
+| --- | --- |
+| MACHINE CODE: | 103F 0D |
+| INPUT: | (A) = Process ID number. (B) = Priority: 0 = lowest 255 - highest |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Changes the process' priority to the new value given. $FF is the
 highest possible priority, $00 is the lowest. A process can change
@@ -3880,19 +3627,12 @@ another process' priority only if it has the same user ID.
 
 ## F$SSVC - Install function request {#f.ssvc}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SSVC                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 32                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (Y) =                                        |
-|                   | Address of service request initialization table. |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SSVC |
+| --- | --- |
+| MACHINE CODE: | 103F 32 |
+| INPUT: | (Y) = Address of service request initialization table. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request is used to add a new function request
 to OS-9's user and privileged system service request tables, or to
@@ -3976,19 +3716,12 @@ system and are free for user definition.
 
 ## F$SSWI - Set SWI vector {#f.sswi}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SSWI                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 0E                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = SWI type code.                         |
-|                   |     (X) = Address of user SWI service routine.   |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SSWI |
+| --- | --- |
+| MACHINE CODE: | 103F 0E |
+| INPUT: | (A) = SWI type code. (X) = Address of user SWI service routine. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Sets up the interrupt vectors for SWI, SWI2 and SWI3 instructions. Each
 process has its own local vectors. Each F$SSWI call sets up one type of
@@ -4008,18 +3741,12 @@ address of the OS-9 service call processor.
 
 ## F$STime - Set system date and time
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$STime                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 16                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of time packet (see below)     |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | Time/date is set.                                |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$STime |
+| --- | --- |
+| MACHINE CODE: | 103F 16 |
+| INPUT: | (X) = Address of time packet (see below) |
+| OUTPUT: | Time/date is set. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This service request is used to set the current system date/time and
 start the system real-time clock. The date and time are passed in a time
@@ -4043,19 +3770,12 @@ packet as follows:
 
 ## F$Time - Get system date and time
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Time                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 15                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |                                                  |
-|                   | (X) = Address of place to store the time packet. |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | Time packet (see below).                         |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Time |
+| --- | --- |
+| MACHINE CODE: | 103F 15 |
+| INPUT: | (X) = Address of place to store the time packet. |
+| OUTPUT: | Time packet (see below). |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This returns the current system date and time in the form of a six byte
 packet (in binary). The packet is copied to the address passed in X. The
@@ -4079,18 +3799,12 @@ packet looks like:
 
 ## F$Unlink - Unlink a module
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Unlink                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 02                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (U) = Address of the module header.          |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None                                             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Unlink |
+| --- | --- |
+| MACHINE CODE: | 103F 02 |
+| INPUT: | (U) = Address of the module header. |
+| OUTPUT: | None |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Tells OS-9 that the module is no longer needed by the calling process.
 The module's link count is decremented, and the module is destroyed and
@@ -4105,19 +3819,12 @@ module directory.
 
 ## F$Wait - Wait for child process to die {#f.wait}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Wait                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 04                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            | None                                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Deceased child process' process ID     |
-|                   |     (B) = Child process' exit status code        |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Wait |
+| --- | --- |
+| MACHINE CODE: | 103F 04 |
+| INPUT: | None |
+| OUTPUT: | (A) = Deceased child process' process ID (B) = Child process' exit status code |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 The calling process is deactivated until a child process terminates by
 executing an [F$Exit](#f.exit) system call, or by receiving a signal.
@@ -4137,22 +3844,12 @@ See the [F$Exit](#f.exit) description for more related information.
 
 ## F$All64 - Allocate a 64 byte memory block {#f.all64}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$All64                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 30                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Ba                                     |
-|                   | se address of page table (zero if the page table |
-|                   |     has not yet been allocated).                 |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Block number                           |
-|                   |     (X) = Base address of page table             |
-|                   |     (Y) = Address of block.                      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$All64 |
+| --- | --- |
+| MACHINE CODE: | 103F 30 |
+| INPUT: | (X) = Ba se address of page table (zero if the page table has not yet been allocated). |
+| OUTPUT: | (A) = Block number (X) = Base address of page table (Y) = Address of block. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request is used to dynamically allocate 64 byte
 blocks of memory by splitting whole pages (256 byte) into tour sections.
@@ -4192,18 +3889,12 @@ BASE PAGE  --->   +-------------+         +-------------+
 
 ## F$AProc - Insert process in active process queue
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AProc                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 2C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of process descriptor.         |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AProc |
+| --- | --- |
+| MACHINE CODE: | 103F 2C |
+| INPUT: | (X) = Address of process descriptor. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request inserts a process into the active
 process queue so that it may be scheduled for execution.
@@ -4219,19 +3910,12 @@ state, it is inserted according to its age.
 
 ## F$Find64 - Find a 64 byte memory block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Find64                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 2F                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of base page.                  |
-|                   |     (A) = Block number.                          |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Address of block.                      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Find64 |
+| --- | --- |
+| MACHINE CODE: | 103F 2F |
+| INPUT: | (X) = Address of base page. (A) = Block number. |
+| OUTPUT: | (Y) = Address of block. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request will return the address of a 64 byte
 memory block as described in the [F$All64](#f.all64) service request.
@@ -4245,19 +3929,12 @@ Block numbers range from 1..N
 
 ## F$IODel - Delete I/O device from system
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$IODel                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 33                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (                                            |
-|                   | X) = Address of an I/O module (see description). |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$IODel |
+| --- | --- |
+| MACHINE CODE: | 103F 33 |
+| INPUT: | ( X) = Address of an I/O module (see description). |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request is used to determine whether or not an
 I/O module is being used. The X register passes the address of a device
@@ -4274,18 +3951,12 @@ no use for other applications.
 
 ## F$IOQU - Enter I/O queue
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$IOQU                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 2B                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Process Number.                        |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$IOQU |
+| --- | --- |
+| MACHINE CODE: | 103F 2B |
+| INPUT: | (A) = Process Number. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request links the calling process into the I/O
 queue of the specified process and performs an untimed sleep. It is
@@ -4297,29 +3968,12 @@ wakeup signal to the calling process.
 
 ## F$IRQ - Add or remove device from IRQ table {#f.irq}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$IRQ                                       |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 2A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Zero                                   |
-|                   | to remove device from table, or the address of a |
-|                   |     packet as defined                            |
-|                   |  below to add a device to the IRQ polling table: |
-|                   |                                                  |
-|                   |             [x] = flip byte                      |
-|                   |             [X+1] = mask byte                    |
-|                   |             [X+2] = priority                     |
-|                   |     (U) = A                                      |
-|                   | ddress of service routine's static storage area. |
-|                   |     (Y) = Device IRQ service routine address.    |
-|                   |     (D) = Address of the device status register. |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$IRQ |
+| --- | --- |
+| MACHINE CODE: | 103F 2A |
+| INPUT: | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority (U) = A ddress of service routine's static storage area. (Y) = Device IRQ service routine address. (D) = Address of the device status register. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This service request is used to add a device to or remove a device from
 the IRQ polling table. To remove a device from the table the input
@@ -4330,21 +3984,10 @@ system.
 
 PACKET DEFINITIONS:
 
-+--------------------+-------------------------------------------------+
-| Flip Byte          | This byte selects whether the bits in the       |
-|                    | device status register are active when set or   |
-|                    | active when cleared. A set bit(s) identifies    |
-|                    | the active bit(s).                              |
-+--------------------+-------------------------------------------------+
-| Mask Byte          | This byte selects one or more bits within the   |
-|                    | device status register that are interrupt       |
-|                    | request flag(s). A set bit identifies an active |
-|                    | bit(s)                                          |
-+--------------------+-------------------------------------------------+
-| Priority           |     The device priority number:                 |
-|                    |               0 = lowest                        |
-|                    |             255 = highest                       |
-+--------------------+-------------------------------------------------+
+| Flip Byte | This byte selects whether the bits in the device status register are active when set or active when cleared. A set bit(s) identifies the active bit(s). |
+| --- | --- |
+| Mask Byte | This byte selects one or more bits within the device status register that are interrupt request flag(s). A set bit identifies an active bit(s) |
+| Priority | The device priority number: 0 = lowest 255 = highest |
 
 > [!NOTE]
 > This is a privileged system mode service request.
@@ -4371,19 +4014,12 @@ process queue again.
 
 ## F$Ret64 - Deallocate a 64 byte memory block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Ret64                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 31                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the base page.              |
-|                   |     (A) = Block number.                          |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Ret64 |
+| --- | --- |
+| MACHINE CODE: | 103F 31 |
+| INPUT: | (X) = Address of the base page. (A) = Block number. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request deallocates a 64 byte block of memory
 as described in the [F$All64](#f.all64) service request.
@@ -4393,18 +4029,12 @@ as described in the [F$All64](#f.all64) service request.
 
 ## F$SRqMem - System memory request {#f.srqmem}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SRqMem                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 28                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Byte count.                            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (U) = Beginning address of memory area.      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SRqMem |
+| --- | --- |
+| MACHINE CODE: | 103F 28 |
+| INPUT: | (D) = Byte count. |
+| OUTPUT: | (U) = Beginning address of memory area. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request allocates a block of memory from the
 top of available RAM of the specified size. The size requested is
@@ -4415,19 +4045,12 @@ rounded to the next 256 byte page boundary.
 
 ## F$SRtMem - Return system memory
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SRtMem                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 29                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (U) = Beginning address of memory to return. |
-|                   |     (D) = Number of bytes to return.             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SRtMem |
+| --- | --- |
+| MACHINE CODE: | 103F 29 |
+| INPUT: | (U) = Beginning address of memory to return. (D) = Number of bytes to return. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request is used to deallocate a block of
 contiguous 256 byte pages. The U register must point to an even page
@@ -4438,18 +4061,12 @@ boundary.
 
 ## F$VModul - Verify module
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$VModul                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 2E                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of module to verify            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (U) = Address of module directory entry      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$VModul |
+| --- | --- |
+| MACHINE CODE: | 103F 2E |
+| INPUT: | (X) = Address of module to verify |
+| OUTPUT: | (U) = Address of module directory entry |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system mode service request checks the module header parity and CRC
 bytes of an OS-9 module. If these values are valid, then the module
@@ -4463,19 +4080,12 @@ established module.
 
 ## I$Attach - Attach a new device to the system {#i.attach}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Attach                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 80                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of device name string          |
-|                   |     (A) = Access mode.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (U) = Address of device table entry          |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Attach |
+| --- | --- |
+| MACHINE CODE: | 103F 80 |
+| INPUT: | (X) = Address of device name string (A) = Access mode. |
+| OUTPUT: | (U) = Address of device table entry |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This service request is used to attach a new device to the system, or
 verify that it is already attached. The device's name string is used to
@@ -4510,19 +4120,12 @@ operations will be permitted as follows:
 
 ## I$ChgDir - Change working directory
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$ChgDir                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 86                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the pathlist.               |
-|                   |     (A) = Access mode.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$ChgDi |
+| --- | --- |
+| MACHINE CODE: | 103F 86 |
+| INPUT: | (X) = Address of the pathlist. (A) = Access mode. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Changes a process' working directory to another directory file
 specified by the pathlist. Depending on the access mode given, the
@@ -4547,18 +4150,12 @@ directory is changed.
 
 ## I$Close - Close a path to a file/device {#i.close}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Close                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8F                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Close |
+| --- | --- |
+| MACHINE CODE: | 103F 8F |
+| INPUT: | (A) = Path number. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Terminates the I/O path specified by the path number. I/O can no longer
 be performed to the file/device, unless another [I$Open](#i.open) or
@@ -4576,22 +4173,12 @@ change the files/devices they correspond to.
 
 ## I$Create - Create a path to a new file {#i.create}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Create                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 83                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of the pathlist.               |
-|                   |     (A) = Access mode.                           |
-|                   |     (B) = File attributes.                       |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Upd                                    |
-|                   | ated past the pathlist (trailing blanks skipped) |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Create |
+| --- | --- |
+| MACHINE CODE: | 103F 83 |
+| INPUT: | (X) = Address of the pathlist. (A) = Access mode. (B) = File attributes. |
+| OUTPUT: | (X) = Upd ated past the pathlist (trailing blanks skipped) (A) = Path number. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Used to create a new file on a multifile mass storage device. The
 pathlist is parsed, and the new file name is entered in the specified
@@ -4634,19 +4221,12 @@ cannot be used to make directory files (see [I$MakDir](#i.makdir)).
 
 ## I$Delete - Delete a file
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Delete                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 87                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of pathlist.                   |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) =                                        |
-|                   | Updated past pathlist (trailing spaces skipped). |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Delete |
+| --- | --- |
+| MACHINE CODE: | 103F 87 |
+| INPUT: | (X) = Address of pathlist. |
+| OUTPUT: | (X) = Updated past pathlist (trailing spaces skipped). |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This service request deletes the file specified by the pathlist. The
 file must have write permission attributes (public write if not the
@@ -4655,18 +4235,12 @@ delete devices will result in an error.
 
 ## I$Detach - Remove a device from the system {#i.detach}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Detach                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 81                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (U) = Address of the device table entry.     |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Detach |
+| --- | --- |
+| MACHINE CODE: | 103F 81 |
+| INPUT: | (U) = Address of the device table entry. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Removes a device from the system device table if not in use by any other
 process. The device driver's termination routine is called, then any
@@ -4683,18 +4257,12 @@ device.
 
 ## I$Dup Duplicate a path
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Dup                                       |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 82                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Path number of path to duplicate.      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = New path number.                       |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Dup |
+| --- | --- |
+| MACHINE CODE: | 103F 82 |
+| INPUT: | (A) = Path number of path to duplicate. |
+| OUTPUT: | (A) = New path number. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Given the number of an existing path, returns another synonymous path
 number for the same file or device. Shell uses this service request when
@@ -4706,20 +4274,12 @@ returns the synonymous path number. The path descriptor is not copied.
 
 ## I$GetStt - Get file device status {#i.getstt}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$GetStt                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8D                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Path number.                           |
-|                   |     (B) Status code.                             |
-|                   |     (Other registers depend upon status code)    |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | (depends upon status code)                       |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$GetStt |
+| --- | --- |
+| MACHINE CODE: | 103F 8D |
+| INPUT: | (A) = Path number. (B) Status code. (Other registers depend upon status code) |
+| OUTPUT: | (depends upon status code) |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system is a "wild card" call used to handle individual device
 parameters that:
@@ -4768,19 +4328,11 @@ Parameter Passing Conventions
 The parameter passing conventions for each of these function codes are
 given below:
 
-+--------------------+-------------------------------------------------+
-| SS.Opt (code 0):   | Read option section of the path descriptor.     |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 0                       |
-|                    |     (X) = A                                     |
-|                    | ddress of place to put a 32 byte status packet. |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            | Status packet.                                  |
-+--------------------+-------------------------------------------------+
-| ERROR OUTPUT:      |     (CC) = C bit set.                           |
-|                    |     (B) = Appropriate error code.               |
-+--------------------+-------------------------------------------------+
+| SS.Opt (code 0): | Read option section of the path descriptor. |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 0 (X) = A ddress of place to put a 32 byte status packet. |
+| OUTPUT: | Status packet. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This getstat function reads the option section of the path descriptor
 and copies it into the 32 byte area pointed to by the X register. It is
@@ -4788,85 +4340,42 @@ typically used to determine the current settings for echo, auto line
 feed, etc. For a complete description of the status packet, please see
 the section of this manual on path descriptors.
 
-+--------------------+-------------------------------------------------+
-| SS.Ready (code 1): | Test for data available on SCFMAN supported     |
-|                    | devices.                                        |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 1                       |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            |                                                 |
-+--------------------+-------------------------------------------------+
+| SS.Ready (code 1): | Test for data available on SCFMAN supported devices. |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 1 |
+| OUTPUT: |  |
 
-+--------------------+-------------------------------------------------+
-| SS.Size (code 2):  | Get current file size (RBFMAN supported devices |
-|                    | only)                                           |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 2                       |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            |     (X) = M.S. 16 bits of current file size.    |
-|                    |     (U) = L.S. 16 bits of current file size.    |
-+--------------------+-------------------------------------------------+
-| ERROR OUTPUT:      |     (CC) = C bit set.                           |
-|                    |     (B) = Appropriate error code.               |
-+--------------------+-------------------------------------------------+
+| SS.Size (code 2): | Get current file size (RBFMAN supported devices only) |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 2 |
+| OUTPUT: | (X) = M.S. 16 bits of current file size. (U) = L.S. 16 bits of current file size. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
-+--------------------+-------------------------------------------------+
-| SS.Pos (code 5):   | Get current file position (RBFMAN supported     |
-|                    | devices only)                                   |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 5                       |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            |                                                 |
-|                    |    (X) = M.S. 16 bits of current file position. |
-|                    |                                                 |
-|                    |    (U) = L.S. 16 bits of current file position. |
-+--------------------+-------------------------------------------------+
-| ERROR OUTPUT:      |     (CC) = C bit set.                           |
-|                    |     (B) = Appropriate error code.               |
-+--------------------+-------------------------------------------------+
+| SS.Pos (code 5): | Get current file position (RBFMAN supported devices only) |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 5 |
+| OUTPUT: | (X) = M.S. 16 bits of current file position.<br>(U) = L.S. 16 bits of current file position. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
-+--------------------+-------------------------------------------------+
-| SS.EOF (code 6):   | Test for end of file.                           |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 6                       |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            |                                                 |
-+--------------------+-------------------------------------------------+
+| SS.EOF (code 6): | Test for end of file. |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 6 |
+| OUTPUT: |  |
 
-+--------------------+-------------------------------------------------+
-| SS.ScSiz (code     | Return screen size for COCO (SCFMAN supported   |
-| 38):               | devices only)                                   |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 38                      |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            |     (X) = Wid                                   |
-|                    | th of screen in characters. Typically 32 or 80. |
-+--------------------+-------------------------------------------------+
-| ERROR OUTPUT:      |     (CC) = C bit set.                           |
-|                    |     (B) = Appropriate error code.               |
-+--------------------+-------------------------------------------------+
+| SS.ScSiz (code 38): | Return screen size for COCO (SCFMAN supported devices only) |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 38 |
+| OUTPUT: | (X) = Wid th of screen in characters. Typically 32 or 80. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 ## I$MakDir - Make a new directory {#i.makdir}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$MakDir                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 85                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of pathlist.                   |
-|                   |     (B) = Directory attributes.                  |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) =                                        |
-|                   | Updated path pathlist (trailing spaces skipped). |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$MakDi |
+| --- | --- |
+| MACHINE CODE: | 103F 85 |
+| INPUT: | (X) = Address of pathlist. (B) = Directory attributes. |
+| OUTPUT: | (X) = Updated path pathlist (trailing spaces skipped). |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 [I$MakDir](#i.makdir) is the only way a new directory file can be
 created. It will create and initialize a new directory as specified by
@@ -4891,21 +4400,12 @@ the B register, which has individual bits defined as follows:
 
 ## I$Open - Open a path to a file or device {#i.open}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Open                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 84                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of pathlist.                   |
-|                   |     (A) = Access mode (D S PE PW PR E W R)       |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) =                                        |
-|                   | Updated past pathlist (trailing spaces skipped). |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Open |
+| --- | --- |
+| MACHINE CODE: | 103F 84 |
+| INPUT: | (X) = Address of pathlist. (A) = Access mode (D S PE PW PR E W R) |
+| OUTPUT: | (X) = Updated past pathlist (trailing spaces skipped). (A) = Path number. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Opens a path to an existing file or device as specified by the pathlist.
 A path number is returned which is used in subsequent service requests
@@ -4943,20 +4443,12 @@ the access mode.
 
 ## I$Read - Read data from a file or device {#i.read}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Read                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 89                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address to store data.                 |
-|                   |     (Y) = Number of bytes to read.               |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Number of bytes actually read.         |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Read |
+| --- | --- |
+| MACHINE CODE: | 103F 89 |
+| INPUT: | (X) = Address to store data. (Y) = Number of bytes to read. (A) = Path number. |
+| OUTPUT: | (Y) = Number of bytes actually read. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Reads a specified number of bytes from the path number given. The path
 must previously have been opened in READ or UPDATE mode. The data is
@@ -4982,20 +4474,12 @@ The number of bytes requested will be read unless:
 
 ## I$ReadLn - Read a text line with editing {#i.readln}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$ReadLn                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8B                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address to store data.                 |
-|                   |     (Y) = Number of bytes to read.               |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Actual number of bytes read.           |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$ReadLn |
+| --- | --- |
+| MACHINE CODE: | 103F 8B |
+| INPUT: | (X) = Address to store data. (Y) = Number of bytes to read. (A) = Path number. |
+| OUTPUT: | (Y) = Actual number of bytes read. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call is the same as [I$Read](#i.read) except it reads data
 from the input file or device until a carriage return character is
@@ -5015,20 +4499,12 @@ NOTE: For more information on line editing, see 7.1.
 
 ## I$Seek - Reposition the logical file pointer
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Seek                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 88                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Path number.                           |
-|                   |     (X) = M.S. 16 bits of desired file position. |
-|                   |     (U) = L.S. 16 bits of desired file position. |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Seek |
+| --- | --- |
+| MACHINE CODE: | 103F 88 |
+| INPUT: | (A) = Path number. (X) = M.S. 16 bits of desired file position. (U) = L.S. 16 bits of desired file position. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call repositions the path's "file pointer"; which is the
 32-bit address of the next byte in the file to be read from or written
@@ -5045,20 +4521,12 @@ without error.
 
 ## I$SetStt - Set file/device status {#i.setstt}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$SetStt                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8E                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Path number.                           |
-|                   |     (B) Function code.                           |
-|                   |     (Other registers depend upon function code)  |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | (depends upon function code)                     |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$SetStt |
+| --- | --- |
+| MACHINE CODE: | 103F 8E |
+| INPUT: | (A) = Path number. (B) Function code. (Other registers depend upon function code) |
+| OUTPUT: | (depends upon function code) |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system is a "wild card" call used to handle individual device
 parameters that:
@@ -5103,61 +4571,35 @@ Codes 128 through 255 their parameter passing conventions are user
 definable (see the sections of this manual on writing device drivers).
 The function code and register stack are passed to the device driver.
 
-+--------------------+-------------------------------------------------+
-| SS.Opt (code 0):   | Write option section of the path descriptor.    |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 0                       |
-|                    |     (X) = Address of a 32 byte status packet.   |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            | None.                                           |
-+--------------------+-------------------------------------------------+
+| SS.Opt (code 0): | Write option section of the path descriptor. |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 0 (X) = Address of a 32 byte status packet. |
+| OUTPUT: | None. |
 
 This setstat function writes the option section of the path descriptor
 from the 32 byte status packet pointed to by the X register. It is
 typically used to set the device operating parameters, such as echo,
 auto line feed, etc.
 
-+--------------------+-------------------------------------------------+
-| SS.Size (code 2):  | Set the file size (RBFMAN-type devices)         |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 2                       |
-|                    |     (X) = M.S. 16 bits of desired file size.    |
-|                    |     (U) = L.S. 16 bits of desired file size.    |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            | None.                                           |
-+--------------------+-------------------------------------------------+
+| SS.Size (code 2): | Set the file size (RBFMAN-type devices) |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 2 (X) = M.S. 16 bits of desired file size. (U) = L.S. 16 bits of desired file size. |
+| OUTPUT: | None. |
 
 This setstat function is used to change the file's size.
 
-+--------------------+-------------------------------------------------+
-| SS.Reset (code 3): | Restore head to track zero.                     |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 3                       |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            | None.                                           |
-+--------------------+-------------------------------------------------+
+| SS.Reset (code 3): | Restore head to track zero. |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 3 |
+| OUTPUT: | None. |
 
 Home disk head to track zero. Used for formatting and for error
 recovery.
 
-+--------------------+-------------------------------------------------+
-| SS.WTrk (code 4):  | Write track                                     |
-+--------------------+-------------------------------------------------+
-| INPUT:             |     (A) = Path number                           |
-|                    |     (B) = Function code 4                       |
-|                    |     (X) = Address of track buffer.              |
-|                    |     (U) = Track number (L.S. 8 bits)            |
-|                    |     (Y) = Side/density                          |
-|                    |                                                 |
-|                    |     Bit B0 = SIDE (0 = side zero, 1 = side one) |
-|                    |                                                 |
-|                    |       Bit B1 = DENSITY (0 = single, 1 = double) |
-+--------------------+-------------------------------------------------+
-| OUTPUT:            | None.                                           |
-+--------------------+-------------------------------------------------+
+| SS.WTrk (code 4): | Write track |
+| --- | --- |
+| INPUT: | (A) = Path number (B) = Function code 4 (X) = Address of track buffer. (U) = Track number (L.S. 8 bits) (Y) = Side/density<br>Bit B0 = SIDE (0 = side zero, 1 = side one)<br>Bit B1 = DENSITY (0 = single, 1 = double) |
+| OUTPUT: | None. |
 
 This code causes a format track (most floppy disks) operation to occur.
 For hard disks or floppy disks with a "format entire disk" command, this
@@ -5183,20 +4625,12 @@ variables (that define disk formats) so non-standard disks may be read.
 
 ## I$Write - Write data to file or device {#i.write}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Write                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of data to write.              |
-|                   |     (Y) = Number of bytes to write.              |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Number of bytes actually written.      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Write |
+| --- | --- |
+| MACHINE CODE: | 103F 8A |
+| INPUT: | (X) = Address of data to write. (Y) = Number of bytes to write. (A) = Path number. |
+| OUTPUT: | (Y) = Number of bytes actually written. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 [I$Write](#i.write) outputs one or more bytes to a file or device
 associated with the path number specified. The path must have been
@@ -5208,20 +4642,12 @@ expanded.
 
 ## I$WritLn - Write line of text with editing {#i.writln}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$WritLn                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 8C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of data to write.              |
-|                   |     (Y) = Maximum number of bytes to write.      |
-|                   |     (A) = Path number.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Actual number of bytes written.        |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$WritLn |
+| --- | --- |
+| MACHINE CODE: | 103F 8C |
+| INPUT: | (X) = Address of data to write. (Y) = Maximum number of bytes to write. (A) = Path number. |
+| OUTPUT: | (Y) = Actual number of bytes written. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This system call is similar to [I$Write](#i.write) except it writes
 data until a carriage return character is encountered. Line editing is
@@ -5864,20 +5290,12 @@ more details.
 
 ## F$AllImg - Allocate image RAM blocks
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AllImg                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Beginning block number                 |
-|                   |     (B) = Number of blocks                       |
-|                   |     (X) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AllImg |
+| --- | --- |
+| MACHINE CODE: | 103F 3A |
+| INPUT: | (A) = Beginning block number (B) = Number of blocks (X) = Process Descriptor pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Allocates RAM blocks for process DAT image. The blocks do not need to be
 contiguous.
@@ -5887,18 +5305,12 @@ contiguous.
 
 ## F$AllPrc - Allocate process descriptor
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AllPrc                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4B                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            | none                                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (U) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AllPrc |
+| --- | --- |
+| MACHINE CODE: | 103F 4B |
+| INPUT: | none |
+| OUTPUT: | (U) = Process Descriptor pointe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Allocates and initializes a 512-byte process descriptor.
 
@@ -5907,18 +5319,12 @@ Allocates and initializes a 512-byte process descriptor.
 
 ## F$AllRAM - Allocate RAM blocks
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AllRAM                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 39                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Desired block count                    |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = Beginning RAM block number             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AllRAM |
+| --- | --- |
+| MACHINE CODE: | 103F 39 |
+| INPUT: | (B) = Desired block count |
+| OUTPUT: | (D) = Beginning RAM block numbe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Searches the Memory Block map for the desired number of contiguous free
 RAM blocks.
@@ -5927,18 +5333,12 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$AllTsk - Allocate process task number
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$AllTsk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3F                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$AllTsk |
+| --- | --- |
+| MACHINE CODE: | 103F 3F |
+| INPUT: | (X) = Process Descriptor pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Allocates a Task number for the given process.
 
@@ -5946,18 +5346,12 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$Boot - Bootstrap system
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Boot                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 35                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            | none                                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | none                                             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Boot |
+| --- | --- |
+| MACHINE CODE: | 103F 35 |
+| INPUT: | none |
+| OUTPUT: | none |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Links to the module named "Boot" or as specified in the INIT module;
 calls linked module; and expects the return of a pointer and size of an
@@ -5968,19 +5362,12 @@ area which is then searched for new modules.
 
 ## F$BtMem - Bootstrap memory request
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$BtMem                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 36                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Byte count requested.                  |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = Byte count granted.                    |
-|                   |     (U) = Pointer to memory allocated.           |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$BtMem |
+| --- | --- |
+| MACHINE CODE: | 103F 36 |
+| INPUT: | (D) = Byte count requested. |
+| OUTPUT: | (D) = Byte count granted. (U) = Pointer to memory allocated. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Allocates requested memory (rounded up to nearest block) as contiguous
 memory in the system's address space.
@@ -5989,18 +5376,12 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$ClrBlk - Clear specific block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$ClrBlk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 50                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Number of blocks                       |
-|                   |     (U) = Address of first block                 |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     | None.                                            |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$ClrBlk |
+| --- | --- |
+| MACHINE CODE: | 103F 50 |
+| INPUT: | (B) = Number of blocks (U) = Address of first block |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | None. |
 
 Marks blocks in process DAT image as unallocated.
 
@@ -6008,40 +5389,24 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$CpyMem - Copy external memory
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$CpyMem                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 1B                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Starting Memory Block number           |
-|                   |     (X) = Offset in block to begin copy          |
-|                   |     (Y) = Byte count                             |
-|                   |     (U) = Caller's destination buffer            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$CpyMem |
+| --- | --- |
+| MACHINE CODE: | 103F 1B |
+| INPUT: | (D) = Starting Memory Block number (X) = Offset in block to begin copy (Y) = Byte count (U) = Caller's destination buffe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Reads external memory into the user's buffer for inspection. Any memory
 in the system may be viewed in this way.
 
 ## F$DATLog - Convert DAT block/offset to logical address
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DATLog                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 44                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = DAT image offset                       |
-|                   |     (X) = Block offset                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) = Logical address.                       |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DATLog |
+| --- | --- |
+| MACHINE CODE: | 103F 44 |
+| INPUT: | (B) = DAT image offset (X) = Block offset |
+| OUTPUT: | (X) = Logical address. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Converts a DAT imaqe block number and block offset to its equivalent
 logical address.
@@ -6051,18 +5416,12 @@ logical address.
 
 ## F$DATTmp - Make temporary DAT image
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DATTmp                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 45                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Block number                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DATTmp |
+| --- | --- |
+| MACHINE CODE: | 103F 45 |
+| INPUT: | (D) = Block numbe |
+| OUTPUT: | (Y) = DAT image pointe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Builds a temporary DAT image to access the given memory block.
 
@@ -6070,20 +5429,12 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$DelImg - Deallocate image RAM blocks
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DelImg                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3B                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Beginning block number                 |
-|                   |     (B) = Block count                            |
-|                   |     (X) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DelImg |
+| --- | --- |
+| MACHINE CODE: | 103F 3B |
+| INPUT: | (A) = Beginning block number (B) = Block count (X) = Process Descriptor pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Deallocated memory from the process' address space.
 
@@ -6092,18 +5443,12 @@ Deallocated memory from the process' address space.
 
 ## F$DelPrc - Deallocate process descriptor
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DelPrc                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Process ID.                            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DelPrc |
+| --- | --- |
+| MACHINE CODE: | 103F 4C |
+| INPUT: | (A) = Process ID. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Returns process descriptor memory to system free memory pool.
 
@@ -6112,18 +5457,12 @@ Returns process descriptor memory to system free memory pool.
 
 ## F$DelRam - Deallocate RAM blocks
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DelRam                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 51                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Number of blocks                       |
-|                   |     (X) = Beginning block number.                |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     | None.                                            |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DelRam |
+| --- | --- |
+| MACHINE CODE: | 103F 51 |
+| INPUT: | (B) = Number of blocks (X) = Beginning block number. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | None. |
 
 Marks blocks in system memory block map as unallocated.
 
@@ -6132,18 +5471,12 @@ Marks blocks in system memory block map as unallocated.
 
 ## F$DelTsk - Deallocate process task number
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$DelTsk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 40                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$DelTsk |
+| --- | --- |
+| MACHINE CODE: | 103F 40 |
+| INPUT: | (X) = Process Descriptor pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Releases the Task number in use by the process.
 
@@ -6152,19 +5485,12 @@ Releases the Task number in use by the process.
 
 ## F$ELink - Link using module directory entry
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$ELink                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4D                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Module type.                           |
-|                   |     (X) = Pointer to module directory entry.     |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$ELink |
+| --- | --- |
+| MACHINE CODE: | 103F 4D |
+| INPUT: | (B) = Module type. (X) = Pointer to module directory entry. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Performs a "Link" given a pointer to a module directory entry. Note that
 this call differs from F$Link in that a pointer to the module directory
@@ -6175,23 +5501,12 @@ entry is supplied rather than a pointer to a module name.
 
 ## F$FModul - Find module directory entry
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$FModul                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4E                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Module type.                           |
-|                   |     (X) = Module Name string pointer.            |
-|                   |     (Y) = Name string DAT image pointer.         |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Module Type.                           |
-|                   |     (B) = Module Revision.                       |
-|                   |     (X) = Updated past name string.              |
-|                   |     (U) = Module directory entry pointer.        |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$FModul |
+| --- | --- |
+| MACHINE CODE: | 103F 4E |
+| INPUT: | (A) = Module type. (X) = Module Name string pointer. (Y) = Name string DAT image pointer. |
+| OUTPUT: | (A) = Module Type. (B) = Module Revision. (X) = Updated past name string. (U) = Module directory entry pointer. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This call returns a pointer to the module directory entry given the
 module name.
@@ -6201,19 +5516,12 @@ module name.
 
 ## F$FreeHB - Get free high block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$FreeHB                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3E                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Block count                            |
-|                   |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) High block number                        |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$FreeHB |
+| --- | --- |
+| MACHINE CODE: | 103F 3E |
+| INPUT: | (B) = Block count (Y) = DAT image pointe |
+| OUTPUT: | (A) High block numbe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Searches the DAT image for the highest free block of given size.
 
@@ -6222,19 +5530,12 @@ Searches the DAT image for the highest free block of given size.
 
 ## F$FreeLB - Get free low block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$FreeLB                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3D                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Block count                            |
-|                   |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Low block number                       |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$FreeLB |
+| --- | --- |
+| MACHINE CODE: | 103F 3D |
+| INPUT: | (B) = Block count (Y) = DAT image pointe |
+| OUTPUT: | (A) = Low block numbe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Searches the DAT image for the lowest free block of given size.
 
@@ -6243,73 +5544,47 @@ Searches the DAT image for the lowest free block of given size.
 
 ## F$GBlkMp - Get system block map copy
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$GBlkMp                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 19                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = 1024 byte buffer pointer               |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = Numbe                                  |
-|                   | r of bytes per block (MMU block size dependent). |
-|                   |     (Y) = Size of system's memory block map.     |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$GBlkMp |
+| --- | --- |
+| MACHINE CODE: | 103F 19 |
+| INPUT: | (X) = 1024 byte buffer pointe |
+| OUTPUT: | (D) = Numbe r of bytes per block (MMU block size dependent). (Y) = Size of system's memory block map. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Copies the system's memory block map into the user's buffer for
 inspection.
 
 ## F$GModDr - Get module directory copy
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$GModDr                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 1A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = 2048 byte buffer pointer               |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$GModD |
+| --- | --- |
+| MACHINE CODE: | 103F 1A |
+| INPUT: | (X) = 2048 byte buffer pointe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Copies the system's module directory into the user's buffer for
 inspection.
 
 ## F$GPrDsc - Get process descriptor copy
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$GPrDsc                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 18                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Requested process ID.                  |
-|                   |     (X) = 512 byte buffer pointer.               |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$GPrDsc |
+| --- | --- |
+| MACHINE CODE: | 103F 18 |
+| INPUT: | (A) = Requested process ID. (X) = 512 byte buffer pointer. |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Copies a process descriptor into the calling process' buffer for
 inspection There is no way to change data in a process descriptor.
 
 ## F$GProcP - Get process pointer
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$GProcP                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 37                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Process ID                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (Y) = Pointer to Process Descriptor          |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$GProcP |
+| --- | --- |
+| MACHINE CODE: | 103F 37 |
+| INPUT: | (A) = Process ID |
+| OUTPUT: | (Y) = Pointer to Process Descripto |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Translates a process ID number to the address of its process descriptor
 in the system address space.
@@ -6319,20 +5594,12 @@ in the system address space.
 
 ## F$LDABX - Load A from 0,1 in task B
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LDABX                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 49                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Task number                            |
-|                   |     (X) = Data pointer                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |                                                  |
-|                   |   (A) = Data byte at 0,X in task's address space |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LDABX |
+| --- | --- |
+| MACHINE CODE: | 103F 49 |
+| INPUT: | (B) = Task number (X) = Data pointe |
+| OUTPUT: | (A) = Data byte at 0,X in task's address space |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 One byte is returned from the logical address in (X) in the given
 task's address space. This is typically used to get one byte from the
@@ -6343,19 +5610,12 @@ current process's memory in a system state routine.
 
 ## F$LDAXY - Load A \[X, \[Y\] \]
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LDAXY                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 46                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Block offset                           |
-|                   |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = data byte at (X) offset of (Y)         |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LDAXY |
+| --- | --- |
+| MACHINE CODE: | 103F 46 |
+| INPUT: | (X) = Block offset (Y) = DAT image pointe |
+| OUTPUT: | (A) = data byte at (X) offset of (Y) |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Returns one data byte in the memory block specified by the DAT image in
 (Y), offset by (X).
@@ -6365,20 +5625,12 @@ Returns one data byte in the memory block specified by the DAT image in
 
 ## F$LDAXYP - Load A \[X+, \[Y\] \]
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LDAXYP                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 47                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Block offset                           |
-|                   |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Data byte at (X) offset of (Y)         |
-|                   |     (X) = incremented by one                     |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LDAXYP |
+| --- | --- |
+| MACHINE CODE: | 103F 47 |
+| INPUT: | (X) = Block offset (Y) = DAT image pointe |
+| OUTPUT: | (A) = Data byte at (X) offset of (Y) (X) = incremented by one |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Similar to the assembly instruction "LDA ,X+", except that (X) refers to
 an offset in the memory block described by the DAT image at (Y).
@@ -6388,20 +5640,12 @@ an offset in the memory block described by the DAT image at (Y).
 
 ## F$LDDDXY - Load D \[D+X, \[Y\] \]
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$LDDDXY                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 48                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Offset to offset                       |
-|                   |     (X) = Offset                                 |
-|                   |     (Y) = DAT image pointer                      |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = bytes address by [D+X,Y]               |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$LDDDXY |
+| --- | --- |
+| MACHINE CODE: | 103F 48 |
+| INPUT: | (D) = Offset to offset (X) = Offset (Y) = DAT image pointe |
+| OUTPUT: | (D) = bytes address by [D+X,Y] |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Loads two bytes from the memory block described by the DAT image pointed
 to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
@@ -6411,19 +5655,12 @@ to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 
 ## F$MapBlk - Map specific block
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$MapBlk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4F                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Number of blocks.                      |
-|                   |     (X) = Beginning block number.                |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (U) = Address of first block.                |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$MapBlk |
+| --- | --- |
+| MACHINE CODE: | 103F 4F |
+| INPUT: | (B) = Number of blocks. (X) = Beginning block number. |
+| OUTPUT: | (U) = Address of first block. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Maps specified block(s) into unallocated blocks of process address
 space.
@@ -6433,22 +5670,12 @@ space.
 
 ## F$Move - Move data (low bound first)
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$Move                                      |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 38                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Source Task number                     |
-|                   |     (B) = Destination Task number                |
-|                   |     (X) = Source pointer                         |
-|                   |     (Y) = Byte count                             |
-|                   |     (U) = Destination pointer                    |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$Move |
+| --- | --- |
+| MACHINE CODE: | 103F 38 |
+| INPUT: | (A) = Source Task number (B) = Destination Task number (X) = Source pointer (Y) = Byte count (U) = Destination pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Moves data bytes from one address space to another, usually from
 System's to User's, or vice-versa.
@@ -6458,18 +5685,12 @@ System's to User's, or vice-versa.
 
 ## F$RelTsk - Release task number
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$RelTsk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 43                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (B) = Task number                            |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$RelTsk |
+| --- | --- |
+| MACHINE CODE: | 103F 43 |
+| INPUT: | (B) = Task numbe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Releases the specified DAT Task number.
 
@@ -6480,18 +5701,12 @@ Releases the specified DAT Task number.
 
 DAT task number.
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$ResTsk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 42                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            | none                                             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (B) = Task number                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$ResTsk |
+| --- | --- |
+| MACHINE CODE: | 103F 42 |
+| INPUT: | none |
+| OUTPUT: | (B) = Task numbe |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Finds a free DAT task number.
 
@@ -6500,21 +5715,12 @@ Finds a free DAT task number.
 
 ## F$SetImg - Set process DAT image
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SetImg                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 3C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Beginning image block number           |
-|                   |     (B) = Block count                            |
-|                   |     (X) = Process Descriptor pointer             |
-|                   |     (U) New image pointer                        |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SetImg |
+| --- | --- |
+| MACHINE CODE: | 103F 3C |
+| INPUT: | (A) = Beginning image block number (B) = Block count (X) = Process Descriptor pointer (U) New image pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Copies a DAT image into the process descriptor.
 
@@ -6522,18 +5728,12 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$SetTsk - Set process task DAT registers
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SetTsk                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 41                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Process Descriptor pointer             |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SetTsk |
+| --- | --- |
+| MACHINE CODE: | 103F 41 |
+| INPUT: | (X) = Process Descriptor pointe |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Sets the process Task DAT registers.
 
@@ -6542,24 +5742,12 @@ Sets the process Task DAT registers.
 
 ## F$SLink - System link
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SLink                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 34                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Module Type.                           |
-|                   |     (X) = Module Name string pointer.            |
-|                   |     (Y) = Name string DAT image pointer.         |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (A) = Module Type.                           |
-|                   |     (B) = Module Revision.                       |
-|                   |     (X) = Updated Name string pointer.           |
-|                   |     (Y) = Module Entry point.                    |
-|                   |     (U) = Module pointer.                        |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SLink |
+| --- | --- |
+| MACHINE CODE: | 103F 34 |
+| INPUT: | (A) = Module Type. (X) = Module Name string pointer. (Y) = Name string DAT image pointer. |
+| OUTPUT: | (A) = Module Type. (B) = Module Revision. (X) = Updated Name string pointer. (Y) = Module Entry point. (U) = Module pointer. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Links a module whose name is outside the current (system) process'
 address space into the Address space that contains its name.
@@ -6569,19 +5757,12 @@ address space into the Address space that contains its name.
 
 ## F$SRqMem - System memory request
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SRqMem                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 28                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = byte count of requested memory         |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (D) = byte count of memory granted           |
-|                   |     (U) = pointer to memory block allocated      |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SRqMem |
+| --- | --- |
+| MACHINE CODE: | 103F 28 |
+| INPUT: | (D) = byte count of requested memory |
+| OUTPUT: | (D) = byte count of memory granted (U) = pointer to memory block allocated |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Allocates the requested memory (rounded up to the nearest page) in the
 system's address space. Useful for allocating I/O buffers and other
@@ -6592,17 +5773,11 @@ semi-permanent system memory.
 
 ## F$SRtMem - System memory return {#f.srtmem}
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SRtMem                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 29                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (D) = Byte count of memory being returned    |
-|                   |     (U) = Address of memory block being returned |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SRtMem |
+| --- | --- |
+| MACHINE CODE: | 103F 29 |
+| INPUT: | (D) = Byte count of memory being returned (U) = Address of memory block being returned |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Returns system memory (e.g., memory in the system address space) after
 it is no longer needed.
@@ -6612,22 +5787,12 @@ it is no longer needed.
 
 ## F$STABX - Store A at 0,X in task B
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$STABX                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 4A                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |                                                  |
-|                   | (A) = Data byte to store in Task's address space |
-|                   |     (B) = Task number                            |
-|                   |     (X) =                                        |
-|                   | Logical address in task's address space to store |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None.                                            |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$STABX |
+| --- | --- |
+| MACHINE CODE: | 103F 4A |
+| INPUT: | (A) = Data byte to store in Task's address space (B) = Task number (X) = Logical address in task's address space to store |
+| OUTPUT: | None. |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This is similar to the assembly instruction "STA 0,X", except that (X)
 refers to an address in the given task's address space rather than the
@@ -6638,36 +5803,23 @@ current address space.
 
 ## F$SUser Set user ID number
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$SUser                                     |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 1C                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (Y) = desired User ID number                 |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None                                             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$SUse |
+| --- | --- |
+| MACHINE CODE: | 103F 1C |
+| INPUT: | (Y) = desired User ID numbe |
+| OUTPUT: | None |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Alters the current user ID to that specified, without error checking.
 
 ## F$UnLoad - Unlink module by name
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 F$UnLoad                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 1D                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (A) = Module Type                            |
-|                   |     (X) = Module Name pointer                    |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           | None                                             |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 F$UnLoad |
+| --- | --- |
+| MACHINE CODE: | 103F 1D |
+| INPUT: | (A) = Module Type (X) = Module Name pointe |
+| OUTPUT: | None |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 Locates the module to the module directory, decrements its link count
 and removes it from the directory if the count reaches zero. Note that
@@ -6676,20 +5828,12 @@ supplied rather than the address of the module header.
 
 ## I$DeletX - Delete a file
 
-+-------------------+--------------------------------------------------+
-| ASSEMBLER CALL:   | OS9 I$Deletx                                    |
-+-------------------+--------------------------------------------------+
-| MACHINE CODE:     | 103F 90                                          |
-+-------------------+--------------------------------------------------+
-| INPUT:            |     (X) = Address of pathlist                    |
-|                   |     (A) = Access mode.                           |
-+-------------------+--------------------------------------------------+
-| OUTPUT:           |     (X) =                                        |
-|                   | Updated past pathlist (trailing spaces skipped). |
-+-------------------+--------------------------------------------------+
-| ERROR OUTPUT:     |     (CC) = C bit set.                            |
-|                   |     (B) = Appropriate error code.                |
-+-------------------+--------------------------------------------------+
+| ASSEMBLER CALL: | OS9 I$Deletx |
+| --- | --- |
+| MACHINE CODE: | 103F 90 |
+| INPUT: | (X) = Address of pathlist (A) = Access mode. |
+| OUTPUT: | (X) = Updated past pathlist (trailing spaces skipped). |
+| ERROR OUTPUT: | (CC) = C bit set. (B) = Appropriate error code. |
 
 This service request deletes the file specified by the pathlist. The
 file must have write permission attributes (public write if not the
