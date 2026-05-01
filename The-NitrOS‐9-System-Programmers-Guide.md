@@ -154,7 +154,7 @@ OS-9 system.
    +--------------------+       +--------------------+
    !                    !       !                    !
    ! Disk File Manager  !       ! Char. File Manager !    More
-   !      (RBFMAN)      !       !      (SCFMAN)      ! -> opt.
+   !        (RBF)       !       !        (SCF)       ! -> opt.
    !                    !       !                    !
    +--------------------+       +--------------------+
         !          !                !           !
@@ -190,11 +190,11 @@ to be performed.
 
 The third level is the File Manager level. File managers perform I/O
 request processing for similar classes of I/O devices. The Random Block
-File Manager (RBFMAN) processes all disk-type device functions, and the
-Sequential Character File Manager (SCFMAN) handles all non-mass storage
+File Manager (RBF) processes all disk-type device functions, and the
+Sequential Character File Manager (SCF) handles all non-mass storage
 devices that basically operate a character at a time, such as terminals
 and printers. The user can add additional File Managers to handle
-classes of devices not covered by SCFMAN or RBFMAN.
+classes of devices not covered by SCF or RBF.
 
 The fourth level is the Device Driver Level. Device drivers handle basic
 physical I/O functions for specific I/O controller hardware. Standard
@@ -920,7 +920,7 @@ hierarchical, as illustrated below:
  +--------------------+       +--------------------+
  !                    !       !                    !
  ! Disk File Manager  !       ! Char. File Manager !    More
- !      (RBFMAN)      !       !      (SCFMAN)      ! -> opt.
+ !        (RBF)       !       !        (SCF)       ! -> opt.
  !                    !       !                    !
  +--------------------+       +--------------------+
       !          !                !           !
@@ -973,10 +973,10 @@ The file managers are reentrant and one file manager may be used for an
 entire class of devices having similar operational characteristics. The
 two standard OS-9 file managers are:
 
-RBFMAN: The Random Block File Manager which operates random-access,
+RBF: The Random Block File Manager which operates random-access,
 block-structured devices such as disk systems, bubble memories, etc.
 
-SCFMAN: Sequential Character File Manager which is used with
+SCF: Sequential Character File Manager which is used with
 single-character-oriented devices such as CRT or hardcopy terminals,
 printers, modems etc.
 
@@ -1148,23 +1148,23 @@ be altered later by user programs by means of the [I$GetStt](#igetstt---get-file
 and [I$SetStt](#isetstt---set-filedevice-status) system calls.
 
 These two sections are defined each file manager's in the assembly
-language equate file (`SCFDefs` for SCFMAN and `RBFDefs` for RBFMAN).
+language equate file (`SCFDefs` for SCF and `RBFDefs` for RBF).
 
 # Random block file manager
 
-The Random Block File Manager (RBFMAN) is a file manager module that
+The Random Block File Manager (RBF) is a file manager module that
 supports random access block-oriented mass storage devices such as disk
 systems, bubble memory systems, and high-performance tape systems.
-RBFMAN can handle any number or type of such systems simultaneously. It
+RBF can handle any number or type of such systems simultaneously. It
 is a reentrant subroutine package called by IOMAN for I/O service
 requests to random-access devices. It is responsible for maintaining the
 logical and physical file structures.
 
-In the course of normal operation, RBFMAN requests allocation and
+In the course of normal operation, RBF requests allocation and
 deallocation of 256-byte data buffers; usually one is required for each
-open file. When physical I/O functions are necessary, RBFMAN directly
+open file. When physical I/O functions are necessary, RBF directly
 calls the subroutines in the associated device drivers. All data
-transfers are performed using 256-byte data blocks. RBFMAN does not
+transfers are performed using 256-byte data blocks. RBF does not
 directly deal with physical addresses such as tracks, cylinders, etc.
 Instead, it passes to device driver modules address parameters using a
 standard address called a "logical sector number", or "LSN". LSNs are
@@ -1172,7 +1172,7 @@ integers in the range of 0 to n-1, where n is the maximum number of
 sectors on the media. The driver is responsible for translating the
 logical sector number to actual cylinder/track/sector values.
 
-Because RBFMAN is designed to support a wide range of devices having
+Because RBF is designed to support a wide range of devices having
 different performance and storage capacity, it is highly
 parameter-driven. The physical parameters it uses are stored on the
 media itself. On disk systems, this information is written on the first
@@ -1306,11 +1306,12 @@ stored in the identification sector, as previously described.
 ## RBF definitions of the path descriptor.
 
 The table below describes the usage of the file-manager-reserved section
-of path descriptors used by RBFMAN.
+of path descriptors used by RBF.
+
+Universal Section (same for all file managers)
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
-| **Universal Section (same for all file managers)** |  |  |  |
 | **PD.PD** | $00 | 1 | Path number |
 | **PD.MOD** | $01 | 1 | Mode (read/write/update) |
 | **PD.CNT** | $02 | 1 | Number of open images |
@@ -1319,7 +1320,7 @@ of path descriptors used by RBFMAN.
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-RBFMAN Path Descriptor Definitions
+RBF Path Descriptor Definitions
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1332,7 +1333,7 @@ RBFMAN Path Descriptor Definitions
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
 | **PD.DTB** | $lD | 2 | Address of drive table |
 
-RBFMAN Option Section Definitions (Copied from device descriptor)
+RBF Option Section Definitions (Copied from device descriptor)
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1365,8 +1366,8 @@ State Flag (PD.SMF): the bits of this byte are defined as:
     bit 2 = set if descriptor sector in buffer
 
 The first section of the path descriptor is universal for all file
-managers, the second and third sections are defined by RBFMAN and
-RBFMAN-type device drivers. The option section of the path descriptor
+managers, the second and third sections are defined by RBF and
+RBF-type device drivers. The option section of the path descriptor
 contains many device operating parameters which may be read and/or
 written by the OS9 [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
 service requests. This section is initialized by IOMAN which copies the
@@ -1385,7 +1386,7 @@ table contained in device descriptor modules for RBF-type devices.
 | **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=SCF 1=RBF 2=PIPE 3=SBF) |
 | **$13** | IT.DRV | RMB 1 | DRIVE NUMBER |
 | **$14** | IT.STP | RMB 1 | STEP RATE |
-| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See RBFMAN path descriptor) |
+| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See RBF path descriptor) |
 | **$16** | IT.DNS | RMB 1 | MEDIA DENSITY (0 - SINGLE, 1-DOUBLE) |
 | **$17** | IT.CYL | RMB 2 | NUMBER OF CYLINDERS (TRACKS) |
 | **$19** | IT.SID | RMB 1 | NUMBER OF SURFACES (SIDES) |
@@ -1441,7 +1442,7 @@ simultaneously run several different devices that use identical I/O
 controllers. IOMAN will allocate a static storage area for each device
 (which may control several drives). The size of the storage area is
 given in the device driver module header. Some of this storage area will
-be used by IOMAN and RBFMAN, the device driver is free to use the
+be used by IOMAN and RBF, the device driver is free to use the
 remainder in any manner. This static storage is used as follows:
 
 | **Offset** | ORG 0 |  |  |
@@ -1465,7 +1466,7 @@ V.LPRC This location contains the process ID of the last process to use
 the device. Not used by RBF-type device drivers.
 
 V.BUSY This location contains the process ID of the process currently
-using the device. Defined by RBFMAN.
+using the device. Defined by RBF.
 
 V.WAKE This location contains the process-ID of any process that is
 waiting for the device to complete I/O (0 = NO PROCESS WAITING). Defined
@@ -1473,14 +1474,14 @@ by device driver.
 
 V.NDRV This location contains the number of drives that the controller
 can use. Defined by the device driver as the maximum number of drives
-that the controller can work with. RBFMAN will assume that there is a
+that the controller can work with. RBF will assume that there is a
 drive table for each drive. Also see the driver INIT routine in this
 section.
 
 TABLES This area contains one table for each drive that the controller
-will handle (RBFMAN will assume that there are as many tables as
+will handle (RBF will assume that there are as many tables as
 indicated by V.NDRV). Some time after the driver INIT routine has been
-called, RBFMAN will issue a request for the driver to read the
+called, RBF will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
 first part of the identification sector (up to DD.SIZ) into it, Also see
@@ -1558,13 +1559,13 @@ DD.RES RESERVED FOR FUTURE USE
 V.TRAK This location contains the current track which the head is on and
 is updated by the driver.
 
-V.BMB This location is used by RBFMAN to indicate whether or not the
+V.BMB This location is used by RBF to indicate whether or not the
 disk allocation bit map is currently in use (0 = not in use). The disk
 driver routines must not alter this location.
 
 ## RBF device drivers
 
-As with all device drivers, RBFMAN-type device drivers use a standard
+As with all device drivers, RBF-type device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $E). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -1763,7 +1764,7 @@ writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) serv
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device driver module branch
-table and is not called directly by RBFMAN, it is an key routine in
+table and is not called directly by RBF, it is an key routine in
 interrupt-driven device drivers. Its function is to:
 
 1\. Service device interrupts.
@@ -1824,9 +1825,9 @@ memory area where the boot file will be loaded into.
 
 # Sequential character file manager
 
-The Sequential Character File Manager (SCFMAN) is the OS-9 file manager
+The Sequential Character File Manager (SCF) is the OS-9 file manager
 module that supports devices that operate on a character-by-character
-basis, such as terminals, printers, modems, etc. SCFMAN can handle any
+basis, such as terminals, printers, modems, etc. SCF can handle any
 number or type of such devices. It is a reentrant subroutine package
 called by IOMAN for I/O service requests to sequential
 character-oriented devices. It includes the extensive input and output
@@ -1834,14 +1835,14 @@ editing functions typical of line-oriented operation such as: backspace,
 line delete, repeat line, auto line feed. Screen pause, return delay
 padding, etc.
 
-Standard OS-9 systems are supplied with SCFMAN and two SCF-type device
+Standard OS-9 systems are supplied with SCF and two SCF-type device
 driver modules: ACIA, which run 6850 serial interfaces, and PIA, which
 drives a 6821-type parallel interface for printers.
 
 ## SCF line editing functions
 
 [I$Read](#iread---read-data-from-a-file-or-device) and [I$Write](#iwrite---write-data-to-file-or-device) service requests (which
-correspond to Basic09 GET and PUT statements) to SCFMAN-type devices
+correspond to Basic09 GET and PUT statements) to SCF-type devices
 pass data to/from the device without any modification, except that
 keyboard interrupt, keyboard abort, and pause character are filtered out
 of the input (editing is disabled if the corresponding character in the
@@ -1851,7 +1852,7 @@ bits are passed as sent/received.
 
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) and [I$WritLn](#iwritln---write-line-of-text-with-editing) service requests
 (which correspond to Basic09 INPUT, PRINT, READ and WRITE statements) to
-SCFMAN-type devices perform full line editing of all functions enabled
+SCF-type devices perform full line editing of all functions enabled
 for the particular device. These functions are initialized when the
 device is first used by copying the option table from the device
 descriptor table associated with the specific device. They may be
@@ -1891,7 +1892,7 @@ an each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and
 will be set to $0D. If it is set to zero, SCF's [I$ReadLn](#ireadln---read-a-text-line-with-editing)
 will NEVER terminate, unless an EOF occurs.
 
-If PD.EOF \<\> 0, it defines the end of file character. SCFMAN will
+If PD.EOF \<\> 0, it defines the end of file character. SCF will
 return an end-of-file error on [I$Read](#iread---read-data-from-a-file-or-device) or
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) if this is the first (and only) character input.
 It can be disabled by setting its value to zero.
@@ -1934,8 +1935,8 @@ for these values for specific devices.
 
 ## SCF definitions of the path descriptor
 
-The table below describes the path descriptors used by SCFMAN and
-SCFMAN-type device drivers.
+The table below describes the path descriptors used by SCF and
+SCF-type device drivers.
 
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
@@ -1950,7 +1951,7 @@ SCFMAN-type device drivers.
 | **PD.CPR** | $05 | 1 | Current process ID |
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
-| **SCFMAN Path** |  |  |  |
+| ** SCF Path** |  |  |  |
 | **Descriptor** |  |  |  |
 | **Definitions** |  |  |  |
 | **PD.DV2** | $0A | 2 | Device table addr of 2nd (echo) device |
@@ -1959,7 +1960,7 @@ SCFMAN-type device drivers.
 | **PD.MIN** | $0F | 1 | Devices are "mine" if cleared |
 | **PD.STS** | $10 | 2 | Status routine module address |
 | **PD.STM** | $12 | 2 | Reserved for status routine |
-| **SCFMAN Option** |  |  |  |
+| ** SCF Option** |  |  |  |
 | **Section** |  |  |  |
 | **Definition** |  |  |  |
 | **PD.UPC** | $21 | 1 | Case (0=BOTH, 1=UPPER ONLY) |
@@ -1988,7 +1989,7 @@ SCFMAN-type device drivers.
 | **PD.ERR** | $3A | 1 | Most recent I/O error status |
 
 The first section is universal for all file managers, the second and
-third section are specific for SCFMAN and SCFMAN-type device drivers.
+third section are specific for SCF and SCF-type device drivers.
 The option section of the path descriptor contains many device operating
 parameters which may be read or written by the OS9
 [I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. IOMAN
@@ -2044,14 +2045,14 @@ when a path is opened to it.
 
 ## SCF device driver storage definitions
 
-An SCFMAN-type device driver module contains a package of subroutines
+An SCF-type device driver module contains a package of subroutines
 that perform raw I/O transfers to or from a specific hardware
 controller. These modules are usually reentrant so that one copy of the
 module can simultaneously run several different devices that use
 identical I/O controllers. For each "incarnation" of the driver, IOMAN
 will allocate a static storage area for that device. The size of the
 storage area is given in the device driver module header. Some of this
-storage area will be used by IOMAN and SCFMAN, the device driver is free
+storage area will be used by IOMAN and SCF, the device driver is free
 to use the remainder in any way (typically as variables and butters).
 This static storage is defined as:
 
@@ -2070,7 +2071,7 @@ This static storage is defined as:
 | **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
 | **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
 | **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
-| **$F** | V.SCF | EQU . | END OF SCFMAN DEFINITIONS |
+| **$F** | V.SCF | EQU . | END OF SCF DEFINITIONS |
 
 V.PAGE, V.PORT These three bytes are defined by IOMAN to be the 24 bit
 device address.
@@ -2078,12 +2079,12 @@ device address.
 V.LPRC This location contains the process ID of the last process to use
 the device. The IRQ service routine is responsible for sending this
 process the proper signal in case a "QUIT" character or an "INTERRUPT"
-character is received. Defined by SCFMAN.
+character is received. Defined by SCF.
 
 V. BUSY This location contains the process ID of the process currently
-using the device (zero if it is not being used). This is used by SCFMAN
+using the device (zero if it is not being used). This is used by SCF
 to prevent more than one process from using the device at the same
-moment. Defined by SCFMAN.
+moment. Defined by SCF.
 
 V.WAKE This location contains the process ID of any process that is
 waiting for the device to complete I/O (or zero if there is none
@@ -2093,40 +2094,40 @@ by the device driver.
 
 V.TYPE This location contains any special characteristics of a device.
 It is typically used as a value to initialize the device control
-register, for parity etc. It is defined by SCFMAN which copies its value
+register, for parity etc. It is defined by SCF which copies its value
 from PD.PAR in the path descriptor.
 
 V.LINE This location contains the number of lines left till end of page.
-Paging is handled by SCFMAN and not by the device driver.
+Paging is handled by SCF and not by the device driver.
 
-V.PAUS This location is a flag used by SCFMAN to indicate that a pause
+V.PAUS This location is a flag used by SCF to indicate that a pause
 character has been received. Setting its value to anything other than
-zero will cause SCFMAN to stop transmitting characters at the end of the
+zero will cause SCF to stop transmitting characters at the end of the
 next line. Device driver input routines must set V.PAUS in the ECHO
-device's static storage area. SCFMAN will check this value in the ECHO
+device's static storage area. SCF will check this value in the ECHO
 device's static storage when output is sent.
 
 V.DEV2 This location contains the address of the ECHO (attached)
 device's static storage area. Typically the device and the attached
 device are one and the same. However they may be different as in the
-case of a keyboard and a memory mapped video display. Defined by SCFMAN.
+case of a keyboard and a memory mapped video display. Defined by SCF.
 
-V.INTR Keyboard interrupt character. It is defined by SCFMAN, which
+V.INTR Keyboard interrupt character. It is defined by SCF, which
 copies its value from PD.INT in the path descriptor.
 
-V.QUIT Keyboard abort character. It is defined by SCFMAN which copies
+V.QUIT Keyboard abort character. It is defined by SCF which copies
 its value from PD.QUT in the path descriptor.
 
-V.PCHR Pause character. It is defined by SCFMAN which copies its value
+V.PCHR Pause character. It is defined by SCF which copies its value
 from PD.PSC in the path descriptor.
 
 V.ERR This location is used to accumulate I/O errors. Typically it is
 used by the IRQ service routine to record errors so that they may be
-reported later when SCFMAN calls one of the device driver routines.
+reported later when SCF calls one of the device driver routines.
 
 ## SCF device driver subroutines
 
-As with all device drivers. SCFMAN device drivers use a standard
+As with all device drivers. SCF device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $5). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -2167,7 +2168,7 @@ necessary).
 NOTE: Prior to being called, the device static storage will be cleared
 (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit
 device address. There is no need to initialize the portion of static
-storage used by IOMAN and SCFMAN.
+storage used by IOMAN and SCF.
 
 ### NAME: READ
 
@@ -2230,7 +2231,7 @@ they should be defined in the device's static storage.
 This routine is a wild card call used to get (set) the device parameters
 specified in the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
 service requests. Currently all of the function codes defined by
-Microware for SCF-type devices are handled by IOMAN or SCFMAN. Any codes
+Microware for SCF-type devices are handled by IOMAN or SCF. Any codes
 not defined by Microware will be passed to the device driver.
 
 It may be necessary to examine or change the register packet which
@@ -2284,7 +2285,7 @@ will NEVER be terminated.
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device drivers branch table
-and not called directly from SCFMAN, it is an important routine in
+and not called directly from SCF, it is an important routine in
 device drivers. The main things that it does are:
 
 1.  Service the device interrupts (receive data from device or send data
@@ -2564,7 +2565,7 @@ modules may also require adaptation to match device addresses and
 initialization required by the target system.
 
 A CLOCK module may be adapted from a standard version, or a new one may
-be created. All other component modules, such as IOMAN, RBFMAN, SCFMAN,
+be created. All other component modules, such as IOMAN, RBF, SCF,
 Shell, and utilities seldom require modification.
 
 ## Using OS-9 in ROM-based systems
@@ -2590,16 +2591,16 @@ b.  If the target system is perform any I/O or interrupt functions
     include IOMAN.
 
 c.  If the target system is to perform I/O to character-oriented I/O
-    devices using ACIAs, PIAs, etc., include SCFMAN, required device
+    devices using ACIAs, PIAs, etc., include SCF, required device
     drivers (such as ACIA and PIA, and/or your own), and device
     descriptors as needed (such as TERM, T1, P, and/or your own). If
     device addresses and/or initialization functions need to be changed,
     the device descriptor modules must be modified before being ROMed.
 
-d.  If the target system is to perform disk I/O, include RBFMAN, and
+d.  If the target system is to perform disk I/O, include RBF, and
     appropriate disk driver and device descriptor modules. As in (c)
     above, change device addresses and initialization if needed. If
-    RBFMAN *will not* be included, the INIT and SYSGO modules *must* be
+    RBF *will not* be included, the INIT and SYSGO modules *must* be
     altered to remove references to disk files.
 
 e.  If the target system requires multiprogramming, time-of-day, or
@@ -2627,7 +2628,7 @@ begins with the standard header followed by:
 | **$C** | Number of entries to create in the IRQ polling table. One entry is required for each interrupt- generating device control register. |
 | **$D** | Number of entries to create in the system device table. One entry is required for each device in the system. |
 | **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually "SYSGO". There must always be a startup module. |
-| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., RBFMAN will not be used) this offset *must*be zero. |
+| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., RBF will not be used) this offset *must*be zero. |
 | **$12,$13       O** | ffset to the initial standard path string (typically /TERM). This path is opened as the standard paths for the initial startup module. This offset *must* contain zero if there is none. |
 | **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find IOMAN in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
 | **$16 to N** | All name strings referred to above go here. Each must have the sign bit (bit 7) of the last character set. |
@@ -3912,7 +3913,7 @@ driver and file manager modules associated with the device are unlinked
 The [I$Detach](#idetach---remove-a-device-from-the-system) service request must be used to un-attach
 devices that were attached with the [I$Attach](#iattach---attach-a-new-device-to-the-system) service
 request. Both of these are used mainly by IOMAN and are of limited (or
-no use) to the typical user. SCFMAN also uses
+no use) to the typical user. SCF also uses
 [I$Attach](#iattach---attach-a-new-device-to-the-system)/[I$Detach](#idetach---remove-a-device-from-the-system) to setup its second (echo)
 device.
 
@@ -3964,8 +3965,8 @@ for [I$GetStt](#igetstt---get-file-device-status):
 | **MNEMONIC** | CODE | FUNCTION |
 | --- | --- | --- |
 | **SS.Opt** | 0 | Read the 32 byte option section of the path descriptor. |
-| **SS.Ready** | 1 | Test for data ready on SCFMAN-type device. |
-| **SS.Size** | 2 | Return current file size (on RBFMAN-type devices). |
+| **SS.Ready** | 1 | Test for data ready on SCF-type device. |
+| **SS.Size** | 2 | Return current file size (on RBF-type devices). |
 | **SS.Pos** | 5 | Get current file position. |
 | **SS.EOF** | 6 | Test for end of file. |
 | **SS.ScSiz** | 38 | Width of screen in characters. |
@@ -3994,18 +3995,18 @@ typically used to determine the current settings for echo, auto line
 feed, etc. For a complete description of the status packet, please see
 the section of this manual on path descriptors.
 
-| **SS.Ready (code 1):** | Test for data available on SCFMAN supported devices |
+| **SS.Ready (code 1):** | Test for data available on SCF supported devices |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 1 |
 | **OUTPUT** |  |
 
-| **SS.Size (code 2):** | Get current file size (RBFMAN supported devices only) |
+| **SS.Size (code 2):** | Get current file size (RBF supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file size<br>(U) = L.S. 16 bits of current file size |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-| **SS.Pos (code 5):** | Get current file position (RBFMAN supported devices only) |
+| **SS.Pos (code 5):** | Get current file position (RBF supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 5 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file position<br>(U) = L.S. 16 bits of current file position |
@@ -4016,7 +4017,7 @@ the section of this manual on path descriptors.
 | **INPUT** | (A) = Path number<br>(B) = Function code 6 |
 | **OUTPUT** |  |
 
-| **SS.ScSiz (code 38):** | Return screen size for COCO (SCFMAN supported devices only) |
+| **SS.ScSiz (code 38):** | Return screen size for COCO (SCF supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 38 |
 | **OUTPUT** | (X) = Wid th of screen in characters. Typically 32 or 80 |
@@ -4118,7 +4119,7 @@ service request will return an end of file error.
 NOTES:
 
 The keyboard abort, keyboard interrupt, and end-of-file characters may
-be filtered out of the input data on SCFMAN-type devices unless the
+be filtered out of the input data on SCF-type devices unless the
 corresponding entries in the path descriptor have been set to zero. It
 may be desirable to modify the device descriptor so that these values in
 the path descriptor are initialized to zero when the path is opened.
@@ -4126,7 +4127,7 @@ the path descriptor are initialized to zero when the path is opened.
 The number of bytes requested will be read unless:
 
     A. An end-of-file occurs
-    B. An end-of-record occurs (SCFMAN only)
+    B. An end-of-record occurs (SCF only)
     C. An error condition occurs.
 
 ## I$ReadLn - Read a text line with editing
@@ -4142,10 +4143,10 @@ The number of bytes requested will be read unless:
 This system call is the same as [I$Read](#iread---read-data-from-a-file-or-device) except it reads data
 from the input file or device until a carriage return character is
 encountered or until the maximum byte count specified is reached, and
-that line editing will occur on SCFMAN-type devices. Line editing refers
+that line editing will occur on SCF-type devices. Line editing refers
 to backspace, line delete, echo automatic line feed, etc.
 
-SCFMAN requires that the last byte entered be an end-of-record character
+SCF requires that the last byte entered be an end-of-record character
 (normally carriage return). If more data is entered than the maximum
 specified, it will not be accepted and a PD.OVF character (normally
 bell) will be echoed.
@@ -4230,7 +4231,7 @@ from the 32 byte status packet pointed to by the X register. It is
 typically used to set the device operating parameters, such as echo,
 auto line feed, etc.
 
-| **SS.Size (code 2):** | Set the file size (RBFMAN-type devices) |
+| **SS.Size (code 2):** | Set the file size (RBF-type devices) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2<br>(X) = M.S. 16 bits of desired file size<br>(U) = L.S. 16 bits of desired file size |
 | **OUTPUT** | None |
@@ -4699,9 +4700,7 @@ more details.
 | --- | --- | --- |
 | **$F0** | 240 | UNIT ERROR - device unit does not exist |
 | **$F1** | 241 | SECTOR ERROR - sector number is out of range. |
-| **$F2** | 242 | WRITE PROTECT - device is write protected. |
-| **$F3** | 243 | CRC ERROR - CRC error on read or write verify |
-| **$F4** | 244 | READ ERROR - Data transfer error during disk read operation, or SCF (terminal) input buffer overrun. |
+| **$F2** | 242 | WRITE PROTECT - devSC (terminal) input buffer overrun. |
 | **$F5** | 245 | WRITE ERROR - hardware error during disk write operation. |
 | **$F6** | 246 | NOT READY - device has \"not ready\" status. |
 | **$F7** | 247 | SEEK ERROR - physical seek to non-existant sector. |
