@@ -1860,7 +1860,7 @@ device is first used by copying the option table from the device
 descriptor table associated with the specific device. They may be
 altered anytime afterwards from assembly language programs using the
 [I$SetStt](#isetstt---set-filedevice-status) and [I$GetStt](#igetstt---get-file-device-status) service requests, or
-from the keyboard using the `tmode` command. Also, all bytes transfered
+from the keyboard using the `tmode` command. Also, all bytes transferred
 in this mode will have the high order bit cleared.
 
 The following path descriptor values control the line editing functions:
@@ -3354,8 +3354,8 @@ below:
 
 |  |  |
 | --- | --- |
-| **$00 - $27           U** | ser mode service request codes. |
-| **$29 - $34           P** | rivileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
+| **$00 - $27** | User mode service request codes. |
+| **$29 - $34** | Privileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
 
 > [!NOTE]
 > These categories are defined by convention and not enforced by OS9.
@@ -3617,7 +3617,7 @@ wakeup signal to the calling process.
 | :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$IRQ |
 | **MACHINE CODE** | 103F 2A |
-| **INPUT** | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority<br>(U) = A ddress of service routine's static storage area<br>(Y) = Device IRQ service routine address<br>(D) = Address of the device status register |
+| **INPUT** | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority<br>(U) = Address of service routine's static storage area<br>(Y) = Device IRQ service routine address<br>(D) = Address of the device status register |
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -3977,7 +3977,7 @@ given below:
 
 | **SS.Opt (code 0):** | Read option section of the path descriptor |
 | --- | --- |
-| **INPUT** | (A) = Path number<br>(B) = Function code 0<br>(X) = A ddress of place to put a 32 byte status packet |
+| **INPUT** | (A) = Path number<br>(B) = Function code 0<br>(X) = Address of place to put a 32 byte status packet |
 | **OUTPUT** | Status packet |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
@@ -4624,7 +4624,7 @@ OFFSET
 | **$3** | Pascal P-Code |
 | **$4** | C I-code |
 | **$5** | Cobol I-code |
-| **$6** | Fortan I-code |
+| **$6** | Fortran I-code |
 | **$7** | 6309 Object code |
 
 
@@ -4644,7 +4644,7 @@ programming languages or user programs.
 | **HEX** | DEC |  |
 | --- | --- | --- |
 | **$C8** | 200 | PATH TABLE FULL - The file cannot be opened because the system path table is currently full. |
-| **$C9** | 201 | ILLEGAL PATH NUMBER - Number too large or for non-existant path. |
+| **$C9** | 201 | ILLEGAL PATH NUMBER - Number too large or for non-existent path. |
 | **$CA** | 202 | INTERRUPT POLLING TABLE FULL |
 | **$CB** | 203 | ILLEGAL MODE - attempt to perform I/O function of which the device or file is incapable. |
 | **$CC** | 204 | DEVICE TABLE FULL - Can't add another device |
@@ -4696,7 +4696,7 @@ more details.
 | **$F2** | 242 | WRITE PROTECT - devSC (terminal) input buffer overrun. |
 | **$F5** | 245 | WRITE ERROR - hardware error during disk write operation. |
 | **$F6** | 246 | NOT READY - device has \"not ready\" status. |
-| **$F7** | 247 | SEEK ERROR - physical seek to non-existant sector. |
+| **$F7** | 247 | SEEK ERROR - physical seek to non-existent sector. |
 | **$F8** | 248 | MEDIA FULL - insufficient free space on media. |
 | **$F9** | 249 | WRONG TYPE - attempt to read incompatible media (i.e. attempt to read double-side disk on single-side drive) |
 | **$FA** | 250 | DEVICE BUSY - non-sharable device is in use |
@@ -5029,7 +5029,7 @@ inspection There is no way to change data in a process descriptor.
 | **ASSEMBLER CALL** | OS9 F$GProcP |
 | **MACHINE CODE** | 103F 37 |
 | **INPUT** | (A) = Process ID |
-| **OUTPUT** | (Y) = Pointer to Process Descripto |
+| **OUTPUT** | (Y) = Pointer to Process Descriptor |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Translates a process ID number to the address of its process descriptor
