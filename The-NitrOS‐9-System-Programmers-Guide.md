@@ -782,12 +782,12 @@ The first nine bytes of all module headers are identical:
 
 | **MODULE OFFSET** | DESCRIPTION |
 | --- | --- |
-| **$0,$1 = S** | ync Bytes ($87,$CD). These two constant bytes are used to locate modules. |
-| **$2,$3 = M** | odule Size. The overall size of the module in bytes (includes CRC). |
-| **$4,$5 = O** | ffset to Module Name. The address of the module name string relative to the start (first sync byte) of the module. The name string can be located anywhere in the module and consists of a string of ASCII characters having the sign bit set on the last character. |
-| **$6 =** | Module Type/Language Type. See text. |
-| **$7 =** | Attributes/Revision Level. See text. |
-| **$8 =** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes |
+| **$0,$1** | Sync Bytes ($87,$CD). These two constant bytes are used to locate modules. |
+| **$2,$3** | Module Size. The overall size of the module in bytes (includes CRC). |
+| **$4,$5** | Offset to Module Name. The address of the module name string relative to the start (first sync byte) of the module. The name string can be located anywhere in the module and consists of a string of ASCII characters having the sign bit set on the last character. |
+| **$6** | Module Type/Language Type. See text. |
+| **$7** | Attributes/Revision Level. See text. |
+| **$8** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes |
 
 ### Type/language byte
 
@@ -801,7 +801,7 @@ which are for OS-9's internal use only. The type codes are:
 | **$2** | Subroutine module |
 | **$3** | Multi-module (for future use) |
 | **$4** | Data module |
-| **$5-$B U** | ser-definable |
+| **$5-$B** | User-definable |
 | **$C** | OS-9 System module |
 | **$D** | OS-9 File Manager module |
 | **$E** | OS-9 Device Driver module |
@@ -814,8 +814,8 @@ more bytes in their headers defined as follows:
 
 | **MODULE OFFSET** | DESCRIPTION |
 | --- | --- |
-| **$9,$A =** | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address |
-| **$B,$C =** | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#f.fork) and [F$Chain](#f.chain) to allocate a process' data area<br>If the module will not be directly executed by a [F$Chain](#f.chain) or [F$Fork](#f.fork) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space |
+| **$9,$A** | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address |
+| **$B,$C** | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#f.fork) and [F$Chain](#f.chain) to allocate a process' data area<br>If the module will not be directly executed by a [F$Chain](#f.chain) or [F$Fork](#f.fork) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space |
 
 ## Executable memory module format
 
@@ -1033,12 +1033,12 @@ consists of a standard module header that has a type "device descriptor"
 
 |  |  |
 | --- | --- |
-| **$9,$A = F** | ile manager name string relative address. |
-| **$B,$C = D** | evice driver name string relative address |
-| **$D =** | Mode/Capabilities. (D S PE PW PR E W R) |
-| **$E,$F,$10 = De** | vice controller absolute physical (24-bit) address |
-| **$11 =** | Number of bytes ( "n" bytes in intialization table) |
-| **$12,$12+n = I** | nitialization table |
+| **$9,$A** | File manager name string relative address. |
+| **$B,$C** | Device driver name string relative address |
+| **$D** | Mode/Capabilities. (D S PE PW PR E W R) |
+| **$E,$F,$10** | Device controller absolute physical (24-bit) address |
+| **$11** | Number of bytes ( "n" bytes in intialization table) |
+| **$12,$12+n** | Initialization table |
 
 The initialization table is copied into the "option section" of the path
 descriptor when a path to the device is opened. The values in this table
