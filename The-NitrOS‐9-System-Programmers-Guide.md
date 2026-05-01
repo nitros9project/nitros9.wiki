@@ -277,14 +277,14 @@ is recognized and assembled as the equivalent to:
 
 Service requests are divided into two categories:
 
-I/O REQUESTS perform various input/output functions. Requests of this
-type are passed by the kernel to IOMAN for processing. The symbolic
-names for this category have a "I$" prefix, for example, the "read"
-service request is called [I$Read](#iread---read-data-from-a-file-or-device).
+- **I/O requests** perform various input/output functions. Requests of this
+  type are passed by the kernel to IOMAN for processing. The symbolic
+  names for this category have a "I$" prefix, for example, the "read"
+  service request is called [I$Read](#iread---read-data-from-a-file-or-device).
 
-FUNCTION REQUESTS perform memory management, multiprogramming, and
-miscellaneous functions. Most are processed by the kernel. The symbolic
-names for this category begins with "F$".
+- **Function requests** perform memory management, multiprogramming, and
+  miscellaneous functions. Most are processed by the kernel. The symbolic
+  names for this category begins with "F$".
 
 ## Kernel memory management functions
 
