@@ -2731,8 +2731,9 @@ character.
 
 ## F$AllBit - Set bits in an allocation bit map
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllBit |
-| --- | --- |
 | **MACHINE CODE** | 103F 13 |
 | **INPUT** | (X) = Base address of allocation bit map<br>(D) = Bit number of first bit to set<br>(Y) = Bit count (number of bits to set) |
 | **OUTPUT** | None |
@@ -2746,8 +2747,9 @@ allocation bit map.
 
 ## F$Chain - Load and execute a new primary module
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Chain |
-| --- | --- |
 | **MACHINE CODE** | 103F 05 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size (256 byte pages)<br>(U) = Beginning address of parameter area<br>(A) = Lanquage / type code<br>(B) = Optional data area size (256 byte pages) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -2820,8 +2822,9 @@ description.
 
 ## F$CmpNam - Compare two names
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$CmpNam |
-| --- | --- |
 | **MACHINE CODE** | 103F 11 |
 | **INPUT** | (X) = Address of first name<br>(B) = Length of first name<br>(Y) = Address of second name |
 | **OUTPUT** | (CC) = C bit clear if the strings match |
@@ -2835,8 +2838,9 @@ set.
 
 ## F$CRC - Compute CRC
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$CRC |
-| --- | --- |
 | **MACHINE CODE** | 103F 17 |
 | **INPUT** | (X) = Starting byte address<br>(Y) = Byte count<br>(U) = Address of 3 byte CRC accumulator |
 | **OUTPUT** | CRC accumulator is updated |
@@ -2880,8 +2884,9 @@ Example C code of CRC algorithm (with 32-bit longs):
 
 ## F$DelBit - Deallocate in a bit map
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelBit |
-| --- | --- |
 | **MACHINE CODE** | 103F 14 |
 | **INPUT** | (X) = Base address of an allocation bit map<br>(D) = Bit number of first bit to clear<br>(Y) = Bit count (number of bits to clear) |
 | **OUTPUT** | None |
@@ -2895,8 +2900,9 @@ allocation bit map.
 
 ## F$Exit - Terminate the calling process
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Exit |
-| --- | --- |
 | **MACHINE CODE** | 103F 06 |
 | **INPUT** | (B) = Status code to be returned to the parent process |
 | **OUTPUT** | Process is terminated |
@@ -2915,8 +2921,9 @@ should only return an OS-9 error code or zero if no error occurred.
 
 ## F$Fork - Create a new process
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Fork |
-| --- | --- |
 | **MACHINE CODE** | 103F 03 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size<br>(U) = Beginning address of the parameter area<br>(A) = Language / Type code<br>(B) = Optional data area size (pages) |
 | **OUTPUT** | (X) = Updated past the name string<br>(A) = New process ID number |
@@ -2994,8 +3001,9 @@ table becomes full.
 
 ## F$ICPT - Set up a signal intercept trap
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$ICPT |
-| --- | --- |
 | **MACHINE CODE** | 103F 09 |
 | **INPUT** | (X) = Address of the intercept routine<br>(U) = Address of the intercept routine local storage |
 | **OUTPUT** | None |
@@ -3035,8 +3043,9 @@ processed, the handler routine should terminate with an RTI instruction.
 
 ## F$ID - Get process ID / user ID
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$ID |
-| --- | --- |
 | **MACHINE CODE** | 103F 0C |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Process ID<br>(Y) = User ID |
@@ -3051,8 +3060,9 @@ have the same user ID.
 
 ## F$LINK - Link to memory module
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LINK |
-| --- | --- |
 | **MACHINE CODE** | 103F 00 |
 | **INPUT** | (X) = Address of the module name string<br>(A) = Module type / language byte |
 | **OUTPUT** | (X) = Advanced past the module name<br>(Y) = Module entry point absolute address<br>(U) = Module header absolute address<br>(A) = Module type / language<br>(B) = Module attributes / revision level |
@@ -3079,8 +3089,9 @@ Possible errors:
 
 ## F$LOAD - Load module(s) from a file
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LOAD |
-| --- | --- |
 | **MACHINE CODE** | 103F 01 |
 | **INPUT** | (X) = Address of pathlist (file name)<br>(A) = Language / type (0 = any language / type) |
 | **OUTPUT** | (X) = Advanced past pathlist<br>(Y) = Primary module entry point address<br>(U) = Address of module header (A; - Language / type<br>(B) = Attributes / revision level |
@@ -3103,8 +3114,9 @@ and [F$LINK](#f.link) system calls.
 
 ## F$Mem - Resize data memory area
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Mem |
-| --- | --- |
 | **MACHINE CODE** | 103F 07 |
 | **INPUT** | (D) = Desired new memory area size in bytes |
 | **OUTPUT** | (Y) = Address of new memory area upper bound<br>(D) = Actual new memory area size in bytes |
@@ -3129,8 +3141,9 @@ memory relocation, and because each process has its own "address space".
 
 ## F$PErr - Print error message
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$PE |
-| --- | --- |
 | **MACHINE CODE** | 103F 0F |
 | **INPUT** | (A) = Output path number<br>(B) = Error code |
 | **OUTPUT** | None |
@@ -3147,8 +3160,9 @@ with a more elaborate reporting module. To replace this routine use the
 
 ## F$PrsNam - Parse a path name
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$PrsNam |
-| --- | --- |
 | **MACHINE CODE** | 103F 10 |
 | **INPUT** | (X) = Address of the pathlist |
 | **OUTPUT** | (X) = Updated past the optional /<br>(Y) = Address of the last character of the name + 1<br>(B) = Length of the name |
@@ -3182,8 +3196,9 @@ AFTER THE F$PrsNam CALL:
 
 ## F$SchBit - Search bit map for a free area
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SchBit |
-| --- | --- |
 | **MACHINE CODE** | 103F 12 |
 | **INPUT** | (X) = Beginning address of a bit map<br>(D) = Beginning bit number<br>(Y) = Bit count (free bit block size)<br>(U) = End of bit map address |
 | **OUTPUT** | (D) = Beginning bit number<br>(Y) = Bit count |
@@ -3197,8 +3212,9 @@ beginning bit number and size of the largest block.
 
 ## F$Send - Send a signal to another process
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Send |
-| --- | --- |
 | **MACHINE CODE** | 103F 08 |
 | **INPUT** | (A) = Receiver's process ID number<br>(B) = Signal code |
 | **OUTPUT** | None |
@@ -3235,8 +3251,9 @@ and [F$Sleep](#f.sleep) service request descriptions.
 
 ## F$Sleep - Put calling process to sleep
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Sleep |
-| --- | --- |
 | **MACHINE CODE** | 103F 0A |
 | **INPUT** | (X) = Sleep time in ticks (0 = indefinitely) |
 | **OUTPUT** | (X) = Decremented by the number of ticks that the process was asleep |
@@ -3263,8 +3280,9 @@ will resume execution when it reaches the front of the queue.
 
 ## F$SPrior - Set process priority
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SPrio |
-| --- | --- |
 | **MACHINE CODE** | 103F 0D |
 | **INPUT** | (A) = Process ID number<br>(B) = Priority: 0 = lowest 255 - highest |
 | **OUTPUT** | None |
@@ -3276,8 +3294,9 @@ another process' priority only if it has the same user ID.
 
 ## F$SSVC - Install function request
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SSVC |
-| --- | --- |
 | **MACHINE CODE** | 103F 32 |
 | **INPUT** | (Y) = Address of service request initialization table |
 | **OUTPUT** | None |
@@ -3361,8 +3380,9 @@ system and are free for user definition.
 
 ## F$SSWI - Set SWI vector
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SSWI |
-| --- | --- |
 | **MACHINE CODE** | 103F 0E |
 | **INPUT** | (A) = SWI type code<br>(X) = Address of user SWI service routine |
 | **OUTPUT** | None |
@@ -3386,8 +3406,9 @@ address of the OS-9 service call processor.
 
 ## F$STime - Set system date and time
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$STime |
-| --- | --- |
 | **MACHINE CODE** | 103F 16 |
 | **INPUT** | (X) = Address of time packet (see below) |
 | **OUTPUT** | Time/date is set |
@@ -3408,8 +3429,9 @@ packet as follows:
 
 ## F$Time - Get system date and time
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Time |
-| --- | --- |
 | **MACHINE CODE** | 103F 15 |
 | **INPUT** | (X) = Address of place to store the time packet |
 | **OUTPUT** | Time packet (see below) |
@@ -3430,8 +3452,9 @@ packet looks like:
 
 ## F$Unlink - Unlink a module
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Unlink |
-| --- | --- |
 | **MACHINE CODE** | 103F 02 |
 | **INPUT** | (U) = Address of the module header |
 | **OUTPUT** | None |
@@ -3450,8 +3473,9 @@ module directory.
 
 ## F$Wait - Wait for child process to die
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Wait |
-| --- | --- |
 | **MACHINE CODE** | 103F 04 |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Deceased child process' process ID<br>(B) = Child process' exit status code |
@@ -3475,8 +3499,9 @@ See the [F$Exit](#f.exit) description for more related information.
 
 ## F$All64 - Allocate a 64 byte memory block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$All64 |
-| --- | --- |
 | **MACHINE CODE** | 103F 30 |
 | **INPUT** | (X) = Ba se address of page table (zero if the page table has not yet been allocated) |
 | **OUTPUT** | (A) = Block number<br>(X) = Base address of page table<br>(Y) = Address of block |
@@ -3520,8 +3545,9 @@ BASE PAGE  --->   +-------------+         +-------------+
 
 ## F$AProc - Insert process in active process queue
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AProc |
-| --- | --- |
 | **MACHINE CODE** | 103F 2C |
 | **INPUT** | (X) = Address of process descriptor |
 | **OUTPUT** | None |
@@ -3541,8 +3567,9 @@ state, it is inserted according to its age.
 
 ## F$Find64 - Find a 64 byte memory block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Find64 |
-| --- | --- |
 | **MACHINE CODE** | 103F 2F |
 | **INPUT** | (X) = Address of base page<br>(A) = Block number |
 | **OUTPUT** | (Y) = Address of block |
@@ -3560,8 +3587,9 @@ Block numbers range from 1..N
 
 ## F$IODel - Delete I/O device from system
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$IODel |
-| --- | --- |
 | **MACHINE CODE** | 103F 33 |
 | **INPUT** | ( X) = Address of an I/O module (see description) |
 | **OUTPUT** | None |
@@ -3582,8 +3610,9 @@ no use for other applications.
 
 ## F$IOQU - Enter I/O queue
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$IOQU |
-| --- | --- |
 | **MACHINE CODE** | 103F 2B |
 | **INPUT** | (A) = Process Number |
 | **OUTPUT** | None |
@@ -3599,8 +3628,9 @@ wakeup signal to the calling process.
 
 ## F$IRQ - Add or remove device from IRQ table
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$IRQ |
-| --- | --- |
 | **MACHINE CODE** | 103F 2A |
 | **INPUT** | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority<br>(U) = A ddress of service routine's static storage area<br>(Y) = Device IRQ service routine address<br>(D) = Address of the device status register |
 | **OUTPUT** | None |
@@ -3642,8 +3672,9 @@ process queue again.
 
 ## F$Ret64 - Deallocate a 64 byte memory block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Ret64 |
-| --- | --- |
 | **MACHINE CODE** | 103F 31 |
 | **INPUT** | (X) = Address of the base page<br>(A) = Block number |
 | **OUTPUT** | None |
@@ -3657,8 +3688,9 @@ as described in the [F$All64](#f.all64) service request.
 
 ## F$SRqMem - System memory request
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SRqMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = Byte count |
 | **OUTPUT** | (U) = Beginning address of memory area |
@@ -3673,8 +3705,9 @@ rounded to the next 256 byte page boundary.
 
 ## F$SRtMem - Return system memory
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SRtMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (U) = Beginning address of memory to return<br>(D) = Number of bytes to return |
 | **OUTPUT** | None |
@@ -3689,8 +3722,9 @@ boundary.
 
 ## F$VModul - Verify module
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$VModul |
-| --- | --- |
 | **MACHINE CODE** | 103F 2E |
 | **INPUT** | (X) = Address of module to verify |
 | **OUTPUT** | (U) = Address of module directory entry |
@@ -3708,8 +3742,9 @@ established module.
 
 ## I$Attach - Attach a new device to the system
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Attach |
-| --- | --- |
 | **MACHINE CODE** | 103F 80 |
 | **INPUT** | (X) = Address of device name string<br>(A) = Access mode |
 | **OUTPUT** | (U) = Address of device table entry |
@@ -3748,8 +3783,9 @@ operations will be permitted as follows:
 
 ## I$ChgDir - Change working directory
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$ChgDi |
-| --- | --- |
 | **MACHINE CODE** | 103F 86 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode |
 | **OUTPUT** | None |
@@ -3778,8 +3814,9 @@ directory is changed.
 
 ## I$Close - Close a path to a file/device
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Close |
-| --- | --- |
 | **MACHINE CODE** | 103F 8F |
 | **INPUT** | (A) = Path number |
 | **OUTPUT** | None |
@@ -3801,8 +3838,9 @@ change the files/devices they correspond to.
 
 ## I$Create - Create a path to a new file
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Create |
-| --- | --- |
 | **MACHINE CODE** | 103F 83 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode<br>(B) = File attributes |
 | **OUTPUT** | (X) = Upd ated past the pathlist (trailing blanks skipped)<br>(A) = Path number |
@@ -3849,8 +3887,9 @@ cannot be used to make directory files (see [I$MakDir](#i.makdir)).
 
 ## I$Delete - Delete a file
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Delete |
-| --- | --- |
 | **MACHINE CODE** | 103F 87 |
 | **INPUT** | (X) = Address of pathlist |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
@@ -3863,8 +3902,9 @@ delete devices will result in an error.
 
 ## I$Detach - Remove a device from the system
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Detach |
-| --- | --- |
 | **MACHINE CODE** | 103F 81 |
 | **INPUT** | (U) = Address of the device table entry |
 | **OUTPUT** | None |
@@ -3885,8 +3925,9 @@ device.
 
 ## I$Dup Duplicate a path
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Dup |
-| --- | --- |
 | **MACHINE CODE** | 103F 82 |
 | **INPUT** | (A) = Path number of path to duplicate |
 | **OUTPUT** | (A) = New path number |
@@ -3902,8 +3943,9 @@ returns the synonymous path number. The path descriptor is not copied.
 
 ## I$GetStt - Get file device status
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$GetStt |
-| --- | --- |
 | **MACHINE CODE** | 103F 8D |
 | **INPUT** | (A) = Path number. (B) Status code. (Other registers depend upon status code) |
 | **OUTPUT** | (depends upon status code) |
@@ -3989,8 +4031,9 @@ the section of this manual on path descriptors.
 
 ## I$MakDir - Make a new directory
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$MakDi |
-| --- | --- |
 | **MACHINE CODE** | 103F 85 |
 | **INPUT** | (X) = Address of pathlist<br>(B) = Directory attributes |
 | **OUTPUT** | (X) = Updated path pathlist (trailing spaces skipped) |
@@ -4019,8 +4062,9 @@ the B register, which has individual bits defined as follows:
 
 ## I$Open - Open a path to a file or device
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Open |
-| --- | --- |
 | **MACHINE CODE** | 103F 84 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode (D S PE PW PR E W R) |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped)<br>(A) = Path number |
@@ -4062,8 +4106,9 @@ the access mode.
 
 ## I$Read - Read data from a file or device
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Read |
-| --- | --- |
 | **MACHINE CODE** | 103F 89 |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually read |
@@ -4093,8 +4138,9 @@ The number of bytes requested will be read unless:
 
 ## I$ReadLn - Read a text line with editing
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$ReadLn |
-| --- | --- |
 | **MACHINE CODE** | 103F 8B |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes read |
@@ -4118,8 +4164,9 @@ NOTE: For more information on line editing, see 7.1.
 
 ## I$Seek - Reposition the logical file pointer
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Seek |
-| --- | --- |
 | **MACHINE CODE** | 103F 88 |
 | **INPUT** | (A) = Path number<br>(X) = M.S. 16 bits of desired file position<br>(U) = L.S. 16 bits of desired file position |
 | **OUTPUT** | None |
@@ -4140,8 +4187,9 @@ without error.
 
 ## I$SetStt - Set file/device status
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$SetStt |
-| --- | --- |
 | **MACHINE CODE** | 103F 8E |
 | **INPUT** | (A) = Path number. (B) Function code. (Other registers depend upon function code) |
 | **OUTPUT** | (depends upon function code) |
@@ -4230,8 +4278,9 @@ variables (that define disk formats) so non-standard disks may be read.
 
 ## I$Write - Write data to file or device
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Write |
-| --- | --- |
 | **MACHINE CODE** | 103F 8A |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually written |
@@ -4247,8 +4296,9 @@ expanded.
 
 ## I$WritLn - Write line of text with editing
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$WritLn |
-| --- | --- |
 | **MACHINE CODE** | 103F 8C |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Maximum number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes written |
@@ -4674,8 +4724,9 @@ more details.
 
 ## F$AllImg - Allocate image RAM blocks
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllImg |
-| --- | --- |
 | **MACHINE CODE** | 103F 3A |
 | **INPUT** | (A) = Beginning block number<br>(B) = Number of blocks<br>(X) = Process Descriptor pointe |
 | **OUTPUT** | None |
@@ -4689,8 +4740,9 @@ contiguous.
 
 ## F$AllPrc - Allocate process descriptor
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllPrc |
-| --- | --- |
 | **MACHINE CODE** | 103F 4B |
 | **INPUT** | none |
 | **OUTPUT** | (U) = Process Descriptor pointe |
@@ -4703,8 +4755,9 @@ Allocates and initializes a 512-byte process descriptor.
 
 ## F$AllRAM - Allocate RAM blocks
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllRAM |
-| --- | --- |
 | **MACHINE CODE** | 103F 39 |
 | **INPUT** | (B) = Desired block count |
 | **OUTPUT** | (D) = Beginning RAM block numbe |
@@ -4717,8 +4770,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$AllTsk - Allocate process task number
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$AllTsk |
-| --- | --- |
 | **MACHINE CODE** | 103F 3F |
 | **INPUT** | (X) = Process Descriptor pointe |
 | **OUTPUT** | None |
@@ -4730,8 +4784,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$Boot - Bootstrap system
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Boot |
-| --- | --- |
 | **MACHINE CODE** | 103F 35 |
 | **INPUT** | none |
 | **OUTPUT** | none |
@@ -4746,8 +4801,9 @@ area which is then searched for new modules.
 
 ## F$BtMem - Bootstrap memory request
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$BtMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 36 |
 | **INPUT** | (D) = Byte count requested |
 | **OUTPUT** | (D) = Byte count granted<br>(U) = Pointer to memory allocated |
@@ -4760,8 +4816,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$ClrBlk - Clear specific block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$ClrBlk |
-| --- | --- |
 | **MACHINE CODE** | 103F 50 |
 | **INPUT** | (B) = Number of blocks<br>(U) = Address of first block |
 | **OUTPUT** | None |
@@ -4773,8 +4830,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$CpyMem - Copy external memory
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$CpyMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 1B |
 | **INPUT** | (D) = Starting Memory Block number<br>(X) = Offset in block to begin copy<br>(Y) = Byte count<br>(U) = Caller's destination buffe |
 | **OUTPUT** | None |
@@ -4785,8 +4843,9 @@ in the system may be viewed in this way.
 
 ## F$DATLog - Convert DAT block/offset to logical address
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DATLog |
-| --- | --- |
 | **MACHINE CODE** | 103F 44 |
 | **INPUT** | (B) = DAT image offset<br>(X) = Block offset |
 | **OUTPUT** | (X) = Logical address |
@@ -4800,8 +4859,9 @@ logical address.
 
 ## F$DATTmp - Make temporary DAT image
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DATTmp |
-| --- | --- |
 | **MACHINE CODE** | 103F 45 |
 | **INPUT** | (D) = Block numbe |
 | **OUTPUT** | (Y) = DAT image pointe |
@@ -4813,8 +4873,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$DelImg - Deallocate image RAM blocks
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelImg |
-| --- | --- |
 | **MACHINE CODE** | 103F 3B |
 | **INPUT** | (A) = Beginning block number<br>(B) = Block count<br>(X) = Process Descriptor pointe |
 | **OUTPUT** | None |
@@ -4827,8 +4888,9 @@ Deallocated memory from the process' address space.
 
 ## F$DelPrc - Deallocate process descriptor
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelPrc |
-| --- | --- |
 | **MACHINE CODE** | 103F 4C |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | None |
@@ -4841,8 +4903,9 @@ Returns process descriptor memory to system free memory pool.
 
 ## F$DelRam - Deallocate RAM blocks
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelRam |
-| --- | --- |
 | **MACHINE CODE** | 103F 51 |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | None |
@@ -4855,8 +4918,9 @@ Marks blocks in system memory block map as unallocated.
 
 ## F$DelTsk - Deallocate process task number
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$DelTsk |
-| --- | --- |
 | **MACHINE CODE** | 103F 40 |
 | **INPUT** | (X) = Process Descriptor pointe |
 | **OUTPUT** | None |
@@ -4869,8 +4933,9 @@ Releases the Task number in use by the process.
 
 ## F$ELink - Link using module directory entry
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$ELink |
-| --- | --- |
 | **MACHINE CODE** | 103F 4D |
 | **INPUT** | (B) = Module type<br>(X) = Pointer to module directory entry |
 | **OUTPUT** | None |
@@ -4885,8 +4950,9 @@ entry is supplied rather than a pointer to a module name.
 
 ## F$FModul - Find module directory entry
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$FModul |
-| --- | --- |
 | **MACHINE CODE** | 103F 4E |
 | **INPUT** | (A) = Module type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated past name string<br>(U) = Module directory entry pointer |
@@ -4900,8 +4966,9 @@ module name.
 
 ## F$FreeHB - Get free high block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$FreeHB |
-| --- | --- |
 | **MACHINE CODE** | 103F 3E |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointe |
 | **OUTPUT** | (A) High block numbe |
@@ -4914,8 +4981,9 @@ Searches the DAT image for the highest free block of given size.
 
 ## F$FreeLB - Get free low block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$FreeLB |
-| --- | --- |
 | **MACHINE CODE** | 103F 3D |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointe |
 | **OUTPUT** | (A) = Low block numbe |
@@ -4928,8 +4996,9 @@ Searches the DAT image for the lowest free block of given size.
 
 ## F$GBlkMp - Get system block map copy
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GBlkMp |
-| --- | --- |
 | **MACHINE CODE** | 103F 19 |
 | **INPUT** | (X) = 1024 byte buffer pointe |
 | **OUTPUT** | (D) = Numbe r of bytes per block (MMU block size dependent)<br>(Y) = Size of system's memory block map |
@@ -4940,8 +5009,9 @@ inspection.
 
 ## F$GModDr - Get module directory copy
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GModD |
-| --- | --- |
 | **MACHINE CODE** | 103F 1A |
 | **INPUT** | (X) = 2048 byte buffer pointe |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -4951,8 +5021,9 @@ inspection.
 
 ## F$GPrDsc - Get process descriptor copy
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GPrDsc |
-| --- | --- |
 | **MACHINE CODE** | 103F 18 |
 | **INPUT** | (A) = Requested process ID<br>(X) = 512 byte buffer pointer |
 | **OUTPUT** | None |
@@ -4963,8 +5034,9 @@ inspection There is no way to change data in a process descriptor.
 
 ## F$GProcP - Get process pointer
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$GProcP |
-| --- | --- |
 | **MACHINE CODE** | 103F 37 |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | (Y) = Pointer to Process Descripto |
@@ -4978,8 +5050,9 @@ in the system address space.
 
 ## F$LDABX - Load A from 0,1 in task B
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDABX |
-| --- | --- |
 | **MACHINE CODE** | 103F 49 |
 | **INPUT** | (B) = Task number<br>(X) = Data pointe |
 | **OUTPUT** | (A) = Data byte at 0,X in task's address space |
@@ -4994,8 +5067,9 @@ current process's memory in a system state routine.
 
 ## F$LDAXY - Load A \[X, \[Y\] \]
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDAXY |
-| --- | --- |
 | **MACHINE CODE** | 103F 46 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointe |
 | **OUTPUT** | (A) = data byte at (X) offset of (Y) |
@@ -5009,8 +5083,9 @@ Returns one data byte in the memory block specified by the DAT image in
 
 ## F$LDAXYP - Load A \[X+, \[Y\] \]
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDAXYP |
-| --- | --- |
 | **MACHINE CODE** | 103F 47 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointe |
 | **OUTPUT** | (A) = Data byte at (X) offset of (Y)<br>(X) = incremented by one |
@@ -5024,8 +5099,9 @@ an offset in the memory block described by the DAT image at (Y).
 
 ## F$LDDDXY - Load D \[D+X, \[Y\] \]
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$LDDDXY |
-| --- | --- |
 | **MACHINE CODE** | 103F 48 |
 | **INPUT** | (D) = Offset to offset<br>(X) = Offset<br>(Y) = DAT image pointe |
 | **OUTPUT** | (D) = bytes address by [D+X,Y] |
@@ -5039,8 +5115,9 @@ to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 
 ## F$MapBlk - Map specific block
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$MapBlk |
-| --- | --- |
 | **MACHINE CODE** | 103F 4F |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | (U) = Address of first block |
@@ -5054,8 +5131,9 @@ space.
 
 ## F$Move - Move data (low bound first)
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$Move |
-| --- | --- |
 | **MACHINE CODE** | 103F 38 |
 | **INPUT** | (A) = Source Task number<br>(B) = Destination Task number<br>(X) = Source pointer<br>(Y) = Byte count<br>(U) = Destination pointe |
 | **OUTPUT** | None |
@@ -5069,8 +5147,9 @@ System's to User's, or vice-versa.
 
 ## F$RelTsk - Release task number
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$RelTsk |
-| --- | --- |
 | **MACHINE CODE** | 103F 43 |
 | **INPUT** | (B) = Task numbe |
 | **OUTPUT** | None |
@@ -5085,8 +5164,9 @@ Releases the specified DAT Task number.
 
 DAT task number.
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$ResTsk |
-| --- | --- |
 | **MACHINE CODE** | 103F 42 |
 | **INPUT** | none |
 | **OUTPUT** | (B) = Task numbe |
@@ -5099,8 +5179,9 @@ Finds a free DAT task number.
 
 ## F$SetImg - Set process DAT image
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SetImg |
-| --- | --- |
 | **MACHINE CODE** | 103F 3C |
 | **INPUT** | (A) = Beginning image block number<br>(B) = Block count<br>(X) = Process Descriptor pointer (U) New image pointe |
 | **OUTPUT** | None |
@@ -5112,8 +5193,9 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$SetTsk - Set process task DAT registers
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SetTsk |
-| --- | --- |
 | **MACHINE CODE** | 103F 41 |
 | **INPUT** | (X) = Process Descriptor pointe |
 | **OUTPUT** | None |
@@ -5126,8 +5208,9 @@ Sets the process Task DAT registers.
 
 ## F$SLink - System link
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SLink |
-| --- | --- |
 | **MACHINE CODE** | 103F 34 |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated Name string pointer<br>(Y) = Module Entry point<br>(U) = Module pointer |
@@ -5141,8 +5224,9 @@ address space into the Address space that contains its name.
 
 ## F$SRqMem - System memory request
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SRqMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = byte count of requested memory |
 | **OUTPUT** | (D) = byte count of memory granted<br>(U) = pointer to memory block allocated |
@@ -5157,8 +5241,9 @@ semi-permanent system memory.
 
 ## F$SRtMem - System memory return
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SRtMem |
-| --- | --- |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (D) = Byte count of memory being returned<br>(U) = Address of memory block being returned |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5171,8 +5256,9 @@ it is no longer needed.
 
 ## F$STABX - Store A at 0,X in task B
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$STABX |
-| --- | --- |
 | **MACHINE CODE** | 103F 4A |
 | **INPUT** | (A) = Data byte to store in Task's address space<br>(B) = Task number<br>(X) = Logical address in task's address space to store |
 | **OUTPUT** | None |
@@ -5187,8 +5273,9 @@ current address space.
 
 ## F$SUser Set user ID number
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$SUse |
-| --- | --- |
 | **MACHINE CODE** | 103F 1C |
 | **INPUT** | (Y) = desired User ID numbe |
 | **OUTPUT** | None |
@@ -5198,8 +5285,9 @@ Alters the current user ID to that specified, without error checking.
 
 ## F$UnLoad - Unlink module by name
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 F$UnLoad |
-| --- | --- |
 | **MACHINE CODE** | 103F 1D |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name pointe |
 | **OUTPUT** | None |
@@ -5212,8 +5300,9 @@ supplied rather than the address of the module header.
 
 ## I$DeletX - Delete a file
 
+|  |  |
+| :--- | :--- |
 | **ASSEMBLER CALL** | OS9 I$Deletx |
-| --- | --- |
 | **MACHINE CODE** | 103F 90 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
