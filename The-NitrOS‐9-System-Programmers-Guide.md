@@ -525,17 +525,13 @@ one-byte numeric value. Some of the signal codes (values) have
 predefined meanings, but all the rest are user-defined. The defined
 signal codes are:
 
-```
-0 = KILL (non-interceptable process abort)
-
-1 = WAKEUP - wake up sleeping process
-
-2 = KEYBOARD ABORT
-
-3 = KEYBOARD INTERRUPT
-
-4 - 255 USER DEFINED
-```
+| **Code** | **Description** |
+| --- | --- |
+| **0** | KILL - non-interceptable process abort |
+| **1** | WAKEUP - wake up sleeping process |
+| **2** | KEYBOARD ABORT |
+| **3** | KEYBOARD INTERRUPT |
+| **4 - 255** | USER DEFINED |
 
 When a signal is sent to a process, the signal is noted and saved in the
 process descriptor. If the process is in the sleeping or waiting state,
