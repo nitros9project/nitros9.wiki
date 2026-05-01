@@ -190,11 +190,11 @@ to be performed.
 
 The third level is the File Manager level. File managers perform I/O
 request processing for similar classes of I/O devices. The Random Block
-File Manager (`RBF`) processes all disk-type device functions, and the
-Sequential Character File Manager (`SCF`) handles all non-mass storage
+File Manager (`rbf`) processes all disk-type device functions, and the
+Sequential Character File Manager (`scf`) handles all non-mass storage
 devices that basically operate a character at a time, such as terminals
 and printers. The user can add additional File Managers to handle
-classes of devices not covered by `SCF` or `RBF`.
+classes of devices not covered by `scf` or `rbf`.
 
 The fourth level is the Device Driver Level. Device drivers handle basic
 physical I/O functions for specific I/O controller hardware. Standard
@@ -244,7 +244,7 @@ The kernel's main functions are:
 Notice that input/output functions were not included in the list above;
 this is because the kernel does not directly process them. The kernel
 passes I/O service requests directly to another the Input/Output Manager
-(`IOMAN`) module for processing.
+(`ioman`) module for processing.
 
 After a hardware reset, the kernel will initialize the system which
 involves: locating ROMs in memory, determining the amount of RAM
@@ -278,7 +278,7 @@ is recognized and assembled as the equivalent to:
 Service requests are divided into two categories:
 
 - **I/O requests** perform various input/output functions. Requests of this
-  type are passed by the kernel to `IOMAN` for processing. The symbolic
+  type are passed by the kernel to `ioman` for processing. The symbolic
   names for this category have a "I$" prefix, for example, the "read"
   service request is called [I$Read](#iread---read-data-from-a-file-or-device).
 
@@ -573,7 +573,7 @@ opportunity to process the previously pending signal.
 Interrupt processing is another important function of the kernel. All
 hardware interrupts are vectored to specific processing routines. IRQ
 interrupts are handled by a prioritized polling system (actually part of
-`IOMAN`) which automatically identifies the source of the interrupt and
+`ioman`) which automatically identifies the source of the interrupt and
 dispatches to the associated user or system defined service routine. The
 real-time clock will generate IRQ interrupts. SWI, SWI2, and SWI3
 interrupts are vectored to user-definable addresses which are "local" to
@@ -704,7 +704,7 @@ request that can be executed only when OS-9 is in System Mode (which is
 the case when device drivers are executed).
 
 > [!NOTE]
-> The actual code for the interrupt polling system is located in the `IOMAN`
+> The actual code for the interrupt polling system is located in the `ioman`
 > module. The kernel P1 and P2 modules contain the physical interrupt
 > processing routines.
 
@@ -896,7 +896,7 @@ entered into the module directory.
 OS-9 has a unified I/O system that provides system-wide
 hardware-independent I/O services for user programs and OS-9 itself. All
 I/O service requests (system call) are received by the kernel and passed
-to the Input/Output Manager (`IOMAN`) module for processing `IOMAN` performs
+to the Input/Output Manager (`ioman`) module for processing `ioman` performs
 some processing (such as allocating data structures for the I/O path)
 and calls the file managers and device drivers to do much of the actual
 work. File manager, device driver, and device descriptor modules are
@@ -937,19 +937,19 @@ hierarchical, as illustrated below:
  RBF Device Descriptors        SCF Device Descriptors
 ```
 
-## The input/output manager (`IOMAN`)
+## The input/output manager (`ioman`)
 
-The Input/output Manager (`IOMAN`) module provides the first level of
+The Input/output Manager (`ioman`) module provides the first level of
 service for I/O system calls by routing data on I/O paths from processes
 to/from the appropriate file managers and device drivers. It maintains
 two important internal OS-9 data structures: the device table and the
 path table. This module is used in all OS-9 Level One systems and should
 never be modified.
 
-When a path is opened, `IOMAN` attempts to link to a memory module having
+When a path is opened, `ioman` attempts to link to a memory module having
 the device name given (or implied) in the pathlist. This module is the
 device's descriptor, which contains the names of the device driver and
-file manager for the device. This information is saved by `IOMAN` so
+file manager for the device. This information is saved by `ioman` so
 subsequent system calls can be routed to these modules.
 
 ## File managers
@@ -971,10 +971,10 @@ The file managers are reentrant and one file manager may be used for an
 entire class of devices having similar operational characteristics. The
 two standard OS-9 file managers are:
 
-`RBF`: The Random Block File Manager which operates random-access,
+`rbf`: The Random Block File Manager which operates random-access,
 block-structured devices such as disk systems, bubble memories, etc.
 
-`SCF`: Sequential Character File Manager which is used with
+`scf`: Sequential Character File Manager which is used with
 single-character-oriented devices such as CRT or hardcopy terminals,
 printers, modems etc.
 
@@ -1037,7 +1037,7 @@ consists of a standard module header that has a type "device descriptor"
 The initialization table is copied into the "option section" of the path
 descriptor when a path to the device is opened. The values in this table
 may be used to define the operating parameters that are changeable by
-the OS9 [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status) service
+the `OS9` [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status) service
 requests. For example, a terminal's initialization parameters define
 which control characters are used for backspace, delete, etc. The
 maximum size of initialization table which may be used is 32 bytes. If
@@ -1110,7 +1110,7 @@ Every open path is represented by a data structure called a path
 descriptor ("PD"). It contains the information required by the file
 managers and device drivers to perform I/O functions. Path descriptors
 are exactly 64 bytes long and are dynamically allocated and deallocated
-by `IOMAN` as paths are opened and closed.
+by `ioman` as paths are opened and closed.
 
 PDs are INTERNAL data structures that are not normally referenced from
 user or applications programs. In fact, it is almost impossible to
@@ -1146,23 +1146,23 @@ be altered later by user programs by means of the [I$GetStt](#igetstt---get-file
 and [I$SetStt](#isetstt---set-filedevice-status) system calls.
 
 These two sections are defined each file manager's in the assembly
-language equate file (`SCFDefs` for `SCF` and `RBFDefs` for `RBF`).
+language equate file (`SCFDefs` for `scf` and `RBFDefs` for `rbf`).
 
 # Random block file manager
 
-The Random Block File Manager (`RBF`) is a file manager module that
+The Random Block File Manager (`rbf`) is a file manager module that
 supports random access block-oriented mass storage devices such as disk
 systems, bubble memory systems, and high-performance tape systems.
-`RBF` can handle any number or type of such systems simultaneously. It
-is a reentrant subroutine package called by `IOMAN` for I/O service
+`rbf` can handle any number or type of such systems simultaneously. It
+is a reentrant subroutine package called by `ioman` for I/O service
 requests to random-access devices. It is responsible for maintaining the
 logical and physical file structures.
 
-In the course of normal operation, `RBF` requests allocation and
+In the course of normal operation, `rbf` requests allocation and
 deallocation of 256-byte data buffers; usually one is required for each
-open file. When physical I/O functions are necessary, `RBF` directly
+open file. When physical I/O functions are necessary, `rbf` directly
 calls the subroutines in the associated device drivers. All data
-transfers are performed using 256-byte data blocks. `RBF` does not
+transfers are performed using 256-byte data blocks. `rbf` does not
 directly deal with physical addresses such as tracks, cylinders, etc.
 Instead, it passes to device driver modules address parameters using a
 standard address called a "logical sector number", or "LSN". LSNs are
@@ -1170,7 +1170,7 @@ integers in the range of 0 to n-1, where n is the maximum number of
 sectors on the media. The driver is responsible for translating the
 logical sector number to actual cylinder/track/sector values.
 
-Because `RBF` is designed to support a wide range of devices having
+Because `rbf` is designed to support a wide range of devices having
 different performance and storage capacity, it is highly
 parameter-driven. The physical parameters it uses are stored on the
 media itself. On disk systems, this information is written on the first
@@ -1301,10 +1301,10 @@ Every mass-storage media must have a master directory called the "root
 directory". The beginning logical sector number of this directory is
 stored in the identification sector, as previously described.
 
-## `RBF` definitions of the path descriptor.
+## `rbf` definitions of the path descriptor.
 
 The table below describes the usage of the file-manager-reserved section
-of path descriptors used by `RBF`.
+of path descriptors used by `rbf`.
 
 Universal section (same for all file managers):
 
@@ -1318,7 +1318,7 @@ Universal section (same for all file managers):
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-`RBF` path descriptor definitions:
+`rbf` path descriptor definitions:
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1331,7 +1331,7 @@ Universal section (same for all file managers):
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
 | **PD.DTB** | $lD | 2 | Address of drive table |
 
-`RBF` option section definitions (copied from device descriptor):
+`rbf` option section definitions (copied from device descriptor):
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
@@ -1364,27 +1364,27 @@ State Flag (PD.SMF): the bits of this byte are defined as:
     bit 2 = set if descriptor sector in buffer
 
 The first section of the path descriptor is universal for all file
-managers, the second and third sections are defined by `RBF` and
-`RBF`-type device drivers. The option section of the path descriptor
+managers, the second and third sections are defined by `rbf` and
+`rbf`-type device drivers. The option section of the path descriptor
 contains many device operating parameters which may be read and/or
-written by the OS9 [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
-service requests. This section is initialized by `IOMAN` which copies the
+written by the `OS9` [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
+service requests. This section is initialized by `ioman` which copies the
 initialization table of the device descriptor into the option section of
 the path descriptor when a path to a device is opened. Any values not
 determined by this table will default to zero.
 
-## `RBF` device descriptor modules
+## `rbf` device descriptor modules
 
 This section describes the definitions and use of the initialization
-table contained in device descriptor modules for `RBF`-type devices.
+table contained in device descriptor modules for `rbf`-type devices.
 
 | **Module Offset** |  |  |  |
 | --- | --- | --- | --- |
 | **0-$11** |  |  | Standard Device Descriptor Module Header |
-| **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=`SCF` 1=`RBF` 2=PIPE 3=SBF) |
+| **$12** | IT.DTP | RMB 1 | DEVICE TYPE (0=`scf` 1=`rbf` 2=PIPE 3=SBF) |
 | **$13** | IT.DRV | RMB 1 | DRIVE NUMBER |
 | **$14** | IT.STP | RMB 1 | STEP RATE |
-| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See `RBF` path descriptor) |
+| **$15** | IT.TYP | RMB 1 | DEVICE TYPE (See `rbf` path descriptor) |
 | **$16** | IT.DNS | RMB 1 | MEDIA DENSITY (0 - SINGLE, 1-DOUBLE) |
 | **$17** | IT.CYL | RMB 2 | NUMBER OF CYLINDERS (TRACKS) |
 | **$19** | IT.SID | RMB 1 | NUMBER OF SURFACES (SIDES) |
@@ -1431,16 +1431,16 @@ Digital floppy disk controller IC:
 IT.SAS - This value specifies the minimum number of sectors to be
 allocated at any one time.
 
-## `RBF`-type device drivers
+## `rbf`-type device drivers
 
-An `RBF` type device driver module contains a package of subroutines that
+An `rbf` type device driver module contains a package of subroutines that
 perform sector oriented I/O to or from a specific hardware controller.
 These modules are usually reentrant so that one copy of the module can
 simultaneously run several different devices that use identical I/O
-controllers. `IOMAN` will allocate a static storage area for each device
+controllers. `ioman` will allocate a static storage area for each device
 (which may control several drives). The size of the storage area is
 given in the device driver module header. Some of this storage area will
-be used by `IOMAN` and `RBF`, the device driver is free to use the
+be used by `ioman` and `rbf`, the device driver is free to use the
 remainder in any manner. This static storage is used as follows:
 
 | **Offset** | ORG 0 |  |  |
@@ -1458,14 +1458,14 @@ remainder in any manner. This static storage is used as follows:
 > V.PAGE through V.USER are predefined in the `OS9Defs` file.
 > V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
 
-V.PAGE, V.PORT These three bytes are defined by `IOMAN` as the 24-bit
+V.PAGE, V.PORT These three bytes are defined by `ioman` as the 24-bit
 device address.
 
 V.LPRC This location contains the process ID of the last process to use
-the device. Not used by `RBF`-type device drivers.
+the device. Not used by `rbf`-type device drivers.
 
 V.BUSY This location contains the process ID of the process currently
-using the device. Defined by `RBF`.
+using the device. Defined by `rbf`.
 
 V.WAKE This location contains the process-ID of any process that is
 waiting for the device to complete I/O (0 = NO PROCESS WAITING). Defined
@@ -1473,14 +1473,14 @@ by device driver.
 
 V.NDRV This location contains the number of drives that the controller
 can use. Defined by the device driver as the maximum number of drives
-that the controller can work with. `RBF` will assume that there is a
+that the controller can work with. `rbf` will assume that there is a
 drive table for each drive. Also see the driver `INIT` routine in this
 section.
 
 TABLES This area contains one table for each drive that the controller
-will handle (`RBF` will assume that there are as many tables as
+will handle (`rbf` will assume that there are as many tables as
 indicated by V.NDRV). Some time after the driver `INIT` routine has been
-called, `RBF` will issue a request for the driver to read the
+called, `rbf` will issue a request for the driver to read the
 identification sector (logical sector zero) from a drive. At this time
 the driver will initialize the corresponding drive table by copying the
 first part of the identification sector (up to DD.SIZ) into it, Also see
@@ -1558,13 +1558,13 @@ DD.RES RESERVED FOR FUTURE USE
 V.TRAK This location contains the current track which the head is on and
 is updated by the driver.
 
-V.BMB This location is used by `RBF` to indicate whether or not the
+V.BMB This location is used by `rbf` to indicate whether or not the
 disk allocation bit map is currently in use (0 = not in use). The disk
 driver routines must not alter this location.
 
-## `RBF` device drivers
+## `rbf` device drivers
 
-As with all device drivers, `RBF`-type device drivers use a standard
+As with all device drivers, `rbf`-type device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $E). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -1712,7 +1712,7 @@ corresponding drive table as shown for the READ routine.
 | **FUNCTION** | GET/SET DEVICE STATUS |
 
 These routines are wild card calls used to get (set) the device's
-operating parameters as specified for the OS9 [I$GetStt](#igetstt---get-file-device-status) and
+operating parameters as specified for the `OS9` [I$GetStt](#igetstt---get-file-device-status) and
 [I$SetStt](#isetstt---set-filedevice-status) service requests.
 
 It may be necessary to examine or change the register stack which
@@ -1764,7 +1764,7 @@ writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) serv
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device driver module branch
-table and is not called directly by `RBF`, it is an key routine in
+table and is not called directly by `rbf`, it is an key routine in
 interrupt-driven device drivers. Its function is to:
 
 1\. Service device interrupts.
@@ -1818,7 +1818,7 @@ bit logical sector number of the bootstrap file from DD.BT.
 is contained in one logically contiguous block beginning at the logical
 sector specified in DD.BT and extending for (DD.BSZ/256+1) sectors.
 
-4\. Use the OS9 [F$SRqMem](#fsrqmem---system-memory-request) service request to request the
+4\. Use the `OS9` [F$SRqMem](#fsrqmem---system-memory-request) service request to request the
 memory area where the boot file will be loaded into.
 
 5\. Read the boot file into this memory area.
@@ -1827,24 +1827,24 @@ memory area where the boot file will be loaded into.
 
 # Sequential character file manager
 
-The Sequential Character File Manager (`SCF`) is the OS-9 file manager
+The Sequential Character File Manager (`scf`) is the OS-9 file manager
 module that supports devices that operate on a character-by-character
-basis, such as terminals, printers, modems, etc. `SCF` can handle any
+basis, such as terminals, printers, modems, etc. `scf` can handle any
 number or type of such devices. It is a reentrant subroutine package
-called by `IOMAN` for I/O service requests to sequential
+called by `ioman` for I/O service requests to sequential
 character-oriented devices. It includes the extensive input and output
 editing functions typical of line-oriented operation such as: backspace,
 line delete, repeat line, auto line feed. Screen pause, return delay
 padding, etc.
 
-Standard OS-9 systems are supplied with `SCF` and two `SCF`-type device
+Standard OS-9 systems are supplied with `scf` and two `scf`-type device
 driver modules: ACIA, which run 6850 serial interfaces, and PIA, which
 drives a 6821-type parallel interface for printers.
 
-## `SCF` line editing functions
+## `scf` line editing functions
 
 [I$Read](#iread---read-data-from-a-file-or-device) and [I$Write](#iwrite---write-data-to-file-or-device) service requests (which
-correspond to Basic09 GET and PUT statements) to `SCF`-type devices
+correspond to Basic09 GET and PUT statements) to `scf`-type devices
 pass data to/from the device without any modification, except that
 keyboard interrupt, keyboard abort, and pause character are filtered out
 of the input (editing is disabled if the corresponding character in the
@@ -1854,7 +1854,7 @@ bits are passed as sent/received.
 
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) and [I$WritLn](#iwritln---write-line-of-text-with-editing) service requests
 (which correspond to Basic09 INPUT, PRINT, READ and WRITE statements) to
-`SCF`-type devices perform full line editing of all functions enabled
+`scf`-type devices perform full line editing of all functions enabled
 for the particular device. These functions are initialized when the
 device is first used by copying the option table from the device
 descriptor table associated with the specific device. They may be
@@ -1880,30 +1880,30 @@ sent.
 If PD.PAU \<\> 0, Auto page pause will occur after every PD.PAU lines
 since the last input.
 
-If PD.BSP \<\> 0, `SCF` will recognize PD.BSP as the "input" backspace
+If PD.BSP \<\> 0, `scf` will recognize PD.BSP as the "input" backspace
 character, and will echo PD.BSE (the backspace echo character) if PD.BSO
 = 0, or PD.BSE, space, PD.BSE if PD.BSO \<\> 0.
 
-If PD.DEL \<\> 0, `SCF` will recognize PD.DEL the delete line character
+If PD.DEL \<\> 0, `scf` will recognize PD.DEL the delete line character
 (on input), and echo the backspace sequence over the entire line if
 PD.DLO = 0, or echo CR/LF if PD.DLO \<\> 0.
 
 PD.EOR defines the end of record character. This is the last character
 an each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and terminates the output
 ([I$WritLn](#iwritln---write-line-of-text-with-editing)) when this character is sent. Normally PD.EOR
-will be set to $0D. If it is set to zero, `SCF`'s [I$ReadLn](#ireadln---read-a-text-line-with-editing)
+will be set to $0D. If it is set to zero, `scf`'s [I$ReadLn](#ireadln---read-a-text-line-with-editing)
 will NEVER terminate, unless an EOF occurs.
 
-If PD.EOF \<\> 0, it defines the end of file character. `SCF` will
+If PD.EOF \<\> 0, it defines the end of file character. `scf` will
 return an end-of-file error on [I$Read](#iread---read-data-from-a-file-or-device) or
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) if this is the first (and only) character input.
 It can be disabled by setting its value to zero.
 
-If PD.RPR \<\> 0, `SCF` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
+If PD.RPR \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will, upon receipt of
 this character, echo a carriage return \[optional line feed\], and then
 reprint the current line.
 
-If PD.DUP \<\> 0, `SCF` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
+If PD.DUP \<\> 0, `scf` ([I$ReadLn](#ireadln---read-a-text-line-with-editing)) will duplicate whatever
 is in the input buffer through the first "PD.EOR" character.
 
 If PD.PSC \<\> 0, output is suspended before the next "PD.EOR" character
@@ -1936,10 +1936,10 @@ its input byte count without finding a "PD.EOR" character.
 Device descriptors may be inspected to determine the default settings
 for these values for specific devices.
 
-## `SCF` definitions of the path descriptor
+## `scf` definitions of the path descriptor
 
-The table below describes the path descriptors used by `SCF` and
-`SCF`-type device drivers.
+The table below describes the path descriptors used by `scf` and
+`scf`-type device drivers.
 
 Universal section (same for all file managers):
 
@@ -1953,7 +1953,7 @@ Universal section (same for all file managers):
 | **PD.RGS** | $06 | 2 | Address of callers register stack |
 | **PD.BUF** | $08 | 2 | Buffer address |
 
-`SCF` path descriptor definitions:
+`scf` path descriptor definitions:
 
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
@@ -1964,7 +1964,7 @@ Universal section (same for all file managers):
 | **PD.STS** | $10 | 2 | Status routine module address |
 | **PD.STM** | $12 | 2 | Reserved for status routine |
 
-`SCF` option section definitions:
+`scf` option section definitions:
 
 | **Name** | Offset | Size | Description |
 | --- | --- | --- | --- |
@@ -1994,10 +1994,10 @@ Universal section (same for all file managers):
 | **PD.ERR** | $3A | 1 | Most recent I/O error status |
 
 The first section is universal for all file managers, the second and
-third section are specific for `SCF` and `SCF`-type device drivers.
+third section are specific for `scf` and `scf`-type device drivers.
 The option section of the path descriptor contains many device operating
 parameters which may be read or written by the OS9
-[I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. `IOMAN`
+[I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. `ioman`
 initializes this section when a path is opened to a device by copying
 the corresponding device descriptor initialization table. Any values not
 determined by this table will default to zero.
@@ -2005,15 +2005,15 @@ determined by this table will default to zero.
 Special editing functions may be disabled by setting the corresponding
 control character value to zero.
 
-## `SCF` device descriptor modules
+## `scf` device descriptor modules
 
-Device descriptor modules for `SCF`-type devices contain the device
+Device descriptor modules for `scf`-type devices contain the device
 address and an initialization table which defines initial values for the
 I/O editing features, as listed below.
 
 | **MODULE OFFSET** |  | ORG $12 |  |
 | --- | --- | --- | --- |
-| **$12** | IT.DVC | RMB 1 | DEVICE CLASS (0=`SCF` 1=`RBF` 2=PIPE 3=SBF) |
+| **$12** | IT.DVC | RMB 1 | DEVICE CLASS (0=`scf` 1=`rbf` 2=PIPE 3=SBF) |
 | **$13** | IT.UPC | RMB 1 | CASE (0=BOTH, 1=UPPER ONLY) |
 | **$14** | IT.BSO | RMB 1 | BACK SPACE (0=BSE, 1=BSE,SP,BSE) |
 | **$15** | IT.DLO | RMB 1 | DELETE (0=BSE OVER LINE, 1=CR) |
@@ -2041,23 +2041,23 @@ I/O editing features, as listed below.
 
 NOTES:
 
-`SCF` editing functions will be "turned off" if the corresponding special
+`scf` editing functions will be "turned off" if the corresponding special
 character is a zero. For example, it IT.EOF was a zero, there would be
 no end of file character.
 
 IT.PAR is typically used to initialize the device's control register
 when a path is opened to it.
 
-## `SCF` device driver storage definitions
+## `scf` device driver storage definitions
 
-An `SCF`-type device driver module contains a package of subroutines
+An `scf`-type device driver module contains a package of subroutines
 that perform raw I/O transfers to or from a specific hardware
 controller. These modules are usually reentrant so that one copy of the
 module can simultaneously run several different devices that use
-identical I/O controllers. For each "incarnation" of the driver, `IOMAN`
+identical I/O controllers. For each "incarnation" of the driver, `ioman`
 will allocate a static storage area for that device. The size of the
 storage area is given in the device driver module header. Some of this
-storage area will be used by `IOMAN` and `SCF`, the device driver is free
+storage area will be used by `ioman` and `scf`, the device driver is free
 to use the remainder in any way (typically as variables and butters).
 This static storage is defined as:
 
@@ -2076,20 +2076,20 @@ This static storage is defined as:
 | **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
 | **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
 | **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
-| **$F** | V.`SCF` | EQU . | END OF `SCF` DEFINITIONS |
+| **$F** | V.`scf` | EQU . | END OF `scf` DEFINITIONS |
 
-V.PAGE, V.PORT These three bytes are defined by `IOMAN` to be the 24 bit
+V.PAGE, V.PORT These three bytes are defined by `ioman` to be the 24 bit
 device address.
 
 V.LPRC This location contains the process ID of the last process to use
 the device. The IRQ service routine is responsible for sending this
 process the proper signal in case a "QUIT" character or an "INTERRUPT"
-character is received. Defined by `SCF`.
+character is received. Defined by `scf`.
 
 V. BUSY This location contains the process ID of the process currently
-using the device (zero if it is not being used). This is used by `SCF`
+using the device (zero if it is not being used). This is used by `scf`
 to prevent more than one process from using the device at the same
-moment. Defined by `SCF`.
+moment. Defined by `scf`.
 
 V.WAKE This location contains the process ID of any process that is
 waiting for the device to complete I/O (or zero if there is none
@@ -2099,40 +2099,40 @@ by the device driver.
 
 V.TYPE This location contains any special characteristics of a device.
 It is typically used as a value to initialize the device control
-register, for parity etc. It is defined by `SCF` which copies its value
+register, for parity etc. It is defined by `scf` which copies its value
 from PD.PAR in the path descriptor.
 
 V.LINE This location contains the number of lines left till end of page.
-Paging is handled by `SCF` and not by the device driver.
+Paging is handled by `scf` and not by the device driver.
 
-V.PAUS This location is a flag used by `SCF` to indicate that a pause
+V.PAUS This location is a flag used by `scf` to indicate that a pause
 character has been received. Setting its value to anything other than
-zero will cause `SCF` to stop transmitting characters at the end of the
+zero will cause `scf` to stop transmitting characters at the end of the
 next line. Device driver input routines must set V.PAUS in the ECHO
-device's static storage area. `SCF` will check this value in the ECHO
+device's static storage area. `scf` will check this value in the ECHO
 device's static storage when output is sent.
 
 V.DEV2 This location contains the address of the ECHO (attached)
 device's static storage area. Typically the device and the attached
 device are one and the same. However they may be different as in the
-case of a keyboard and a memory mapped video display. Defined by `SCF`.
+case of a keyboard and a memory mapped video display. Defined by `scf`.
 
-V.INTR Keyboard interrupt character. It is defined by `SCF`, which
+V.INTR Keyboard interrupt character. It is defined by `scf`, which
 copies its value from PD.INT in the path descriptor.
 
-V.QUIT Keyboard abort character. It is defined by `SCF` which copies
+V.QUIT Keyboard abort character. It is defined by `scf` which copies
 its value from PD.QUT in the path descriptor.
 
-V.PCHR Pause character. It is defined by `SCF` which copies its value
+V.PCHR Pause character. It is defined by `scf` which copies its value
 from PD.PSC in the path descriptor.
 
 V.ERR This location is used to accumulate I/O errors. Typically it is
 used by the IRQ service routine to record errors so that they may be
-reported later when `SCF` calls one of the device driver routines.
+reported later when `scf` calls one of the device driver routines.
 
-## `SCF` device driver subroutines
+## `scf` device driver subroutines
 
-As with all device drivers. `SCF` device drivers use a standard
+As with all device drivers. `scf` device drivers use a standard
 executable memory module format with a module type of "device driver"
 (CODE $5). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
@@ -2165,13 +2165,13 @@ parameters.
 1\. Initialize the device static storage.
 
 2\. Place the IRQ service routine on the IRQ polling list by using the
-OS9 [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
+`OS9` [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
 
 3\. Initialize the device control registers (enable interrupts if
 necessary).
 
 > [!NOTE]
-> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `IOMAN` and `SCFMAN`.
+> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `ioman` and `SCFMAN`.
 
 ### NAME: READ
 
@@ -2231,7 +2231,7 @@ send a wake up signal to that process.
 This routine is a wild card call used to get (set) the device parameters
 specified in the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
 service requests. Currently all of the function codes defined by
-Microware for `SCF`-type devices are handled by `IOMAN` or `SCF`. Any codes
+Microware for `scf`-type devices are handled by `ioman` or `scf`. Any codes
 not defined by Microware will be passed to the device driver.
 
 It may be necessary to examine or change the register packet which
@@ -2283,7 +2283,7 @@ routine)
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device drivers branch table
-and not called directly from `SCF`, it is an important routine in
+and not called directly from `scf`, it is an important routine in
 device drivers. The main things that it does are:
 
 1.  Service the device interrupts (receive data from device or send data
@@ -2563,7 +2563,7 @@ modules may also require adaptation to match device addresses and
 initialization required by the target system.
 
 A `CLOCK` module may be adapted from a standard version, or a new one may
-be created. All other component modules, such as `IOMAN`, `RBF`, `SCF`,
+be created. All other component modules, such as `ioman`, `rbf`, `scf`,
 Shell, and utilities seldom require modification.
 
 ## Using OS-9 in ROM-based systems
@@ -2586,19 +2586,19 @@ a.  Include `OS9P1`, `OS9P2`, `SYSGO`, and `INIT`. These modules are required in
     any OS-9 system.
 
 b.  If the target system is perform any I/O or interrupt functions
-    include `IOMAN`.
+    include `ioman`.
 
 c.  If the target system is to perform I/O to character-oriented I/O
-    devices using ACIAs, PIAs, etc., include `SCF`, required device
+    devices using ACIAs, PIAs, etc., include `scf`, required device
     drivers (such as ACIA and PIA, and/or your own), and device
     descriptors as needed (such as TERM, T1, P, and/or your own). If
     device addresses and/or initialization functions need to be changed,
     the device descriptor modules must be modified before being ROMed.
 
-d.  If the target system is to perform disk I/O, include `RBF`, and
+d.  If the target system is to perform disk I/O, include `rbf`, and
     appropriate disk driver and device descriptor modules. As in (c)
     above, change device addresses and initialization if needed. If
-    `RBF` *will not* be included, the `INIT` and `SYSGO` modules *must* be
+    `rbf` *will not* be included, the `INIT` and `SYSGO` modules *must* be
     altered to remove references to disk files.
 
 e.  If the target system requires multiprogramming, time-of-day, or
@@ -2626,9 +2626,9 @@ begins with the standard header followed by:
 | **$C** | Number of entries to create in the IRQ polling table. One entry is required for each interrupt- generating device control register. |
 | **$D** | Number of entries to create in the system device table. One entry is required for each device in the system. |
 | **$E,$F         O** | ffset to a string which is the name of the first module to be executed after startup, usually `SYSGO`. There must always be a startup module. |
-| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., `RBF` will not be used) this offset *must*be zero. |
+| **$10,$11       O** | ffset to the default directory name string (normally /D0). This device is assumed when device names are omitted from pathlists. If the system will not use disks (e.g., `rbf` will not be used) this offset *must*be zero. |
 | **$12,$13       O** | ffset to the initial standard path string (typically /TERM). This path is opened as the standard paths for the initial startup module. This offset *must* contain zero if there is none. |
-| **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find `IOMAN` in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
+| **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find `ioman` in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
 | **$16 to N** | All name strings referred to above go here. Each must have the sign bit (bit 7) of the last character set. |
 
 ## Adapting the sysgo module
@@ -2725,7 +2725,7 @@ character.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AllBit |
+| **ASSEMBLER CALL** | `OS9 F$AllBit` |
 | **MACHINE CODE** | 103F 13 |
 | **INPUT** | (X) = Base address of allocation bit map<br>(D) = Bit number of first bit to set<br>(Y) = Bit count (number of bits to set) |
 | **OUTPUT** | None |
@@ -2741,7 +2741,7 @@ allocation bit map.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Chain |
+| **ASSEMBLER CALL** | `OS9 F$Chain` |
 | **MACHINE CODE** | 103F 05 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size (256 byte pages)<br>(U) = Beginning address of parameter area<br>(A) = Lanquage / type code<br>(B) = Optional data area size (256 byte pages) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -2816,7 +2816,7 @@ description.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$CmpNam |
+| **ASSEMBLER CALL** | `OS9 F$CmpNam` |
 | **MACHINE CODE** | 103F 11 |
 | **INPUT** | (X) = Address of first name<br>(B) = Length of first name<br>(Y) = Address of second name |
 | **OUTPUT** | (CC) = C bit clear if the strings match |
@@ -2832,7 +2832,7 @@ set.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$CRC |
+| **ASSEMBLER CALL** | `OS9 F$CRC` |
 | **MACHINE CODE** | 103F 17 |
 | **INPUT** | (X) = Starting byte address<br>(Y) = Byte count<br>(U) = Address of 3 byte CRC accumulator |
 | **OUTPUT** | CRC accumulator is updated |
@@ -2878,7 +2878,7 @@ Example C code of CRC algorithm (with 32-bit longs):
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DelBit |
+| **ASSEMBLER CALL** | `OS9 F$DelBit` |
 | **MACHINE CODE** | 103F 14 |
 | **INPUT** | (X) = Base address of an allocation bit map<br>(D) = Bit number of first bit to clear<br>(Y) = Bit count (number of bits to clear) |
 | **OUTPUT** | None |
@@ -2894,7 +2894,7 @@ allocation bit map.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Exit |
+| **ASSEMBLER CALL** | `OS9 F$Exit` |
 | **MACHINE CODE** | 103F 06 |
 | **INPUT** | (B) = Status code to be returned to the parent process |
 | **OUTPUT** | Process is terminated |
@@ -2915,7 +2915,7 @@ should only return an OS-9 error code or zero if no error occurred.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Fork |
+| **ASSEMBLER CALL** | `OS9 F$Fork` |
 | **MACHINE CODE** | 103F 03 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size<br>(U) = Beginning address of the parameter area<br>(A) = Language / Type code<br>(B) = Optional data area size (pages) |
 | **OUTPUT** | (X) = Updated past the name string<br>(A) = New process ID number |
@@ -2990,7 +2990,7 @@ parameter area.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Icpt |
+| **ASSEMBLER CALL** | `OS9 F$Icpt` |
 | **MACHINE CODE** | 103F 09 |
 | **INPUT** | (X) = Address of the intercept routine<br>(U) = Address of the intercept routine local storage |
 | **OUTPUT** | None |
@@ -3032,7 +3032,7 @@ processed, the handler routine should terminate with an RTI instruction.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$ID |
+| **ASSEMBLER CALL** | `OS9 F$ID` |
 | **MACHINE CODE** | 103F 0C |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Process ID<br>(Y) = User ID |
@@ -3049,7 +3049,7 @@ have the same user ID.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LINK |
+| **ASSEMBLER CALL** | `OS9 F$LINK` |
 | **MACHINE CODE** | 103F 00 |
 | **INPUT** | (X) = Address of the module name string<br>(A) = Module type / language byte |
 | **OUTPUT** | (X) = Advanced past the module name<br>(Y) = Module entry point absolute address<br>(U) = Module header absolute address<br>(A) = Module type / language<br>(B) = Module attributes / revision level |
@@ -3078,7 +3078,7 @@ Possible errors:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LOAD |
+| **ASSEMBLER CALL** | `OS9 F$LOAD` |
 | **MACHINE CODE** | 103F 01 |
 | **INPUT** | (X) = Address of pathlist (file name)<br>(A) = Language / type (0 = any language / type) |
 | **OUTPUT** | (X) = Advanced past pathlist<br>(Y) = Primary module entry point address<br>(U) = Address of module header (A; - Language / type<br>(B) = Attributes / revision level |
@@ -3103,7 +3103,7 @@ and [F$LINK](#flink---link-to-memory-module) system calls.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Mem |
+| **ASSEMBLER CALL** | `OS9 F$Mem` |
 | **MACHINE CODE** | 103F 07 |
 | **INPUT** | (D) = Desired new memory area size in bytes |
 | **OUTPUT** | (Y) = Address of new memory area upper bound<br>(D) = Actual new memory area size in bytes |
@@ -3130,7 +3130,7 @@ memory relocation, and because each process has its own "address space".
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$PE |
+| **ASSEMBLER CALL** | `OS9 F$PE` |
 | **MACHINE CODE** | 103F 0F |
 | **INPUT** | (A) = Output path number<br>(B) = Error code |
 | **OUTPUT** | None |
@@ -3149,7 +3149,7 @@ with a more elaborate reporting module. To replace this routine use the
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$PrsNam |
+| **ASSEMBLER CALL** | `OS9 F$PrsNam` |
 | **MACHINE CODE** | 103F 10 |
 | **INPUT** | (X) = Address of the pathlist |
 | **OUTPUT** | (X) = Updated past the optional /<br>(Y) = Address of the last character of the name + 1<br>(B) = Length of the name |
@@ -3185,7 +3185,7 @@ AFTER THE F$PrsNam CALL:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SchBit |
+| **ASSEMBLER CALL** | `OS9 F$SchBit` |
 | **MACHINE CODE** | 103F 12 |
 | **INPUT** | (X) = Beginning address of a bit map<br>(D) = Beginning bit number<br>(Y) = Bit count (free bit block size)<br>(U) = End of bit map address |
 | **OUTPUT** | (D) = Beginning bit number<br>(Y) = Bit count |
@@ -3201,7 +3201,7 @@ beginning bit number and size of the largest block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Send |
+| **ASSEMBLER CALL** | `OS9 F$Send` |
 | **MACHINE CODE** | 103F 08 |
 | **INPUT** | (A) = Receiver's process ID number<br>(B) = Signal code |
 | **OUTPUT** | None |
@@ -3240,7 +3240,7 @@ and [F$Sleep](#fsleep---put-calling-process-to-sleep) service request descriptio
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Sleep |
+| **ASSEMBLER CALL** | `OS9 F$Sleep` |
 | **MACHINE CODE** | 103F 0A |
 | **INPUT** | (X) = Sleep time in ticks (0 = indefinitely) |
 | **OUTPUT** | (X) = Decremented by the number of ticks that the process was asleep |
@@ -3269,7 +3269,7 @@ will resume execution when it reaches the front of the queue.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SPrio |
+| **ASSEMBLER CALL** | `OS9 F$SPrio` |
 | **MACHINE CODE** | 103F 0D |
 | **INPUT** | (A) = Process ID number<br>(B) = Priority: 0 = lowest 255 - highest |
 | **OUTPUT** | None |
@@ -3283,7 +3283,7 @@ another process' priority only if it has the same user ID.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SSVC |
+| **ASSEMBLER CALL** | `OS9 F$SSVC` |
 | **MACHINE CODE** | 103F 32 |
 | **INPUT** | (Y) = Address of service request initialization table |
 | **OUTPUT** | None |
@@ -3367,7 +3367,7 @@ system and are free for user definition.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SSWI |
+| **ASSEMBLER CALL** | `OS9 F$SSWI` |
 | **MACHINE CODE** | 103F 0E |
 | **INPUT** | (A) = SWI type code<br>(X) = Address of user SWI service routine |
 | **OUTPUT** | None |
@@ -3393,7 +3393,7 @@ address of the OS-9 service call processor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$STime |
+| **ASSEMBLER CALL** | `OS9 F$STime` |
 | **MACHINE CODE** | 103F 16 |
 | **INPUT** | (X) = Address of time packet (see below) |
 | **OUTPUT** | Time/date is set |
@@ -3416,7 +3416,7 @@ packet as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Time |
+| **ASSEMBLER CALL** | `OS9 F$Time` |
 | **MACHINE CODE** | 103F 15 |
 | **INPUT** | (X) = Address of place to store the time packet |
 | **OUTPUT** | Time packet (see below) |
@@ -3439,7 +3439,7 @@ packet looks like:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Unlink |
+| **ASSEMBLER CALL** | `OS9 F$Unlink` |
 | **MACHINE CODE** | 103F 02 |
 | **INPUT** | (U) = Address of the module header |
 | **OUTPUT** | None |
@@ -3460,7 +3460,7 @@ module directory.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Wait |
+| **ASSEMBLER CALL** | `OS9 F$Wait` |
 | **MACHINE CODE** | 103F 04 |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Deceased child process' process ID<br>(B) = Child process' exit status code |
@@ -3486,7 +3486,7 @@ See the [F$Exit](#fexit---terminate-the-calling-process) description for more re
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$All64 |
+| **ASSEMBLER CALL** | `OS9 F$All64` |
 | **MACHINE CODE** | 103F 30 |
 | **INPUT** | (X) = Ba se address of page table (zero if the page table has not yet been allocated) |
 | **OUTPUT** | (A) = Block number<br>(X) = Base address of page table<br>(Y) = Address of block |
@@ -3532,7 +3532,7 @@ BASE PAGE  --->   +-------------+         +-------------+
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AProc |
+| **ASSEMBLER CALL** | `OS9 F$AProc` |
 | **MACHINE CODE** | 103F 2C |
 | **INPUT** | (X) = Address of process descriptor |
 | **OUTPUT** | None |
@@ -3554,7 +3554,7 @@ state, it is inserted according to its age.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Find64 |
+| **ASSEMBLER CALL** | `OS9 F$Find64` |
 | **MACHINE CODE** | 103F 2F |
 | **INPUT** | (X) = Address of base page<br>(A) = Block number |
 | **OUTPUT** | (Y) = Address of block |
@@ -3574,7 +3574,7 @@ Block numbers range from 1..N
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$IODel |
+| **ASSEMBLER CALL** | `OS9 F$IODel` |
 | **MACHINE CODE** | 103F 33 |
 | **INPUT** | ( X) = Address of an I/O module (see description) |
 | **OUTPUT** | None |
@@ -3587,7 +3587,7 @@ address is used to search the device table, and if found the use count
 is checked to see if it is zero. If it is not zero, an error condition
 is returned.
 
-This service request is used primarily by `IOMAN` and may be of limited or
+This service request is used primarily by `ioman` and may be of limited or
 no use for other applications.
 
 > [!NOTE]
@@ -3597,7 +3597,7 @@ no use for other applications.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$IOQU |
+| **ASSEMBLER CALL** | `OS9 F$IOQU` |
 | **MACHINE CODE** | 103F 2B |
 | **INPUT** | (A) = Process Number |
 | **OUTPUT** | None |
@@ -3615,7 +3615,7 @@ wakeup signal to the calling process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$IRQ |
+| **ASSEMBLER CALL** | `OS9 F$IRQ` |
 | **MACHINE CODE** | 103F 2A |
 | **INPUT** | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority<br>(U) = Address of service routine's static storage area<br>(Y) = Device IRQ service routine address<br>(D) = Address of the device status register |
 | **OUTPUT** | None |
@@ -3642,7 +3642,7 @@ PACKET DEFINITIONS:
 
 |  |  |
 | --- | --- |
-| **ASSEMBLER CALL:** | OS9 F$NProc |
+| **ASSEMBLER CALL:** | `OS9 F$NProc` |
 | **MACHINE CODE:** | 103F 2D |
 | **INPUT:** | None. |
 | **OUTPUT:** | Control does not return to caller. |
@@ -3659,7 +3659,7 @@ process queue again.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Ret64 |
+| **ASSEMBLER CALL** | `OS9 F$Ret64` |
 | **MACHINE CODE** | 103F 31 |
 | **INPUT** | (X) = Address of the base page<br>(A) = Block number |
 | **OUTPUT** | None |
@@ -3675,7 +3675,7 @@ as described in the [F$All64](#fall64---allocate-a-64-byte-memory-block) service
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SRqMem |
+| **ASSEMBLER CALL** | `OS9 F$SRqMem` |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = Byte count |
 | **OUTPUT** | (U) = Beginning address of memory area |
@@ -3692,7 +3692,7 @@ rounded to the next 256 byte page boundary.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SRtMem |
+| **ASSEMBLER CALL** | `OS9 F$SRtMem` |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (U) = Beginning address of memory to return<br>(D) = Number of bytes to return |
 | **OUTPUT** | None |
@@ -3709,7 +3709,7 @@ boundary.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$VModul |
+| **ASSEMBLER CALL** | `OS9 F$VModul` |
 | **MACHINE CODE** | 103F 2E |
 | **INPUT** | (X) = Address of module to verify |
 | **OUTPUT** | (U) = Address of module directory entry |
@@ -3729,7 +3729,7 @@ established module.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Attach |
+| **ASSEMBLER CALL** | `OS9 I$Attach` |
 | **MACHINE CODE** | 103F 80 |
 | **INPUT** | (X) = Address of device name string<br>(A) = Access mode |
 | **OUTPUT** | (U) = Address of device table entry |
@@ -3770,7 +3770,7 @@ operations will be permitted as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$ChgDi |
+| **ASSEMBLER CALL** | `OS9 I$ChgDi` |
 | **MACHINE CODE** | 103F 86 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode |
 | **OUTPUT** | None |
@@ -3801,7 +3801,7 @@ directory is changed.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Close |
+| **ASSEMBLER CALL** | `OS9 I$Close` |
 | **MACHINE CODE** | 103F 8F |
 | **INPUT** | (A) = Path number |
 | **OUTPUT** | None |
@@ -3814,9 +3814,9 @@ become available to other requesting processes. All OS-9 internally
 managed buffers and descriptors are deallocated.
 
 > [!NOTE]
-> Because the OS9 F$Exit service request automatically closes all
+> Because the `OS9 F$Exit` service request automatically closes all
 > open paths (except the standard I/O paths), it may not be necessary to
-> close them individually with the OS9 [I$Close](#iclose---close-a-path-to-a-filedevice) service
+> close them individually with the `OS9` [I$Close](#iclose---close-a-path-to-a-filedevice) service
 > request.
 
 Standard I/O paths are not typically closed except when it is desired to
@@ -3826,7 +3826,7 @@ change the files/devices they correspond to.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Create |
+| **ASSEMBLER CALL** | `OS9 I$Create` |
 | **MACHINE CODE** | 103F 83 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode<br>(B) = File attributes |
 | **OUTPUT** | (X) = Upd ated past the pathlist (trailing blanks skipped)<br>(A) = Path number |
@@ -3875,7 +3875,7 @@ cannot be used to make directory files (see [I$MakDir](#imakdir---make-a-new-dir
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Delete |
+| **ASSEMBLER CALL** | `OS9 I$Delete` |
 | **MACHINE CODE** | 103F 87 |
 | **INPUT** | (X) = Address of pathlist |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
@@ -3890,7 +3890,7 @@ delete devices will result in an error.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Detach |
+| **ASSEMBLER CALL** | `OS9 I$Detach` |
 | **MACHINE CODE** | 103F 81 |
 | **INPUT** | (U) = Address of the device table entry |
 | **OUTPUT** | None |
@@ -3904,8 +3904,8 @@ driver and file manager modules associated with the device are unlinked
 
 The [I$Detach](#idetach---remove-a-device-from-the-system) service request must be used to un-attach
 devices that were attached with the [I$Attach](#iattach---attach-a-new-device-to-the-system) service
-request. Both of these are used mainly by `IOMAN` and are of limited (or
-no use) to the typical user. `SCF` also uses
+request. Both of these are used mainly by `ioman` and are of limited (or
+no use) to the typical user. `scf` also uses
 [I$Attach](#iattach---attach-a-new-device-to-the-system)/[I$Detach](#idetach---remove-a-device-from-the-system) to setup its second (echo)
 device.
 
@@ -3913,7 +3913,7 @@ device.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Dup |
+| **ASSEMBLER CALL** | `OS9 I$Dup` |
 | **MACHINE CODE** | 103F 82 |
 | **INPUT** | (A) = Path number of path to duplicate |
 | **OUTPUT** | (A) = New path number |
@@ -3931,7 +3931,7 @@ numbers operate on the same file or device.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$GetStt |
+| **ASSEMBLER CALL** | `OS9 I$GetStt` |
 | **MACHINE CODE** | 103F 8D |
 | **INPUT** | (A) = Path number. (B) Status code. (Other registers depend upon status code) |
 | **OUTPUT** | (depends upon status code) |
@@ -3957,8 +3957,8 @@ for [I$GetStt](#igetstt---get-file-device-status):
 | **MNEMONIC** | CODE | FUNCTION |
 | --- | --- | --- |
 | **SS.Opt** | 0 | Read the 32 byte option section of the path descriptor. |
-| **SS.Ready** | 1 | Test for data ready on `SCF`-type device. |
-| **SS.Size** | 2 | Return current file size (on `RBF`-type devices). |
+| **SS.Ready** | 1 | Test for data ready on `scf`-type device. |
+| **SS.Size** | 2 | Return current file size (on `rbf`-type devices). |
 | **SS.Pos** | 5 | Get current file position. |
 | **SS.EOF** | 6 | Test for end of file. |
 | **SS.ScSiz** | 38 | Width of screen in characters. |
@@ -3987,18 +3987,18 @@ typically used to determine the current settings for echo, auto line
 feed, etc. For a complete description of the status packet, please see
 the section of this manual on path descriptors.
 
-| **SS.Ready (code 1):** | Test for data available on `SCF` supported devices |
+| **SS.Ready (code 1):** | Test for data available on `scf` supported devices |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 1 |
 | **OUTPUT** |  |
 
-| **SS.Size (code 2):** | Get current file size (`RBF` supported devices only) |
+| **SS.Size (code 2):** | Get current file size (`rbf` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file size<br>(U) = L.S. 16 bits of current file size |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-| **SS.Pos (code 5):** | Get current file position (`RBF` supported devices only) |
+| **SS.Pos (code 5):** | Get current file position (`rbf` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 5 |
 | **OUTPUT** | (X) = M.S. 16 bits of current file position<br>(U) = L.S. 16 bits of current file position |
@@ -4009,7 +4009,7 @@ the section of this manual on path descriptors.
 | **INPUT** | (A) = Path number<br>(B) = Function code 6 |
 | **OUTPUT** |  |
 
-| **SS.ScSiz (code 38):** | Return screen size for COCO (`SCF` supported devices only) |
+| **SS.ScSiz (code 38):** | Return screen size for COCO (`scf` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 38 |
 | **OUTPUT** | (X) = Wid th of screen in characters. Typically 32 or 80 |
@@ -4019,7 +4019,7 @@ the section of this manual on path descriptors.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$MakDi |
+| **ASSEMBLER CALL** | `OS9 I$MakDi` |
 | **MACHINE CODE** | 103F 85 |
 | **INPUT** | (X) = Address of pathlist<br>(B) = Directory attributes |
 | **OUTPUT** | (X) = Updated path pathlist (trailing spaces skipped) |
@@ -4050,7 +4050,7 @@ the B register, which has individual bits defined as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Open |
+| **ASSEMBLER CALL** | `OS9 I$Open` |
 | **MACHINE CODE** | 103F 84 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode (D S PE PW PR E W R) |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped)<br>(A) = Path number |
@@ -4094,7 +4094,7 @@ the access mode.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Read |
+| **ASSEMBLER CALL** | `OS9 I$Read` |
 | **MACHINE CODE** | 103F 89 |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually read |
@@ -4111,7 +4111,7 @@ service request will return an end of file error.
 NOTES:
 
 The keyboard abort, keyboard interrupt, and end-of-file characters may
-be filtered out of the input data on `SCF`-type devices unless the
+be filtered out of the input data on `scf`-type devices unless the
 corresponding entries in the path descriptor have been set to zero. It
 may be desirable to modify the device descriptor so that these values in
 the path descriptor are initialized to zero when the path is opened.
@@ -4119,14 +4119,14 @@ the path descriptor are initialized to zero when the path is opened.
 The number of bytes requested will be read unless:
 
     A. An end-of-file occurs
-    B. An end-of-record occurs (`SCF` only)
+    B. An end-of-record occurs (`scf` only)
     C. An error condition occurs.
 
 ## I$ReadLn - Read a text line with editing
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$ReadLn |
+| **ASSEMBLER CALL** | `OS9 I$ReadLn` |
 | **MACHINE CODE** | 103F 8B |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes read |
@@ -4135,10 +4135,10 @@ The number of bytes requested will be read unless:
 This system call is the same as [I$Read](#iread---read-data-from-a-file-or-device) except it reads data
 from the input file or device until a carriage return character is
 encountered or until the maximum byte count specified is reached, and
-that line editing will occur on `SCF`-type devices. Line editing refers
+that line editing will occur on `scf`-type devices. Line editing refers
 to backspace, line delete, echo automatic line feed, etc.
 
-`SCF` requires that the last byte entered be an end-of-record character
+`scf` requires that the last byte entered be an end-of-record character
 (normally carriage return). If more data is entered than the maximum
 specified, it will not be accepted and a PD.OVF character (normally
 bell) will be echoed.
@@ -4153,7 +4153,7 @@ After all data in the file has been read, the next
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Seek |
+| **ASSEMBLER CALL** | `OS9 I$Seek` |
 | **MACHINE CODE** | 103F 88 |
 | **INPUT** | (A) = Path number<br>(X) = M.S. 16 bits of desired file position<br>(U) = L.S. 16 bits of desired file position |
 | **OUTPUT** | None |
@@ -4176,7 +4176,7 @@ without error.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$SetStt |
+| **ASSEMBLER CALL** | `OS9 I$SetStt` |
 | **MACHINE CODE** | 103F 8E |
 | **INPUT** | (A) = Path number. (B) Function code. (Other registers depend upon function code) |
 | **OUTPUT** | (depends upon function code) |
@@ -4201,14 +4201,14 @@ operating parameters. Below are presently defined function codes:
 | **MNEMONIC** | CODE | FUNCTION |
 | --- | --- | --- |
 | **SS.Opt** | $0 | Write the 32 byte option section of the path descriptor |
-| **SS.Size** | $2 | Set the file size (`RBF`) |
-| **SS.Reset** | $3 | Restore head to track zero (`RBF`) |
-| **SS.WRT** | $4 | Write (format) track (`RBF`) |
-| **SS.Feed** | $9 | Issue Form Feed (`SCF`) |
-| **SS.FRZ** | $A | Freeze DD. Information (`RBF`) |
-| **SS.SPT** | $B | Set Sectors per track (`RBF`) |
-| **SS.SQD** | $C | Sequence down disk drive (`RBF`) |
-| **SS.Dcmd** | $D | Direct command to hard disk controller (`RBF`) |
+| **SS.Size** | $2 | Set the file size (`rbf`) |
+| **SS.Reset** | $3 | Restore head to track zero (`rbf`) |
+| **SS.WRT** | $4 | Write (format) track (`rbf`) |
+| **SS.Feed** | $9 | Issue Form Feed (`scf`) |
+| **SS.FRZ** | $A | Freeze DD. Information (`rbf`) |
+| **SS.SPT** | $B | Set Sectors per track (`rbf`) |
+| **SS.SQD** | $C | Sequence down disk drive (`rbf`) |
+| **SS.Dcmd** | $D | Direct command to hard disk controller (`rbf`) |
 
 Codes 128 through 255 their parameter passing conventions are user
 definable (see the sections of this manual on writing device drivers).
@@ -4224,7 +4224,7 @@ from the 32 byte status packet pointed to by the X register. It is
 typically used to set the device operating parameters, such as echo,
 auto line feed, etc.
 
-| **SS.Size (code 2):** | Set the file size (`RBF`-type devices) |
+| **SS.Size (code 2):** | Set the file size (`rbf`-type devices) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 2<br>(X) = M.S. 16 bits of desired file size<br>(U) = L.S. 16 bits of desired file size |
 | **OUTPUT** | None |
@@ -4267,7 +4267,7 @@ variables (that define disk formats) so non-standard disks may be read.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Write |
+| **ASSEMBLER CALL** | `OS9 I$Write` |
 | **MACHINE CODE** | 103F 8A |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually written |
@@ -4285,7 +4285,7 @@ expanded.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$WritLn |
+| **ASSEMBLER CALL** | `OS9 I$WritLn` |
 | **MACHINE CODE** | 103F 8C |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Maximum number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes written |
@@ -4711,7 +4711,7 @@ more details.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AllImg |
+| **ASSEMBLER CALL** | `OS9 F$AllImg` |
 | **MACHINE CODE** | 103F 3A |
 | **INPUT** | (A) = Beginning block number<br>(B) = Number of blocks<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4727,7 +4727,7 @@ contiguous.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AllPrc |
+| **ASSEMBLER CALL** | `OS9 F$AllPrc` |
 | **MACHINE CODE** | 103F 4B |
 | **INPUT** | none |
 | **OUTPUT** | (U) = Process Descriptor pointer |
@@ -4742,7 +4742,7 @@ Allocates and initializes a 512-byte process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AllRAM |
+| **ASSEMBLER CALL** | `OS9 F$AllRAM` |
 | **MACHINE CODE** | 103F 39 |
 | **INPUT** | (B) = Desired block count |
 | **OUTPUT** | (D) = Beginning RAM block number |
@@ -4758,7 +4758,7 @@ RAM blocks.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$AllTsk |
+| **ASSEMBLER CALL** | `OS9 F$AllTsk` |
 | **MACHINE CODE** | 103F 3F |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4773,7 +4773,7 @@ Allocates a Task number for the given process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Boot |
+| **ASSEMBLER CALL** | `OS9 F$Boot` |
 | **MACHINE CODE** | 103F 35 |
 | **INPUT** | none |
 | **OUTPUT** | none |
@@ -4790,7 +4790,7 @@ area which is then searched for new modules.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$BtMem |
+| **ASSEMBLER CALL** | `OS9 F$BtMem` |
 | **MACHINE CODE** | 103F 36 |
 | **INPUT** | (D) = Byte count requested |
 | **OUTPUT** | (D) = Byte count granted<br>(U) = Pointer to memory allocated |
@@ -4806,7 +4806,7 @@ memory in the system's address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$ClrBlk |
+| **ASSEMBLER CALL** | `OS9 F$ClrBlk` |
 | **MACHINE CODE** | 103F 50 |
 | **INPUT** | (B) = Number of blocks<br>(U) = Address of first block |
 | **OUTPUT** | None |
@@ -4821,7 +4821,7 @@ Marks blocks in process DAT image as unallocated.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$CpyMem |
+| **ASSEMBLER CALL** | `OS9 F$CpyMem` |
 | **MACHINE CODE** | 103F 1B |
 | **INPUT** | (D) = Starting Memory Block number<br>(X) = Offset in block to begin copy<br>(Y) = Byte count<br>(U) = Caller's destination buffe |
 | **OUTPUT** | None |
@@ -4834,7 +4834,7 @@ in the system may be viewed in this way.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DATLog |
+| **ASSEMBLER CALL** | `OS9 F$DATLog` |
 | **MACHINE CODE** | 103F 44 |
 | **INPUT** | (B) = DAT image offset<br>(X) = Block offset |
 | **OUTPUT** | (X) = Logical address |
@@ -4850,7 +4850,7 @@ logical address.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DATTmp |
+| **ASSEMBLER CALL** | `OS9 F$DATTmp` |
 | **MACHINE CODE** | 103F 45 |
 | **INPUT** | (D) = Block number |
 | **OUTPUT** | (Y) = DAT image pointer |
@@ -4865,7 +4865,7 @@ Builds a temporary DAT image to access the given memory block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DelImg |
+| **ASSEMBLER CALL** | `OS9 F$DelImg` |
 | **MACHINE CODE** | 103F 3B |
 | **INPUT** | (A) = Beginning block number<br>(B) = Block count<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4880,7 +4880,7 @@ Deallocated memory from the process' address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DelPrc |
+| **ASSEMBLER CALL** | `OS9 F$DelPrc` |
 | **MACHINE CODE** | 103F 4C |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | None |
@@ -4895,7 +4895,7 @@ Returns process descriptor memory to system free memory pool.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DelRam |
+| **ASSEMBLER CALL** | `OS9 F$DelRam` |
 | **MACHINE CODE** | 103F 51 |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | None |
@@ -4910,7 +4910,7 @@ Marks blocks in system memory block map as unallocated.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$DelTsk |
+| **ASSEMBLER CALL** | `OS9 F$DelTsk` |
 | **MACHINE CODE** | 103F 40 |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4925,7 +4925,7 @@ Releases the Task number in use by the process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$ELink |
+| **ASSEMBLER CALL** | `OS9 F$ELink` |
 | **MACHINE CODE** | 103F 4D |
 | **INPUT** | (B) = Module type<br>(X) = Pointer to module directory entry |
 | **OUTPUT** | None |
@@ -4942,7 +4942,7 @@ entry is supplied rather than a pointer to a module name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$FModul |
+| **ASSEMBLER CALL** | `OS9 F$FModul` |
 | **MACHINE CODE** | 103F 4E |
 | **INPUT** | (A) = Module type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated past name string<br>(U) = Module directory entry pointer |
@@ -4958,7 +4958,7 @@ module name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$FreeHB |
+| **ASSEMBLER CALL** | `OS9 F$FreeHB` |
 | **MACHINE CODE** | 103F 3E |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) High block number |
@@ -4973,7 +4973,7 @@ Searches the DAT image for the highest free block of given size.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$FreeLB |
+| **ASSEMBLER CALL** | `OS9 F$FreeLB` |
 | **MACHINE CODE** | 103F 3D |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = Low block number |
@@ -4988,7 +4988,7 @@ Searches the DAT image for the lowest free block of given size.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$GBlkMp |
+| **ASSEMBLER CALL** | `OS9 F$GBlkMp` |
 | **MACHINE CODE** | 103F 19 |
 | **INPUT** | (X) = 1024 byte buffer pointer |
 | **OUTPUT** | (D) = Number of bytes per block (MMU block size dependent)<br>(Y) = Size of system's memory block map |
@@ -5001,7 +5001,7 @@ inspection.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$GModD |
+| **ASSEMBLER CALL** | `OS9 F$GModD` |
 | **MACHINE CODE** | 103F 1A |
 | **INPUT** | (X) = 2048 byte buffer pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5013,7 +5013,7 @@ inspection.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$GPrDsc |
+| **ASSEMBLER CALL** | `OS9 F$GPrDsc` |
 | **MACHINE CODE** | 103F 18 |
 | **INPUT** | (A) = Requested process ID<br>(X) = 512 byte buffer pointer |
 | **OUTPUT** | None |
@@ -5026,7 +5026,7 @@ inspection There is no way to change data in a process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$GProcP |
+| **ASSEMBLER CALL** | `OS9 F$GProcP` |
 | **MACHINE CODE** | 103F 37 |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | (Y) = Pointer to Process Descriptor |
@@ -5042,7 +5042,7 @@ in the system address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LDABX |
+| **ASSEMBLER CALL** | `OS9 F$LDABX` |
 | **MACHINE CODE** | 103F 49 |
 | **INPUT** | (B) = Task number<br>(X) = Data pointer |
 | **OUTPUT** | (A) = Data byte at 0,X in task's address space |
@@ -5059,7 +5059,7 @@ current process's memory in a system state routine.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LDAXY |
+| **ASSEMBLER CALL** | `OS9 F$LDAXY` |
 | **MACHINE CODE** | 103F 46 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = data byte at (X) offset of (Y) |
@@ -5075,7 +5075,7 @@ Returns one data byte in the memory block specified by the DAT image in
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LDAXYP |
+| **ASSEMBLER CALL** | `OS9 F$LDAXYP` |
 | **MACHINE CODE** | 103F 47 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = Data byte at (X) offset of (Y)<br>(X) = incremented by one |
@@ -5091,7 +5091,7 @@ an offset in the memory block described by the DAT image at (Y).
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$LDDDXY |
+| **ASSEMBLER CALL** | `OS9 F$LDDDXY` |
 | **MACHINE CODE** | 103F 48 |
 | **INPUT** | (D) = Offset to offset<br>(X) = Offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (D) = bytes address by [D+X,Y] |
@@ -5107,7 +5107,7 @@ to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$MapBlk |
+| **ASSEMBLER CALL** | `OS9 F$MapBlk` |
 | **MACHINE CODE** | 103F 4F |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | (U) = Address of first block |
@@ -5123,7 +5123,7 @@ space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$Move |
+| **ASSEMBLER CALL** | `OS9 F$Move` |
 | **MACHINE CODE** | 103F 38 |
 | **INPUT** | (A) = Source Task number<br>(B) = Destination Task number<br>(X) = Source pointer<br>(Y) = Byte count<br>(U) = Destination pointer |
 | **OUTPUT** | None |
@@ -5139,7 +5139,7 @@ System's to User's, or vice-versa.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$RelTsk |
+| **ASSEMBLER CALL** | `OS9 F$RelTsk` |
 | **MACHINE CODE** | 103F 43 |
 | **INPUT** | (B) = Task number |
 | **OUTPUT** | None |
@@ -5156,7 +5156,7 @@ DAT task number.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$ResTsk |
+| **ASSEMBLER CALL** | `OS9 F$ResTsk` |
 | **MACHINE CODE** | 103F 42 |
 | **INPUT** | none |
 | **OUTPUT** | (B) = Task number |
@@ -5171,7 +5171,7 @@ Finds a free DAT task number.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SetImg |
+| **ASSEMBLER CALL** | `OS9 F$SetImg` |
 | **MACHINE CODE** | 103F 3C |
 | **INPUT** | (A) = Beginning image block number<br>(B) = Block count<br>(X) = Process Descriptor pointer (U) New image pointer |
 | **OUTPUT** | None |
@@ -5186,7 +5186,7 @@ Copies a DAT image into the process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SetTsk |
+| **ASSEMBLER CALL** | `OS9 F$SetTsk` |
 | **MACHINE CODE** | 103F 41 |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -5201,7 +5201,7 @@ Sets the process Task DAT registers.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SLink |
+| **ASSEMBLER CALL** | `OS9 F$SLink` |
 | **MACHINE CODE** | 103F 34 |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated Name string pointer<br>(Y) = Module Entry point<br>(U) = Module pointer |
@@ -5217,7 +5217,7 @@ address space into the Address space that contains its name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SRqMem |
+| **ASSEMBLER CALL** | `OS9 F$SRqMem` |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = byte count of requested memory |
 | **OUTPUT** | (D) = byte count of memory granted<br>(U) = pointer to memory block allocated |
@@ -5234,7 +5234,7 @@ semi-permanent system memory.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SRtMem |
+| **ASSEMBLER CALL** | `OS9 F$SRtMem` |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (D) = Byte count of memory being returned<br>(U) = Address of memory block being returned |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5249,7 +5249,7 @@ it is no longer needed.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$STABX |
+| **ASSEMBLER CALL** | `OS9 F$STABX` |
 | **MACHINE CODE** | 103F 4A |
 | **INPUT** | (A) = Data byte to store in Task's address space<br>(B) = Task number<br>(X) = Logical address in task's address space to store |
 | **OUTPUT** | None |
@@ -5266,7 +5266,7 @@ current address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$SUse |
+| **ASSEMBLER CALL** | `OS9 F$SUse` |
 | **MACHINE CODE** | 103F 1C |
 | **INPUT** | (Y) = desired User ID number |
 | **OUTPUT** | None |
@@ -5278,7 +5278,7 @@ Alters the current user ID to that specified, without error checking.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 F$UnLoad |
+| **ASSEMBLER CALL** | `OS9 F$UnLoad` |
 | **MACHINE CODE** | 103F 1D |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name pointer |
 | **OUTPUT** | None |
@@ -5293,7 +5293,7 @@ supplied rather than the address of the module header.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | OS9 I$Deletx |
+| **ASSEMBLER CALL** | `OS9 I$Deletx` |
 | **MACHINE CODE** | 103F 90 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
