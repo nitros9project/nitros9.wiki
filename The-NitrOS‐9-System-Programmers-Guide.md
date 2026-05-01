@@ -560,8 +560,8 @@ request. The signal code is passed to this routine, which should
 terminate with an RTI instruction to resume normal execution of the
 process.
 
-NOTE: "Wakeup" signals activate a sleeping process: they *do not* vector
-through the intercept routine.
+> [!NOTE]
+> "Wakeup" signals activate a sleeping process: they *do not* vector through the intercept routine.
 
 If a process has a signal pending (usually because it has not been
 assigned a time slice since the signal was received), and some other
@@ -803,7 +803,8 @@ which are for OS-9's internal use only. The type codes are:
 | **$E** | OS-9 Device Driver module |
 | **$F** | OS-9 Device Descriptor module |
 
-NOTE: 0 is not a legal type code.
+> [!NOTE]
+> 0 is not a legal type code.
 
 "user-defined" types having type codes of 0 through 9. They have six
 more bytes in their headers defined as follows:
@@ -1458,8 +1459,8 @@ remainder in any manner. This static storage is used as follows:
 | **7** | TABLES | RMB DRVMEM\*N | RESERVE N DRIVE TABLES |
 
 
-NOTE: V.PAGE through V.USER are predefined in the `OS9Defs` file.
-V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
+> [!NOTE]
+> V.PAGE through V.USER are predefined in the `OS9Defs` file. V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
 
 V.PAGE, V.PORT These three bytes are defined by IOMAN as the 24-bit
 device address.
@@ -1615,11 +1616,8 @@ parameters.
 4.  Initialize the device control registers (enable interrupts if
     necessary).
 
-NOTE: Prior to being called, the device permanent storage will be
-cleared (set to zero) except for V.PAGE and V.PORT which will contain
-the 24 bit device address. The driver should initialize each drive table
-appropriately for the type of disk the driver expects to be used on the
-corresponding drive.
+> [!NOTE]
+> Prior to being called, the device permanent storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. The driver should initialize each drive table appropriately for the type of disk the driver expects to be used on the corresponding drive.
 
 ### NAME: READ
 
@@ -1777,8 +1775,8 @@ up signal to the process whose process ID is in V.WAKE
 Also clear V.WAKE as a flag to the mainline program that the IRQ has
 indeed occurred.
 
-NOTE: When the IRQ service routine finishes servicing an interrupt it
-must clear the array and exit with an RTS instruction.
+> [!NOTE]
+> When the IRQ service routine finishes servicing an interrupt it must clear the array and exit with an RTS instruction.
 
 ### NAME: BOOT (Bootstrap Module)
 
@@ -1789,9 +1787,8 @@ must clear the array and exit with an RTS instruction.
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 | **FUNCTION** | LOAD THE BOOT FILE INTO MEMORY FROM MASS-STORAGE |
 
-NOTE: The BOOT module is *not* part of the disk driver. It is a separate
-module which is normally co-resident with the "OS9P2" module in the
-system firmware.
+> [!NOTE]
+> The BOOT module is *not* part of the disk driver. It is a separate module which is normally co-resident with the "OS9P2" module in the system firmware.
 
 The bootstrap module contains one subroutine that loads the bootstrap
 file and some related information into memory, it uses the standard
@@ -1925,12 +1922,8 @@ interrupt signal code. This location is normally set to a [
 If PD.OVF \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
 its input byte count without finding a "PD.EOR" character.
 
-NOTE: It is possible to disable most of these special editing functions
-by setting the corresponding control character in the path descriptor to
-zero by using the [I$SetStt](#isetstt---set-filedevice-status) service request, or by running
-the `tmode` utility. A more permanent solution may be had by setting the
-corresponding control character value in the device descriptor module to
-zero.
+> [!NOTE]
+> It is possible to disable most of these special editing functions by setting the corresponding control character in the path descriptor to zero by using the [I$SetStt](#isetstt---set-filedevice-status) service request, or by running the `tmode` utility. A more permanent solution may be had by setting the corresponding control character value in the device descriptor module to zero.
 
 Device descriptors may be inspected to determine the default settings
 for these values for specific devices.
@@ -2167,10 +2160,8 @@ OS9 [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
 3\. Initialize the device control registers (enable interrupts if
 necessary).
 
-NOTE: Prior to being called, the device static storage will be cleared
-(set to zero) except for V.PAGE and V.PORT which will contain the 24 bit
-device address. There is no need to initialize the portion of static
-storage used by IOMAN and SCFMAN.
+> [!NOTE]
+> Prior to being called, the device static storage will be cleared (set to zero) except for V.PAGE and V.PORT which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by IOMAN and SCFMAN.
 
 ### NAME: READ
 
@@ -2191,8 +2182,8 @@ in a buffer, then check V.WAKE to see if any process is waiting for the
 device to complete I/O. If so, the IRQ service routine should send a
 wakeup signal to it.
 
-NOTE: Data buffers are *not* automatically allocated. It any are used,
-they should be defined in the device's static storage area.
+> [!NOTE]
+> Data buffers are *not* automatically allocated. It any are used, they should be defined in the device's static storage area.
 
 ### NAME: WRITE
 
@@ -2213,14 +2204,11 @@ for more data in the buffer, it will check V.WAKE to see if there is a
 process waiting for the device to complete I/O. It there is, it will
 send a wake up signal to that process.
 
-NOTE: This routine must ensure that the IRQ service routine will start
-up when data is placed into the buffer. After an interrupt is generated
-the IRQ service routine will continue to transmit data until the data
-butter is empty, and then it will disable the device's "ready to
-transmit" interrupts.
+> [!NOTE]
+> This routine must ensure that the IRQ service routine will start up when data is placed into the buffer. After an interrupt is generated the IRQ service routine will continue to transmit data until the data butter is empty, and then it will disable the device's "ready to transmit" interrupts.
 
-NOTE: Data buffers are *not* automatically allocated. If any are used,
-they should be defined in the device's static storage.
+> [!NOTE]
+> Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage.
 
 ### NAME: GETSTA/SETSTA
 
@@ -2274,10 +2262,8 @@ routine)
 
 3\. Remove device from the IRQ polling list.
 
-NOTE: Static storage used by device drivers is never returned to the
-free memory pool. Therefore, it is desirable to NEVER terminate any
-device that might be used again. Modules contained in the `Boot` file
-will NEVER be terminated.
+> [!NOTE]
+> Static storage used by device drivers is never returned to the free memory pool. Therefore, it is desirable to NEVER terminate any device that might be used again. Modules contained in the `Boot` file will NEVER be terminated.
 
 ### NAME: IRQ SERVICE ROUTINE
 
@@ -2987,13 +2973,8 @@ equal zero. The minimum overall data area size is one page (256 bytes).
 Shell will always pass at least an end of line character in the
 parameter area.
 
-NOTE: Both the child and parent process will execute concurrently. If
-the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the
-fork, it will wait until the child dies before it resumes execution.
-Caution should be exercised when recursively calling a program that uses
-the [F$Fork](#ffork---create-a-new-process) service request since another child may be
-created with each "incarnation". This will continue until the process
-table becomes full.
+> [!NOTE]
+> Both the child and parent process will execute concurrently. If the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the fork, it will wait until the child dies before it resumes execution. Caution should be exercised when recursively calling a program that uses the [F$Fork](#ffork---create-a-new-process) service request since another child may be created with each "incarnation". This will continue until the process table becomes full.
 
 ## F$ICPT - Set up a signal intercept trap
 
@@ -3023,8 +3004,8 @@ U = Address of intercept routine local storage.
 
 B = Signal code.
 
-NOTE: The value of DP may not be the same as it was when the
-[F$ICPT](#ficpt---set-up-a-signal-intercept-trap) call was made.
+> [!NOTE]
+> The value of DP may not be the same as it was when the [F$ICPT](#ficpt---set-up-a-signal-intercept-trap) call was made.
 
 Whenever a signal is received. OS-9 will pass the signal code and the
 base address of its data area (which was defined by a [F$ICPT](#ficpt---set-up-a-signal-intercept-trap)
@@ -3327,10 +3308,8 @@ request handler routines. This table has the following format:
               !         $80          !   <--- End of table mark
               +----------------------+
 
-NOTE: If the sign bit of the function code is set, only the system table
-will be updated. Otherwise both the system and user tables will be
-updated. Privileged system service requests may be called only while
-executing a system routine.
+> [!NOTE]
+> If the sign bit of the function code is set, only the system table will be updated. Otherwise both the system and user tables will be updated. Privileged system service requests may be called only while executing a system routine.
 
 The service request handler routine should process the service request
 and return from subroutine with an RTS instruction. They may alter all
@@ -3368,8 +3347,8 @@ below:
 | **$00 - $27           U** | ser mode service request codes. |
 | **$29 - $34           P** | rivileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
 
-NOTE: These categories are defined by convention and not enforced by
-OS9.
+> [!NOTE]
+> These categories are defined by convention and not enforced by OS9.
 
 Codes $25..$27, and $70..$7F will not be used by the operating
 system and are free for user definition.
@@ -3865,8 +3844,8 @@ access codes are defined as given below:
     2 = Write only
     3 = Update (read and write)
 
-NOTE: If the execute bit (bit 2) is set, the file will be created in the
-working execution directory instead of the working data directory.
+> [!NOTE]
+> If the execute bit (bit 2) is set, the file will be created in the working execution directory instead of the working data directory.
 
 The path number returned by OS-9 is used to identify the file in
 subsequent I/O service requests until the file is closed.
@@ -3934,8 +3913,8 @@ number for the same file or device. Shell uses this service request when
 it redirects I/O. Service requests using either the old or new path
 numbers operate on the same file or device.
 
-NOTE: This only increments the "use count" of a path descriptor and
-returns the synonymous path number. The path descriptor is not copied.
+> [!NOTE]
+> This only increments the "use count" of a path descriptor and returns the synonymous path number. The path descriptor is not copied.
 
 ## I$GetStt - Get file device status
 
@@ -4156,7 +4135,8 @@ bell) will be echoed.
 After all data in the file has been read, the next
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) service request will return an end of file error.
 
-NOTE: For more information on line editing, see 7.1.
+> [!NOTE]
+> For more information on line editing, see 7.1.
 
 ## I$Seek - Reposition the logical file pointer
 
@@ -4762,7 +4742,8 @@ Allocates and initializes a 512-byte process descriptor.
 Searches the Memory Block map for the desired number of contiguous free
 RAM blocks.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$AllTsk - Allocate process task number
 
@@ -4776,7 +4757,8 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 Allocates a Task number for the given process.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$Boot - Bootstrap system
 
@@ -4808,7 +4790,8 @@ area which is then searched for new modules.
 Allocates requested memory (rounded up to nearest block) as contiguous
 memory in the system's address space.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$ClrBlk - Clear specific block
 
@@ -4822,7 +4805,8 @@ NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 Marks blocks in process DAT image as unallocated.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$CpyMem - Copy external memory
 
@@ -4865,7 +4849,8 @@ logical address.
 
 Builds a temporary DAT image to access the given memory block.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$DelImg - Deallocate image RAM blocks
 
@@ -5185,7 +5170,8 @@ Finds a free DAT task number.
 
 Copies a DAT image into the process descriptor.
 
-NOTE: THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> [!NOTE]
+> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
 
 ## F$SetTsk - Set process task DAT registers
 
