@@ -3130,7 +3130,7 @@ memory relocation, and because each process has its own "address space".
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | F$PE |
+| **ASSEMBLER CALL** | F$PErr |
 | **MACHINE CODE** | 103F 0F |
 | **INPUT** | (A) = Output path number<br>(B) = Error code |
 | **OUTPUT** | None |
@@ -3143,7 +3143,7 @@ ERROR #\<decimal number\>
 
 by default. The error reporting routine is vectored and can be replaced
 with a more elaborate reporting module. To replace this routine use the
-[F$SSVC](#fssvc---install-function-request) service request.
+[F$SSvc](#fssvc---install-function-request) service request.
 
 ## F$PrsNam - Parse a path name
 
@@ -3165,7 +3165,7 @@ the next pathlist in a command line may be parsed.
 Note that this system call processes only one name, so several calls may
 be needed to process a pathlist that has more than one name.
 
-BEFORE F$PrsNam CALL:
+Before the `F$PrsNam` call:
 
     +---+---+---+---+---+---+---+---+---+---+---+---+---
     ! / ! D ! 0 ! / ! F ! I ! L ! E !   !   !   !   !
@@ -3173,7 +3173,7 @@ BEFORE F$PrsNam CALL:
       ^
       X
 
-AFTER THE F$PrsNam CALL:
+After the `F$PrsNam` call:
 
     +---+---+---+---+---+---+---+---+---+---+---+---+---
     ! / ! D ! 0 ! / ! F ! I ! L ! E !   !   !   !   !
@@ -3279,11 +3279,11 @@ Changes the process' priority to the new value given. $FF is the
 highest possible priority, $00 is the lowest. A process can change
 another process' priority only if it has the same user ID.
 
-## F$SSVC - Install function request
+## F$SSvc - Install function request
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | F$SSVC |
+| **ASSEMBLER CALL** | F$SSvc |
 | **MACHINE CODE** | 103F 32 |
 | **INPUT** | (Y) = Address of service request initialization table |
 | **OUTPUT** | None |
@@ -4531,7 +4531,7 @@ OFFSET
 | **103F 2F** | F$Find64 | Find a 64 byte memory block |  |
 | **103F 30** | F$All64 | Allocate a 64 byte memory block |  |
 | **103F 31** | F$Ret64 | Deallocate a 64 byte memory block |  |
-| **103F 32** | F$SSVC | Install function request |  |
+| **103F 32** | F$SSvc | Install function request |  |
 | **103F 33** | F$IODel | Delete I/O device from system |  |
 | **103F 34** | F$SLink | System Link |  |
 | **103F 35** | F$Boot | Bootstrap system |  |
