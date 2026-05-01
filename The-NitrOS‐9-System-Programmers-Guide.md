@@ -268,16 +268,12 @@ symbolic names for all service requests. This file is included when
 assembling hand-written or compiler-generated code. The OS-9 Assembler
 has a built-in macro to generate system calls, for example:
 
-::: informalexample
     OS9 I$Read
-:::
 
 is recognized and assembled as the equivalent to:
 
-::: informalexample
     SWI2
     FCB  I$Read
-:::
 
 Service requests are divided into two categories:
 
@@ -533,7 +529,7 @@ one-byte numeric value. Some of the signal "codes" (values) have
 predefined meanings, but all the rest are user-defined. The defined
 signal codes are:
 
-::: informalexample
+```
 0 = KILL (non-interceptable process abort)
 
 1 = WAKEUP - wake up sleeping process
@@ -543,7 +539,7 @@ signal codes are:
 3 = KEYBOARD INTERRUPT
 
 4 - 255 USER DEFINED
-:::
+```
 
 When a signal is sent to a process, the signal is noted and saved in the
 process descriptor. If the process is in the sleeping or waiting state,
