@@ -472,7 +472,7 @@ This state is entered when a process executes a [F$Wait](#fwait---wait-for-child
 system service request. The process remains suspended until the death of
 any of its descendant processes, or, until it receives a signal.
 
-### The sleeping etate
+### The sleeping state
 
 This state is entered when a process executes a [F$Sleep](#fsleep---put-calling-process-to-sleep)
 service request, which specifies a time interval. (a specific number of
