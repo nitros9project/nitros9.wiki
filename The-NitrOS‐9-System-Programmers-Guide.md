@@ -263,12 +263,12 @@ calls are usually passed in MPU registers. In addition to I/O and memory
 management functions, there are other service request functions
 including interprocess control and timekeeping.
 
-A system-wide assembly language equate file called `OS9Defs` defines
+A system-wide assembly language equate file called `os9defs` defines
 symbolic names for all service requests. This file is included when
 assembling hand-written or compiler-generated code. The OS-9 Assembler
 has a built-in macro to generate system calls, for example:
 
-    OS9 I$Read
+    os9 I$Read
 
 is recognized and assembled as the equivalent to:
 
@@ -1037,7 +1037,7 @@ consists of a standard module header that has a type "device descriptor"
 The initialization table is copied into the "option section" of the path
 descriptor when a path to the device is opened. The values in this table
 may be used to define the operating parameters that are changeable by
-the `OS9` [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status) service
+the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status) service
 requests. For example, a terminal's initialization parameters define
 which control characters are used for backspace, delete, etc. The
 maximum size of initialization table which may be used is 32 bytes. If
@@ -1146,7 +1146,7 @@ be altered later by user programs by means of the [I$GetStt](#igetstt---get-file
 and [I$SetStt](#isetstt---set-filedevice-status) system calls.
 
 These two sections are defined each file manager's in the assembly
-language equate file (`SCFDefs` for `scf` and `RBFDefs` for `rbf`).
+language equate file (`scfdefs` for `scf` and `rbfdefs` for `rbf`).
 
 # Random block file manager
 
@@ -1367,7 +1367,7 @@ The first section of the path descriptor is universal for all file
 managers, the second and third sections are defined by `rbf` and
 `rbf`-type device drivers. The option section of the path descriptor
 contains many device operating parameters which may be read and/or
-written by the `OS9` [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
+written by the [I$GetStt](#igetstt---get-file-device-status) and [I$SetStt](#isetstt---set-filedevice-status)
 service requests. This section is initialized by `ioman` which copies the
 initialization table of the device descriptor into the option section of
 the path descriptor when a path to a device is opened. Any values not
@@ -1455,8 +1455,8 @@ remainder in any manner. This static storage is used as follows:
 
 
 > [!NOTE]
-> V.PAGE through V.USER are predefined in the `OS9Defs` file.
-> V.NDRV, DRVBEG, DRVMEM are predefined in the `RBFDefs` file.
+> V.PAGE through V.USER are predefined in the `os9defs` file.
+> V.NDRV, DRVBEG, DRVMEM are predefined in the `sc` file.
 
 V.PAGE, V.PORT These three bytes are defined by `ioman` as the 24-bit
 device address.
@@ -1607,7 +1607,7 @@ parameters.
     seek will find track zero.
 
 3.  Place the IRQ service routine on the IRQ polling list by using the
-    OS9 [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
+    [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
 
 4.  Initialize the device control registers (enable interrupts if
     necessary).
@@ -1712,7 +1712,7 @@ corresponding drive table as shown for the READ routine.
 | **FUNCTION** | GET/SET DEVICE STATUS |
 
 These routines are wild card calls used to get (set) the device's
-operating parameters as specified for the `OS9` [I$GetStt](#igetstt---get-file-device-status) and
+operating parameters as specified for the [I$GetStt](#igetstt---get-file-device-status) and
 [I$SetStt](#isetstt---set-filedevice-status) service requests.
 
 It may be necessary to examine or change the register stack which
@@ -1790,7 +1790,7 @@ indeed occurred.
 
 > [!NOTE]
 > The `BOOT` module is *not* part of the disk driver. It is a separate
-> module which is normally co-resident with the `OS9P2` module in the
+> module which is normally co-resident with the `krnp2` module in the
 > system firmware.
 
 The bootstrap module contains one subroutine that loads the bootstrap
@@ -1818,7 +1818,7 @@ bit logical sector number of the bootstrap file from DD.BT.
 is contained in one logically contiguous block beginning at the logical
 sector specified in DD.BT and extending for (DD.BSZ/256+1) sectors.
 
-4\. Use the `OS9` [F$SRqMem](#fsrqmem---system-memory-request) service request to request the
+4\. Use the [F$SRqMem](#fsrqmem---system-memory-request) service request to request the
 memory area where the boot file will be loaded into.
 
 5\. Read the boot file into this memory area.
@@ -1996,7 +1996,7 @@ Universal section (same for all file managers):
 The first section is universal for all file managers, the second and
 third section are specific for `scf` and `scf`-type device drivers.
 The option section of the path descriptor contains many device operating
-parameters which may be read or written by the OS9
+parameters which may be read or written by the
 [I$GetStt](#igetstt---get-file-device-status) or [I$SetStt](#isetstt---set-filedevice-status) service requests. `ioman`
 initializes this section when a path is opened to a device by copying
 the corresponding device descriptor initialization table. Any values not
@@ -2165,7 +2165,7 @@ parameters.
 1\. Initialize the device static storage.
 
 2\. Place the IRQ service routine on the IRQ polling list by using the
-`OS9` [F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
+[F$IRQ](#firq---add-or-remove-device-from-irq-table) service request.
 
 3\. Initialize the device control registers (enable interrupts if
 necessary).
@@ -2235,7 +2235,7 @@ Microware for `scf`-type devices are handled by `ioman` or `scf`. Any codes
 not defined by Microware will be passed to the device driver.
 
 It may be necessary to examine or change the register packet which
-contains the values of the 6809 registers at the time the OS9 service
+contains the values of the 6809 registers at the time the service
 request was issued. The address of the register packet may be found in
 PD.RGS, which is located in the path descriptor. The following offsets
 may be used to access any particular value in the register packet:
@@ -2309,7 +2309,7 @@ clear the carry and exit with an RTS instruction.
 There are four key rules for programmers writing OS-9 assembly language
 programs:
 
-1.  All programs *must* use position-independent-code (PIC). OS9 selects
+1.  All programs *must* use position-independent-code (PIC). OS-9 selects
     load addresses based on available memory at run-time. There is no
     way to force a program to be loaded at a specific address.
 
@@ -2541,7 +2541,7 @@ excellent selection of time-saving options such as hard disks, line
 printers. PROM programmers, etc.
 
 A group of OS-9 aficionados has over the years first written an
-alternative to OS-9 called NitrOS9, then also disassembled all the
+alternative to OS-9 called NitrOS-9, then also disassembled all the
 original Microware code and commented the source code. The software is
 available on the Internet. You can find source code to the Kernel,
 Shell, `INIT`, `SYSGO`, device driver and descriptor modules, and a
@@ -2582,7 +2582,7 @@ The first step in designing a ROM-based system is to select which OS-9
 modules to include in ROM. The following checklist is designed to help
 you do so:
 
-a.  Include `OS9P1`, `OS9P2`, `SYSGO`, and `INIT`. These modules are required in
+a.  Include `krnp2`, `krnp2`, `sysgo`, and `init`. These modules are required in
     any OS-9 system.
 
 b.  If the target system is perform any I/O or interrupt functions
@@ -2696,10 +2696,10 @@ request:
     FCB $8B 
     BCS ERROR 
 
-Using the assembler's "OS9" directive simplifies the call:
+Using the assembler's "os9" directive simplifies the call:
 
     LDA PATHNUM 
-    OS9 I$Close 
+    os9 I$Close 
     BCS ERROR 
 
 The I/O service requests are simpler to use than in many other operating
@@ -2713,7 +2713,7 @@ them: in fact attempts to do so are memory violations.
 
 All system calls have a mnemonic name that starts with "F$" for system
 functions, or "I$" for I/O related requests. These are defined in the
-assembler-input equate file called `OS9Defs`.
+assembler-input equate file called `os9defs`.
 
 In the service request descriptions which follow, registers not
 explicitly specified as input or output parameters are not altered.
@@ -2725,7 +2725,7 @@ character.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AllBit` |
+| **ASSEMBLER CALL** | `F$AllBit` |
 | **MACHINE CODE** | 103F 13 |
 | **INPUT** | (X) = Base address of allocation bit map<br>(D) = Bit number of first bit to set<br>(Y) = Bit count (number of bits to set) |
 | **OUTPUT** | None |
@@ -2741,7 +2741,7 @@ allocation bit map.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Chain` |
+| **ASSEMBLER CALL** | `F$Chain` |
 | **MACHINE CODE** | 103F 05 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size (256 byte pages)<br>(U) = Beginning address of parameter area<br>(A) = Lanquage / type code<br>(B) = Optional data area size (256 byte pages) |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -2816,7 +2816,7 @@ description.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$CmpNam` |
+| **ASSEMBLER CALL** | `F$CmpNam` |
 | **MACHINE CODE** | 103F 11 |
 | **INPUT** | (X) = Address of first name<br>(B) = Length of first name<br>(Y) = Address of second name |
 | **OUTPUT** | (CC) = C bit clear if the strings match |
@@ -2832,7 +2832,7 @@ set.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$CRC` |
+| **ASSEMBLER CALL** | `F$CRC` |
 | **MACHINE CODE** | 103F 17 |
 | **INPUT** | (X) = Starting byte address<br>(Y) = Byte count<br>(U) = Address of 3 byte CRC accumulator |
 | **OUTPUT** | CRC accumulator is updated |
@@ -2878,7 +2878,7 @@ Example C code of CRC algorithm (with 32-bit longs):
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DelBit` |
+| **ASSEMBLER CALL** | `F$DelBit` |
 | **MACHINE CODE** | 103F 14 |
 | **INPUT** | (X) = Base address of an allocation bit map<br>(D) = Bit number of first bit to clear<br>(Y) = Bit count (number of bits to clear) |
 | **OUTPUT** | None |
@@ -2894,7 +2894,7 @@ allocation bit map.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Exit` |
+| **ASSEMBLER CALL** | `F$Exit` |
 | **MACHINE CODE** | 103F 06 |
 | **INPUT** | (B) = Status code to be returned to the parent process |
 | **OUTPUT** | Process is terminated |
@@ -2915,7 +2915,7 @@ should only return an OS-9 error code or zero if no error occurred.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Fork` |
+| **ASSEMBLER CALL** | `F$Fork` |
 | **MACHINE CODE** | 103F 03 |
 | **INPUT** | (X) = Address of module name or file name<br>(Y) = Parameter area size<br>(U) = Beginning address of the parameter area<br>(A) = Language / Type code<br>(B) = Optional data area size (pages) |
 | **OUTPUT** | (X) = Updated past the name string<br>(A) = New process ID number |
@@ -2990,7 +2990,7 @@ parameter area.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Icpt` |
+| **ASSEMBLER CALL** | `F$Icpt` |
 | **MACHINE CODE** | 103F 09 |
 | **INPUT** | (X) = Address of the intercept routine<br>(U) = Address of the intercept routine local storage |
 | **OUTPUT** | None |
@@ -3032,7 +3032,7 @@ processed, the handler routine should terminate with an RTI instruction.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$ID` |
+| **ASSEMBLER CALL** | `F$ID` |
 | **MACHINE CODE** | 103F 0C |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Process ID<br>(Y) = User ID |
@@ -3049,7 +3049,7 @@ have the same user ID.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LINK` |
+| **ASSEMBLER CALL** | `F$LINK` |
 | **MACHINE CODE** | 103F 00 |
 | **INPUT** | (X) = Address of the module name string<br>(A) = Module type / language byte |
 | **OUTPUT** | (X) = Advanced past the module name<br>(Y) = Module entry point absolute address<br>(U) = Module header absolute address<br>(A) = Module type / language<br>(B) = Module attributes / revision level |
@@ -3078,7 +3078,7 @@ Possible errors:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LOAD` |
+| **ASSEMBLER CALL** | `F$LOAD` |
 | **MACHINE CODE** | 103F 01 |
 | **INPUT** | (X) = Address of pathlist (file name)<br>(A) = Language / type (0 = any language / type) |
 | **OUTPUT** | (X) = Advanced past pathlist<br>(Y) = Primary module entry point address<br>(U) = Address of module header (A; - Language / type<br>(B) = Attributes / revision level |
@@ -3103,7 +3103,7 @@ and [F$LINK](#flink---link-to-memory-module) system calls.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Mem` |
+| **ASSEMBLER CALL** | `F$Mem` |
 | **MACHINE CODE** | 103F 07 |
 | **INPUT** | (D) = Desired new memory area size in bytes |
 | **OUTPUT** | (Y) = Address of new memory area upper bound<br>(D) = Actual new memory area size in bytes |
@@ -3130,7 +3130,7 @@ memory relocation, and because each process has its own "address space".
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$PE` |
+| **ASSEMBLER CALL** | `F$PE` |
 | **MACHINE CODE** | 103F 0F |
 | **INPUT** | (A) = Output path number<br>(B) = Error code |
 | **OUTPUT** | None |
@@ -3149,7 +3149,7 @@ with a more elaborate reporting module. To replace this routine use the
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$PrsNam` |
+| **ASSEMBLER CALL** | `F$PrsNam` |
 | **MACHINE CODE** | 103F 10 |
 | **INPUT** | (X) = Address of the pathlist |
 | **OUTPUT** | (X) = Updated past the optional /<br>(Y) = Address of the last character of the name + 1<br>(B) = Length of the name |
@@ -3185,7 +3185,7 @@ AFTER THE F$PrsNam CALL:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SchBit` |
+| **ASSEMBLER CALL** | `F$SchBit` |
 | **MACHINE CODE** | 103F 12 |
 | **INPUT** | (X) = Beginning address of a bit map<br>(D) = Beginning bit number<br>(Y) = Bit count (free bit block size)<br>(U) = End of bit map address |
 | **OUTPUT** | (D) = Beginning bit number<br>(Y) = Bit count |
@@ -3201,7 +3201,7 @@ beginning bit number and size of the largest block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Send` |
+| **ASSEMBLER CALL** | `F$Send` |
 | **MACHINE CODE** | 103F 08 |
 | **INPUT** | (A) = Receiver's process ID number<br>(B) = Signal code |
 | **OUTPUT** | None |
@@ -3240,7 +3240,7 @@ and [F$Sleep](#fsleep---put-calling-process-to-sleep) service request descriptio
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Sleep` |
+| **ASSEMBLER CALL** | `F$Sleep` |
 | **MACHINE CODE** | 103F 0A |
 | **INPUT** | (X) = Sleep time in ticks (0 = indefinitely) |
 | **OUTPUT** | (X) = Decremented by the number of ticks that the process was asleep |
@@ -3269,7 +3269,7 @@ will resume execution when it reaches the front of the queue.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SPrio` |
+| **ASSEMBLER CALL** | `F$SPrior` |
 | **MACHINE CODE** | 103F 0D |
 | **INPUT** | (A) = Process ID number<br>(B) = Priority: 0 = lowest 255 - highest |
 | **OUTPUT** | None |
@@ -3283,7 +3283,7 @@ another process' priority only if it has the same user ID.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SSVC` |
+| **ASSEMBLER CALL** | `F$SSVC` |
 | **MACHINE CODE** | 103F 32 |
 | **INPUT** | (Y) = Address of service request initialization table |
 | **OUTPUT** | None |
@@ -3328,7 +3328,7 @@ the register stack to the service request handler as shown in the
 following diagram:
 
 ```
-                         OFFSET   OS9Defs
+                         OFFSET   os9defs
                                   MNEMONIC
         +------+
 U --->  !  CC  !            $0      R$CC
@@ -3358,7 +3358,7 @@ below:
 | **$29 - $34** | Privileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
 
 > [!NOTE]
-> These categories are defined by convention and not enforced by OS9.
+> These categories are defined by convention and not enforced by OS-9.
 
 Codes $25..$27, and $70..$7F will not be used by the operating
 system and are free for user definition.
@@ -3367,7 +3367,7 @@ system and are free for user definition.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SSWI` |
+| **ASSEMBLER CALL** | `F$SSWI` |
 | **MACHINE CODE** | 103F 0E |
 | **INPUT** | (A) = SWI type code<br>(X) = Address of user SWI service routine |
 | **OUTPUT** | None |
@@ -3393,7 +3393,7 @@ address of the OS-9 service call processor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$STime` |
+| **ASSEMBLER CALL** | `F$STime` |
 | **MACHINE CODE** | 103F 16 |
 | **INPUT** | (X) = Address of time packet (see below) |
 | **OUTPUT** | Time/date is set |
@@ -3416,7 +3416,7 @@ packet as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Time` |
+| **ASSEMBLER CALL** | `F$Time` |
 | **MACHINE CODE** | 103F 15 |
 | **INPUT** | (X) = Address of place to store the time packet |
 | **OUTPUT** | Time packet (see below) |
@@ -3439,7 +3439,7 @@ packet looks like:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Unlink` |
+| **ASSEMBLER CALL** | `F$Unlink` |
 | **MACHINE CODE** | 103F 02 |
 | **INPUT** | (U) = Address of the module header |
 | **OUTPUT** | None |
@@ -3460,7 +3460,7 @@ module directory.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Wait` |
+| **ASSEMBLER CALL** | `F$Wait` |
 | **MACHINE CODE** | 103F 04 |
 | **INPUT** | None |
 | **OUTPUT** | (A) = Deceased child process' process ID<br>(B) = Child process' exit status code |
@@ -3486,7 +3486,7 @@ See the [F$Exit](#fexit---terminate-the-calling-process) description for more re
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$All64` |
+| **ASSEMBLER CALL** | `F$All64` |
 | **MACHINE CODE** | 103F 30 |
 | **INPUT** | (X) = Ba se address of page table (zero if the page table has not yet been allocated) |
 | **OUTPUT** | (A) = Block number<br>(X) = Base address of page table<br>(Y) = Address of block |
@@ -3532,7 +3532,7 @@ BASE PAGE  --->   +-------------+         +-------------+
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AProc` |
+| **ASSEMBLER CALL** | `F$AProc` |
 | **MACHINE CODE** | 103F 2C |
 | **INPUT** | (X) = Address of process descriptor |
 | **OUTPUT** | None |
@@ -3554,7 +3554,7 @@ state, it is inserted according to its age.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Find64` |
+| **ASSEMBLER CALL** | `F$Find64` |
 | **MACHINE CODE** | 103F 2F |
 | **INPUT** | (X) = Address of base page<br>(A) = Block number |
 | **OUTPUT** | (Y) = Address of block |
@@ -3574,7 +3574,7 @@ Block numbers range from 1..N
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$IODel` |
+| **ASSEMBLER CALL** | `F$IODel` |
 | **MACHINE CODE** | 103F 33 |
 | **INPUT** | ( X) = Address of an I/O module (see description) |
 | **OUTPUT** | None |
@@ -3597,7 +3597,7 @@ no use for other applications.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$IOQU` |
+| **ASSEMBLER CALL** | `F$IOQU` |
 | **MACHINE CODE** | 103F 2B |
 | **INPUT** | (A) = Process Number |
 | **OUTPUT** | None |
@@ -3615,7 +3615,7 @@ wakeup signal to the calling process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$IRQ` |
+| **ASSEMBLER CALL** | `F$IRQ` |
 | **MACHINE CODE** | 103F 2A |
 | **INPUT** | (X) = Zero to remove device from table, or the address of a packet as defined below to add a device to the IRQ polling table:<br>[x] = flip byte [X+1] = mask byte [X+2] = priority<br>(U) = Address of service routine's static storage area<br>(Y) = Device IRQ service routine address<br>(D) = Address of the device status register |
 | **OUTPUT** | None |
@@ -3642,7 +3642,7 @@ PACKET DEFINITIONS:
 
 |  |  |
 | --- | --- |
-| **ASSEMBLER CALL:** | `OS9 F$NProc` |
+| **ASSEMBLER CALL:** | `F$NProc` |
 | **MACHINE CODE:** | 103F 2D |
 | **INPUT:** | None. |
 | **OUTPUT:** | Control does not return to caller. |
@@ -3659,7 +3659,7 @@ process queue again.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Ret64` |
+| **ASSEMBLER CALL** | `F$Ret64` |
 | **MACHINE CODE** | 103F 31 |
 | **INPUT** | (X) = Address of the base page<br>(A) = Block number |
 | **OUTPUT** | None |
@@ -3675,7 +3675,7 @@ as described in the [F$All64](#fall64---allocate-a-64-byte-memory-block) service
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SRqMem` |
+| **ASSEMBLER CALL** | `F$SRqMem` |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = Byte count |
 | **OUTPUT** | (U) = Beginning address of memory area |
@@ -3692,7 +3692,7 @@ rounded to the next 256 byte page boundary.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SRtMem` |
+| **ASSEMBLER CALL** | `F$SRtMem` |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (U) = Beginning address of memory to return<br>(D) = Number of bytes to return |
 | **OUTPUT** | None |
@@ -3709,7 +3709,7 @@ boundary.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$VModul` |
+| **ASSEMBLER CALL** | `F$VModul` |
 | **MACHINE CODE** | 103F 2E |
 | **INPUT** | (X) = Address of module to verify |
 | **OUTPUT** | (U) = Address of module directory entry |
@@ -3729,7 +3729,7 @@ established module.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Attach` |
+| **ASSEMBLER CALL** | `I$Attach` |
 | **MACHINE CODE** | 103F 80 |
 | **INPUT** | (X) = Address of device name string<br>(A) = Access mode |
 | **OUTPUT** | (U) = Address of device table entry |
@@ -3770,7 +3770,7 @@ operations will be permitted as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$ChgDi` |
+| **ASSEMBLER CALL** | `I$ChgDir` |
 | **MACHINE CODE** | 103F 86 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode |
 | **OUTPUT** | None |
@@ -3801,7 +3801,7 @@ directory is changed.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Close` |
+| **ASSEMBLER CALL** | `I$Close` |
 | **MACHINE CODE** | 103F 8F |
 | **INPUT** | (A) = Path number |
 | **OUTPUT** | None |
@@ -3814,9 +3814,9 @@ become available to other requesting processes. All OS-9 internally
 managed buffers and descriptors are deallocated.
 
 > [!NOTE]
-> Because the `OS9 F$Exit` service request automatically closes all
+> Because the `F$Exit` service request automatically closes all
 > open paths (except the standard I/O paths), it may not be necessary to
-> close them individually with the `OS9` [I$Close](#iclose---close-a-path-to-a-filedevice) service
+> close them individually with the [I$Close](#iclose---close-a-path-to-a-filedevice) service
 > request.
 
 Standard I/O paths are not typically closed except when it is desired to
@@ -3826,7 +3826,7 @@ change the files/devices they correspond to.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Create` |
+| **ASSEMBLER CALL** | `I$Create` |
 | **MACHINE CODE** | 103F 83 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode<br>(B) = File attributes |
 | **OUTPUT** | (X) = Upd ated past the pathlist (trailing blanks skipped)<br>(A) = Path number |
@@ -3875,7 +3875,7 @@ cannot be used to make directory files (see [I$MakDir](#imakdir---make-a-new-dir
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Delete` |
+| **ASSEMBLER CALL** | `I$Delete` |
 | **MACHINE CODE** | 103F 87 |
 | **INPUT** | (X) = Address of pathlist |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
@@ -3890,7 +3890,7 @@ delete devices will result in an error.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Detach` |
+| **ASSEMBLER CALL** | `I$Detach` |
 | **MACHINE CODE** | 103F 81 |
 | **INPUT** | (U) = Address of the device table entry |
 | **OUTPUT** | None |
@@ -3913,7 +3913,7 @@ device.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Dup` |
+| **ASSEMBLER CALL** | `I$Dup` |
 | **MACHINE CODE** | 103F 82 |
 | **INPUT** | (A) = Path number of path to duplicate |
 | **OUTPUT** | (A) = New path number |
@@ -3931,7 +3931,7 @@ numbers operate on the same file or device.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$GetStt` |
+| **ASSEMBLER CALL** | `I$GetStt` |
 | **MACHINE CODE** | 103F 8D |
 | **INPUT** | (A) = Path number. (B) Status code. (Other registers depend upon status code) |
 | **OUTPUT** | (depends upon status code) |
@@ -4019,7 +4019,7 @@ the section of this manual on path descriptors.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$MakDi` |
+| **ASSEMBLER CALL** | `I$MakDir` |
 | **MACHINE CODE** | 103F 85 |
 | **INPUT** | (X) = Address of pathlist<br>(B) = Directory attributes |
 | **OUTPUT** | (X) = Updated path pathlist (trailing spaces skipped) |
@@ -4050,7 +4050,7 @@ the B register, which has individual bits defined as follows:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Open` |
+| **ASSEMBLER CALL** | `I$Open` |
 | **MACHINE CODE** | 103F 84 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode (D S PE PW PR E W R) |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped)<br>(A) = Path number |
@@ -4094,7 +4094,7 @@ the access mode.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Read` |
+| **ASSEMBLER CALL** | `I$Read` |
 | **MACHINE CODE** | 103F 89 |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually read |
@@ -4126,7 +4126,7 @@ The number of bytes requested will be read unless:
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$ReadLn` |
+| **ASSEMBLER CALL** | `I$ReadLn` |
 | **MACHINE CODE** | 103F 8B |
 | **INPUT** | (X) = Address to store data<br>(Y) = Number of bytes to read<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes read |
@@ -4153,7 +4153,7 @@ After all data in the file has been read, the next
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Seek` |
+| **ASSEMBLER CALL** | `I$Seek` |
 | **MACHINE CODE** | 103F 88 |
 | **INPUT** | (A) = Path number<br>(X) = M.S. 16 bits of desired file position<br>(U) = L.S. 16 bits of desired file position |
 | **OUTPUT** | None |
@@ -4176,7 +4176,7 @@ without error.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$SetStt` |
+| **ASSEMBLER CALL** | `I$SetStt` |
 | **MACHINE CODE** | 103F 8E |
 | **INPUT** | (A) = Path number. (B) Function code. (Other registers depend upon function code) |
 | **OUTPUT** | (depends upon function code) |
@@ -4267,7 +4267,7 @@ variables (that define disk formats) so non-standard disks may be read.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Write` |
+| **ASSEMBLER CALL** | `I$Write` |
 | **MACHINE CODE** | 103F 8A |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Number of bytes actually written |
@@ -4285,7 +4285,7 @@ expanded.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$WritLn` |
+| **ASSEMBLER CALL** | `I$WritLn` |
 | **MACHINE CODE** | 103F 8C |
 | **INPUT** | (X) = Address of data to write<br>(Y) = Maximum number of bytes to write<br>(A) = Path number |
 | **OUTPUT** | (Y) = Actual number of bytes written |
@@ -4711,7 +4711,7 @@ more details.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AllImg` |
+| **ASSEMBLER CALL** | `F$AllImg` |
 | **MACHINE CODE** | 103F 3A |
 | **INPUT** | (A) = Beginning block number<br>(B) = Number of blocks<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4727,7 +4727,7 @@ contiguous.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AllPrc` |
+| **ASSEMBLER CALL** | `F$AllPrc` |
 | **MACHINE CODE** | 103F 4B |
 | **INPUT** | none |
 | **OUTPUT** | (U) = Process Descriptor pointer |
@@ -4742,7 +4742,7 @@ Allocates and initializes a 512-byte process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AllRAM` |
+| **ASSEMBLER CALL** | `F$AllRAM` |
 | **MACHINE CODE** | 103F 39 |
 | **INPUT** | (B) = Desired block count |
 | **OUTPUT** | (D) = Beginning RAM block number |
@@ -4758,7 +4758,7 @@ RAM blocks.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$AllTsk` |
+| **ASSEMBLER CALL** | `F$AllTsk` |
 | **MACHINE CODE** | 103F 3F |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4773,7 +4773,7 @@ Allocates a Task number for the given process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Boot` |
+| **ASSEMBLER CALL** | `F$Boot` |
 | **MACHINE CODE** | 103F 35 |
 | **INPUT** | none |
 | **OUTPUT** | none |
@@ -4790,7 +4790,7 @@ area which is then searched for new modules.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$BtMem` |
+| **ASSEMBLER CALL** | `F$BtMem` |
 | **MACHINE CODE** | 103F 36 |
 | **INPUT** | (D) = Byte count requested |
 | **OUTPUT** | (D) = Byte count granted<br>(U) = Pointer to memory allocated |
@@ -4806,7 +4806,7 @@ memory in the system's address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$ClrBlk` |
+| **ASSEMBLER CALL** | `F$ClrBlk` |
 | **MACHINE CODE** | 103F 50 |
 | **INPUT** | (B) = Number of blocks<br>(U) = Address of first block |
 | **OUTPUT** | None |
@@ -4821,7 +4821,7 @@ Marks blocks in process DAT image as unallocated.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$CpyMem` |
+| **ASSEMBLER CALL** | `F$CpyMem` |
 | **MACHINE CODE** | 103F 1B |
 | **INPUT** | (D) = Starting Memory Block number<br>(X) = Offset in block to begin copy<br>(Y) = Byte count<br>(U) = Caller's destination buffe |
 | **OUTPUT** | None |
@@ -4834,7 +4834,7 @@ in the system may be viewed in this way.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DATLog` |
+| **ASSEMBLER CALL** | `F$DATLog` |
 | **MACHINE CODE** | 103F 44 |
 | **INPUT** | (B) = DAT image offset<br>(X) = Block offset |
 | **OUTPUT** | (X) = Logical address |
@@ -4850,7 +4850,7 @@ logical address.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DATTmp` |
+| **ASSEMBLER CALL** | `F$DATTmp` |
 | **MACHINE CODE** | 103F 45 |
 | **INPUT** | (D) = Block number |
 | **OUTPUT** | (Y) = DAT image pointer |
@@ -4865,7 +4865,7 @@ Builds a temporary DAT image to access the given memory block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DelImg` |
+| **ASSEMBLER CALL** | `F$DelImg` |
 | **MACHINE CODE** | 103F 3B |
 | **INPUT** | (A) = Beginning block number<br>(B) = Block count<br>(X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4880,7 +4880,7 @@ Deallocated memory from the process' address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DelPrc` |
+| **ASSEMBLER CALL** | `F$DelPrc` |
 | **MACHINE CODE** | 103F 4C |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | None |
@@ -4895,7 +4895,7 @@ Returns process descriptor memory to system free memory pool.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DelRam` |
+| **ASSEMBLER CALL** | `F$DelRam` |
 | **MACHINE CODE** | 103F 51 |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | None |
@@ -4910,7 +4910,7 @@ Marks blocks in system memory block map as unallocated.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$DelTsk` |
+| **ASSEMBLER CALL** | `F$DelTsk` |
 | **MACHINE CODE** | 103F 40 |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -4925,7 +4925,7 @@ Releases the Task number in use by the process.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$ELink` |
+| **ASSEMBLER CALL** | `F$ELink` |
 | **MACHINE CODE** | 103F 4D |
 | **INPUT** | (B) = Module type<br>(X) = Pointer to module directory entry |
 | **OUTPUT** | None |
@@ -4942,7 +4942,7 @@ entry is supplied rather than a pointer to a module name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$FModul` |
+| **ASSEMBLER CALL** | `F$FModul` |
 | **MACHINE CODE** | 103F 4E |
 | **INPUT** | (A) = Module type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated past name string<br>(U) = Module directory entry pointer |
@@ -4958,7 +4958,7 @@ module name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$FreeHB` |
+| **ASSEMBLER CALL** | `F$FreeHB` |
 | **MACHINE CODE** | 103F 3E |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) High block number |
@@ -4973,7 +4973,7 @@ Searches the DAT image for the highest free block of given size.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$FreeLB` |
+| **ASSEMBLER CALL** | `F$FreeLB` |
 | **MACHINE CODE** | 103F 3D |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = Low block number |
@@ -4988,7 +4988,7 @@ Searches the DAT image for the lowest free block of given size.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$GBlkMp` |
+| **ASSEMBLER CALL** | `F$GBlkMp` |
 | **MACHINE CODE** | 103F 19 |
 | **INPUT** | (X) = 1024 byte buffer pointer |
 | **OUTPUT** | (D) = Number of bytes per block (MMU block size dependent)<br>(Y) = Size of system's memory block map |
@@ -5001,7 +5001,7 @@ inspection.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$GModD` |
+| **ASSEMBLER CALL** | `F$GModD` |
 | **MACHINE CODE** | 103F 1A |
 | **INPUT** | (X) = 2048 byte buffer pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5013,7 +5013,7 @@ inspection.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$GPrDsc` |
+| **ASSEMBLER CALL** | `F$GPrDsc` |
 | **MACHINE CODE** | 103F 18 |
 | **INPUT** | (A) = Requested process ID<br>(X) = 512 byte buffer pointer |
 | **OUTPUT** | None |
@@ -5026,7 +5026,7 @@ inspection There is no way to change data in a process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$GProcP` |
+| **ASSEMBLER CALL** | `F$GProcP` |
 | **MACHINE CODE** | 103F 37 |
 | **INPUT** | (A) = Process ID |
 | **OUTPUT** | (Y) = Pointer to Process Descriptor |
@@ -5042,7 +5042,7 @@ in the system address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LDABX` |
+| **ASSEMBLER CALL** | `F$LDABX` |
 | **MACHINE CODE** | 103F 49 |
 | **INPUT** | (B) = Task number<br>(X) = Data pointer |
 | **OUTPUT** | (A) = Data byte at 0,X in task's address space |
@@ -5059,7 +5059,7 @@ current process's memory in a system state routine.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LDAXY` |
+| **ASSEMBLER CALL** | `F$LDAXY` |
 | **MACHINE CODE** | 103F 46 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = data byte at (X) offset of (Y) |
@@ -5075,7 +5075,7 @@ Returns one data byte in the memory block specified by the DAT image in
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LDAXYP` |
+| **ASSEMBLER CALL** | `F$LDAXYP` |
 | **MACHINE CODE** | 103F 47 |
 | **INPUT** | (X) = Block offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (A) = Data byte at (X) offset of (Y)<br>(X) = incremented by one |
@@ -5091,7 +5091,7 @@ an offset in the memory block described by the DAT image at (Y).
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$LDDDXY` |
+| **ASSEMBLER CALL** | `F$LDDDXY` |
 | **MACHINE CODE** | 103F 48 |
 | **INPUT** | (D) = Offset to offset<br>(X) = Offset<br>(Y) = DAT image pointer |
 | **OUTPUT** | (D) = bytes address by [D+X,Y] |
@@ -5107,7 +5107,7 @@ to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$MapBlk` |
+| **ASSEMBLER CALL** | `F$MapBlk` |
 | **MACHINE CODE** | 103F 4F |
 | **INPUT** | (B) = Number of blocks<br>(X) = Beginning block number |
 | **OUTPUT** | (U) = Address of first block |
@@ -5123,7 +5123,7 @@ space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$Move` |
+| **ASSEMBLER CALL** | `F$Move` |
 | **MACHINE CODE** | 103F 38 |
 | **INPUT** | (A) = Source Task number<br>(B) = Destination Task number<br>(X) = Source pointer<br>(Y) = Byte count<br>(U) = Destination pointer |
 | **OUTPUT** | None |
@@ -5139,7 +5139,7 @@ System's to User's, or vice-versa.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$RelTsk` |
+| **ASSEMBLER CALL** | `F$RelTsk` |
 | **MACHINE CODE** | 103F 43 |
 | **INPUT** | (B) = Task number |
 | **OUTPUT** | None |
@@ -5156,7 +5156,7 @@ DAT task number.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$ResTsk` |
+| **ASSEMBLER CALL** | `F$ResTsk` |
 | **MACHINE CODE** | 103F 42 |
 | **INPUT** | none |
 | **OUTPUT** | (B) = Task number |
@@ -5171,7 +5171,7 @@ Finds a free DAT task number.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SetImg` |
+| **ASSEMBLER CALL** | `F$SetImg` |
 | **MACHINE CODE** | 103F 3C |
 | **INPUT** | (A) = Beginning image block number<br>(B) = Block count<br>(X) = Process Descriptor pointer (U) New image pointer |
 | **OUTPUT** | None |
@@ -5186,7 +5186,7 @@ Copies a DAT image into the process descriptor.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SetTsk` |
+| **ASSEMBLER CALL** | `F$SetTsk` |
 | **MACHINE CODE** | 103F 41 |
 | **INPUT** | (X) = Process Descriptor pointer |
 | **OUTPUT** | None |
@@ -5201,7 +5201,7 @@ Sets the process Task DAT registers.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SLink` |
+| **ASSEMBLER CALL** | `F$SLink` |
 | **MACHINE CODE** | 103F 34 |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name string pointer<br>(Y) = Name string DAT image pointer |
 | **OUTPUT** | (A) = Module Type<br>(B) = Module Revision<br>(X) = Updated Name string pointer<br>(Y) = Module Entry point<br>(U) = Module pointer |
@@ -5217,7 +5217,7 @@ address space into the Address space that contains its name.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SRqMem` |
+| **ASSEMBLER CALL** | `F$SRqMem` |
 | **MACHINE CODE** | 103F 28 |
 | **INPUT** | (D) = byte count of requested memory |
 | **OUTPUT** | (D) = byte count of memory granted<br>(U) = pointer to memory block allocated |
@@ -5234,7 +5234,7 @@ semi-permanent system memory.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SRtMem` |
+| **ASSEMBLER CALL** | `F$SRtMem` |
 | **MACHINE CODE** | 103F 29 |
 | **INPUT** | (D) = Byte count of memory being returned<br>(U) = Address of memory block being returned |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5249,7 +5249,7 @@ it is no longer needed.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$STABX` |
+| **ASSEMBLER CALL** | `F$STABX` |
 | **MACHINE CODE** | 103F 4A |
 | **INPUT** | (A) = Data byte to store in Task's address space<br>(B) = Task number<br>(X) = Logical address in task's address space to store |
 | **OUTPUT** | None |
@@ -5266,7 +5266,7 @@ current address space.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$SUse` |
+| **ASSEMBLER CALL** | `F$SUse` |
 | **MACHINE CODE** | 103F 1C |
 | **INPUT** | (Y) = desired User ID number |
 | **OUTPUT** | None |
@@ -5278,7 +5278,7 @@ Alters the current user ID to that specified, without error checking.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 F$UnLoad` |
+| **ASSEMBLER CALL** | `F$UnLoad` |
 | **MACHINE CODE** | 103F 1D |
 | **INPUT** | (A) = Module Type<br>(X) = Module Name pointer |
 | **OUTPUT** | None |
@@ -5293,7 +5293,7 @@ supplied rather than the address of the module header.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | `OS9 I$Deletx` |
+| **ASSEMBLER CALL** | `I$Deletx` |
 | **MACHINE CODE** | 103F 90 |
 | **INPUT** | (X) = Address of pathlist<br>(A) = Access mode |
 | **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
