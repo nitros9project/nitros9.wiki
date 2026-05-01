@@ -487,7 +487,7 @@ CPU time to active processes. OS-9 uses a scheduling algorithm that
 ensures all processes get some execution time.
 
 All active processes are members of the active process queue, which is
-kept sorted by process **age**. Age is a count of how many process
+kept sorted by **age**. Age is a count of how many process
 switches have occurred since the process' last time slice. When a
 process is moved to the active process queue from another queue, its
 age is initialized by setting it to the process' assigned priority,
