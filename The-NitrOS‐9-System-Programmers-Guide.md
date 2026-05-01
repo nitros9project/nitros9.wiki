@@ -94,7 +94,7 @@ system starts up. This makes it extremely easy to reconfigure the
 system. For example, reconfiguring the system to handle additional
 devices is simply a matter of placing the corresponding modules into
 memory. Because OS-9 is so flexible, the minimum hardware requirements
-are difficult to define. A bare-bones LEVEL I system requires 4K of ROM
+are difficult to define. A bare-bones Level One system requires 4K of ROM
 and 2K of RAM, which may be expanded to 56K RAM.
 
 Shown below are the requirements for a typical OS-9 software development
@@ -4088,8 +4088,8 @@ searching for the file in the working execution directory (unless the
 pathlist begins with a slash).
 
 The sharable bit (bit 6) in the access mode can not lock other users out
-of file in OS-9 Level I. It is present only for upward compatibility
-with OS-9 Level II.
+of file in OS-9 Level One. It is present only for upward compatibility
+with OS-9 Level Two.
 
 Directory files may be read or written if the D bit (bit 7) is set in
 the access mode.
