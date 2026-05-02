@@ -3881,6 +3881,35 @@ file must have write permission attributes (public write if not the
 owner), and reside on a multifile mass storage device. Attempts to
 delete devices will result in an error.
 
+## I$DeletX - Delete a file
+
+|  |  |
+| :--- | :--- |
+| **ASSEMBLER CALL** | I$Deletx |
+| **MACHINE CODE** | 103F 90 |
+| **INPUT** | (X) = Address of pathlist<br>(A) = Access mode |
+| **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
+| **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
+
+This service request deletes the file specified by the pathlist. The
+file must have write permission attributes (public write if not the
+owner), and reside on a multi-file mass storage device. Attempts to
+delete devices will result in error.
+
+The access mode is used to specify the current working directory or me
+current execution directory (but not both) in the absence of a full
+pathlist. If the access mode is read, write, or update, the current data
+directory is assumed. If the access mode is execute, the current
+execution directory is assumed. Note that if a full pathlist (a pathlist
+beginning with a "/") appears, the access mode is ignored.
+
+ACCESS MODES:
+
+    1 = Read
+    2 = Write
+    3 = Update (read or write)
+    4 = Execute
+
 ## I$Detach - Remove a device from the system
 
 |  |  |
@@ -5283,32 +5312,3 @@ Locates the module to the module directory, decrements its link count
 and removes it from the directory if the count reaches zero. Note that
 this call differs from F$UnLink in that the a pointer to module name is
 supplied rather than the address of the module header.
-
-## I$DeletX - Delete a file
-
-|  |  |
-| :--- | :--- |
-| **ASSEMBLER CALL** | I$Deletx |
-| **MACHINE CODE** | 103F 90 |
-| **INPUT** | (X) = Address of pathlist<br>(A) = Access mode |
-| **OUTPUT** | (X) = Updated past pathlist (trailing spaces skipped) |
-| **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
-
-This service request deletes the file specified by the pathlist. The
-file must have write permission attributes (public write if not the
-owner), and reside on a multi-file mass storage device. Attempts to
-delete devices will result in error.
-
-The access mode is used to specify the current working directory or me
-current execution directory (but not both) in the absence of a full
-pathlist. If the access mode is read, write, or update, the current data
-directory is assumed. If the access mode is execute, the current
-execution directory is assumed. Note that if a full pathlist (a pathlist
-beginning with a "/") appears, the access mode is ignored.
-
-ACCESS MODES:
-
-    1 = Read
-    2 = Write
-    3 = Update (read or write)
-    4 = Execute
