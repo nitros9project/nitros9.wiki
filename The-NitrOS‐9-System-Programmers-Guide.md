@@ -137,7 +137,7 @@ OS-9 system.
                  +---------------------+
 +----------+     !                     !     +----------+
 !          !     !                     !     !          !
-!   INIT   ! - - !     OS-9 KERNEL     ! - - !  Clock   !
+!   init   ! - - !     OS-9 kernel     ! - - !  clock   !
 !          !     !        (ROM)        !     !          !
 +----------+     !                     !     +----------+
                  +---------------------+
@@ -145,16 +145,16 @@ OS-9 system.
                              !
                  +-----------------------+
                  !                       !
-                 ! Input/Output Manager  !
-                 !       (IOMAN)         !
+                 ! Input/Output manager  !
+                 !       (ioman)         !
                  !                       !
                  +-----------------------+
                     !                 !
                     !                 !
    +--------------------+       +--------------------+
    !                    !       !                    !
-   ! Disk File Manager  !       ! Char. File Manager !    More
-   !        (RBF)       !       !        (SCF)       ! -> opt.
+   ! Disk file manager  !       ! Char. file manager !    More
+   !        (rbf)       !       !        (scf)       ! -> opt.
    !                    !       !                    !
    +--------------------+       +--------------------+
         !          !                !           !
@@ -162,7 +162,7 @@ OS-9 system.
    +--------+  +--------+       +--------+  +--------+
    !        !  !        !       !        !  !        !
    !  Disk  !  !  Disk  !       !  ACIA  !  !  PIA   !    More
-   ! Driver !  ! Driver !       ! Driver !  ! Driver ! -> opt.
+   ! driver !  ! driver !       ! driver !  ! driver ! -> opt.
    !        !  !        !       !        !  !        !
    +--------+  +--------+       +--------+  +--------+
      !     !     !     !          !     !     !     !
@@ -170,7 +170,7 @@ OS-9 system.
    +---+ +---+  +---+ +---+     +---+ +---+  +---+ +---+
    !D0 ! !D1 !  !D2 ! !D3 !     !T1 ! !T2 !  !P1 ! !P2 !-> More
    +---+ +---+  +---+ +---+     +---+ +---+  +---+ +---+   opt.
-    RBF Device Descriptors        SCF Device Descriptors
+    rbf device descriptors        scf device descriptors
 ```
 *OS-9 component module organization*
 
