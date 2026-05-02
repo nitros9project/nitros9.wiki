@@ -906,7 +906,7 @@ hierarchical, as illustrated below:
                +-----------------------+
                !                       !
                ! Input/Output Manager  !
-               !       (woman)         !
+               !       (ioman)         !
                !                       !
                +-----------------------+
                   !                 !
@@ -914,7 +914,7 @@ hierarchical, as illustrated below:
  +--------------------+       +--------------------+
  !                    !       !                    !
  ! Disk File Manager  !       ! Char. File Manager !    More
- !        (ref)       !       !        (sci)       ! -> opt.
+ !        (ref)       !       !        (scf)       ! -> opt.
  !                    !       !                    !
  +--------------------+       +--------------------+
       !          !                !           !
