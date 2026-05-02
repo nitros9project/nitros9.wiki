@@ -1780,12 +1780,12 @@ indeed occurred.
 | **NAME** | TERM |
 | --- | --- |
 | **INPUT** | None |
-| **OUTPUT** | (U) = SIZE OF THE `BOOT` FILE (in bytes)<br>(X) = ADDRE SS OF WHERE THE `BOOT` FILE WAS LOADED IN MEMORY |
+| **OUTPUT** | (U) = SIZE OF THE BOOTFILE (in bytes)<br>(X) = ADDRE SS OF WHERE THE `BOOT` FILE WAS LOADED IN MEMORY |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 | **FUNCTION** | LOAD THE `BOOT` FILE INTO MEMORY FROM MASS-STORAGE |
 
 > [!NOTE]
-> The `BOOT` module is *not* part of the disk driver. It is a separate
+> The `boot` module is *not* part of the disk driver. It is a separate
 > module which is normally co-resident with the `krnp2` module in the
 > system firmware.
 
@@ -1800,7 +1800,7 @@ from the identification sector (LSN 0). OS-9 is called to allocate a
 memory area large enough for the boot file, and then it loads the boot
 file into this memory area.
 
-1\. Read the identification sector (sector zero) from the disk. `BOOT`
+1\. Read the identification sector (sector zero) from the disk. `boot`
 must pick its own buffer area. The identification sector contains the
 values for DD.BT (the 24 bit logical sector number of the bootstrap
 file), and DD.BSZ (the size of the bootstrap file in bytes). For a full
@@ -2269,7 +2269,7 @@ routine)
 3\. Remove device from the IRQ polling list.
 
 > [!NOTE]
-> Static storage used by device drivers is never returned to the free memory pool. Therefore, it is desirable to NEVER terminate any device that might be used again. Modules contained in the `Boot` file will NEVER be terminated.
+> Static storage used by device drivers is never returned to the free memory pool. Therefore, it is desirable to NEVER terminate any device that might be used again. Modules contained in the bootfile will NEVER be terminated.
 
 ### NAME: IRQ SERVICE ROUTINE
 
@@ -4803,7 +4803,7 @@ Allocates a Task number for the given process.
 | **OUTPUT** | none |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Links to the module named `Boot` or as specified in the `init` module;
+Links to the module named `boot` or as specified in the `init` module;
 calls linked module; and expects the return of a pointer and size of an
 area which is then searched for new modules.
 
