@@ -1780,9 +1780,9 @@ indeed occurred.
 | **NAME** | TERM |
 | --- | --- |
 | **INPUT** | None |
-| **OUTPUT** | (U) = SIZE OF THE BOOTFILE (in bytes)<br>(X) = ADDRE SS OF WHERE THE `BOOT` FILE WAS LOADED IN MEMORY |
+| **OUTPUT** | (U) = Size of the bootfile (in bytes)<br>(X) = Address where the bootfile was loaded in memory |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
-| **FUNCTION** | LOAD THE `BOOT` FILE INTO MEMORY FROM MASS-STORAGE |
+| **FUNCTION** | Load the bootfile into memory from mass storage |
 
 > [!NOTE]
 > The `boot` module is *not* part of the disk driver. It is a separate
