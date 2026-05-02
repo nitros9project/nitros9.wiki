@@ -4776,7 +4776,7 @@ Searches the Memory Block map for the desired number of contiguous free
 RAM blocks.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$AllTsk - Allocate process task number
 
@@ -4791,7 +4791,7 @@ RAM blocks.
 Allocates a Task number for the given process.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$Boot - Bootstrap system
 
@@ -4824,7 +4824,7 @@ Allocates requested memory (rounded up to nearest block) as contiguous
 memory in the system's address space.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$ClrBlk - Clear specific block
 
@@ -4839,7 +4839,7 @@ memory in the system's address space.
 Marks blocks in process DAT image as unallocated.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$CpyMem - Copy external memory
 
@@ -4883,7 +4883,7 @@ logical address.
 Builds a temporary DAT image to access the given memory block.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$DelImg - Deallocate image RAM blocks
 
@@ -5204,7 +5204,7 @@ Finds a free DAT task number.
 Copies a DAT image into the process descriptor.
 
 > [!NOTE]
-> THIS IS A PRIVILEGED SYSTEM MODE SERVICE REQUEST
+> This is a privileged system mode service request.
 
 ## F$SetTsk - Set process task DAT registers
 
