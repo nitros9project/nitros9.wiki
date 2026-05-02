@@ -914,7 +914,7 @@ hierarchical, as illustrated below:
  +--------------------+       +--------------------+
  !                    !       !                    !
  ! Disk File Manager  !       ! Char. File Manager !    More
- !        (ref)       !       !        (scf)       ! -> opt.
+ !        (rbf)       !       !        (scf)       ! -> opt.
  !                    !       !                    !
  +--------------------+       +--------------------+
       !          !                !           !
