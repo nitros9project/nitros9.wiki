@@ -88,7 +88,7 @@ OS-9. Here are some of the main differences between the two systems:
 
 ## System hardware requirements
 
-The OS-9 Operating system consists of building blocks called memory
+The OS-9 operating system consists of building blocks called memory
 modules, which are automatically located and linked together when the
 system starts up. This makes it extremely easy to reconfigure the
 system. For example, reconfiguring the system to handle additional
