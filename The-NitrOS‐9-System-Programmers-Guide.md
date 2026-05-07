@@ -552,7 +552,7 @@ terminate with an RTI instruction to resume normal execution of the
 process.
 
 > [!NOTE]
-> **Wakeup** signals activate a sleeping process: they *do not* vector
+> **Wakeup** signals activate a sleeping process. They *do not* vector
 > through the intercept routine.
 
 If a process has a signal pending (usually because it has not been
