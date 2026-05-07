@@ -83,7 +83,7 @@ OS-9. Here are some of the main differences between the two systems:
 4.  OS-9 supports multiple file managers, which are modules that
     interface a class of devices to the file system.
 
-5.  Fork and Execute calls are faster and more memory efficient than
+5.  Fork and execute calls are faster and more memory efficient than
     the UNIX equivalents.
 
 ## System hardware requirements
@@ -97,15 +97,15 @@ memory. Because OS-9 is so flexible, the minimum hardware requirements
 are difficult to define. A bare-bones Level One system requires 4K of ROM
 and 2K of RAM, which may be expanded to 56K RAM.
 
-Shown below are the requirements for a typical OS-9 software development
-system. Actual hardware requirements may vary depending upon the
-particular application.
+Here are the requirements for a typical OS-9 software development
+system (actual hardware requirements may vary depending upon the
+particular application):
 
--   6809 MPU
+-   6809 CPU
 
 -   24K Bytes RAM Memory for Assembly Language Development. 40K Bytes
-    RAM Memory for High Level Languages such as BASIC09 (RAM Must Be
-    Contiguous From Address Zero Upward)
+    RAM Memory for High Level Languages such as BASIC09 (RAM must be
+    contiguous from address $0000 upward)
 
 -   4K Bytes of ROM: 2K must be addressed at $F800 - $FFFF, the other
     2K is position-independent and self-locating. Some disk systems may
@@ -188,7 +188,7 @@ The second level is the input/output manager (`ioman`). It provides common
 processing all I/O operations. It is required if any OS-supported I/O is
 to be performed.
 
-The third level is the File Manager level. File managers perform I/O
+The third level is the file manager. File managers perform I/O
 request processing for similar classes of I/O devices. The Random Block
 File Manager (`rbf`) processes all disk-type device functions, and the
 Sequential Character File Manager (`scf`) handles all non-mass storage
@@ -241,10 +241,9 @@ The kernel's main functions are:
 
 5.  Basic interrupt processing.
 
-Notice that input/output functions were not included in the list above;
+Notice that input/output functions are not included in the list above;
 this is because the kernel does not directly process them. The kernel
-passes I/O service requests directly to another the Input/Output Manager
-(`ioman`) module for processing.
+passes I/O service requests directly to`ioman`) module for processing.
 
 After a hardware reset, the kernel will initialize the system which
 involves: locating ROMs in memory, determining the amount of RAM
