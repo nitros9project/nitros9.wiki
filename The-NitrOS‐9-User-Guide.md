@@ -487,7 +487,7 @@ Here are examples of *legal* names:
 
 Here are examples of *illegal* names:
 
-* `max\*min` (`*` isn't a legal character)
+* `max*min` (`*` isn't a legal character)
 * `.data` (doesn't start with a letter)
 * `open orders` (cannot contain a space)
 * `this.name.obviously.has.more.than.29.characters` (too long)
