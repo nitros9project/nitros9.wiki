@@ -138,7 +138,7 @@ OS-9 system.
 +----------+     !                     !     +----------+
 !          !     !                     !     !          !
 !   init   ! - - !     OS-9 kernel     ! - - !  clock   !
-!          !     !        (ROM)        !     !          !
+!          !     !     (krn/krnp2)     !     !          !
 +----------+     !                     !     +----------+
                  +---------------------+
                              !
@@ -152,8 +152,8 @@ OS-9 system.
                     !                 !
                     !                 !
    +--------------------+       +--------------------+
-   !                    !       !                    !
-   ! Disk file manager  !       ! Char. file manager !    More
+   !                    !       !Sequential character!
+   ! Disk file manager  !       !    file manager    !    More
    !        (rbf)       !       !        (scf)       ! -> opt.
    !                    !       !                    !
    +--------------------+       +--------------------+
@@ -168,7 +168,7 @@ OS-9 system.
      !     !     !     !          !     !     !     !
      !     !     !     !          !     !     !     !
    +---+ +---+  +---+ +---+     +---+ +---+  +---+ +---+
-   !D0 ! !D1 !  !D2 ! !D3 !     !T1 ! !T2 !  !P1 ! !P2 !-> More
+   !d0 ! !d1 !  !d2 ! !d3 !     !t1 ! !t2 !  !p1 ! !p2 !-> More
    +---+ +---+  +---+ +---+     +---+ +---+  +---+ +---+   opt.
     rbf device descriptors        scf device descriptors
 ```
@@ -177,14 +177,14 @@ OS-9 system.
 Notice that the diagram on the previous page indicates a multilevel
 organization.
 
-The first level is the kernel and the `clock` modules. The kernel provide
+The first level is the kernel (`krn` / `krnp2`) and the `clock` modules. The kernel provide
 basic system services such as multitasking, memory management, and links
 all other system modules. The `clock` module is a software handler for the
 specific real-time-clock hardware. `init` is an initialization table used
 by the kernel during system startup. It specifies initial table sizes,
 initial system device names, etc.
 
-The second level is the Input/Output Manager. It provides common
+The second level is the input/output manager (`ioman`). It provides common
 processing all I/O operations. It is required if any OS-supported I/O is
 to be performed.
 
@@ -196,14 +196,14 @@ devices that basically operate a character at a time, such as terminals
 and printers. The user can add additional File Managers to handle
 classes of devices not covered by `scf` or `rbf`.
 
-The fourth level is the Device Driver Level. Device drivers handle basic
+The fourth level is the device driver. Device drivers handle basic
 physical I/O functions for specific I/O controller hardware. Standard
 OS-9 systems are typically supplied with a disk driver, a ACIA driver
 for terminals and serial printers, and a PIA driver for parallel
 printers. Many users add customized drivers of their own design or
 purchased from a hardware vendor.
 
-The fifth level is the Device Descriptor Level. These modules are small
+The fifth level is the device descriptor. These modules are small
 tables that are associate specific I/O ports with their logical names,
 and the port's device driver and file manager. They also contain the
 physical address of the port and initialization data. By use of device
@@ -216,7 +216,7 @@ interpreter. It is technically a program and not part of the operating
 system itself, and is described fully in the OS-9 Users Manual.
 
 Even though all modules can be resident in ROM, generally only the
-kernel (`krn` / `krnp2`) and `init` modules are ROMed in disk-based systems. All other
+kernel and `init` modules are ROMed in disk-based systems. All other
 modules are loaded into RAM during system startup by a disk bootstrap
 module (not shown on diagram) which is also resident in ROM.
 
