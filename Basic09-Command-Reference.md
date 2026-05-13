@@ -1,4 +1,3 @@
-
 BASIC09 is made of keywords (functions and statements) that you use, with their parameters, to instruct the computer to perform certain operations. This chapter is a complete reference for all of BASIC09's keywords.
 
 ### Keyword Format
