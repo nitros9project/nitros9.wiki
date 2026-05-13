@@ -25,3 +25,6 @@ The Wildbits is a modern retro-computing platform that has support for the 6809 
 - [[Writing your first C Program for NitrOS‐9]]
 - [[Building DriveWire4 for Swift]]
 
+# Miscellaneous
+
+- [[NitrOS-9's History]]
