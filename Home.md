@@ -6,7 +6,7 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 
 - [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
-- [[Basic09]]
+- [[Basic09 Command Reference]]
 
 # Platform-Specific Areas
 ## Tandy Color Computer
