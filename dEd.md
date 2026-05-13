@@ -1,5 +1,3 @@
-# dEd
-
 Author: Doug DeMartinis
 
 `dEd` is a screen-oriented disk editor utility written in assembly language. It was originally conceived as a floppy disk editor, so the display is organized around individual sectors. It performs most of the functions of Patch from Computerware, but is faster, more compact, and screen-oriented rather than line-oriented.
