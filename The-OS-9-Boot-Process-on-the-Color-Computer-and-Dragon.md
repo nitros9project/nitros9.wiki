@@ -1,38 +1,47 @@
-# The OS-9 Boot Process
+# The OS-9 Boot Process on the Color Computer and Dragon
 
 Author: Alan DeKok
 
-1. Typing 'DOS' at the DECB 'OK' prompt loads in track 34 off of the disk.
-2. Track 34 gets loaded into address $2600, and execution of code starts at $2602.
-3. $2602 contains a BRA to the execution point of the REL module.
-4. REL copies the boot track ($2600 to $3800) to address $ED00, and jumps to another routine inside of REL, at the new address.
+This note gives a concise walk-through of how OS-9 boots on the Tandy Color Computer, followed by a short Dragon 64 boot summary.
 
-5. REL then jumps to OS9p1, which sets up system variables, the system memory map, system call tables, IRQ & SWI setup, and calls BOOT.
+## Color Computer Boot Sequence
 
-6. BOOT reads sector $000000 off of a disk, and finds out where the OS9Boot file is.
+Typing `DOS` at the DECB `OK` prompt starts the boot chain.
 
-7. BOOT requests system memory for the size of OS9Boot, seeks to where OS9Boot is, and loads it directly into RAM.
+1. Track 34 is loaded from disk.
+2. That track is placed at address `$2600`.
+3. Execution begins at `$2602`.
+4. `$2602` contains a branch to the entry point of the `REL` module.
+5. `REL` copies the boot track from `$2600-$37FF` to `$ED00`, then continues execution from the relocated copy.
+6. `REL` jumps to `OS9p1`.
+7. `OS9p1` initializes system variables, the memory map, system call tables, and interrupt handling, then calls `BOOT`.
+8. `BOOT` reads logical sector `$000000` from the disk and determines where the `OS9Boot` file is located.
+9. `BOOT` requests RAM large enough for `OS9Boot` and loads it directly into memory.
+10. `BOOT` returns to `OS9p1` after setting the low-memory pointers that describe the loaded bootfile.
+11. `OS9p1` links to `OS9p2` and executes it.
+12. `OS9p2` installs additional system calls, links to the clock module, and calls it.
+13. The clock module enables multitasking and returns to `OS9p2`.
+14. `OS9p2` then performs `F$Chain` to `CC3Go`, which prints the startup banner and runs the `startup` file through a shell.
 
-8. It then returns to OS9p1, after setting up pointers in low memory to the OS9Boot file.
+## Dragon 64 Boot Sequence
 
-9. OS9p1 links to OS9p2, and executes it.
+On a Dragon 64 running DragonDOS, typing `BOOT` starts a similar sequence with a different loader layout.
 
-10. OS9p2 sets up more system calls, links to the clock module, and calls it.
+1. DragonDOS loads sectors `2-17` inclusive, a total of 4096 bytes.
+2. Those sectors are placed at `$2600`.
+3. The first two bytes of sector 2 must be ASCII `OS`.
+4. Execution begins at `$2602`.
+5. The boot code switches the machine into RAM mode.
+6. It copies the loaded image to `$F000`.
+7. Execution continues at `$F04F`.
 
-11. Clock sets up some more system calls, starts multitasking, and returns to OS9p2.
+## Why This Matters
 
-12. OS9p2 then does F$Chain of 'CC3Go'. This prints a start up banner, and runs your 'startup' file through a shell.
+Understanding the boot process helps when you are:
 
-## Dragon 64
+- debugging boot tracks and bootfiles
+- customizing startup behavior
+- studying how `OS9p1`, `OS9p2`, and `BOOT` cooperate
+- bringing up a new port or storage configuration
 
-DragonDOS BOOT (when you type BOOT)
-
-loads sectors (numbered from 0) 2-17 (4096 bytes) into
-
-RAM at location $2600. The first two bytes of sector 2 must be ASCII 'OS'
-
-for this to work. It then jumps to $2602 and begins execution.
-
-The boot code switches into RAM mode, and copies the entire section to
-
-$F000 and jumps to $F04F.
+It also makes it much easier to reason about where a failure occurred during early startup.
