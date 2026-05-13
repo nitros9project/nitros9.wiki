@@ -1,16 +1,6 @@
 # RAM Disk Driver for NitrOS-9 Level 2
 
-```text
-level2/modules/myram.asm
-```
-
-```text
-level2/modules/mr0.asm
-```
-
-## RAM disk driver for NitrOS-9 Level 2
-
-Copyright (C) 2014  Gene Heskett
+Copyright (C) 2014 Maurice Gene Heskett
 
 See update message near bottom of file
 
