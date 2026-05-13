@@ -1,4 +1,3 @@
-For L-II CoCo-3 Only
 By: Ron Lammardo
 
 ## Bug Fixes
