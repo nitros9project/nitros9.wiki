@@ -34,7 +34,7 @@ The Wildbits is a modern retro-computing platform that has support for the 6809 
 
 # Utilities and Modules
 
-- [[Shell+]]
+- [[Shell Plus]]
 - [[VRN]]
 - [[myram]]
 
