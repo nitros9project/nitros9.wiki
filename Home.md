@@ -35,10 +35,11 @@ The Wildbits is a modern retro-computing platform that has support for the 6809 
 # Utilities and Modules
 
 - [[Shell Plus]]
+- [[dEd]]
 - [[VRN]]
 - [[myram]]
 
 # Miscellaneous
 
-- [[The OS-9 Boot Process on the Color Computer]]
+- [[The OS-9 Boot Process on the Color Computer and Dragon]]
 - [[NitrOS-9's History]]
