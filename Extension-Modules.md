@@ -1,5 +1,3 @@
-# Extension Modules
-
 Author: Boisy Pitre
 
 The technical information in the OS-9 manuals is packed with details that can unlock a much deeper understanding of how OS-9 works. The trouble is that some of those details can be hard to digest without a little background and a guided walk-through.
