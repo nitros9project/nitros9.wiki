@@ -1,4 +1,3 @@
-# Hacked Shell+ v2.1 Documentation
 For L-II CoCo-3 Only
 By: Ron Lammardo
 
