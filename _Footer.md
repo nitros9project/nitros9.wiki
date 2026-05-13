@@ -1,1 +1,1 @@
-NitrOS-9: Empowering 6809 CPUs with a modern, efficient operating system   @2024
+NitrOS-9: Empowering 6809 CPUs with a modern, efficient operating system
