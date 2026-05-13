@@ -1,9 +1,3 @@
-# Microware C Compiler User's Guide
-
-for OS-9
-
-Publisher: Cleglen Publishing Limited
-
 ## Legal Notice
 
 All rights reserved.
