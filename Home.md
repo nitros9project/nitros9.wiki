@@ -40,4 +40,5 @@ The Wildbits is a modern retro-computing platform that has support for the 6809 
 
 # Miscellaneous
 
+- [[The OS-9 Boot Process on the Color Computer]]
 - [[NitrOS-9's History]]
