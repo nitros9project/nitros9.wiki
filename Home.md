@@ -10,6 +10,7 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 # Programming Languages
 
 - [[Basic09 Command Reference]]
+- [[C Compiler]]
 
 # Platform-Specific Areas
 
