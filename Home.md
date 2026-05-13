@@ -6,8 +6,6 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 
 - [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
-- [[Shell+]]
-- [[VRN]]
 
 # Platform-Specific Areas
 ## Tandy Color Computer
@@ -24,6 +22,12 @@ The Wildbits is a modern retro-computing platform that has support for the 6809 
 # How To Documents
 - [[Writing your first C Program for NitrOS‐9]]
 - [[Building DriveWire4 for Swift]]
+
+# Utilities and Modules
+
+- [[Shell+]]
+- [[VRN]]
+- [[myram]]
 
 # Miscellaneous
 
