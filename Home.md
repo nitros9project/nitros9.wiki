@@ -6,7 +6,8 @@ These are the official guides for NitrOS-9. Start with the users guide first; it
 
 - [[The NitrOS‐9 User Guide]]
 - [[The NitrOS‐9 System Programmers Guide]]
-- [[Shellplus]]
+- [[Shell+]]
+- [[VRN]]
 
 # Platform-Specific Areas
 ## Tandy Color Computer
