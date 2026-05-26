@@ -75,11 +75,11 @@ INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
 PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr"
 END
-END IF
+ENDIF
 IF TEMP=0 THEN
 PRINT "Zero degrees? That's mighty cold!"
 END
-END IF
+ENDIF
 PRINT TEMP; " degrees above zero? That's kind of balmy..."
 END
 ```
@@ -4602,7 +4602,7 @@ This procedure calculates an exponential value, then adds the necessary number o
   IF C="." THEN
   DECIMAL=0
   GOTO 10
-  END IF
+  ENDIF
   DECIMAL=DECIMAL+1
   IF C="E" THEN 100
   NEW=NEW+C
