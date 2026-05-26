@@ -6,7 +6,7 @@
 
 **Parameters:**
 
-Number: Any positive or negative number.
+number: Any positive or negative number.
 
 **Examples:**
 
@@ -568,10 +568,10 @@ This procedure calculates sine, cosine, and tangent of a value you enter.
 ```text
 DIM NUM:REAL
 DEG
-INPUT "Enter a number...",NUM SPRINT
+INPUT "Enter a number...",NUM
 PRINT "Number", "SINE","COSINE","TAN"
 PRINT
-PRINT ANGLE,SINCNUM),COSCNUM),TANCNUM) SPRINT
+PRINT ANGLE,SIN(NUM),COS(NUM),TAN(NUM) SPRINT
 END
 ```
 
@@ -755,7 +755,7 @@ INPUT "Enter a number...”,NUM
 PRINT
 PRINT "Number", "SINE","COSINE","TAN"
 PRINT “----------------------------------------------------------------“
-PRINT NUM,SINCNUM),COSCNUM),TANCNUM)
+PRINT NUM,SIN(NUM),COS(NUM),TAN(NUM)
 PRINT
 END
 ```
@@ -4389,7 +4389,7 @@ number: The angle for which you want to find the tangent.
 **Examples:**
 
 ```text
-PRINT TANC45)
+PRINT TAN(45)
 ```
 
 **Sample Procedure:** ratiocalc
