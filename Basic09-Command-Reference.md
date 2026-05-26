@@ -1,12 +1,12 @@
 BASIC09 is made of keywords (functions and statements) that you use, with their parameters, to instruct the computer to perform certain operations. This chapter is a complete reference for all of BASIC09's keywords.
 
-### Keyword Format
+## Keyword Format
 
 The reference to each keyword is organized in this manner: The keyword. The proper syntax (spelling and form) for using the keyword. A brief description of the keyword's purpose or effect. Descriptions of any parameters or arguments for the keyword. Notes about special features or requirements of the keyword, when appropriate. One or more examples for using the keyword. One or more sample procedures.
 
 This format can vary slightly, depending on the complexity of each keyword. For instance, some keywords require parameters or arguments, and others do not. Some keywords are self explanatory and do not require a sample procedure.
 
-### The Syntax Line
+## The Syntax Line
 
 The second line in each command or keyword reference is the syntax line. This line uses keyword constants and keyword Variables to show you how to construct a command line. Constants are words, numbers, or symbols that you type exactly as they appear. Variables are words that only represent the actual words, numbers, or symbols that you must supply for the command. All variables are italic. When you see an italicized word, you know that you must supply some other word, name, symbol, or value in place of that word. If a word, symbol, or value is not italicized, type it exactly the way it appears in the syntax line.
 
@@ -42,11 +42,11 @@ This command returns the current date. There is nothing it requires, and you can
 DATE$
 ```
 
-### Sample Programs
+## Sample Programs
 
 The sample programs in this chapter are complete. That is, you can type them, run them, and get a result. The procedures let you see the syntax and form of a command, as well as showing you how it might be used in a program. Because the programs are executable, the manual shows unformatted listings (without relative address, indented control structures, and so on). This helps. eliminate confusion for you when you type the program. You can type it exactly as it appears, exit the editor, and run the procedure.
 
-### ABS: Return absolute value
+## ABS: Return absolute value
 
 Syntax: ABS(number) Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
 
@@ -90,7 +90,7 @@ PRINT TEMP; " degrees above zero? That's kind of balmy..."
 REND
 ```
 
-### ACS: Return arccosine
+## ACS: Return arccosine
 
 
 Syntax: 	ACS(number)
@@ -163,7 +163,7 @@ This procedure uses ADDR to tell you the memory location of the variable that st
   END
 ```
 
-### AND: Performs a logical AND operation
+## AND: Performs a logical AND operation
 
 
 Syntax: 	operandl AND operand2
@@ -207,7 +207,7 @@ The following program calculates an insurance premium rate that is based on the 
   END
 ```
 
-### ASC: Returns ASCII code
+## ASC: Returns ASCII code
 
 
 Syntax: 	ASC (string)
@@ -249,7 +249,7 @@ The following procedure determines whether the first character you enter is a he
   END
 ```
 
-### ASN: Returns arcsine
+## ASN: Returns arcsine
 
 
 Syntax: 	ASN(number)
@@ -282,7 +282,7 @@ The following program calculates the arcsine of a number you enter and expresses
   END
 ```
 
-### ATN: Returns arctangent
+## ATN: Returns arctangent
 
 
 Syntax: 	ATN(number)
@@ -328,7 +328,7 @@ This procedure calculates arcsine, arccosine, and arctangent for a value you ent
   END
 ```
 
-### BASE: Set array base
+## BASE: Set array base
 
 
 Syntax: 	BASE 0
@@ -380,7 +380,7 @@ This procedure determines how many times RND selects each number between 0 and 1
   END
 ```
 
-### BYE: End procedure, terminate BASIC09
+## BYE: End procedure, terminate BASIC09
 
 
 Syntax: BYE
@@ -435,7 +435,7 @@ This procedure calculates the payments and interest of a loan. When it is throug
   END
 ```
 
-### CHAIN: Execute another module
+## CHAIN: Execute another module
 
 
 Syntax: 	CHAIN "module [parameters] [... ]"
@@ -507,9 +507,9 @@ This procedure chains to two others to display a directory or a file. It uses CH
   END
 ```
 
-### CHD: Change data directory
+## CHD: Change data directory
 
-### CHX: Change execution directory
+## CHX: Change execution directory
 
 
 Syntax: 	CHD dirpath
@@ -559,7 +559,7 @@ This procedure creates a directory, and makes it the data directory. Then, it cr
   END
 ```
 
-### CHR$: Return ASCII character
+## CHR$: Return ASCII character
 
 
 Syntax: 	CHR$(code)
@@ -605,9 +605,9 @@ By increasing by one the ASCII values of characters you type, the following prog
   END
 ```
 
-### CHX: Change execution directory
+## CHX: Change execution directory
 
-### CHD: Change data directory
+## CHD: Change data directory
 
 
 Syntax: 	CHX dirpath
@@ -633,7 +633,7 @@ CHD "/D1/ACCOUNTS/RECEIVABLE"
 CHD “..”
 ```
 
-### CLOSE: Deallocate file or device path
+## CLOSE: Deallocate file or device path
 
 Syntax: CLOSE #pathnum Function: Deallocates the file or device path specified by pathnum. When you OPEN or CREATE a file, BASIC09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
 
@@ -675,7 +675,7 @@ This procedure creates a directory named TEST and changes it to the data directo
   END
 ```
 
-### COS: Return cosine
+## COS: Return cosine
 
 
 Syntax: 	COS(number)
@@ -713,7 +713,7 @@ This procedure calculates sine, cosine, and tangent of a value you enter.
   END
 ```
 
-### CREATE: Establish a disk file.
+## CREATE: Establish a disk file.
 
 
 Syntax: CREATE # pa th, "pa thlist" [access mode] [ + access mode] [ +... ]
@@ -758,7 +758,7 @@ This procedure CREATES a directory named TEST and makes it the data directory. I
   END
 ```
 
-### DATA: Store numeric and string information
+## DATA: Store numeric and string information
 
 
 Syntax: DATA "item" [,"item",... ]
@@ -824,7 +824,7 @@ This procedure calculates the day of the week for a date you enter. A data state
 ```
 
 
-### DATE$: Provide date and time
+## DATE$: Provide date and time
 
 Syntax: DATES Function: Returns the date and time. The OS-9 internal date is kept in the format: yearlmonthl day hour: minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATES, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
 
@@ -880,7 +880,7 @@ This program is essentially the same as the sample program for the DATA statemen
   END
 ```
 
-### DEG: Return trigonometric calculations in degrees
+## DEG: Return trigonometric calculations in degrees
 
 
 Syntax: DEG
@@ -914,7 +914,7 @@ This procedure calculates the sine, cosine, and tangent for a value you enter. B
   END
 ```
 
-### DELETE: Erase a disk file
+## DELETE: Erase a disk file
 
 
 Syntax: 	DELETE "pathname"
@@ -951,7 +951,7 @@ This procedure creates a file named Samplefile, writes data to the file, then cl
   END
 ```
 
-### DIM: Assi variable storage
+## DIM: Assi variable storage
 
 
 Syntax: 	DIM variable[,...] [:type][;variable][,...][: type)[...]
@@ -1035,7 +1035,7 @@ When asked, type the number of names you want to have the procedure generate.
   END
 ```
 
-### DO: Execute procedure lines in a loop
+## DO: Execute procedure lines in a loop
 
 
 Syntax: 	WHILE expression DO
@@ -1050,7 +1050,7 @@ expression A Boolean expression (produces a result of True or False). proclines 
 
 See WHILE/DO/ENDWHILE for more information.
 
-### ELSE: Execute alternate action
+## ELSE: Execute alternate action
 
 Syntax: IF condition THEN action
 
@@ -1069,7 +1069,7 @@ Condition A Boolean expression (produces a result of True or False). Action A li
 
 secondary action One or more program statements. For more information, see IF/THEN/ELSE
 
-### END: Terminate a procedure
+## END: Terminate a procedure
 
 Syntax: END ["text"]
 
@@ -1121,7 +1121,7 @@ This procedure calculates a loan's term, using END to terminate routines.
   END "Goodbye-I hope I helped you."
 ```
 
-### ENDEXIT: Leave loop if a condition is True
+## ENDEXIT: Leave loop if a condition is True
 
 
 Syntax: 	EXITIF condition THEN
@@ -1136,7 +1136,7 @@ condition A comparison operation that returns either True or False, such as A = 
 
 For more information, see EXITIF/THEN/ENDEXIT
 
-### ENDIF: Close IF statement
+## ENDIF: Close IF statement
 
 Syntax: IF condition THEN action [ELSE secondary action]
 
@@ -1150,7 +1150,7 @@ ENDIF
 
 condition A Boolean expression (produces a result of True or False). action A line number to which the procedure is totransfer execution. Action can also be a program statement. If action is a line number, do not include the ENDIF statement in the IF test. secondary A program statement. action For more information, see IF/THEN/ELSE/ENDIF.
 
-### ENDLOOP: Close LOOP statement
+## ENDLOOP: Close LOOP statement
 
 Syntax: LOOP statement(s)
 
@@ -1164,7 +1164,7 @@ ENDLOOP
 
 staternent(s) One or more procedure lines that execute within the loop. For more information, see LOOP/ENDLOOP
 
-### ENDWHILE: Close WHILE statement
+## ENDWHILE: Close WHILE statement
 
 Syntax: WHILE condition DO proclines ENDWHILE Function: Forms the bottom of a WHILE loop. WHILE causes the procedure lines between DO and ENDWHILE to execute as long as the result of the expression following WHILE is true. Because the loop is tested at the top, the lines within the loop are never executed unless the expression is true.
 
@@ -1172,7 +1172,7 @@ Syntax: WHILE condition DO proclines ENDWHILE Function: Forms the bottom of a WH
 
 condition A Boolean expression (produces results of True or False). proclines Are program lines to execute if the expression is true. For more information, see WHILE/DO/ENDWHILE.
 
-### EOF: Test for end-of-file
+## EOF: Test for end-of-file
 
 Syntax: EOF (path) Function: Tests for the end of a disk file. The function returns a value of True when it encounters an end-of-file; otherwise, it returns False. Use EOF with a READ or GET statement.
 
@@ -1212,7 +1212,7 @@ This procedure redirects a listing of the current directory into a file named Di
   END
 ```
 
-### ERR: Return error code
+## ERR: Return error code
 
 
 Syntax: 	ERR
@@ -1260,7 +1260,7 @@ This procedure displays the contents of a file you select. If the file doesn't e
   END
 ```
 
-### ERROR: Simulate an error
+## ERROR: Simulate an error
 
 
 Syntax: 	ERROR code
@@ -1392,7 +1392,7 @@ If your stake drops to zero, an EXITIF statement ends the procedure and tells yo
   DATA "PEAR", "PLUM","PEACH"
 ```
 
-### EXP: Return natural exponent
+## EXP: Return natural exponent
 
 
 Syntax: E XP(n um ber)
@@ -1427,7 +1427,7 @@ This procedure calculates the exponent of values in the range 0-1.
 
 
 
-### FALSE: Assi Boolean value
+## FALSE: Assi Boolean value
 
 Syntax: variable =FALSE Function: FALSE is a Boolean function that always returns False. You can use FALSE and TRUE to assign values to Boolean variables. Parameters: None
 
@@ -1473,7 +1473,7 @@ The procedure uses a Boolean variable to store True or False, depending on wheth
   END
 ```
 
-### FIX: Round a real number
+## FIX: Round a real number
 
 
 Syntax: FIX(value)
@@ -1512,7 +1512,7 @@ This procedure displays the FIXed values of seven constants.
   ND
 ```
 
-### FLOAT: Convert from integer or byte to real
+## FLOAT: Convert from integer or byte to real
 
 
 Syntax: FLOAT(value)
@@ -1615,7 +1615,7 @@ This procedure uses two nested FOR/NEXT loops to produce a multiplication table.
   END
 ```
 
-### GET: Read a direct-access file record
+## GET: Read a direct-access file record
 
 
 Syntax: GET #path,varname
@@ -1838,7 +1838,7 @@ Use this program carefully. Be sure you are in the right directory and that the 
 100  PRINT "* * * ERROR * * * "; NAME(T) " cannot be deleted..continuing."   GOTO 10
 ```
 
-### INKEY: Read a keypress
+## INKEY: Read a keypress
 
 
 Syntax: 	RUN INKEY(string)
@@ -1961,7 +1961,7 @@ This procedure calculates the day of the week for a specified date. It asks you 
   END
 ```
 
-### INT: Convert real number to whole number
+## INT: Convert real number to whole number
 
 
 Syntax: 	INT( value)
@@ -1997,7 +1997,7 @@ The RND function produces real numbers. This procedure uses INT to convert the r
   END
 ```
 
-### KILL: Remove a procedure from memory
+## KILL: Remove a procedure from memory
 
 
 Syntax: 	KILL procedure
@@ -2057,7 +2057,7 @@ This procedure calls a procedure named Show to display ASCII values on the scree
   END
 ```
 
-### LAND: Returns the logical AND of two numbers
+## LAND: Returns the logical AND of two numbers
 
 
 Syntax: 	LAND(numl,num2)
@@ -2169,7 +2169,7 @@ The following procedure extracts the first name from a list of ten names with th
 
 
 
-### LEN: Returns the length of a string
+## LEN: Returns the length of a string
 
 Syntax: LEN(string) Function: Returns the number of characters in a string. Counts blanks or spaces as characters.
 
@@ -2219,7 +2219,7 @@ The following procedure uses LEN to determine which name in a list is longest.
   DATA "Susy Reetmore","Wilson Creding
 ```
 
-### LET: Assigns a variable's value
+## LET: Assigns a variable's value
 
 
 Syntax: 	[LET] variable = expression
@@ -2257,7 +2257,7 @@ This procedure uses LET to assign a random value to the variable R.
   END
 ```
 
-### LNOT: Performs a logical NOT on a number
+## LNOT: Performs a logical NOT on a number
 
 
 Syntax: 	LNOT(value)
@@ -2324,7 +2324,7 @@ This procedure uses one byte (contained in the variable STORAGE) to indicate the
   DATA "Do you share your Color Computer with others"
 ```
 
-### LOG: Returns natural logarithm
+## LOG: Returns natural logarithm
 
 
 Syntax: 	LOG(nUmber)
@@ -2363,7 +2363,7 @@ This procedure calculates the natural log and the log to base 10 of the values 1
   END
 ```
 
-### LOG10: Returns base 10 logarithm
+## LOG10: Returns base 10 logarithm
 
 
 Syntax: 	LOG 10(number)
@@ -2525,7 +2525,7 @@ DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
   DATA "Do you share your Color Computer with others
 ```
 
-### LXOR: Returns logical XOR of two numbers
+## LXOR: Returns logical XOR of two numbers
 
 
 Syntax: 	LXOR(valuel, value2
@@ -2570,7 +2570,7 @@ The following program summarizes the results of the sample program for LOR. The 
   DATA "PEAR", "PLUM","PEACH","GRAPE","APRICOT"
 ```
 
-### LOR: Returns logical OR of two numbers
+## LOR: Returns logical OR of two numbers
 
 
 Syntax: 	LOR(valuel, valueZ
@@ -2659,7 +2659,7 @@ This procedure stores the answers to eight "yes" or "no" questions in one byte, 
   DATA "Shares the computer with others"
 ```
 
-### MID$: Returns characters from within a string
+## MID$: Returns characters from within a string
 
 
 Syntax: 	MID$(string,begin,length)
@@ -2701,7 +2701,7 @@ This procedure reverses a word or phrase you type. MID$ reads each character in 
   END
 ```
 
-### MOD: Returns modulus of a division
+## MOD: Returns modulus of a division
 
 
 Syntax: 	MOD(numberl,number2)
@@ -2748,7 +2748,7 @@ This procedure uses MOD to execute repeatedly routines that display asterisks on
   END
 ```
 
-### NEXT: Causes repetition in a FOR loop
+## NEXT: Causes repetition in a FOR loop
 
 
 Syntax: 	FOR variable = init val TO end val [STEP
@@ -2768,7 +2768,7 @@ Function: NEXT forms the bottom end of a FOR/NEXT loop. Any program statements b
 
 variable Any legal numeric variable name. init val Any numeric constant or variable. end val Any numeric constant or variable. value Any numeric constant or variable. procedure statements Procedure lines you want to execute within the loop. For more information, see FOR/NEXT/STEP.
 
-### NOT: Returns the complement of a value
+## NOT: Returns the complement of a value
 
 Syntax: NOT(value) Function: Returns the logical complement of a Boolean value or expression.
 
@@ -3007,7 +3007,7 @@ This procedure converts decimal numbers to binary. It uses ON GOTO to execute th
   END
 ```
 
-### OPEN: Opens a path to a device
+## OPEN: Opens a path to a device
 
 
 Syntax: OPEN # path,"pathlist" [access model][+ access model][+...]
@@ -3052,7 +3052,7 @@ This procedure opens a path to both the SYS directory on Drive /DO and the error
   END
 ```
 
-### OR: Performs a Boolean OR operation
+## OR: Performs a Boolean OR operation
 
 
 Syntax: operand l OR operand2
@@ -3212,7 +3212,7 @@ The first procedure asks you to enter a decimal number. Then, it asks you to cho
   END
 ```
 
-### PAUSE: Suspends execution and enters Debug
+## PAUSE: Suspends execution and enters Debug
 
 
 Syntax: PAUSE text
@@ -3229,9 +3229,9 @@ text A message you want PAUSE to display on the screen when BASIC09 executes the
 
 PAUSE
 
-### PAUSE: The array is now full.
+## PAUSE: The array is now full.
 
-### PEEK: Returns the value in a memory location
+## PEEK: Returns the value in a memory location
 
 Syntax: PEEK(mem) Function: Returns the value of a memory byte as a decimal integer. The value returned is in the range 0 to 255. PEEK is the complement of the POKE statement. See also ADDR.
 
@@ -3273,7 +3273,7 @@ This procedure asks you to type a phrase in uppercase characters. It then uses A
   END
 ```
 
-### PI: Returns the value of pi
+## PI: Returns the value of pi
 
 
 Syntax: PI
@@ -3310,7 +3310,7 @@ This procedure uses the formula (PI + 2)/15 as a basis for calculating a screen 
   END
 ```
 
-### POKE: Stores a value in a memory location
+## POKE: Stores a value in a memory location
 
 
 Syntax: 		POKE mem, value
@@ -3353,7 +3353,7 @@ This procedure asks you to type a phrase in uppercase characters. It then uses A
   END
 ```
 
-### POS: Returns cursor's column position
+## POS: Returns cursor's column position
 
 
 Syntax: 	POS
@@ -3574,7 +3574,7 @@ BI,CHARACTER
 
 
 
-### PUT: Writes to a direct access ale
+## PUT: Writes to a direct access ale
 
 Syntax: PUT # path, data Function: Writes a fixed-size binary data record to a file or device. Use PUT to store data in random access files. Although you usually use PUT with files, you can also use it to send data to a device. For information about storing data in random access files, see Chapter 8, "Disk Files". Also, see GET, SEEK, and SIZE.
 
@@ -3632,7 +3632,7 @@ This procedure is a simple inventory data base. You type in the information for 
   END
 ```
 
-### RAD: Returns trigonometric calculations in radians
+## RAD: Returns trigonometric calculations in radians
 
 
 Syntax: RAD
@@ -3734,7 +3734,7 @@ This procedure puts random values between 1 and 10 into a disk file, then READS 
   END
 ```
 
-### REM: Inserts remarks in a procedure
+## REM: Inserts remarks in a procedure
 
 
 Syntax: 	REM [text]
@@ -3892,7 +3892,7 @@ The procedure sorts a disk file. In this case, it is written to sort the disk fi
   END
 ```
 
-### RESTORE: Resets READ pointer
+## RESTORE: Resets READ pointer
 
 Syntax: RESTORE linenumber Function: Sets the pointer for the READ command to the specified line number. RESTORE without a line number sets the data pointer to the first data statement in the procedure.
 
@@ -3933,7 +3933,7 @@ This procedure draws a box on the screen. It uses RESTORE to repeat the data in 
   END
 ```
 
-### RETURN: Returns from subroutine
+## RETURN: Returns from subroutine
 
 
 Syntax:		RETURN
@@ -3968,7 +3968,7 @@ This procedure draws a design of astgerisks down the display screen. It uses MOD
   END
 ```
 
-### RIGHT$: Returns specified rightmost portion of a string
+## RIGHT$: Returns specified rightmost portion of a string
 
 
 Syntax:		RIGHT$(string,length)
@@ -4005,7 +4005,7 @@ PRINT right$(a$,6)
   END
 ```
 
-### RND: Returns a random value
+## RND: Returns a random value
 
 
 Syntax:	RND(number)
@@ -4135,7 +4135,7 @@ Makelist creates and displays a list of fruit. Next, it asks you to type a word 
   END
 ```
 
-### SEEK: Resets the direct-access file pointer
+## SEEK: Resets the direct-access file pointer
 
 
 Syntax:		SEEK #path,number
@@ -4211,7 +4211,7 @@ This procedure creates a file named Test1, then writes 10 lines of data into it.
   DATA “This ia a test line #10”
 ```
 
-### SGN: Returns a value’s sigh
+## SGN: Returns a value’s sigh
 
 
 Syntax:		SGN(number)
@@ -4258,7 +4258,7 @@ This procedure uses SGN to create half sine waves down the screen. SGN tests whe
 
 
 
-### SHELL: Forks another shell
+## SHELL: Forks another shell
 
 Syntax: SHELL ["string"][ + "string"...][ + variable] [ + variable...] Function: Executes OS-9 commands or programs from within a BASIC09 procedure. Using SHELL, you can access OS-9 functions, including multiprogramming, utilities, commands, terminal and input/output control, and so on.
 
@@ -4306,7 +4306,7 @@ You must use this procedure with the GET sample program. Using the two programs 
   END
 ```
 
-### SIN: Returns the sine of a number
+## SIN: Returns the sine of a number
 
 
 Syntax: SIN(number)
@@ -4341,7 +4341,7 @@ This procedure calculates sine, cosine, and tangent values for a number you type
   PRINT ANGLE,SIN(ANGLE),COS(ANGLE).,TAN(ANGLE) OPRINT REND
 ```
 
-### SIZE: Returns the size of a data structure
+## SIZE: Returns the size of a data structure
 
 
 Syntax: SIZE(variable)
@@ -4537,7 +4537,7 @@ This procedure reverses the order of characters in a word or phrase you type. It
   END
 ```
 
-### STOP: Terminates a procedure
+## STOP: Terminates a procedure
 
 
 Syntax: STOP ["string"]
@@ -4556,7 +4556,7 @@ STOP "Program terminated before completion."
 IF RESPONSE = "Y" THEN STOP "Program terminated at your request." ENDIF
 ```
 
-### STR$: Converts numeric data to string data
+## STR$: Converts numeric data to string data
 
 Syntax: STR$(number) Function: Converts a numeric type to a string type. This lets you display the number as a string or use string operators on a number. The conversion replaces the numeric values with the ASCII characters of the number. STR$ is the inverse of the VAL function.
 
@@ -4631,7 +4631,7 @@ This procedure calculates an exponential value, then adds the necessary number o
   END
 ```
 
-### SUBSTR: Searches for specified characters in a string
+## SUBSTR: Searches for specified characters in a string
 
 
 Syntax: 	SUBSTR(targetstring,searchstring)
@@ -4677,7 +4677,7 @@ This procedure selects the last name from a string containing both a first name 
   END
 ```
 
-### SYSCALL: Executes an OS-9 System Call
+## SYSCALL: Executes an OS-9 System Call
 
 
 Syntax: 	SYSCALL callcode registers
@@ -4768,7 +4768,7 @@ This procedure uses asterisks to simulate a sine wave on the screen. It uses TAB
   END
 ```
 
-### TAN: Returns the tangent of a value
+## TAN: Returns the tangent of a value
 
 
 Syntax: 	TAN(number)
@@ -4909,7 +4909,7 @@ A(I)=VAL(MID$(B$,N,4)
 NEXT I
 ```
 
-### TRUE: Returns a Boolean TRUE value
+## TRUE: Returns a Boolean TRUE value
 
 Syntax: variable = TRUE
 
@@ -4962,7 +4962,7 @@ This procedure asks five questions. If your answer is correct, it stores the Boo
 ```
 
 
-### TYPE: Defines a data type
+## TYPE: Defines a data type
 
 Syntax: TYPE name = typedeclar [; typedeclar[;...]] Function: Defines new data types (complex data structures). New data types are vectors (one-dimensional arrays) of previously defined types. Structures created by TYPE differ from arrays in that they can consist of elements of different types, and BASIC09 accesses elements by field names rather than by an indexed position.
 
@@ -5021,7 +5021,7 @@ This procedure builds an array to contain a book reference list, including the b
   END
 ```
 
-### UNTIL: Terminates a REPEAT loop on specified condition
+## UNTIL: Terminates a REPEAT loop on specified condition
 
 
 Syntax: 	REPEAT
@@ -5061,7 +5061,7 @@ UNTIL X<1 OR Y<0
 
 See REPEAT for more information.
 
-### USING: Formats PRINT output
+## USING: Formats PRINT output
 
 Syntax: PRINT [#path] USING [format,] data[;data...] Function: Prints data using a format you specify. This statement is especially useful for printing report headings, accounting reports, checks, or any document requiring a specific format.
 
@@ -5071,7 +5071,7 @@ USING is actually an extension of the PRINT statement. The same rules that apply
 
 path The number to an opened device or file. If you do not specify path the default is #1, the video screen (standard output device). To print to another device or file, first OPEN a path to that file or device (see OPEN). format An expression specifying the arrangement of the displayed data. data Any numeric or string constant or variable. Always enclose string constants within quotation marks. Separate all data items with semicolons or commas. See PRINT USING for more information.
 
-### VAL: Converts string data to numeric data
+## VAL: Converts string data to numeric data
 
 Syntax: VAL(string) Function: Converts string-type data to numeric-type. VAL is the inverse of the STR$ function. It returns the real value represented by the characters in a string. If any character in the specified string is not numeric, BASIC09 returns an error.
 
@@ -5245,7 +5245,7 @@ This procedure selects 100 random values between 1 and 10. It uses WRITE to plac
   END
 ```
 
-### XOR: Returns the exclusive OR of two values
+## XOR: Returns the exclusive OR of two values
 
 
 Syntax: 	operandl XOR operand2
