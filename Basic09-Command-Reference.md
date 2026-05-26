@@ -23,7 +23,7 @@ The following procedure asks you to type the temperature, and makes an appropria
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
-PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr"
+PRINT "That's "; ABS(TEMP); " below zero! Brrrrrrr..."
 END
 ENDIF
 IF TEMP=0 THEN
@@ -117,7 +117,7 @@ PRINT A$="YES" AND H$="YES"
 The following program calculates an insurance premium rate that is based on the answers to some lifestyle questions. Every time you press E, the premium rate goes up. The procedure uses AND to increase the rate by two percent if you both smoke and drink.
 
 ```text
-DIM POLICY-VALUE,RATE:REAL
+DIM POLICY_VALUE,RATE:REAL
 DIM SMOKE,DRINK:STRING[1]
 POLICY_VALUE=1000000.
 RATE=.001
@@ -130,7 +130,7 @@ ENDIF
 IF DRINK="Y" THEN RATE=RATE+.01
 ENDIF
 ENDIF
-PRINT "Your premium is "; RATE* POLICY-VALUE
+PRINT "Your premium is "; RATE* POLICY_VALUE
 END
 ```
 
