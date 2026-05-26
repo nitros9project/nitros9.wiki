@@ -20,19 +20,19 @@ The following syntax line for DELETE requires only one parameter, the variable p
 DELETE "pathname"
 ```
 
-Because pathname is italicized, you know that you must replace it with other text-in this case the pathlist to the file you want to delete. If you wanted to delete a file named Test from the ROOT directory of Drive /D1, this syntax line tells you that you must type:
+If you wanted to delete a file named "test" from the ROOT directory of drive /D1, this syntax line tells you that you must type:
+
+```text
+DELETE "/d1/test"
+```
 
 Other syntax lines are more complex, such as the line for CREATE:
 
 ```text
-delete "/d1 /test"
+CREATE *path,"pathlist" [accessmode)
+[+access mode][+...]
 ```
 
-```text
-CREATE *path,"pathli5t"[accessmode)
-```
-
-[+access model[+...]
 
 This line tells you how to create a path to a file or device. Because the number symbol (#) is not italicized, you type it after the blank space following the keyword. However, path,pathlist, and access mode are all italicized. You must replace them with other names or values. The access mode variable is contained within brackets. This tells you that it is optional. You can include an access mode, or not. If you don't, BASIC09 opens the path in the Update Mode. The second access mode shows that the command allows two access mode parameters, preceded by a plus symbol. The ellipsis shows that you can have even more access mode parameters. Other syntax lines show that no parameters are required, such as:
 
@@ -48,7 +48,8 @@ The sample programs in this chapter are complete. That is, you can type them, ru
 
 ## ABS: Return absolute value
 
-Syntax: ABS(number) Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
+Syntax: ABS(number)
+Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
 
 **Parameters:**
 
@@ -66,34 +67,27 @@ X=ABS(Y)
 
 The following procedure asks you to type the temperature, and makes an appropriate comment. It uses ABS to get the absolute value of the temperature.
 
-
 **Procedure: temperature**
 
 ```text
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
-PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr
+PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr"
 END
-```
-
-```text
-END IF
+ENDIF
 IF TEMP=0 THEN
 PRINT "Zero degrees? That's mighty cold!"
 END
-```
-
-```text
-END IF
+ENDIF
 PRINT TEMP; " degrees above zero? That's kind of balmy..."
-REND
+END
 ```
 
 ## ACS: Return arccosine
 
 
-Syntax: 	ACS(number)
+Syntax: ACS(number)
 Function: Calculates the arccosine of number. Use the DEG or RAD commands to tell BASIC09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
 
 
@@ -104,7 +98,7 @@ number The number for which you want to compute the arccosine.
 **Examples:**
 
 ```text
-PRINT ASCC.6561)
+PRINT ASC(.6561)
 ```
 
 **Sample Program:**
@@ -123,15 +117,13 @@ The procedure calculates the arccosine of a value you type and expresses the res
   END
 ```
 
-```text
-ADDRReturn 	the location of a variable
-```
+
+### ADDR: Return the location of a variable
 
 
 Syntax: ADDR(name)
 Function: Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name. The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
 For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
-
 
 **Parameters:**
 
@@ -143,9 +135,7 @@ This procedure displays the memory address where a variable named X resides:
 
 **Sample Program:**
 
-
 This procedure uses ADDR to tell you the memory location of the variable that stores your keyboard entry.
-
 
 **Procedure: address**
 
@@ -398,7 +388,7 @@ Parameters: 	None
 **Examples:**
 
 ```text
-INPUT "Pre55 ENTER to return to the system.";Z$
+INPUT "Press ENTER to return to the system.";Z$
 BYE
 ```
 
@@ -987,8 +977,8 @@ Arrays can be either of the standard BASIC09 type or of a user-defined type. For
 ```text
 DIM logica1:H00LEAN
 DIM a,b,c:INTEGER
-DIM name,addre55,zip:STRING
-DIM name:STRINGL25l; addre55:STRINGt30J; zip: INTEGER
+DIM name,address,zip:STRING
+DIM name:STRINGL25l; address:STRING[30]; zip: INTEGER
 DIM not,not,no3:REAL;no4,noS,no6:INTEGER; no7:BYTE
 ```
 
@@ -1714,7 +1704,7 @@ linenumber The number of the line where procedure execution is to continue.
 **Examples:**
 
 ```text
-GOSUH 1 0 0
+GOSUB 1 0 0
 ```
 
 **Sample Program:**
@@ -2651,8 +2641,8 @@ This procedure stores the answers to eight "yes" or "no" questions in one byte, 
   END
   DATA "Uses more than one computer"
   DATA "Plays games"
-  DATA "Uses the computer for word proce55ing"
-  DATA "U5e5 the computer for bu5ine55"
+  DATA "Uses the computer for word processing"
+  DATA "Uses the computer for business"
   DATA "Keeps a Color Computer at home"
   DATA "Keeps a Color Computer at the office"
   DATA "Uses the computer more than two hours a day"
@@ -3520,7 +3510,7 @@ PRINT USING "S9^","HELLO" HELLO
 PRINT USING "B9<",A<B True
 PRINT USING "B9>",A>B Fa1se
 PRINT USING "B9"",A=B Fa1se
-PRINT USING "'Addre55',X1,H4,X4,'Data',X1,H2",1000,100
+PRINT USING "'Address',X1,H4,X4,'Data',X1,H2",1000,100
 ```
 
 **Sample Program:**
@@ -3539,7 +3529,7 @@ This program looks at memory locations 32000 to 32010 and displays their content
   BI=""
   NUMBER=PEEK(Z)
   IF NUMBER>0 THEN
-  GOSUH 100
+  GOSUB 100
   ENDIF
   IF PEEK(Z)<32 THEN
   CHARACTER=""
@@ -4612,7 +4602,7 @@ This procedure calculates an exponential value, then adds the necessary number o
   IF C="." THEN
   DECIMAL=0
   GOTO 10
-  END IF
+  ENDIF
   DECIMAL=DECIMAL+1
   IF C="E" THEN 100
   NEW=NEW+C
