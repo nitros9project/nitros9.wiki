@@ -20,19 +20,19 @@ The following syntax line for DELETE requires only one parameter, the variable p
 DELETE "pathname"
 ```
 
-Because pathname is italicized, you know that you must replace it with other text-in this case the pathlist to the file you want to delete. If you wanted to delete a file named Test from the ROOT directory of Drive /D1, this syntax line tells you that you must type:
+If you wanted to delete a file named "test" from the ROOT directory of drive /D1, this syntax line tells you that you must type:
+
+```text
+DELETE "/d1/test"
+```
 
 Other syntax lines are more complex, such as the line for CREATE:
 
 ```text
-delete "/d1/test"
+CREATE *path,"pathlist" [accessmode)
+[+access mode][+...]
 ```
 
-```text
-CREATE *path,"pathli5t"[accessmode)
-```
-
-[+access model[+...]
 
 This line tells you how to create a path to a file or device. Because the number symbol (#) is not italicized, you type it after the blank space following the keyword. However, path,pathlist, and access mode are all italicized. You must replace them with other names or values. The access mode variable is contained within brackets. This tells you that it is optional. You can include an access mode, or not. If you don't, BASIC09 opens the path in the Update Mode. The second access mode shows that the command allows two access mode parameters, preceded by a plus symbol. The ellipsis shows that you can have even more access mode parameters. Other syntax lines show that no parameters are required, such as:
 
@@ -46,7 +46,7 @@ DATE$
 
 The sample programs in this chapter are complete. That is, you can type them, run them, and get a result. The procedures let you see the syntax and form of a command, as well as showing you how it might be used in a program. Because the programs are executable, the manual shows unformatted listings (without relative address, indented control structures, and so on). This helps. eliminate confusion for you when you type the program. You can type it exactly as it appears, exit the editor, and run the procedure.
 
-### ABS: Return absolute value
+## ABS: Return absolute value
 
 Syntax: ABS(number)
 Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
