@@ -49,6 +49,7 @@ The sample programs in this chapter are complete. That is, you can type them, ru
 ## ABS: Return absolute value
 
 **Syntax:** ABS(number)
+
 **Function:** Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
 
 **Parameters:**
@@ -86,6 +87,7 @@ END
 
 
 **Syntax:** ACS(number)
+
 **Function:** Calculates the arccosine of number. Use the DEG or RAD commands to tell BASIC09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
 
 
@@ -117,6 +119,7 @@ The procedure calculates the arccosine of a value you type and expresses the res
 
 
 **Syntax:** ADDR(name)
+
 **Function:** Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name. The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
 For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
 
@@ -151,6 +154,7 @@ This procedure uses ADDR to tell you the memory location of the variable that st
 
 
 **Syntax:** operandl AND operand2
+
 **Function:** Performs the logical AND operation on two or more values, returning a value of either TRUE or FALSE.
 
 
@@ -192,6 +196,7 @@ The following program calculates an insurance premium rate that is based on the 
 
 
 **Syntax:** ASC (string)
+
 **Function:** Returns the ASCII code for the first character of string.
 ASC returns the value as a decimal number. If string is null (contains no characters) BASIC09 returns Error 67 (Illegal Argument).
 
@@ -231,6 +236,7 @@ The following procedure determines whether the first character you enter is a he
 
 
 **Syntax:** ASN(number)
+
 **Function:** Calculates the arcsine of number. ASN expresses its result in radians unless you specify otherwise (see DEG).
 
 
@@ -405,6 +411,7 @@ This procedure calculates the payments and interest of a loan. When it is throug
 
 
 **Syntax:** CHAIN "module [parameters] [... ]"
+
 **Function:** CHAIN performs an OS-9 chain operation, passing module as the name of a program to execute. If you include other parameters, CHAIN passes them to the executing module. The module must be programmed to expect parameters of the type you provide.
 CHAIN exits BASIC09, unlinks BASIC09, and returns the freed memory to OS-9.
 CHAIN can begin execution of any module, not only BASIC09 modules. It executes the module indirectly through the shell in order to take advantage of the shell's parameter processing. This has the side effect of leaving the initiated shells active. Programs that repeatedly chain to each other eventually fill memory with waiting shells. To prevent this, use the EX option to initialize a shell.
@@ -523,6 +530,7 @@ This procedure creates a directory, and makes it the data directory. Then, it cr
 
 
 **Syntax:** CHR$(code)
+
 **Function:** Returns the ASCII character for the value of code. CHR$ is the inverse of the ASC function, which returns the ASCII code for a given character. For a complete listing of ASCII codes, see Chapter 9.
 
 
@@ -595,6 +603,7 @@ CHD “..”
 ## CLOSE: Deallocate file or device path
 
 **Syntax:** CLOSE #pathnum
+
 **Function:** Deallocates the file or device path specified by pathnum. When you OPEN or CREATE a file, BASIC09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
 
 **Parameters:**
@@ -671,6 +680,7 @@ This procedure calculates sine, cosine, and tangent of a value you enter.
 
 
 **Syntax:** CREATE # pa th, "pa thlist" [access mode] [ + access mode] [ +... ]
+
 **Function:** Creates a file on a disk. When you create a file, you can select one or more of the following access modes for the file:
 Mode 	Function
 READ 	Lets you read (receive) data from a file but does not let you write (send) data to the file.
@@ -713,6 +723,7 @@ This procedure CREATES a directory named TEST and makes it the data directory. I
 
 
 **Syntax:** DATA "item" [,"item",... ]
+
 **Function:** Stores numeric and string constants to be accessed by a READ statement. A DATA line can contain up to 254 characters. Each item in the list must be separated by commas.
 You can place DATA statements anywhere in a procedure that is convenient. BASIC09 reads sequentially, starting with the first item in the first DATA statement, and ending with the last item in the last DATA statement.
 The following rules apply to data items: You must place all string data between quotation marks.
@@ -775,6 +786,7 @@ This procedure calculates the day of the week for a date you enter. A data state
 ## DATE$: Provide date and time
 
 **Syntax:** DATES
+
 **Function:** Returns the date and time. The OS-9 internal date is kept in the format: yearlmonthl day hour: minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATES, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
 
 ```text
@@ -830,6 +842,7 @@ This program is essentially the same as the sample program for the DATA statemen
 
 
 **Syntax:** DEG
+
 **Function:** Causes a procedure to calculate trigonometric values in degrees. If you do not include the DEG statement, procedures produce radian values.
 Parameters: None
 
@@ -861,6 +874,7 @@ This procedure calculates the sine, cosine, and tangent for a value you enter. B
 
 
 **Syntax:** DELETE "pathname"
+
 **Function:** DELETE removes a file from disk storage and releases the portion of the disk on which it resides. When you DELETE a file, it is permanently lost.
 
 
@@ -895,6 +909,7 @@ This procedure creates a file named Samplefile, writes data to the file, then cl
 
 
 **Syntax:** DIM variable[,...] [:type][;variable][,...][: type)[...]
+
 **Function:** Assigns storage space and declares types for variables, arrays, or complex data structures.
 
 
@@ -1101,6 +1116,7 @@ staternent(s) One or more procedure lines that execute within the loop. For more
 ## ENDWHILE: Close WHILE statement
 
 **Syntax:** WHILE condition DO proclines ENDWHILE
+
 **Function:** Forms the bottom of a WHILE loop. WHILE causes the procedure lines between DO and ENDWHILE to execute as long as the result of the expression following WHILE is true. Because the loop is tested at the top, the lines within the loop are never executed unless the expression is true.
 
 **Parameters:**
@@ -1110,6 +1126,7 @@ condition A Boolean expression (produces results of True or False). proclines Ar
 ## EOF: Test for end-of-file
 
 **Syntax:** EOF (path)
+
 **Function:** Tests for the end of a disk file. The function returns a value of True when it encounters an end-of-file; otherwise, it returns False. Use EOF with a READ or GET statement.
 
 **Parameters:**
@@ -1149,6 +1166,7 @@ This procedure redirects a listing of the current directory into a file named Di
 
 
 **Syntax:** ERR
+
 **Function:** Returns the error code of the most recent error. BASIC09 automatically sets the ERR code to zero after you reference it. ERR is only useful when used in conjunction with BASIC09's ON ERROR error trapping functions.
 See Appendix A for a list of all BASIC09 error codes.
 Parameters: 	None
@@ -1194,6 +1212,7 @@ This procedure displays the contents of a file you select. If the file doesn't e
 
 
 **Syntax:** ERROR code
+
 **Function:** Simulates the error specified by code. You would mainly use this command to test ON ERROR GOTO routines. When BASIC09 encounters an ERROR statement, it proceeds as if the error corresponding to the specified code has occurred. Refer to Appendix A for a listing of error codes and their meanings.
 
 
@@ -1320,6 +1339,7 @@ If your stake drops to zero, an EXITIF statement ends the procedure and tells yo
 
 
 **Syntax:** E XP(n um ber)
+
 **Function:** Returns the natural exponent of number, that is, e (2.71828183) to the power of number. Number must be positive.
 This function is the inverse of the LOG function. Therefore, number = EXP(LOG(number)).
 
@@ -1351,6 +1371,7 @@ This procedure calculates the exponent of values in the range 0-1.
 ## FALSE: Assi Boolean value
 
 **Syntax:** variable =FALSE
+
 **Function:** FALSE is a Boolean function that always returns False. You can use FALSE and TRUE to assign values to Boolean variables. Parameters: None
 
 **Examples:**
@@ -1396,6 +1417,7 @@ The procedure uses a Boolean variable to store True or False, depending on wheth
 
 
 **Syntax:** FIX(value)
+
 **Function:** Rounds a real number to the nearest whole number and converts it to an integer-type number. Fix performs a function that is the opposite of the FLOAT function.
 
 
@@ -1432,6 +1454,7 @@ This procedure displays the FIXed values of seven constants.
 
 
 **Syntax:** FLOAT(value)
+
 **Function:** Converts an integer- or byte-type value to real type. FLOAT performs a function that is the opposite of the FIX function.
 
 
@@ -1529,6 +1552,7 @@ This procedure uses two nested FOR/NEXT loops to produce a multiplication table.
 
 
 **Syntax:** GET #path,varname
+
 **Function:** Reads a fixed-size binary data record from a file or device. Use GET to retrieve data from random access files.
 Although you usually use GET with files, you can also use it to receive data for any outputting device, such as a keyboard or another computer. By dimensioning a string variable to the length of input you want, you can use GET to read a specified number of keystrokes, then continue program execution without requiring ENTER to be pressed.
 For information about storing data in random access files, see Chapter 8, "Disk Files." Also see PUT, SEEK, and SIZE.
@@ -1607,6 +1631,7 @@ This procedure directs a directory listing to a file named Dirfile. GET then rea
 GOSUB/RETURN
 Jump to subroutine/ Return from subroutine
 **Syntax:** GOSUB linenumber
+
 **Function:** Branches program execution to the specified line number.
 BASIC09 lets you write programs with line numbers or without. You can also mix numbered and un-numbered lines within a single procedure. This means that, to use GOSUB, you need to number only the first line of the subroutine to which you want to branch.
 Every subroutine you access with GOSUB must contain a RETURN statement. You can call a subroutine in this manner as many times as you want. When BASIC09 encounters the RETURN, it transfers program execution to the line following the GOSUB statement.
@@ -1743,6 +1768,7 @@ Use this program carefully. Be sure you are in the right directory and that the 
 
 
 **Syntax:** RUN INKEY(string)
+
 **Function:** Reads a keypress, and stores the character of the key in the specified string variable.
 
 
@@ -1804,6 +1830,7 @@ PRINT ASC(CHAR)
   END
 INPUT Get data from a device path
 **Syntax:** INPUT [#path,] [promp4] variable [,variable...]
+
 **Function:** INPUT accepts input from the specified path. (The default is the keyboard.) When a procedure encounters INPUT, it displays a question mark and awaits data from the specified path. If you provide a string type prompt for INPUT, it displays the text of the prompt, rather than a question mark.
 INPUT stores the data it collects in the variable you specify. The type of the receiving variable must match the type of data received.
 Because INPUT sends data (the question mark prompt or the user-specified string prompt), it is really both an input and an output statement. This means that, if you use a path other than the standard input path, you should not use the UPDATE mode. If you do, the prompts produced by INPUT write to the file specified by the path number.
@@ -1862,6 +1889,7 @@ This procedure calculates the day of the week for a specified date. It asks you 
 
 
 **Syntax:** INT( value)
+
 **Function:** Converts a real number to a whole number by truncating any fractional part of the real number.
 
 
@@ -1895,6 +1923,7 @@ The RND function produces real numbers. This procedure uses INT to convert the r
 
 
 **Syntax:** KILL procedure
+
 **Function:** Unlinks (removes) an external procedure from the BASIC09 procedure directory. If the procedure is not external, but resides in BASIC09's workspace, KILL has no effect.
 Use KILL to remove auto-loaded (packed) procedures that are called by RUN or CHAIN. You can also use KILL with autoloading procedures as a method to overlay programs within BASIC09.
 Warning: Be certain you do not KILL an active procedure. Also be certain that when you use RUN and KILL together, that both statements use the same string variable that contains the name of the procedure to RUN and KILL
@@ -1952,6 +1981,7 @@ This procedure calls a procedure named Show to display ASCII values on the scree
 
 
 **Syntax:** LAND(numl,num2)
+
 **Function:** Performs the logical AND function on a byte- or integer-type value. The operation involves a bit-by-bit logical AND of the two numbers you specify. For instance, if you LAND 5 and 6, the logic is like this:
 
 
@@ -2018,6 +2048,7 @@ The following procedure asks eight questions and uses the eight bits of one byte
   DATA "Do you share your Color Computer with others"
 LEFT Returns characters from the left portion of a string
 **Syntax:** LEFT$(stringlength)
+
 **Function:** Returns the specified number of characters from the specified string, beginning at the leftmost character. If length is the same as or greater than the number of characters in string, then LEFT$ returns all the characters in the string.
 ```
 
@@ -2057,6 +2088,7 @@ The following procedure extracts the first name from a list of ten names with th
 ## LEN: Returns the length of a string
 
 **Syntax:** LEN(string)
+
 **Function:** Returns the number of characters in a string. Counts blanks or spaces as characters.
 
 **Parameters:**
@@ -2106,6 +2138,7 @@ The following procedure uses LEN to determine which name in a list is longest.
 
 
 **Syntax:** [LET] variable = expression
+
 **Function:** Assigns a value to a variable. BASIC09 does not require the LET statement to assign values but does accept it in order to be compatible with versions of BASIC that do require it.
 
 
@@ -2141,6 +2174,7 @@ This procedure uses LET to assign a random value to the variable R.
 
 
 **Syntax:** LNOT(value)
+
 **Function:** Performs the logical NOT function on an integer or byte type number. The operation involves a bit-by-bit logical complement operation of the number you specify. For instance, if value is 188, the logic looks like this:
 188 Decimal = 10111100 Binary
 
@@ -2205,6 +2239,7 @@ This procedure uses one byte (contained in the variable STORAGE) to indicate the
 
 
 **Syntax:** LOG(nUmber)
+
 **Function:** Computes the natural logarithm of a number that is greater than zero. BASIC09 returns the logarithm as a real type result.
 
 
@@ -2241,6 +2276,7 @@ This procedure calculates the natural log and the log to base 10 of the values 1
 
 
 **Syntax:** LOG 10(number)
+
 **Function:** Calculates the base 10 logarithm of a number. BASIC09 returns the logarithm as a real number.
 
 
@@ -2397,6 +2433,7 @@ DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
 
 
 **Syntax:** LXOR(valuel, value2
+
 **Function:** Performs the logical XOR function on two-byte, or integer-type, values. For instance, if you LXOR the numbers 5 and 6 the logic is like this:
 Decimal 5 = Binary 0101
 Decimal 6 = Binary 0110
@@ -2442,6 +2479,7 @@ The following program summarizes the results of the sample program for LOR. The 
 
 
 **Syntax:** LOR(valuel, valueZ
+
 **Function:** Performs the logical OR function on a byte- or integer-type value. The operation involves a bit-by-bit logical OR operation on two values. For instance, if you LOR the numbers 5 and 6, the logic is like this:
 Decimal 5 = Binary 0101
 Decimal 6 = Binary 0110
@@ -2528,6 +2566,7 @@ This procedure stores the answers to eight "yes" or "no" questions in one byte, 
 
 
 **Syntax:** MID$(string,begin,length)
+
 **Function:** Returns a substring length characters long, beginning at begin. Use MID$ to "take apart" a string consisting of a number of elements.
 
 
@@ -2567,6 +2606,7 @@ This procedure reverses a word or phrase you type. MID$ reads each character in 
 
 
 **Syntax:** MOD(numberl,number2)
+
 **Function:** Returns the modulus (remainder) of a division. MOD divides numberl by number2 and calculates the remainder. You can use MOD to put a limit on a numeric variable. For instance, regardless of the value of X, MOD(X,3) produces numbers only in the range 0 through 2. MOD(X,5) produces numbers only in the range of 0 through 4.
 You can use MOD to cause repeating sequences. For instance, in a loop, MOD(X,3) produces a repeating sequence of 0, 1, 2, where X increases by 1 in each step of the loop.
 
@@ -2630,6 +2670,7 @@ variable Any legal numeric variable name. init val Any numeric constant or varia
 ## NOT: Returns the complement of a value
 
 **Syntax:** NOT(value)
+
 **Function:** Returns the logical complement of a Boolean value or expression.
 
 **Parameters:**
@@ -2672,6 +2713,7 @@ This procedure redirects the current directory listing to a file named Dirfile. 
 ON ERROR/GOTO
 Establishes an error trap
 **Syntax:** ON ERROR [GOTO linenum]
+
 **Function:** Sets an error trap that transfers control to the specified line number in a procedure. This lets your program recover from an error and continue execution. To use these commands, your program must have at least one numbered line-the line to branch to in the event of an error.
 ```
 
@@ -2740,6 +2782,7 @@ This procedure uses ON ERROR to let the procedure continue, even if a directory 
   END
 ON/GOSUB Jumps to subroutine on a specified condition
 **Syntax:** ON pos GOSUB linenum [,linenum,...]
+
 **Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOSUB command. For example, if pos equals 1, BASIC09 branches to the first line number it encounters in the list. If pos equals 2, BASIC09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOSUB you must have numbered lines to match the line numbers in your list. End the routines accessed by ON/GOSUB with a RETURN statement.
 ```
 
@@ -2790,6 +2833,7 @@ specified condition
 
 
 **Syntax:** ON pos GOTO linenum [,linenum,...]
+
 **Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOTO command. For example, if pos equals 1, BASIC09 branches to the first line number it encounters in the list. If pos equals 2, BASIC09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOTO you must have numbered lines to match the line numbers in the list.
 
 
@@ -2859,6 +2903,7 @@ This procedure converts decimal numbers to binary. It uses ON GOTO to execute th
 
 
 **Syntax:** OPEN # path,"pathlist" [access model][+ access model][+...]
+
 **Function:** Opens an input/output path to a disk file or to a device. When you open a file, you can select one or more of the following access modes:
 Mode 	Function
 READ 	Lets you read (receive) data from a file or device but does not allow you to write (send) data.
@@ -2901,6 +2946,7 @@ This procedure opens a path to both the SYS directory on Drive /DO and the error
 
 
 **Syntax:** operand l OR operand2
+
 **Function:** Performs an OR operation on two or more values, returning a Boolean value of either TRUE or FALSE.
 
 
@@ -2947,6 +2993,7 @@ PARAME stablishes variables to receive from another procedure
 
 
 **Syntax:** PARAM variable[,...] [: type] [; variable] [,... ] [: type] [...]
+
 **Function:** Defines the parameters that a called procedure expects to receive from the procedure that calls it. When using PARAM, be sure that the total size of each parameter in the calling procedure's RUN statement is the same as the defined size in the called procedure's PARAM statement.
 
 
@@ -3055,6 +3102,7 @@ The first procedure asks you to enter a decimal number. Then, it asks you to cho
 
 
 **Syntax:** PAUSE text
+
 **Function:** Suspends the execution of a procedure and causes BASIC09 to enter the DEBUG mode. If you include text with the PAUSE command, it is displayed on the screen.
 Place PAUSE statements in a program temporarily to observe the way in which the procedure operates and to track down programming errors. When the procedure is operating correctly, remove the PAUSE statement.
 After using DEBUG, you can continue execution of the paused procedure with the CONT command.
@@ -3073,6 +3121,7 @@ PAUSE
 ## PEEK: Returns the value in a memory location
 
 **Syntax:** PEEK(mem)
+
 **Function:** Returns the value of a memory byte as a decimal integer. The value returned is in the range 0 to 255. PEEK is the complement of the POKE statement. See also ADDR.
 
 **Parameters:**
@@ -3114,6 +3163,7 @@ This procedure asks you to type a phrase in uppercase characters. It then uses A
 
 
 **Syntax:** PI
+
 **Function:** Returns the constant value 3.14159265.
 Parameters: 	None
 
@@ -3148,6 +3198,7 @@ This procedure uses the formula (PI + 2)/15 as a basis for calculating a screen 
 
 
 **Syntax:** POKE mem, value
+
 **Function:** Stores a value at the specified memory address, relative to the current process's address space. Mem is an absolute address at which BASIC09 stores a byte type value. POKE is the complement of the PEEK statement.
 You should use care when using POKE. Because it changes the value in memory, a POKE to the wrong portion of memory could cause OS-9, BASIC09, or your procedures to malfunction until you reboot the system.
 See also ADDR.
@@ -3188,6 +3239,7 @@ This procedure asks you to type a phrase in uppercase characters. It then uses A
 
 
 **Syntax:** POS
+
 **Function:** Returns the current column position of the cursor.
 Parameters: 		None
 
@@ -3220,6 +3272,7 @@ This procedure is a simple typing program that uses POS to make sure that words 
   END
 PRINT 	Displays text
 **Syntax:** PRINT [#path] [TAB(pos);] data[;data...]
+
 **Function:** Prints numeric or string data on the video display unless another path is specified.
 ```
 
@@ -3281,6 +3334,7 @@ DIM PHRASE,TITLE:STRING; T,BEGIN:INTEGER
   END
 PRINT USING Displays formatted text
 **Syntax:** PRINT [#path] USING [format,] data[;data...]
+
 **Function:** Prints data using a format you specify. This statement is especially useful for printing report headings, accounting reports, checks, or any document requiring a specific format. USING is actually an extension of the PRINT statement; therefore, the same rules that apply to the PRINT statement also apply to the PRINT USING statement (see PRINT).
 ```
 
@@ -3399,6 +3453,7 @@ BI,CHARACTER
 ## PUT: Writes to a direct access ale
 
 **Syntax:** PUT # path, data
+
 **Function:** Writes a fixed-size binary data record to a file or device. Use PUT to store data in random access files. Although you usually use PUT with files, you can also use it to send data to a device. For information about storing data in random access files, see Chapter 8, "Disk Files". Also, see GET, SEEK, and SIZE.
 
 **Parameters:**
@@ -3456,6 +3511,7 @@ This procedure is a simple inventory data base. You type in the information for 
 
 
 **Syntax:** RAD
+
 **Function:** Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because this is the BASIC09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
 Parameters: 		None
 
@@ -3485,6 +3541,7 @@ DIM ANGLE:REAL
   END
 READ Reads data from a device or DATA statement
 **Syntax:** READ [#path,] varname
+
 **Function:** Reads either an ASCII record from a sequential file or device, or an item from a DATA statement.
 ```
 
@@ -3706,6 +3763,7 @@ The procedure sorts a disk file. In this case, it is written to sort the disk fi
 ## RESTORE: Resets READ pointer
 
 **Syntax:** RESTORE linenumber
+
 **Function:** Sets the pointer for the READ command to the specified line number. RESTORE without a line number sets the data pointer to the first data statement in the procedure.
 
 Paramenter: linenumber The line number of the DATA items you want READ to access.
@@ -3746,6 +3804,7 @@ This procedure draws a box on the screen. It uses RESTORE to repeat the data in 
 
 
 **Syntax:** RETURN
+
 **Function:** Retuens procedure execution to the line immediate following the last GOSUB statement.
 Parameters:		None
 
@@ -3778,6 +3837,7 @@ This procedure draws a design of astgerisks down the display screen. It uses MOD
 
 
 **Syntax:** RIGHT$(string,length)
+
 **Function:** Returns the specified number of characters from the right portion of the specified string. If length is the same as or greater than the number of characters in string, then RIGHT$ returns all of the characters in the string.
 
 
@@ -3814,6 +3874,7 @@ PRINT right$(a$,6)
 
 
 **Syntax:** RND(number)
+
 **Function:** Returns a random real value in the following ranges:
 If number = 0 then range = 0 to 1
 If number>0 then range = 0 to number
@@ -3863,6 +3924,7 @@ RUN execute another procedure
 
 
 **Syntax:** RUN procname [(param[,param,…])]
+
 **Function:** Calls a procedure for execution, passing the specified parameters to the called procedure. When the called procedure ends, execution returns to the calling procedure, beginning at the statement following the RUN statement.
 RUN can call a procedure existing within the workspace, a procedure previously compliled by the PACK command, or a machine language procedure outside the workspace.
 
@@ -3940,6 +4002,7 @@ Makelist creates and displays a list of fruit. Next, it asks you to type a word 
 
 
 **Syntax:** SEEK #path,number
+
 **Function:** Changes the file pointer address in the disk file. The pointer indicates the location in a file for the next READ or WRITE operation.
 You usually use SEEK with random access files to move the pointer from one record to another, in any order. You can also use SEEK with sequential access files tp rewind the pointer to the beginning of the file (to the first item or record).
 For information about storing data in random access files, see Chapter 8. “Disk Files.” Also see PUT, GET, and, SIZE.
@@ -4013,6 +4076,7 @@ This procedure creates a file named Test1, then writes 10 lines of data into it.
 
 
 **Syntax:** SGN(number)
+
 **Function:** Determines whether a number’s sign is positive or negative
 If number is less than 0, then SGN returns –1. If number equals 0, then SGN returns 0. If number is greater than 0, then SGN returns 1.
 
@@ -4056,6 +4120,7 @@ This procedure uses SGN to create half sine waves down the screen. SGN tests whe
 ## SHELL: Forks another shell
 
 **Syntax:** SHELL ["string"][ + "string"...][ + variable] [ + variable...]
+
 **Function:** Executes OS-9 commands or programs from within a BASIC09 procedure. Using SHELL, you can access OS-9 functions, including multiprogramming, utilities, commands, terminal and input/output control, and so on.
 
 When you use the SHELL command, OS-9 creates a new process to handle the commands you provide. If you specify an operation, BASIC09 evaluates the expression and passes it to the shell for execution. If you do not specify an operation, BASIC09 temporarily halts, and the shell process displays prompts and accepts commands in the normal manner. In this case, press CTRL BREAK to return to BASIC09.
@@ -4103,6 +4168,7 @@ You must use this procedure with the GET sample program. Using the two programs 
 
 
 **Syntax:** SIN(number)
+
 **Function:** Calculates the trigonometric sine of number. You can use the DEG or RAD commands to cause number to represent a value in either degrees or radians. Unless you specify DEG, the default is radians. SIN returns a real number.
 
 
@@ -4135,6 +4201,7 @@ This procedure calculates sine, cosine, and tangent values for a number you type
 
 
 **Syntax:** SIZE(variable)
+
 **Function:** Returns the size in bytes of a variable, array, or data structure. SIZE is especially useful with random access files to determine the size of records to store in a file. You can also use SIZE to determine the size of variable storage for other purposes.
 SIZE returns the size of assigned storage, not necessarily the size of a string. For example, if you dimension a variable for 15 characters, and assign a 10-character string to it, SIZE returns 15, not 10. SIZE returns the total size of arrays. That is, it returns the number of elements multiplied by the size of the elements.
 
@@ -4190,6 +4257,7 @@ This procedure creates a simple inventory, stored in a file named Inventory. It 
   END
 SQ Returns the value of a number raised to the power of 2
 **Syntax:** SQ(number)
+
 **Function:** Calculates the value of a number raised to the power of 2.
 ```
 
@@ -4265,6 +4333,7 @@ This procedure uses SQRT in a formula to position asterisks on the screen in a s
   END
 STEP Establishes the size of increments in a FOR loop
 **Syntax:** FOR variable = init val TO end val [STEP value] [procedure statements] NEXT variable
+
 **Function:** STEP provides an increment value in a FOR/NEXT loop. If you do not specify a STEP value, the loop steps in increments of 1.
 BASIC09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by 1 (the default) or by the value given by STEP. If you give the loop an initial value that is greater than the final value, and specify a negative value for STEP, the loop decreases from the initial value to the end value.
 ```
@@ -4319,6 +4388,7 @@ This procedure reverses the order of characters in a word or phrase you type. It
 
 
 **Syntax:** STOP ["string"]
+
 **Function:** Causes a procedure to cease execution, print the message "STOP Encountered", and return control to BASIC09's command mode. You can also specify additional text to display when BASIC09 encounters STOP.
 Use stop when you want a procedure to terminate without entering the DEBUG mode.
 
@@ -4337,6 +4407,7 @@ IF RESPONSE = "Y" THEN STOP "Program terminated at your request." ENDIF
 ## STR$: Converts numeric data to string data
 
 **Syntax:** STR$(number)
+
 **Function:** Converts a numeric type to a string type. This lets you display the number as a string or use string operators on a number. The conversion replaces the numeric values with the ASCII characters of the number. STR$ is the inverse of the VAL function.
 
 **Parameters:**
@@ -4411,6 +4482,7 @@ This procedure calculates an exponential value, then adds the necessary number o
 
 
 **Syntax:** SUBSTR(targetstring,searchstring)
+
 **Function:** Searches for the first occurrence of targetstring within searchstring and returns the numeric value of its location. SUBSTR counts the first character in searchstring as character Number 1. Therefore, if you searched for the string "worth" in the string "Fortworth", SUBSTR returns a value of 5.
 If SUBSTR cannot find targetstring, it returns a value of 0.
 
@@ -4454,6 +4526,7 @@ This procedure selects the last name from a string containing both a first name 
 
 
 **Syntax:** SYSCALL callcode registers
+
 **Function:** Lets you execute any OS-9 system call from BASIC09. Use this command to directly manipulate your system or data or to directly access devices.
 Be careful! Used improperly, SYSCALL can cause undesirable results you might unintentionally format a disk or destroy disk or memory data. Before using SYSCALL, you should be familiar with assembly language programming and should understand the system call information in the OS-9 Technical Reference manual. The OS-9 Technical Reference manual provides information about all OS-9 system calls.
 To pass required register values to the SYSCALL command, create a complex data structure that contains values for all registers. Fbr example:
@@ -4542,6 +4615,7 @@ This procedure uses asterisks to simulate a sine wave on the screen. It uses TAB
 
 
 **Syntax:** TAN(number)
+
 **Function:** Calculates the trigonometric tangent of number. Using DEG or RAD, you can specify the measure of the angle (number) in either degrees or radians. Radians are the default units.
 
 
@@ -4571,6 +4645,7 @@ This procedure calculates sine, cosine, and tangent values for a number you type
   end
 TRIM$ Removes spaces from the end of a string
 **Syntax:** TRIM$(string)
+
 **Function:** Removes any trailing spaces from the end of the specified string. This function is particularly useful for trimming records you recover from a random access file.
 ```
 
@@ -4726,6 +4801,7 @@ This procedure asks five questions. If your answer is correct, it stores the Boo
 ## TYPE: Defines a data type
 
 **Syntax:** TYPE name = typedeclar [; typedeclar[;...]]
+
 **Function:** Defines new data types (complex data structures). New data types are vectors (one-dimensional arrays) of previously defined types. Structures created by TYPE differ from arrays in that they can consist of elements of different types, and BASIC09 accesses elements by field names rather than by an indexed position.
 
 **Parameters:**
@@ -4823,6 +4899,7 @@ See REPEAT for more information.
 ## USING: Formats PRINT output
 
 **Syntax:** PRINT [#path] USING [format,] data[;data...]
+
 **Function:** Prints data using a format you specify. This statement is especially useful for printing report headings, accounting reports, checks, or any document requiring a specific format.
 
 USING is actually an extension of the PRINT statement. The same rules that apply to the PRINT statement also apply to the PRINT USING statement (see PRINT).
@@ -4834,6 +4911,7 @@ path The number to an opened device or file. If you do not specify path the defa
 ## VAL: Converts string data to numeric data
 
 **Syntax:** VAL(string)
+
 **Function:** Converts string-type data to numeric-type. VAL is the inverse of the STR$ function. It returns the real value represented by the characters in a string. If any character in the specified string is not numeric, BASIC09 returns an error.
 
 **Parameters:**
@@ -5001,6 +5079,7 @@ This procedure selects 100 random values between 1 and 10. It uses WRITE to plac
 
 
 **Syntax:** operandl XOR operand2
+
 **Function:** Performs the logical exclusive OR operation on two or more values, returning a value of either TRUE or FALSE.
 
 
