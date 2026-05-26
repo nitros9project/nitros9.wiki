@@ -1,4 +1,4 @@
-BASIC09 is made of keywords (functions and statements) that you use, with their parameters, to instruct the computer to perform certain operations. This chapter is a complete reference for all of BASIC09's keywords.
+Basic09 is made of keywords (functions and statements) that you use, with their parameters, to instruct the computer to perform certain operations. This chapter is a complete reference for all of Basic09's keywords.
 
 ## Keyword Format
 
@@ -33,7 +33,7 @@ CREATE *path,"pathlist" [accessmode)
 [+access mode][+...]
 ```
 
-This line tells you how to create a path to a file or device. Because the number symbol (#) is not italicized, you type it after the blank space following the keyword. However, path,pathlist, and access mode are all italicized. You must replace them with other names or values. The access mode variable is contained within brackets. This tells you that it is optional. You can include an access mode, or not. If you don't, BASIC09 opens the path in the Update Mode. The second access mode shows that the command allows two access mode parameters, preceded by a plus symbol. The ellipsis shows that you can have even more access mode parameters. Other syntax lines show that no parameters are required, such as:
+This line tells you how to create a path to a file or device. Because the number symbol (#) is not italicized, you type it after the blank space following the keyword. However, path,pathlist, and access mode are all italicized. You must replace them with other names or values. The access mode variable is contained within brackets. This tells you that it is optional. You can include an access mode, or not. If you don't, Basic09 opens the path in the Update Mode. The second access mode shows that the command allows two access mode parameters, preceded by a plus symbol. The ellipsis shows that you can have even more access mode parameters. Other syntax lines show that no parameters are required, such as:
 
 This command returns the current date. There is nothing it requires, and you can do nothing else with it.
 
@@ -85,7 +85,7 @@ END
 
 **Syntax:** ACS(number)
 
-**Function:** Calculates the arccosine of number. Use the DEG or RAD commands to tell BASIC09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
+**Function:** Calculates the arccosine of number. Use the DEG or RAD commands to tell Basic09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
 
 **Parameters:**
 
@@ -187,7 +187,7 @@ END
 **Syntax:** ASC (string)
 
 **Function:** Returns the ASCII code for the first character of string.
-ASC returns the value as a decimal number. If string is null (contains no characters) BASIC09 returns Error 67 (Illegal Argument).
+ASC returns the value as a decimal number. If string is null (contains no characters) Basic09 returns Error 67 (Illegal Argument).
 
 **Parameters:**
 
@@ -294,11 +294,11 @@ BASE 1
 ```
 
 **Function:** Sets a procedure's lowest array or data structure index to either 0 or 1. If you want to have the first elements in arrays set to 0, you must include B A S E 0 at the beginning of the procedure.
-The BASE statement does not affect string operations such as MID$, RIGHTS, and LEFTS. BASIC09 always indexes the first character of a string as 1.
+The BASE statement does not affect string operations such as MID$, RIGHTS, and LEFTS. Basic09 always indexes the first character of a string as 1.
 
 **Parameters:**
 
-0 or 1: If you do not indicate a BASE setting in a procedure, BASIC09 uses a default of 1.
+0 or 1: If you do not indicate a BASE setting in a procedure, Basic09 uses a default of 1.
 
 **Examples:**
 
@@ -329,11 +329,11 @@ SHELL "TMODE PAUSE" 0 turn scroll lock back on,
 END
 ```
 
-## BYE: End procedure, terminate BASIC09
+## BYE: End procedure, terminate Basic09
 
 **Syntax:** BYE
 
-**Function:** Ends execution of a procedure and terminates BASIC09. The statement closes any open files, but you lose any unsaved procedures or data.
+**Function:** Ends execution of a procedure and terminates Basic09. The statement closes any open files, but you lose any unsaved procedures or data.
 
 Use BYE to exit packed programs that you call from OS-9 and especially programs that you call from procedure files.
 Parameters: 	None
@@ -347,7 +347,7 @@ BYE
 
 **Sample Procedure:** loan
 
-This procedure calculates the payments and interest of a loan. When it is through, it exits the procedure and BASIC09 with a BYE statement.
+This procedure calculates the payments and interest of a loan. When it is through, it exits the procedure and Basic09 with a BYE statement.
 
 ```text
 DIM PRIN,LENG.,RATE,MONPAY:REAL
@@ -379,19 +379,19 @@ END
 **Syntax:** CHAIN "module [parameters] [... ]"
 
 **Function:** CHAIN performs an OS-9 chain operation, passing module as the name of a program to execute. If you include other parameters, CHAIN passes them to the executing module. The module must be programmed to expect parameters of the type you provide.
-CHAIN exits BASIC09, unlinks BASIC09, and returns the freed memory to OS-9.
-CHAIN can begin execution of any module, not only BASIC09 modules. It executes the module indirectly through the shell in order to take advantage of the shell's parameter processing. This has the side effect of leaving the initiated shells active. Programs that repeatedly chain to each other eventually fill memory with waiting shells. To prevent this, use the EX option to initialize a shell.
-BASIC09 does not close files that are open when you execute CHAIN. However, the OS-9 FORK call passes only the standard I/O paths (0, 1, and 2) to a child process. Therefore, if you need to pass an open path to another program segment, use the EX shell option.
+CHAIN exits Basic09, unlinks Basic09, and returns the freed memory to OS-9.
+CHAIN can begin execution of any module, not only Basic09 modules. It executes the module indirectly through the shell in order to take advantage of the shell's parameter processing. This has the side effect of leaving the initiated shells active. Programs that repeatedly chain to each other eventually fill memory with waiting shells. To prevent this, use the EX option to initialize a shell.
+Basic09 does not close files that are open when you execute CHAIN. However, the OS-9 FORK call passes only the standard I/O paths (0, 1, and 2) to a child process. Therefore, if you need to pass an open path to another program segment, use the EX shell option.
 
 **Parameters:**
 
-module: The name of the procedure module you want BASIC09 to execute.
+module: The name of the procedure module you want Basic09 to execute.
 parameters: String data passed to the chained module.
 
 **Examples:**
 
 ```text
-CHAIN "ex BASIC09 menu"
+CHAIN "ex Basic09 menu"
 CHAIN "HASIC09 #10k sort (""datafile"",
 ```
 
@@ -416,8 +416,8 @@ PRINT "3. Exit to system"
 PRINT
 INPUT "Select a function (1-3) ",RESPONSE (* function you want.
 ON RESPONSE GOTO 100,200,300 		(* select appropriate function.
-00 CHAIN "EX BASIC09 dirlook" 		(* chain to list directory.
-200 CHAIN "EX BASIC09 display" 		(* chain to list file.
+00 CHAIN "EX Basic09 dirlook" 		(* chain to list directory.
+200 CHAIN "EX Basic09 display" 		(* chain to list file.
 300 BYE
 ```
 
@@ -426,7 +426,7 @@ ON RESPONSE GOTO 100,200,300 		(* select appropriate function.
 ```text
 REM Lists the specified directory
 SHELL "DIR" (* execute dir command.
-CHAIN "EX BASIC09 chaining" 		(* chain back to calling proc.
+CHAIN "EX Basic09 chaining" 		(* chain back to calling proc.
 END
 ```
 
@@ -438,7 +438,7 @@ DIM FILE,JOB:STRING
 INPUT "Path of file to display...",FILE
 JOB="LIST "+FILE
 SHELL JOB 						(* list specified file.
-CHAIN "EX BASIC09 chaining" 		(* chain back to calling proc.
+CHAIN "EX Basic09 chaining" 		(* chain back to calling proc.
 END
 ```
 
@@ -557,7 +557,7 @@ CHD “..”
 
 **Syntax:** CLOSE #pathnum
 
-**Function:** Deallocates the file or device path specified by pathnum. When you OPEN or CREATE a file, BASIC09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
+**Function:** Deallocates the file or device path specified by pathnum. When you OPEN or CREATE a file, Basic09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
 
 **Parameters:**
 
@@ -635,7 +635,7 @@ UPDATE 	Lets you both read from and write to a file.
 
 **Parameters:**
 
-path: The name of the variable in which BASIC09 stores the number of the opened path.
+path: The name of the variable in which Basic09 stores the number of the opened path.
 pathlist: The route to the file or device to be opened, including the filename, if appropriate.
 access: mode The type of access to be allowed for the file or device. Use plus symbols to allow more than one type of access with a single file. Notes: You can access files either sequentially or randomly. With random access, you must establish the filing system you want for a particular application. Files are byte-addressed, and you are not restricted by explicit record lengths. You can read the data one byte at a time, or in whatever size portions you want. A new file has a size of zero. OS-9 then expands the file automatically when PRINT, WRITE, or PUT statements write beyond the current end-of-file.
 
@@ -670,7 +670,7 @@ END
 **Syntax:** DATA "item" [,"item",... ]
 
 **Function:** Stores numeric and string constants to be accessed by a READ statement. A DATA line can contain up to 254 characters. Each item in the list must be separated by commas.
-You can place DATA statements anywhere in a procedure that is convenient. BASIC09 reads sequentially, starting with the first item in the first DATA statement, and ending with the last item in the last DATA statement.
+You can place DATA statements anywhere in a procedure that is convenient. Basic09 reads sequentially, starting with the first item in the first DATA statement, and ending with the last item in the last DATA statement.
 The following rules apply to data items: You must place all string data between quotation marks.
 To include quotes.n string-type data, use consecutive quotation marks, like this: DATA " H e 5 a i d, " " g o home"" to me".
 You can use RESTORE to reset the data pointer. Using RESTORE without an argument resets the pointer to the beginning of the data items. Using RESTORE with a line number, resets the pointer to the first item in the specified line.
@@ -855,7 +855,7 @@ You can declare several variables of the same type by separating them with comma
 
 Define a maximum length for a string variable by enclosing the length in brackets following the type, like this: DIM name:5tring[25]
 
-If you do not define a maximum length, BASIC09 uses a default length of 32 characters. You can declare a shorter length or a longer length, up to the capacity of BASIC09's memory. If you try to extend a string beyond its declared length, or beyond the default length, the system ignores all extra characters. Thus the following:
+If you do not define a maximum length, Basic09 uses a default length of 32 characters. You can declare a shorter length or a longer length, up to the capacity of Basic09's memory. If you try to extend a string beyond its declared length, or beyond the default length, the system ignores all extra characters. Thus the following:
 
 ```text
 DIM name:string[10]
@@ -869,7 +869,7 @@ Abbernathi
 
 Arrays can have one, two, or three dimensions. The DIM format for dimensioned arrays is the same as for simple variables, except that you must follow each array name with a subscript, enclosed in parentheses, to indicate its size. The maximum array size is 32767.
 
-Arrays can be either of the standard BASIC09 type or of a user-defined type. For information on creating your own types for simple variables, arrays, and complex data structures, see TYPE.
+Arrays can be either of the standard Basic09 type or of a user-defined type. For information on creating your own types for simple variables, arrays, and complex data structures, see TYPE.
 
 **Examples:**
 
@@ -938,7 +938,7 @@ See WHILE/DO/ENDWHILE for more information.
 
 secondary action
 
-**Function:** ELSE provides access to a secondary action within an IF/THEN test. When the condition tested by IF is not true, BASIC09 executes the secondary action preceded by ELSE.
+**Function:** ELSE provides access to a secondary action within an IF/THEN test. When the condition tested by IF is not true, Basic09 executes the secondary action preceded by ELSE.
 
 ```text
 ELSE
@@ -1004,7 +1004,7 @@ END "Goodbye-I hope I helped you."
 **Syntax:** EXITIF condition THEN
 Proclines
 ENDEXIT
-**Function:** ENDEXIT terminates an EXITIF test. You always use EXITIF/THEN/ENDEXIT inside a procedure loop. If the Boolean expression tested by EXITIF is true, BASIC09 executes the program statements between THEN and ENDEXIT and then transfers program operation outside the loop. If the condition tested by EXITIF is not true, loop execution continues at the statement following ENDEXIT.
+**Function:** ENDEXIT terminates an EXITIF test. You always use EXITIF/THEN/ENDEXIT inside a procedure loop. If the Boolean expression tested by EXITIF is true, Basic09 executes the program statements between THEN and ENDEXIT and then transfers program operation outside the loop. If the condition tested by EXITIF is not true, loop execution continues at the statement following ENDEXIT.
 
 **Parameters:**
 
@@ -1017,7 +1017,7 @@ For more information, see EXITIF/THEN/ENDEXIT
 
 **Syntax:** IF condition THEN action [ELSE secondary action]
 
-**Function:** ENDIF terminates an IF/THEN condition test. If the condition tested by IF is true, BASIC09 executes the statements between THEN and ENDIF. If the condition tested by IF is not true, BASIC09 transfers execution to the procedure line following ENDIF or (optionally) executes the statements following ELSE.
+**Function:** ENDIF terminates an IF/THEN condition test. If the condition tested by IF is true, Basic09 executes the statements between THEN and ENDIF. If the condition tested by IF is not true, Basic09 transfers execution to the procedure line following ENDIF or (optionally) executes the statements following ELSE.
 
 ```text
 ENDIF
@@ -1034,7 +1034,7 @@ action: For more information, see IF/THEN/ELSE/ENDIF.
 
 **Syntax:** LOOP statement(s)
 
-**Function:** ENDLOOP terminates a procedure loop established by the LOOP command. BASIC09 endlessly executes all procedure statements between LOOP and ENDLOOP repeatedly unless a condition test within the loop (such as EXITIF/ THEN/ENDEXIT, or IF/THEN) transfers execution outside of the loop.
+**Function:** ENDLOOP terminates a procedure loop established by the LOOP command. Basic09 endlessly executes all procedure statements between LOOP and ENDLOOP repeatedly unless a condition test within the loop (such as EXITIF/ THEN/ENDEXIT, or IF/THEN) transfers execution outside of the loop.
 
 ```text
 ENDLOOP
@@ -1097,8 +1097,8 @@ END
 
 **Syntax:** ERR
 
-**Function:** Returns the error code of the most recent error. BASIC09 automatically sets the ERR code to zero after you reference it. ERR is only useful when used in conjunction with BASIC09's ON ERROR error trapping functions.
-See Appendix A for a list of all BASIC09 error codes.
+**Function:** Returns the error code of the most recent error. Basic09 automatically sets the ERR code to zero after you reference it. ERR is only useful when used in conjunction with Basic09's ON ERROR error trapping functions.
+See Appendix A for a list of all Basic09 error codes.
 Parameters: 	None
 
 **Examples:**
@@ -1140,7 +1140,7 @@ END
 
 **Syntax:** ERROR code
 
-**Function:** Simulates the error specified by code. You would mainly use this command to test ON ERROR GOTO routines. When BASIC09 encounters an ERROR statement, it proceeds as if the error corresponding to the specified code has occurred. Refer to Appendix A for a listing of error codes and their meanings.
+**Function:** Simulates the error specified by code. You would mainly use this command to test ON ERROR GOTO routines. When Basic09 encounters an ERROR statement, it proceeds as if the error corresponding to the specified code has occurred. Refer to Appendix A for a listing of error codes and their meanings.
 
 **Parameters:**
 
@@ -1183,7 +1183,7 @@ Exit from loop if a condition is true
 statement
 ENDEXIT
 **Function:** Use these statements with loop constructions (particularly LOOP and ENDLOOP) to provide an exit for what is otherwise an endless loop. EXITIF performs a test of a Boolean expression, such as A<B. The THEN statement precedes any operation you want to execute if the expression is true. You must always follow EXITIF with an ENDEXIT.
-If the Boolean expression following an EXITIF is false, execution of the program transfers to the statement immediately following the body of the loop (after the ENDEXIT statement). Otherwise, BASIC09 executes the statements) between EXITIF and ENDEXIT, then transfers control to the statement following the body of the loop.
+If the Boolean expression following an EXITIF is false, execution of the program transfers to the statement immediately following the body of the loop (after the ENDEXIT statement). Otherwise, Basic09 executes the statements) between EXITIF and ENDEXIT, then transfers control to the statement following the body of the loop.
 You can also use EXITIF and ENDEXIT with types of loop constructions other than LOOP/ENDLOOP.
 ```
 
@@ -1325,7 +1325,7 @@ ENDIF
 PRINT \ PRINT \ PRINT
 NEXT T
 DATA "In computer talk, CPU stands for Central Packaging Unit.", FALSE   DATA "The actual value of 64K is 6SS36 bytes.",TRUE ODATA "The bits in a byte are normally numbered 0 through 7?",TRUE
-DATA "BASIC09 has four data types.",FALSE
+DATA "Basic09 has four data types.",FALSE
 DATA "The LAND function is a Boolean type operator.",FALSE
 END
 ```
@@ -1412,7 +1412,7 @@ FOR variable = init val TO end val [STEP value]
 NEXT variable
 ```
 
-**Function:** Establishes a procedure loop that lets BASIC09 execute one or more procedure statements a specified number of times. The variables you use can be either integer or real type and can be negative, positive, or both. Loops using integer values execute faster than loops using real values. BASIC09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by one (the default) or by the value given STEP.
+**Function:** Establishes a procedure loop that lets Basic09 execute one or more procedure statements a specified number of times. The variables you use can be either integer or real type and can be negative, positive, or both. Loops using integer values execute faster than loops using real values. Basic09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by one (the default) or by the value given STEP.
 
 **Parameters:**
 
@@ -1423,7 +1423,7 @@ Value: Any numeric constant or variable.
 procedure: Procedure lines you want to be executed within the loop.
 statements
 
-Notes: If you provide an initial value that is greater than the final value, BASIC09 skips the program loop entirely unless you specify a negative STEP value. Specifying a negative value for STEP causes the loop to decrement from the initial value to the end value. When execution reaches the NEXT statement in a positive stepping loop, and the step value is less than or equal to the end value, BASIC09 branches back to the line after FOR and repeats the process. When the step value is greater than the end value, BASIC 09 transfers execution to the statement following the NEXT statement. When execution reaches the NEXT statement in a negative stepping loop, and the step value is greater than or equal to the end value, BASIC09 branches back to the line after FOR and repeats the process. When the step value is less than the end value, execution continues following the NEXT statement.
+Notes: If you provide an initial value that is greater than the final value, Basic09 skips the program loop entirely unless you specify a negative STEP value. Specifying a negative value for STEP causes the loop to decrement from the initial value to the end value. When execution reaches the NEXT statement in a positive stepping loop, and the step value is less than or equal to the end value, Basic09 branches back to the line after FOR and repeats the process. When the step value is greater than the end value, BASIC 09 transfers execution to the statement following the NEXT statement. When execution reaches the NEXT statement in a negative stepping loop, and the step value is greater than or equal to the end value, Basic09 branches back to the line after FOR and repeats the process. When the step value is less than the end value, execution continues following the NEXT statement.
 
 **Examples:**
 
@@ -1473,7 +1473,7 @@ For information about storing data in random access files, see Chapter 8, "Disk 
 
 **Parameters:**
 
-path: A variable name you choose in which BASIC09 stores the number of the path it opens to the device you specify or one of the standard I/Opaths (0, 1, or 2) varname The variable in which you want to store the data read by the GET statement.
+path: A variable name you choose in which Basic09 stores the number of the path it opens to the device you specify or one of the standard I/Opaths (0, 1, or 2) varname The variable in which you want to store the data read by the GET statement.
 
 **Examples:**
 
@@ -1544,8 +1544,8 @@ Jump to subroutine/ Return from subroutine
 **Syntax:** GOSUB linenumber
 
 **Function:** Branches program execution to the specified line number.
-BASIC09 lets you write programs with line numbers or without. You can also mix numbered and un-numbered lines within a single procedure. This means that, to use GOSUB, you need to number only the first line of the subroutine to which you want to branch.
-Every subroutine you access with GOSUB must contain a RETURN statement. You can call a subroutine in this manner as many times as you want. When BASIC09 encounters the RETURN, it transfers program execution to the line following the GOSUB statement.
+Basic09 lets you write programs with line numbers or without. You can also mix numbered and un-numbered lines within a single procedure. This means that, to use GOSUB, you need to number only the first line of the subroutine to which you want to branch.
+Every subroutine you access with GOSUB must contain a RETURN statement. You can call a subroutine in this manner as many times as you want. When Basic09 encounters the RETURN, it transfers program execution to the line following the GOSUB statement.
 You can precede GOSUB with a test statement, such as IF or WHEN, that makes branching conditional.
 You can nest GOSUB statements to any depth, depending on your computer's free memory.
 
@@ -1748,7 +1748,7 @@ followed by a new prompt. You must then enter the entire input line, of the corr
 **Parameters:**
 
 path: Either a variable containing the path number, or the absolute path number to the file or device from which you want to receive input. If you want to receive input from the keyboard, do not include a path number.
-prompt: Text you type as a message to be displayed when BASIC09 executes an INPUT statement.
+prompt: Text you type as a message to be displayed when Basic09 executes an INPUT statement.
 variable: The variable name in which you want to store the data received by INPUT. The type of vari able must match the type of input.
 
 **Examples:**
@@ -1827,8 +1827,8 @@ END
 
 **Syntax:** KILL procedure
 
-**Function:** Unlinks (removes) an external procedure from the BASIC09 procedure directory. If the procedure is not external, but resides in BASIC09's workspace, KILL has no effect.
-Use KILL to remove auto-loaded (packed) procedures that are called by RUN or CHAIN. You can also use KILL with autoloading procedures as a method to overlay programs within BASIC09.
+**Function:** Unlinks (removes) an external procedure from the Basic09 procedure directory. If the procedure is not external, but resides in Basic09's workspace, KILL has no effect.
+Use KILL to remove auto-loaded (packed) procedures that are called by RUN or CHAIN. You can also use KILL with autoloading procedures as a method to overlay programs within Basic09.
 Warning: Be certain you do not KILL an active procedure. Also be certain that when you use RUN and KILL together, that both statements use the same string variable that contains the name of the procedure to RUN and KILL
 
 **Parameters:**
@@ -2033,12 +2033,12 @@ DATA "Susy Reetmore","Wilson Creding
 
 **Syntax:** [LET] variable = expression
 
-**Function:** Assigns a value to a variable. BASIC09 does not require the LET statement to assign values but does accept it in order to be compatible with versions of BASIC that do require it.
+**Function:** Assigns a value to a variable. Basic09 does not require the LET statement to assign values but does accept it in order to be compatible with versions of BASIC that do require it.
 
 **Parameters:**
 
 variable: The variable to which you want to assign a value.
-expression: Either a numeric or string constant or a numeric or string expression. Notes: The result of the LET expression must be of the same type as, or compatible with, the variable in which it is stored. BASIC09's assignment function accepts either = or : = as assignment operators. The : = form helps to distinguish assignment operations from comparisons (test for equality) and is compatible with Pascal programming. Use BASIC09's assignment function to copy entire arrays or complex data structures to another array or complex data structure. The data structures do not need to be of the same type or shape, but the size of the destination structure must be the same as or larger than the source structure. This means the assignment function can perform unusual type conversions. For example, you can copy a string variable of 80 characters into a one-dimensional array of 80 bytes.
+expression: Either a numeric or string constant or a numeric or string expression. Notes: The result of the LET expression must be of the same type as, or compatible with, the variable in which it is stored. Basic09's assignment function accepts either = or : = as assignment operators. The : = form helps to distinguish assignment operations from comparisons (test for equality) and is compatible with Pascal programming. Use Basic09's assignment function to copy entire arrays or complex data structures to another array or complex data structure. The data structures do not need to be of the same type or shape, but the size of the destination structure must be the same as or larger than the source structure. This means the assignment function can perform unusual type conversions. For example, you can copy a string variable of 80 characters into a one-dimensional array of 80 bytes.
 
 **Examples:**
 
@@ -2129,7 +2129,7 @@ DATA "Do you share your Color Computer with others"
 
 **Syntax:** LOG(nUmber)
 
-**Function:** Computes the natural logarithm of a number that is greater than zero. BASIC09 returns the logarithm as a real type result.
+**Function:** Computes the natural logarithm of a number that is greater than zero. Basic09 returns the logarithm as a real type result.
 
 **Parameters:**
 
@@ -2163,7 +2163,7 @@ END
 
 **Syntax:** LOG 10(number)
 
-**Function:** Calculates the base 10 logarithm of a number. BASIC09 returns the logarithm as a real number.
+**Function:** Calculates the base 10 logarithm of a number. Basic09 returns the logarithm as a real number.
 
 **Parameters:**
 
@@ -2592,10 +2592,10 @@ Establishes an error trap
 
 **Parameters:**
 
-linenum: The line to which you want BASIC09 to branch should an error occur. Notes:
+linenum: The line to which you want Basic09 to branch should an error occur. Notes:
 
 ```text
-ON ERROR GOTO is effective only with non-fatal, runtime errors. If such an error occurs without a preceding ON ERROR GOTO statement, BASIC09 enters the DEBUG mode. You must specify ON ERROR GOTO before an error occurs.
+ON ERROR GOTO is effective only with non-fatal, runtime errors. If such an error occurs without a preceding ON ERROR GOTO statement, Basic09 enters the DEBUG mode. You must specify ON ERROR GOTO before an error occurs.
 ```
 
 You turn on error trapping by specifying ON ERROR GOTO linenum. You turn off error trapping by specifying ON ERROR without a line number.
@@ -2655,7 +2655,7 @@ END
 ON/GOSUB Jumps to subroutine on a specified condition
 **Syntax:** ON pos GOSUB linenum [,linenum,...]
 
-**Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOSUB command. For example, if pos equals 1, BASIC09 branches to the first line number it encounters in the list. If pos equals 2, BASIC09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOSUB you must have numbered lines to match the line numbers in your list. End the routines accessed by ON/GOSUB with a RETURN statement.
+**Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOSUB command. For example, if pos equals 1, Basic09 branches to the first line number it encounters in the list. If pos equals 2, Basic09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOSUB you must have numbered lines to match the line numbers in your list. End the routines accessed by ON/GOSUB with a RETURN statement.
 ```
 
 **Parameters:**
@@ -2702,7 +2702,7 @@ specified condition
 
 **Syntax:** ON pos GOTO linenum [,linenum,...]
 
-**Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOTO command. For example, if pos equals 1, BASIC09 branches to the first line number it encounters in the list. If pos equals 2, BASIC09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOTO you must have numbered lines to match the line numbers in the list.
+**Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOTO command. For example, if pos equals 1, Basic09 branches to the first line number it encounters in the list. If pos equals 2, Basic09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOTO you must have numbered lines to match the line numbers in the list.
 
 **Parameters:**
 
@@ -2780,7 +2780,7 @@ DIR 	Specifies that the file you want to access is a directory-type file.
 
 **Parameters:**
 
-path: The variable in which BASIC09 stores the number of the newly opened path.
+path: The variable in which Basic09 stores the number of the newly opened path.
 pathlist: The route to the file or device to be opened, including the filename if appropriate.
 access: mode The type of access the system is to allow for the file or device. Use a plus symbol to specify more than one type of access. Notes: The access mode defines the direction of I/O transfers. Because OS-9 files are byte-addressed and are unformatted, you can set up the filing system you want for a particular application. Your system can read the data contained in a file as single bytes or in groups of any size you want. You can expand a file using PRINT, WRITE, or PUT statements to write beyond the current end-of-file.
 
@@ -2862,9 +2862,9 @@ PARAME stablishes variables to receive from another procedure
 **Parameters:**
 
 variable: A simple variable, an array structure, or a complex data structure.
-type: Byte, Integer, Real, Boolean, String, or user defined. Notes: BASIC09 checks the size of each parameter to prevent accidental access to storage other than that assigned to the parameter. However, BASIC09 does not check that parameters are of the proper type. In most cases you must be sure that types evaluated in RUN statements match the types defined in the PARAM statements.
+type: Byte, Integer, Real, Boolean, String, or user defined. Notes: Basic09 checks the size of each parameter to prevent accidental access to storage other than that assigned to the parameter. However, Basic09 does not check that parameters are of the proper type. In most cases you must be sure that types evaluated in RUN statements match the types defined in the PARAM statements.
 
-However, because BASIC09 does not perform type checking, it is possible to perform useful but normally illegal type conversions of identically-sized data structures. For example, you could pass a string of 80 characters to a procedure expecting a byte array of 80 elements. Each character in the string is assigned a corresponding position in the array.
+However, because Basic09 does not perform type checking, it is possible to perform useful but normally illegal type conversions of identically-sized data structures. For example, you could pass a string of 80 characters to a procedure expecting a byte array of 80 elements. Each character in the string is assigned a corresponding position in the array.
 
 You declare simple arrays by using the variable name, without a subscript, in a PARAM statement You can declare several variables of the same type by separating them with commas. To separate variables of different types, follow each type group with a colon, the type name, and then a semicolon. If you do not include a maximum length for a string variable enclosed in brackets following the type, like this:
 
@@ -2872,7 +2872,7 @@ You declare simple arrays by using the variable name, without a subscript, in a 
 DIM name:string[251]
 ```
 
-BASIC09 uses a default length of 32 characters for strings. You can declare shorter or longer lengths, to the capacity of BASIC09's memory. Arrays can have one, two, or three dimensions. The PARAM format for dimensioned arrays is the same as for simple variables except you must follow each array name with a subscript, enclosed in parentheses, to indicate its size. The maximum array size is 32767. Arrays can be either of the standard BASIC09 type, or of a user-defined type. To create your own data types for simple variables, arrays, and complex data structures, see TYPE.
+Basic09 uses a default length of 32 characters for strings. You can declare shorter or longer lengths, to the capacity of Basic09's memory. Arrays can have one, two, or three dimensions. The PARAM format for dimensioned arrays is the same as for simple variables except you must follow each array name with a subscript, enclosed in parentheses, to indicate its size. The maximum array size is 32767. Arrays can be either of the standard Basic09 type, or of a user-defined type. To create your own data types for simple variables, arrays, and complex data structures, see TYPE.
 
 **Examples:**
 
@@ -2964,13 +2964,13 @@ END
 
 **Syntax:** PAUSE text
 
-**Function:** Suspends the execution of a procedure and causes BASIC09 to enter the DEBUG mode. If you include text with the PAUSE command, it is displayed on the screen.
+**Function:** Suspends the execution of a procedure and causes Basic09 to enter the DEBUG mode. If you include text with the PAUSE command, it is displayed on the screen.
 Place PAUSE statements in a program temporarily to observe the way in which the procedure operates and to track down programming errors. When the procedure is operating correctly, remove the PAUSE statement.
 After using DEBUG, you can continue execution of the paused procedure with the CONT command.
 
 **Parameters:**
 
-text: A message you want PAUSE to display on the screen when BASIC09 executes the statement.
+text: A message you want PAUSE to display on the screen when Basic09 executes the statement.
 
 **Examples:**
 
@@ -3000,7 +3000,7 @@ MEMVAL = PEEKC4450)
 
 **Sample Procedure:** lowercase
 
-This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where BASIC09 stores the phrase. Next, it reads each character from memory with PEEK, converts it to lowercase if necessary, and pokes the new value back into the same location. When the procedure displays the contents of the phrase, it is all lowercase.
+This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where Basic09 stores the phrase. Next, it reads each character from memory with PEEK, converts it to lowercase if necessary, and pokes the new value back into the same location. When the procedure displays the contents of the phrase, it is all lowercase.
 
 ```text
 DIM LOC,T:INTEGER; PHRASE:STRING[80]
@@ -3054,8 +3054,8 @@ END
 
 **Syntax:** POKE mem, value
 
-**Function:** Stores a value at the specified memory address, relative to the current process's address space. Mem is an absolute address at which BASIC09 stores a byte type value. POKE is the complement of the PEEK statement.
-You should use care when using POKE. Because it changes the value in memory, a POKE to the wrong portion of memory could cause OS-9, BASIC09, or your procedures to malfunction until you reboot the system.
+**Function:** Stores a value at the specified memory address, relative to the current process's address space. Mem is an absolute address at which Basic09 stores a byte type value. POKE is the complement of the PEEK statement.
+You should use care when using POKE. Because it changes the value in memory, a POKE to the wrong portion of memory could cause OS-9, Basic09, or your procedures to malfunction until you reboot the system.
 See also ADDR.
 
 **Parameters:**
@@ -3071,7 +3071,7 @@ POKE 1 5250, 1 3
 
 **Sample Procedure:** lowercase
 
-This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where BASIC09 stores the phrase. Next, it reads each character from memory, converts it to lowercase if necessary, and uses POKE to store the new value back in the same location. When the procedure next displays the contents of the phrase, it is all lowercase.
+This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where Basic09 stores the phrase. Next, it reads each character from memory, converts it to lowercase if necessary, and uses POKE to store the new value back in the same location. When the procedure next displays the contents of the phrase, it is all lowercase.
 
 ```text
 DIM LOC,T:INTEGER; PHRASE:STRING[80]
@@ -3131,7 +3131,7 @@ PRINT 	Displays text
 
 path: The number corresponding to an opened device or file. If you do not specify path, the default is # 1, the video screen (standard output device). To print to another device or file, first OPEN a path to that file or device (see OPEN).
 pos: A column number that tells TAB where to begin printing. Specify any number from 0 to the width of your video display.
-data: Any numeric or string constant or variable. Enclose string constants within quotation marks. All data items must be separated by a semicolon or comma. Notes: If you specify more than one data item in the statement, separate them with commas or semicolons. If you use commas, PRINT automatically advances to the next tab zone before printing the next item. In BASIC09, tab zones are 16 characters apart. If you use semicolons or spaces to separate data items, BASIC09 prints the items without any spaces between them. BASIC09 begins the next print item immediately following the end of the last print item. If you end a print item without any trailing punctuation, PRINT begins printing at the beginning of the next line If the data being printed is longer than the display screen width, PRINT moves to the next line and continues printing the data. TAB causes BASIC09 to begin displaying the specified data at the column position specified by TAB. If the output line is already past the specified TAB position, PRINT ignores TAB. You can concatenate items for printing using the plus (+ symbol, for example: print "hello "+name$+" +lastname$.
+data: Any numeric or string constant or variable. Enclose string constants within quotation marks. All data items must be separated by a semicolon or comma. Notes: If you specify more than one data item in the statement, separate them with commas or semicolons. If you use commas, PRINT automatically advances to the next tab zone before printing the next item. In Basic09, tab zones are 16 characters apart. If you use semicolons or spaces to separate data items, Basic09 prints the items without any spaces between them. Basic09 begins the next print item immediately following the end of the last print item. If you end a print item without any trailing punctuation, PRINT begins printing at the beginning of the next line If the data being printed is longer than the display screen width, PRINT moves to the next line and continues printing the data. TAB causes Basic09 to begin displaying the specified data at the column position specified by TAB. If the output line is already past the specified TAB position, PRINT ignores TAB. You can concatenate items for printing using the plus (+ symbol, for example: print "hello "+name$+" +lastname$.
 
 You must enclose string constants within quotation marks.
 
@@ -3210,7 +3210,7 @@ data: Any numeric or string constant or variable. Always enclose string constant
 
 Follow the identifier letter with a constant number that specifies the field width. This number indicates the exact number of printcolumns the output occupies. It must allow for both the data and any overhead characters, such as sign characters, decimal points, exponents, and so on. Optionally, you can add a justification indicator to the format expression. The indicators are <, >, and ^. The meaning of these indicators varies, depending on the format type in which you use them. See the format type descriptions for specific information. Note: Do not use any spaces within format expressions. The following are the format type descriptions:
 
-Real Use this format for real, integer, or byte type numbers. The total field width specification must include two overhead positions for the sign and decimal point. The field width has two parts, separated by a period. The first part specifies the integer portion of the field. The second part specifies how many fractional digits to display to the right of the decimal point. If a number has more significant digits than the field allows, BASIC09 uses the undisplayed digits to round the number within the correct field width. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. >ight justify with leading spaces and sign. ^ight justify with leading spaces and trailing sign (financial format). Some examples and their results are:
+Real Use this format for real, integer, or byte type numbers. The total field width specification must include two overhead positions for the sign and decimal point. The field width has two parts, separated by a period. The first part specifies the integer portion of the field. The second part specifies how many fractional digits to display to the right of the decimal point. If a number has more significant digits than the field allows, Basic09 uses the undisplayed digits to round the number within the correct field width. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. >ight justify with leading spaces and sign. ^ight justify with leading spaces and trailing sign (financial format). Some examples and their results are:
 
 Exponential Use this format to display real, integer, or byte values in the scientific notation format-using a mantissa and decimal exponent. The field has two parts: the first part must allow for six overhead positions for the mantissa sign, decimal point, and exponent characters. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. Some examples and their results are:
 
@@ -3227,7 +3227,7 @@ PRINT USING "E18. 5>",1 23456789 1.23457E+08
 
 Integer Use this format to display integer, byte, or real type numbers in an integer or byte format. The field width must allow for one position of overhead for the sign. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. ^ Right justify with leading sign and zeroes. Some examples and their results are:
 
-Hexadecimal Use this format to display any data type in hexadecimal notation. The field width specification determines the number of hexadecimal characters BASIC09 displays. If the data to display is string type, this function displays the ASCII value of each character in hexadecimal. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces. ^ Center digits. The number of bytes of memory used to represent data varies according to data type. The following chart suggests field widths for specific data types: Memory Field Width Type Bytes To Specify Boolean and Byte 1 2 Integer 2 4 Real 5 10 String 1 per 2 times the string character length Some examples and their results are:
+Hexadecimal Use this format to display any data type in hexadecimal notation. The field width specification determines the number of hexadecimal characters Basic09 displays. If the data to display is string type, this function displays the ASCII value of each character in hexadecimal. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces. ^ Center digits. The number of bytes of memory used to represent data varies according to data type. The following chart suggests field widths for specific data types: Memory Field Width Type Bytes To Specify Boolean and Byte 1 2 Integer 2 4 Real 5 10 String 1 per 2 times the string character length Some examples and their results are:
 
 ```text
 PRINT USING "I4<",10 10
@@ -3240,7 +3240,7 @@ PRINT USING "H81%--,--ABC" 414243
 
 String Use this format to display string data of any length. The field width specifies the total field size. If the string to display is shorter than the field size, PRINT USING pads it with spaces according to the justification mode. If the string to display is longer than the specified field width, PRINT USING truncates the right portion of the string. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces. ^ Center characters. Some examples and their results are:
 
-Boolean Use this format to display Boolean expression results. BASIC09 converts the result of the expression to the strings "True" or "False." The format and results are identical to STRING formats. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justifcation indicator. > Right justify with leading spaces. ^ Center characters. If A = 5 and B = 6, some examples and their results are:
+Boolean Use this format to display Boolean expression results. Basic09 converts the result of the expression to the strings "True" or "False." The format and results are identical to STRING formats. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justifcation indicator. > Right justify with leading spaces. ^ Center characters. If A = 5 and B = 6, some examples and their results are:
 
 Control Specifiers You can also use control specifiers within PRINT USING formats. The three specifiers are: Tn Tab. n specifies a tab column at which to display the next data. Xn Spaces. n specifies a number of spaces to insert. `text' Constant string. text is a string that is constant to the format. An example and its result is:
 
@@ -3361,7 +3361,7 @@ END
 
 **Syntax:** RAD
 
-**Function:** Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because this is the BASIC09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
+**Function:** Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because this is the Basic09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
 Parameters: 		None
 
 **Examples:**
@@ -3395,7 +3395,7 @@ READ Reads data from a device or DATA statement
 **Parameters:**
 
 Path: A variable containing the path number of the file you want to access. You can also specify one of the standard I/O paths (0, 1, or 2).
-Varname: The variable in which you want to store the data read from a file, device, or DATA line. Notes: The following information deals with reading sequential disk files: To read file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the READ or UPDATE access mode. The command begins reading records at the first record in the file. After it reads each item, it updates the pointer to the next item. Records can be of any length within a file. Make sure the variable you use to store the records is dimensioned large enough to store each item. If the variable storage is too small, BASIC09 truncates the record to the maximum size for which you dimensioned the variable. If you do not indicate a variable size with the DIM statement, the default -is 32 characters. BASIC09 separates individual data items in the input record with ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character The following information deals with reading DATA items:
+Varname: The variable in which you want to store the data read from a file, device, or DATA line. Notes: The following information deals with reading sequential disk files: To read file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the READ or UPDATE access mode. The command begins reading records at the first record in the file. After it reads each item, it updates the pointer to the next item. Records can be of any length within a file. Make sure the variable you use to store the records is dimensioned large enough to store each item. If the variable storage is too small, Basic09 truncates the record to the maximum size for which you dimensioned the variable. If you do not indicate a variable size with the DIM statement, the default -is 32 characters. Basic09 separates individual data items in the input record with ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character The following information deals with reading DATA items:
 
 Each READ command copies an item into the specified variable storage and updates the data pointer to the next item, if any. You can independently move the pointer to a selected DATA statement. To do this, use line numbers with the DATA lines See the DATA and RESTORE commands for more information on using this function of READ.
 
@@ -3456,11 +3456,11 @@ END
 
 **Syntax:** REM [text]
 (* [text][*)]
-**Function:** Inserts remarks inside a procedure. BASIC09 ignores these remarks; they serve only to document a procedure and its functions. Use remarks to title a procedure, show its creation date, show the name of the programmer, or to explain particular features and operations of a procedure.
+**Function:** Inserts remarks inside a procedure. Basic09 ignores these remarks; they serve only to document a procedure and its functions. Use remarks to title a procedure, show its creation date, show the name of the programmer, or to explain particular features and operations of a procedure.
 
 **Parameters:**
 
-Text: Comments you want to include within a procedure Notes: You can insert remarks at any point in a procedure. The second form of REM, using parentheses and asterisks, is compatible with Pascal programming structure. When editing programs, you can use the exclamation character "!" in place of the keyword REM. BASIC09's initial compilation retains remarks, but the PACK compile command strips them from procedures.
+Text: Comments you want to include within a procedure Notes: You can insert remarks at any point in a procedure. The second form of REM, using parentheses and asterisks, is compatible with Pascal programming structure. When editing programs, you can use the exclamation character "!" in place of the keyword REM. Basic09's initial compilation retains remarks, but the PACK compile command strips them from procedures.
 
 **Examples:**
 
@@ -3763,7 +3763,7 @@ RUN can call a procedure existing within the workspace, a procedure previously c
 **Parameters:**
 
 procname: The name of the procedure to execute. The procname can be the literal name of the procedure to execute, or it can be a variable name containing the procedure name.
-param: One or more parameters that the called procedure needs for execution. The parameters can be variables or constants, or the names of entire arrays or data structures. Notes: You can pass all types of data to a called program except byte type. However, you can pass byte arrays. If a parameter is a constant or expressing, BASIC09 passes it by value. That is, BASIC09 evaluates the constant or expression and places it in temporay storage. It passes the address of the temporary storage location to the called procedure. The called program can change the passed values, but the changes are not reflected in the calling procedure. If a parameter is the name of a variable, array, or data structure, BASIC09 passes it to the called program by reference. That is, it passes the address of the variable storage to the called procrdure. Thus, the value can be changed by the receiving procedure, and these changes are reflected in the calling procedure. If the procedure names by RUN is not in the workspace, BASIC09 looks outside the workspace. If it cannot find it there, it looks in the current execution directory for a diskfile with the proper name. If the file is on disk, BASIC09 loads and execute it, regardless of whether it is a packed BASIC09 program or a machine language program. If the program is a machine language module, BASIC09 executes a JSR (jump to subroutine) instruction to its entry point and executes it as 6809 native code. The machine language program returns to the original calling procedure by executing a RTS (return from subroutine) instruction. After you call an external procedure, and no longer need it, use KILL to remove it from memory to free space for other operations. Machine language modules return error status by setting the C bit of the MPU condition code register, and by setting the B register to the appropriate error code.
+param: One or more parameters that the called procedure needs for execution. The parameters can be variables or constants, or the names of entire arrays or data structures. Notes: You can pass all types of data to a called program except byte type. However, you can pass byte arrays. If a parameter is a constant or expressing, Basic09 passes it by value. That is, Basic09 evaluates the constant or expression and places it in temporay storage. It passes the address of the temporary storage location to the called procedure. The called program can change the passed values, but the changes are not reflected in the calling procedure. If a parameter is the name of a variable, array, or data structure, Basic09 passes it to the called program by reference. That is, it passes the address of the variable storage to the called procrdure. Thus, the value can be changed by the receiving procedure, and these changes are reflected in the calling procedure. If the procedure names by RUN is not in the workspace, Basic09 looks outside the workspace. If it cannot find it there, it looks in the current execution directory for a diskfile with the proper name. If the file is on disk, Basic09 loads and execute it, regardless of whether it is a packed Basic09 program or a machine language program. If the program is a machine language module, Basic09 executes a JSR (jump to subroutine) instruction to its entry point and executes it as 6809 native code. The machine language program returns to the original calling procedure by executing a RTS (return from subroutine) instruction. After you call an external procedure, and no longer need it, use KILL to remove it from memory to free space for other operations. Machine language modules return error status by setting the C bit of the MPU condition code register, and by setting the B register to the appropriate error code.
 
 **Examples:**
 
@@ -3837,7 +3837,7 @@ END
 You usually use SEEK with random access files to move the pointer from one record to another, in any order. You can also use SEEK with sequential access files tp rewind the pointer to the beginning of the file (to the first item or record).
 For information about storing data in random access files, see Chapter 8. “Disk Files.” Also see PUT, GET, and, SIZE.
 Paramters:
-Path	A variable name you choose in which BASIC09 stores the number of the path it opens to the file you specify.
+Path	A variable name you choose in which Basic09 stores the number of the path it opens to the file you specify.
 Number	The item or record number you weant to access. If you are rewinding a sequenctial, access file, specify a number 0.
 
 **Examples:**
@@ -3944,11 +3944,11 @@ END
 
 **Syntax:** SHELL ["string"][ + "string"...][ + variable] [ + variable...]
 
-**Function:** Executes OS-9 commands or programs from within a BASIC09 procedure. Using SHELL, you can access OS-9 functions, including multiprogramming, utilities, commands, terminal and input/output control, and so on.
+**Function:** Executes OS-9 commands or programs from within a Basic09 procedure. Using SHELL, you can access OS-9 functions, including multiprogramming, utilities, commands, terminal and input/output control, and so on.
 
-When you use the SHELL command, OS-9 creates a new process to handle the commands you provide. If you specify an operation, BASIC09 evaluates the expression and passes it to the shell for execution. If you do not specify an operation, BASIC09 temporarily halts, and the shell process displays prompts and accepts commands in the normal manner. In this case, press CTRL BREAK to return to BASIC09.
+When you use the SHELL command, OS-9 creates a new process to handle the commands you provide. If you specify an operation, Basic09 evaluates the expression and passes it to the shell for execution. If you do not specify an operation, Basic09 temporarily halts, and the shell process displays prompts and accepts commands in the normal manner. In this case, press CTRL BREAK to return to Basic09.
 
-When the shell process terminates, BASIC09 becomes active and resumes execution at the statement following the SHELL statement.
+When the shell process terminates, Basic09 becomes active and resumes execution at the statement following the SHELL statement.
 
 **Parameters:**
 
@@ -4151,7 +4151,7 @@ STEP Establishes the size of increments in a FOR loop
 **Syntax:** FOR variable = init val TO end val [STEP value] [procedure statements] NEXT variable
 
 **Function:** STEP provides an increment value in a FOR/NEXT loop. If you do not specify a STEP value, the loop steps in increments of 1.
-BASIC09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by 1 (the default) or by the value given by STEP. If you give the loop an initial value that is greater than the final value, and specify a negative value for STEP, the loop decreases from the initial value to the end value.
+Basic09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by 1 (the default) or by the value given by STEP. If you give the loop an initial value that is greater than the final value, and specify a negative value for STEP, the loop decreases from the initial value to the end value.
 ```
 
 **Parameters:**
@@ -4206,7 +4206,7 @@ END
 
 **Syntax:** STOP ["string"]
 
-**Function:** Causes a procedure to cease execution, print the message "STOP Encountered", and return control to BASIC09's command mode. You can also specify additional text to display when BASIC09 encounters STOP.
+**Function:** Causes a procedure to cease execution, print the message "STOP Encountered", and return control to Basic09's command mode. You can also specify additional text to display when Basic09 encounters STOP.
 Use stop when you want a procedure to terminate without entering the DEBUG mode.
 
 **Parameters:**
@@ -4339,7 +4339,7 @@ END
 
 **Syntax:** SYSCALL callcode registers
 
-**Function:** Lets you execute any OS-9 system call from BASIC09. Use this command to directly manipulate your system or data or to directly access devices.
+**Function:** Lets you execute any OS-9 system call from Basic09. Use this command to directly manipulate your system or data or to directly access devices.
 Be careful! Used improperly, SYSCALL can cause undesirable results you might unintentionally format a disk or destroy disk or memory data. Before using SYSCALL, you should be familiar with assembly language programming and should understand the system call information in the OS-9 Technical Reference manual. The OS-9 Technical Reference manual provides information about all OS-9 system calls.
 To pass required register values to the SYSCALL command, create a complex data structure that contains values for all registers. Fbr example:
 
@@ -4372,7 +4372,7 @@ END
 
 **Procedure: Readcall**
 
-TAB Causes PRINT to jump to the specified column Syntax: TAB(number) Function: Causes PRINT to display the next PRINT item to display in the column specified by number. If the cursor is already past the desired tab position, BASIC09 ignores TAB. Use POS to determine the current cursor position when displaying characters on the screen. Screen display columns are numbered from 1, the leftmost column, to a maximum of 255. The size of BASIC09 output buffer varies according to the stack size. You can also use TAB with PRINT USING statements.
+TAB Causes PRINT to jump to the specified column Syntax: TAB(number) Function: Causes PRINT to display the next PRINT item to display in the column specified by number. If the cursor is already past the desired tab position, Basic09 ignores TAB. Use POS to determine the current cursor position when displaying characters on the screen. Screen display columns are numbered from 1, the leftmost column, to a maximum of 255. The size of Basic09 output buffer varies according to the stack size. You can also use TAB with PRINT USING statements.
 
 ```text
 TYPE REGISTERS=CC,A,B,DP:BYTE; X,Y,U:INTEGER
@@ -4528,7 +4528,7 @@ TRON/TROFF Turns on/off trace function
 TROFF
 ```
 
-**Function:** Turns on or off the BASIC09 trace mode. When trace is turned on (TRON), BASIC09 decompiles and displays each statement in a procedure before execution. BASIC09 also displays the result of each expression after evaluation. This function lets you follow program flow and is helpful in debugging and analyzing the execution of a procedure. After the procedure is debugged, remove the TRON statement.
+**Function:** Turns on or off the Basic09 trace mode. When trace is turned on (TRON), Basic09 decompiles and displays each statement in a procedure before execution. Basic09 also displays the result of each expression after evaluation. This function lets you follow program flow and is helpful in debugging and analyzing the execution of a procedure. After the procedure is debugged, remove the TRON statement.
 If you want to view only a portion of a procedure's execution, surround that portion with TRON and TROFF. Tracing begins immediately after the TRON statement and ends at the TROFF statement. The rest of the program executes normally.
 
 Parameters: 	None
@@ -4603,12 +4603,12 @@ END
 
 **Syntax:** TYPE name = typedeclar [; typedeclar[;...]]
 
-**Function:** Defines new data types (complex data structures). New data types are vectors (one-dimensional arrays) of previously defined types. Structures created by TYPE differ from arrays in that they can consist of elements of different types, and BASIC09 accesses elements by field names rather than by an indexed position.
+**Function:** Defines new data types (complex data structures). New data types are vectors (one-dimensional arrays) of previously defined types. Structures created by TYPE differ from arrays in that they can consist of elements of different types, and Basic09 accesses elements by field names rather than by an indexed position.
 
 **Parameters:**
 
 Name: The name you select for the new data type.
-typedecrar: One or more type declarations, which can consist of field names, type declarations, and sub scripts. Separate different types or different lengths of string declarations with semicolons. Notes: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, BASIC09 establishes and defines element positions at compilation time. This saves time and overhead at run time because BASIC09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
+typedecrar: One or more type declarations, which can consist of field names, type declarations, and sub scripts. Separate different types or different lengths of string declarations with semicolons. Notes: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, Basic09 establishes and defines element positions at compilation time. This saves time and overhead at run time because Basic09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
 
 **Examples:**
 
@@ -4712,7 +4712,7 @@ data: Any numeric or string constant or variable. Always enclose string constant
 
 **Syntax:** VAL(string)
 
-**Function:** Converts string-type data to numeric-type. VAL is the inverse of the STR$ function. It returns the real value represented by the characters in a string. If any character in the specified string is not numeric, BASIC09 returns an error.
+**Function:** Converts string-type data to numeric-type. VAL is the inverse of the STR$ function. It returns the real value represented by the characters in a string. If any character in the specified string is not numeric, Basic09 returns an error.
 
 **Parameters:**
 
@@ -4787,7 +4787,7 @@ WHILE COUNT < 12 DO COUNT = COUNT+1 ENDWHILE
 
 **Sample Procedure:** copyutil
 
-You must create a file of directory names using the GET sample program before you can use the following procedure. Copyutil uses the filenames created by the GET sample program to copy a directoty's files to another directory you specify. You must specify a directory name that does not exist. Copyutil uses a WHILE/DO/ENDWHILE loop to continue copying until BASIC09 reaches the end of the file.
+You must create a file of directory names using the GET sample program before you can use the following procedure. Copyutil uses the filenames created by the GET sample program to copy a directoty's files to another directory you specify. You must specify a directory name that does not exist. Copyutil uses a WHILE/DO/ENDWHILE loop to continue copying until Basic09 reaches the end of the file.
 
 ```text
 DIM PATH,T,COUNT:INTEGER; FILE,JOB,DIRNAME:STRING
@@ -4923,6 +4923,6 @@ PRINT "You win, Person 2"
 ENDIF
 PRINT "The Number was..."; R
 END
-BASIC09__											       Reference
+Basic09__											       Reference
 11- PAGE 155
 ```
