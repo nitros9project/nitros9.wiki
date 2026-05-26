@@ -959,11 +959,11 @@ Condition: A Boolean expression (produces a result of True or False). Action A l
 
 secondary: action One or more program statements. For more information, see IF/THEN/ELSE
 
-## END: Terminate a procedure
+## END: Terminate procedure execution
 
 **Syntax:** END ["text"]
 
-**Function:** Ends procedure execution and returns to the calling procedure, or to the highest level procedure.
+**Function:** Ends execution of the current procedure and returns to the calling procedure. If there is no calling procedure, END terminates the running program and returns to Basic09 command mode. END does not exit the Basic09 interpreter; use BYE to leave Basic09.
 
 If you provide output text for END, it functions in the same manner as PRINT. You can use END several times in the same procedure. END is not required as the last statement in a procedure.
 
@@ -1011,14 +1011,20 @@ END "Goodbye-I hope I helped you."
 
 ## ENDEXIT: Leave loop if a condition is True
 
-**Syntax:** EXITIF condition THEN
+**Syntax:**
+
+```text
+EXITIF condition THEN
 Proclines
 ENDEXIT
+```
+
 **Function:** ENDEXIT terminates an EXITIF test. You always use EXITIF/THEN/ENDEXIT inside a procedure loop. If the Boolean expression tested by EXITIF is true, Basic09 executes the program statements between THEN and ENDEXIT and then transfers program operation outside the loop. If the condition tested by EXITIF is not true, loop execution continues at the statement following ENDEXIT.
 
 **Parameters:**
 
 condition: A comparison operation that returns either True or False, such as A = B, A<B, or A=B=C.
+
 proclines: One or more statements to perform if the Boolean expression tested by EXITIF is True.
 
 For more information, see EXITIF/THEN/ENDEXIT
@@ -1189,24 +1195,24 @@ ON ERROR         (* turn off error trap
 END
 ```
 
-## EXITIF/THEN/ENDEXIT
+## EXITIF/THEN/ENDEXIT: Exit from loop if a condition is true
 
-Exit from loop if a condition is true
+**Syntax:**
 
-**Syntax:** EXITIF condition THEN
+```text
+EXITIF condition THEN
 statement
 ENDEXIT
+```
 
-**Function:** Use these statements with loop constructions (particularly LOOP and ENDLOOP) to provide an exit for what is otherwise an endless loop.
-
-EXITIF performs a test of a Boolean expression, such as A<B. The THEN statement precedes any operation you want to execute if the expression is true. You must always follow EXITIF with an ENDEXIT.
+**Function:** Use these statements with loop constructions (particularly LOOP and ENDLOOP) to provide an exit for what is otherwise an endless loop. EXITIF performs a test of a Boolean expression, such as A<B. The THEN statement precedes any operation you want to execute if the expression is true. You must always follow EXITIF with an ENDEXIT.
 If the Boolean expression following an EXITIF is false, execution of the program transfers to the statement immediately following the body of the loop (after the ENDEXIT statement). Otherwise, Basic09 executes the statements) between EXITIF and ENDEXIT, then transfers control to the statement following the body of the loop.
 You can also use EXITIF and ENDEXIT with types of loop constructions other than LOOP/ENDLOOP.
-```
 
 **Parameters:**
 
 Boolean: A comparison operation that returns either expression True or False, such as A=B, A<B, or A=B=C.
+
 statement: An operation to be performed if the Boolean expression tested by EXITIF is True, such as:
 
 ```text
