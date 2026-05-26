@@ -1187,12 +1187,19 @@ ENDIF
 ON ERROR         (* turn off error trap
 100  CREATE #PATH, "test 1 ":WRITE
 END
-EXITIF/THEN/ENDEXIT
+```
+
+## EXITIF/THEN/ENDEXIT
+
 Exit from loop if a condition is true
+
 **Syntax:** EXITIF condition THEN
 statement
 ENDEXIT
-**Function:** Use these statements with loop constructions (particularly LOOP and ENDLOOP) to provide an exit for what is otherwise an endless loop. EXITIF performs a test of a Boolean expression, such as A<B. The THEN statement precedes any operation you want to execute if the expression is true. You must always follow EXITIF with an ENDEXIT.
+
+**Function:** Use these statements with loop constructions (particularly LOOP and ENDLOOP) to provide an exit for what is otherwise an endless loop.
+
+EXITIF performs a test of a Boolean expression, such as A<B. The THEN statement precedes any operation you want to execute if the expression is true. You must always follow EXITIF with an ENDEXIT.
 If the Boolean expression following an EXITIF is false, execution of the program transfers to the statement immediately following the body of the loop (after the ENDEXIT statement). Otherwise, Basic09 executes the statements) between EXITIF and ENDEXIT, then transfers control to the statement following the body of the loop.
 You can also use EXITIF and ENDEXIT with types of loop constructions other than LOOP/ENDLOOP.
 ```
