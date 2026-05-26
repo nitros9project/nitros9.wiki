@@ -161,7 +161,7 @@ DIM A:INTEGER
 DIM HEXNUM:STRING
 LOOP
 INPUT "Enter a hexadecimal value...“,HEXNUM
-A=ASC(HEXNUM) \ 				(* GET THE ASCII CODE *)
+A=ASC(HEXNUM) \ (* GET THE ASCII CODE *)
 EXITIF A<48 OR A>57 AND A<65 OR A>70 THEN
 PRINT "Not a hex number."
 END
@@ -263,15 +263,15 @@ BASE 0
 This procedure determines how many times RND selects each number between 0 and 11 out of 1000 selections. It stores the results in an array of 12 elements. Because it specifies BASE 0, one of the elements in the array is 0. Whenever the procedure picks a random number, it increments the value in the corresponding array number by one.
 
 ```text
-BASE 0 						(* set the array base at 0.
+BASE 0                        (* set the array base at 0.
 DIM RND_ARRAY(12),X,R:INTEGER (* dimension array to hold results.
 FOR X=0 TO 11
-RND-ARRAY(X)=0 				(* initialize array elements at zero.
+RND-ARRAY(X)=0                (* initialize array elements at zero.
 NEXT X
-SHELL "TMODE PAU=0" 			(* turn off screen pause.
+SHELL "TMODE PAU=0"           (* turn off screen pause.
 FOR X=1 TO 1000
-R=RND(11) (* select random number 1000 times.
-RND-ARRAY(R)=RND-ARRAY(R)+1		(* add 1 to appropriate element,
+R=RND(11)                     (* select random number 1000 times.
+RND-ARRAY(R)=RND-ARRAY(R)+1   (* add 1 to appropriate element,
 PRINT 1001-X 0 count down from 1000 to 1,
 NEXT X
 FOR X=0 TO 11 OPRINT "RND selected "; X; " "; RND-ARRAY(X); "times,
@@ -355,16 +355,16 @@ This procedure chains to two others to display a directory or a file. It uses CH
 
 ```text
 DIM RESPONSE:BYTE
-PRINT USING "S26","- MENU -" 		(* print menu title.
+PRINT USING "S26","- MENU -"              (* print menu title.
 PRINT
-PRINT "1. List current data directory" (* print menu.
+PRINT "1. List current data directory"    (* print menu.
 PRINT "2. Display a file"
 PRINT "3. Exit to system"
 PRINT
 INPUT "Select a function (1-3) ",RESPONSE (* function you want.
-ON RESPONSE GOTO 100,200,300   (* select appropriate function.
-100 CHAIN "EX Basic09 dirlook" (* chain to list directory.
-200 CHAIN "EX Basic09 display" (* chain to list file.
+ON RESPONSE GOTO 100,200,300              (* select appropriate function.
+100 CHAIN "EX Basic09 dirlook"            (* chain to list directory.
+200 CHAIN "EX Basic09 display"            (* chain to list file.
 300 BYE
 ```
 
@@ -384,8 +384,8 @@ REM Lists the specified file.
 DIM FILE,JOB:STRING
 INPUT "Path of file to display...",FILE
 JOB="LIST "+FILE
-SHELL JOB                     (* list specified file.
-CHAIN "ex basic09 chaining"   (* chain back to calling process
+SHELL JOB                   (* list specified file.
+CHAIN "ex basic09 chaining" (* chain back to calling process
 END
 ```
 
@@ -461,18 +461,18 @@ DIM T,CODECHAR:INTEGER
 TEXT=""
 SECRETLINE=""
 PRINT "Type a line to code in capital letters..."
-INPUT TEXT                                   (* you type a line,
+INPUT TEXT                             (* you type a line,
 FOR T=1 TO LEN(TEXT)
-CODECHAR=ASC(MIDS(TEXT,T,1))                 (* look at each character in line.
-IF CODECHAR=90 THEN                          (* is it "Z"? If yes then
-CODECHAR=64                                  (* make it one less than "A".
+CODECHAR=ASC(MIDS(TEXT,T,1))           (* look at each character in line.
+IF CODECHAR=90 THEN                    (* is it "Z"? If yes then
+CODECHAR=64                            (* make it one less than "A".
 ENDIF
-IF CODECHAR=32 THEN                          (* is character a space? If yes then
-CODECHAR=31                                  (* decrease its value by one.
+IF CODECHAR=32 THEN                    (* is character a space? If yes then
+CODECHAR=31                            (* decrease its value by one.
 ENDIF
-SECRETLINE=SECRETLINE+CHRS(CODECHAR+1)       (* add 1 to characters.
+SECRETLINE=SECRETLINE+CHRS(CODECHAR+1) (* add 1 to characters.
 NEXT T
-PRINT SECRETLINE                             (* print the secret code.
+PRINT SECRETLINE                       (* print the secret code.
 END
 ```
 
@@ -515,11 +515,11 @@ pathnum: The name of variable containing the path number or the actual number of
 ```text
 CLOSE #FILEPATH, #PRINTERPATH, #TERMPATH
 CLOSE #5, x6, #7
-CLOSE #1 \ 					(* closes the standard output path *)
+CLOSE #1 \ (* closes the standard output path *)
 ```
 
 ```text
-OPEN #PATH,"/T1"    \ 			(* redirects standard output *)
+OPEN #PATH,"/T1"    \ (* redirects standard output *)
 ```
 
 **Sample Procedure:** close
@@ -530,10 +530,10 @@ This procedure creates a directory named TEST and changes it to the data directo
 DIM PATH;BYTE
 SHELL "MAKDIR TEST"
 CHD "TEST"
-CREATE #PATH,"samplefile";WRITE 			(* create a new file.
+CREATE #PATH,"samplefile";WRITE (* create a new file.
 WRITE #PATH,"This file is for testing only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
-CLOSE #PATH 								(* close the file.
+CLOSE #PATH                     (* close the file.
 SHELL "LIST samplefile"
 CHD ".."
 SHELL "DELDIR TEST"
@@ -613,7 +613,7 @@ CHD "TEST"
 CREATE #PATH,"samplefile":WRITE (* create a file.
 WRITE #PATH,"This file is for testing purposes only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
-CLOSE #PATH (* close the file.
+CLOSE #PATH                     (* close the file.
 SHELL "LIST samplefile"
 CHD ".."
 SHELL "DELDIR TEST"
@@ -707,8 +707,8 @@ This program is essentially the same as the sample program for the DATA statemen
 DIM X,DAY,MONTH,YEAR,CALC:INTEGER
 DIM ANUM,HNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 DIM WEEKDAY(7):STRING[9]
-MONTH=VAL(MID$(DATE$,4,2)) (* get month from DATE$.
-DAY=VAL(MID$(DATE$,7,2)) (* get day from DATE$.
+MONTH=VAL(MID$(DATE$,4,2))     (* get month from DATE$.
+DAY=VAL(MID$(DATE$,7,2))       (* get day from DATE$.
 YEAR=VAL("19"$(LEFT$(DATE$,2)) (* get year from DATE$.
 ```
 
@@ -794,7 +794,7 @@ DIM PATH:BYTE
 CREATE #PATH,"Samplefile":WRITE (* create a file.
 WRITE #PATH,"This file is for testing purposes only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
-CLOSE #PATH (* close the file.
+CLOSE #PATH                     (* close the file.
 SHELL "LIST Samplefile"
 DELETE "Samplefile"
 END
@@ -1081,7 +1081,7 @@ This procedure displays the contents of a file you select. If the file doesn't e
 ```text
 DIM READFILE:STRING; A:STRING[80]; PATH:BYTE
 10  INPUT "Type the pathli5t of the file to read...",READFILE
-ON ERROR GOTO 100 	(* if an error occurs, skip to line 100.
+ON ERROR GOTO 100  (* if an error occurs, skip to line 100.
 OPEN #PATH,READFILE:READ
 WHILE EOF(#PATH)<>TRUE DO
 READ #PATH,A
@@ -1089,8 +1089,8 @@ PRINT A
 ENDWHILE
 CLOSE #PATH
 END
-100  ERRNUM=ERR 		(* store the error code in ERRNUM.
-IF ERRNUM=216 THEN 	(* if file doesn't exist say 5o.
+100  ERRNUM=ERR    (* store the error code in ERRNUM.
+IF ERRNUM=216 THEN (* if file doesn't exist say 5o.
 PRINT "I can't find the file...Please try again."
 ON ERROR
 GOTO 10
@@ -1127,8 +1127,8 @@ This program creates a file named Testl. Before creating the file, it checks to 
 ```text
 DIM PATH,ERRNUM:HYTE; RESPONSE:STRING[1]
 BASE 0
-ON ERROR GOTO 10 			(* set error trap
-ERROR 216 				(* simulate error
+ON ERROR GOTO 10 (* set error trap
+ERROR 216        (* simulate error
 DELETE "teSt1"
 GOTO 100
 10  ERRNUM=ERR
@@ -1138,7 +1138,7 @@ IF RESPONSE="N" THEN
 END "Procedure terminated at your request…”
 ENDIF
 ENDIF
-ON ERROR 				(* turn off error trap
+ON ERROR         (* turn off error trap
 100  CREATE #PATH, "test 1 ":WRITE
 END
 EXITIF/THEN/ENDEXIT
@@ -1455,22 +1455,22 @@ This procedure directs a directory listing to a file named Dirfile. GET then rea
 DIM DIRECTORY,FILENAME:STRING; CHARACTER:STRING[1]; FILES(125):STRING[15]; PATH,COUNT,T:INTEGER
 COUNT=0
 FILENAME=""
-FOR T=1 TO 125 				(* initialize array elements to null.
+FOR T=1 TO 125                                     (* initialize array elements to null.
 FILES(T)=""
 NEXT T
 INPUT "Pathlist of directory to read...",DIRECTORY (* dir to copy.
 ON ERROR GOTO 10
-DELETE "dirfile" 			(* if dirfile already exists, delete it.
+DELETE "dirfile"                                   (* if dirfile already exists, delete it.
 10  ON ERROR
-SHELL "DIR "+DIRECTORY+” > dirfile" (* copy directory into file.
-OPEN #PATH,"dirfile":READ 			(* open the file for reading.   REPEAT
+SHELL "DIR "+DIRECTORY+” > dirfile"                (* copy directory into file.
+OPEN #PATH,"dirfile":READ                          (* open the file for reading.   REPEAT
 REM Get characters from the file until the first carriage return - the beginning of the first filename.
-GET xPATH,CHARACTER 				(* get characters from the file.
+GET xPATH,CHARACTER                                (* get characters from the file.
 UNTII CHARACTER=CHRS(13)
 REM
 20  LOOP
 EXITIF EOF(#PATH) THEN
-GOTO 200 						(* quit when end of file.
+GOTO 200                                           (* quit when end of file.
 ENDEXIT
 REM get a character from the file until it finds a. non-valid filename character.
 GET #PATH,CHARACTER
@@ -1478,23 +1478,23 @@ REM
 EXITIF CHARACTER<=" " OR CHARACTER>"z" THEN
 GOTO 100
 ENDEXIT
-FILENAME=FILENAME+CHARACTER 		(* build the filename.
+FILENAME=FILENAME+CHARACTER                        (* build the filename.
 ENDL00P
 100  WHILE NOT(EOF(#PATH)) DO
-GET #PATH,CHARACTER 		(* check for non-valid filename characters.
-EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN (* check if valid char,   COUNT=COUNT+1
-FILES(COUNT)=FILENAME 				(* store filename in array.
-PRINT FILENAME, 					(* display the extracted filename.
-FILENAME="" 						(* set variable to NULL.
-FILENAME=FILENAME+CHARACTER 	(* last character begins new filename.
-GOTO 28 						(* go get the rest of filename.
+GET #PATH,CHARACTER                                (* check for non-valid filename characters.
+EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN      (* check if valid char,   COUNT=COUNT+1
+FILES(COUNT)=FILENAME                              (* store filename in array.
+PRINT FILENAME,                                    (* display the extracted filename.
+FILENAME=""                                        (* set variable to NULL.
+FILENAME=FILENAME+CHARACTER                        (* last character begins new filename.
+GOTO 28                                            (* go get the rest of filename.
 ENDEXIT
 ENDWHILE
 200  CLOSE #PATH
-DELETE "dirfile" 			(* names are all in array so delete file.
-CREATE OPATH,"dirfile":WRITE 		(* create the file again.
+DELETE "dirfile"                                   (* names are all in array so delete file.
+CREATE OPATH,"dirfile":WRITE                       (* create the file again.
 FOR T-1 TO COUNT
-WRITE #PATH,FILES(T) 		(* fill the file with individual filenames.
+WRITE #PATH,FILES(T)                               (* fill the file with individual filenames.
 NEXT T
 CLOSE #PATH
 PRINT
@@ -1826,11 +1826,11 @@ FOR T=8 TO 15
 FOR U=1 TO 15
 NUM1=MID$(TABLE,T,1)
 NUM2=MID$(TABLE,U,1)
-NUM=NUM1+NUM2 			(* parameter to pass to Show.
+NUM=NUM1+NUM2      (* parameter to pass to Show.
 RUN PROCNAME(NUM)
 NEXT U
 NEXT T
-KILL "PROCNAME" 	Q		(* remove Show from the workspace.
+KILL "PROCNAME" 	Q (* remove Show from the workspace.
 END
 ```
 
@@ -1892,9 +1892,9 @@ PRINT QUESTION; " (Y/N)? ";
 GET #0,ANSWER
 PRINT
 IF ANSWER="y" OR ANSWER="Y" THEN
-STORAGE=LOR(STORAGE,X) 		(* OR STORAGE if yes.
+STORAGE=LOR(STORAGE,X)        (* OR STORAGE if yes.
 ELSE
-STORAGE=LAND(STORAGE,LNOT(X)) 	(* LAND STORAGE with NOT value if no.
+STORAGE=LAND(STORAGE,LNOT(X)) (* LAND STORAGE with NOT value if no.
 ENDIF
 X=X#2
 NEXT T
@@ -1935,9 +1935,9 @@ DIM NAMES:STRING; FIRSTNAME:STRING[10]
 PRINT "Here are the first names:"
 FOR T=1 TO 10
 READ NAMES
-POINTER=SUHSTR(" ",NAMES) (* find space between first and last names.
-FIRSTNAME=LEFT$(NAMES,POINTER-1) 	(* extract first name,
-PRINT FIRSTNAME 					(* print first name.
+POINTER=SUHSTR(" ",NAMES)        (* find space between first and last names.
+FIRSTNAME=LEFT$(NAMES,POINTER-1) (* extract first name,
+PRINT FIRSTNAME                  (* print first name.
 NEXT T
 END
 DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Laungly"
@@ -2070,9 +2070,9 @@ PRINT QUESTION; " (Y/N)? ";
 GET #O,ANSWER
 PRINT
 IF ANSWER="y" OR ANSWER="Y" THEN
-STORAGE=LOR(STORAGE,X) 			(* Answer is yes, set bit to 1,
+STORAGE=LOR(STORAGE,X)        (* Answer is yes, set bit to 1,
 ELSE
-STORAGE=LAND(STORAGE,LNOT(X)) 		(* Answer is no, set bit to 0,
+STORAGE=LAND(STORAGE,LNOT(X)) (* Answer is no, set bit to 0,
 END I F
 X=X*2
 NEXT T
@@ -3447,15 +3447,15 @@ REM Use this program with the
 (* filenames, then copy they*)
 (* files to another directory*)
 DIM PATH,T,COUNT:INTEGER; FILE,JOH,DIRNAME:STRING
-OPEN #PATH,"dirfile":READ (* open the file
+OPEN #PATH,"dirfile":READ                (* open the file
 INPUT "Name of new directory...",DIRNAME (* get the directory
-SHELL "MAKDIR "+DIRNAME (* create a newdirectory
+SHELL "MAKDIR "+DIRNAME                  (* create a newdirectory
 SHELL "LOAD COPY"
 WHILE NOT(EOF(#PATH)) DO
-READ #PATH,FILE (* get a filename
-JOB=FILE+" "+DIRNAME+"/"+FILE (* create the COPY syntax
+READ #PATH,FILE                          (* get a filename
+JOB=FILE+" "+DIRNAME+"/"+FILE            (* create the COPY syntax
 ON ERROR GOTO 10
-PRINT "COPY "; JOB (* display the operation
+PRINT "COPY "; JOB                       (* display the operation
 SHELL "COPY "+JOB ( copy the file
 10  0N ERROR
 ENDWHILE
