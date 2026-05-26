@@ -3676,10 +3676,11 @@ END
 
 **Syntax:** RND(number)
 
-**Function:** Returns a random real value in the following ranges:
-If number = 0 then range = 0 to 1
-If number>0 then range = 0 to number
-The values produced by RND are not truly random numbers, but occur in a predictable sequence. Specifying a number less than 0 begins the sequence over.
+**Function:** Returns a pseudo-random real value in one of the following ranges:
+
+- If number = 0, RND returns a value greater than or equal to 0 and less than 1.
+- If number > 0, RND returns a value greater than or equal to 0 and less than number.
+- If number < 0, RND restarts the sequence.
 
 **Parameters:**
 
@@ -3703,23 +3704,21 @@ FOR T=1 TO 5
 A=RND(20)
 B=RND(20)
 C=A+B
-PRINT USING “’What is:  ’,13”,A
-PRINT USING “’              +  ’,13”,B
-PRINT “                  ------“
-INPUT “                    ”,ANSWER
+PRINT USING "'What is:  ',13",A
+PRINT USING "'              +  ',13",B
+PRINT "                  ------"
+INPUT "                    ",ANSWER
 IF ANSWER=C THEN
-PRINT “CORRECT”
+PRINT "CORRECT"
 ELSE
-PRINT “WRONG”
+PRINT "WRONG"
 ENDIF
 PRINT
 NEXT T
 END
 ```
 
-```text
-RUN execute another procedure
-```
+## RUN: Execute another procedure
 
 **Syntax:** RUN procname [(param[,param,…])]
 
