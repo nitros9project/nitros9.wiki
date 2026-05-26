@@ -344,14 +344,9 @@ parameters: String data passed to the chained module.
 
 ```text
 CHAIN "ex Basic09 menu"
-CHAIN "HASIC09 #10k sort (""datafile"",
-```
-
-""tempfile"")"
-
-```text
-CHAIN "DIR /D0"
-CHAIN "Dir; Echo *** Copying Directory ***; ex basic09 copydir"
+CHAIN "basic09 #10k sort (""datafile"", ""tempfile"")"
+CHAIN "dir /d0"
+CHAIN "dir; echo *** Copying Directory ***; ex basic09 copydir"
 ```
 
 **Sample Procedure:** chaining
@@ -367,9 +362,9 @@ PRINT "2. Display a file"
 PRINT "3. Exit to system"
 PRINT
 INPUT "Select a function (1-3) ",RESPONSE (* function you want.
-ON RESPONSE GOTO 100,200,300 		(* select appropriate function.
-00 CHAIN "EX Basic09 dirlook" 		(* chain to list directory.
-200 CHAIN "EX Basic09 display" 		(* chain to list file.
+ON RESPONSE GOTO 100,200,300   (* select appropriate function.
+100 CHAIN "EX Basic09 dirlook" (* chain to list directory.
+200 CHAIN "EX Basic09 display" (* chain to list file.
 300 BYE
 ```
 
@@ -377,8 +372,8 @@ ON RESPONSE GOTO 100,200,300 		(* select appropriate function.
 
 ```text
 REM Lists the specified directory
-SHELL "DIR" (* execute dir command.
-CHAIN "EX Basic09 chaining" 		(* chain back to calling proc.
+SHELL "dir"                 (* execute dir command.
+CHAIN "ex basic09 chaining" (* chain back to calling proc.
 END
 ```
 
@@ -389,8 +384,8 @@ REM Lists the specified file.
 DIM FILE,JOB:STRING
 INPUT "Path of file to display...",FILE
 JOB="LIST "+FILE
-SHELL JOB 						(* list specified file.
-CHAIN "EX Basic09 chaining" 		(* chain back to calling proc.
+SHELL JOB                     (* list specified file.
+CHAIN "ex basic09 chaining"   (* chain back to calling process
 END
 ```
 
@@ -414,7 +409,7 @@ dirpath: An existing data or execution directory.
 
 ```text
 CHD "/D1/ACCOUNTS/RECEIVABLE"
-CHX "/D1 /CMDS"
+CHX "/D1/CMDS"
 CHD ".."
 ```
 
@@ -424,17 +419,17 @@ This procedure creates a directory, and makes it the data directory. Then, it cr
 
 ```text
 DIM PATH:BYTE
-SHELL "MAKDIR TEST" 			(* create new directory named TEST.
-CHD "TEST" 					(* make TEST the data directory.
-CREATE #PATH,"samplefile":WRITE	(* create a file in TEST.
+SHELL "MAKDIR TEST"             (* create new directory named TEST.
+CHD "TEST"                      (* make TEST the data directory.
+CREATE #PATH,"samplefile":WRITE (* create a file in TEST.
 REM Write data into the new file
 WRITE #PATH,"This file is for testing only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
 CLOSE #PATH
-SHELL "LIST samplefile" 		(* list the new file.
-CHD ".." 					(* make the ROOT the data directory.
-SHELL "DEL TEST/samplefile" 	(* delete the file.
-SHELL "DELDIR TEST" 			(* delete the directory.
+SHELL "LIST samplefile"         (* list the new file.
+CHD ".."                        (* make the ROOT the data directory.
+SHELL "DEL TEST/samplefile" .   (* delete the file.
+SHELL "DELDIR TEST"             (* delete the directory.
 END
 ```
 
@@ -442,7 +437,7 @@ END
 
 **Syntax:** CHR$(code)
 
-**Function:** Returns the ASCII character for the value of code. CHR$ is the inverse of the ASC function, which returns the ASCII code for a given character. For a complete listing of ASCII codes, see Chapter 9.
+**Function:** Returns the ASCII character for the value of code. CHR$ is the inverse of the ASC function, which returns the ASCII code for a given character.
 
 **Parameters:**
 
@@ -461,23 +456,23 @@ By increasing by one the ASCII values of characters you type, the following prog
 ```
 
 ```text
-DIM TEXT,SECRETLINE;STRING[80]
+DIM TEXT,SECRETLINE:STRING[80]
 DIM T,CODECHAR:INTEGER
-TEXT=””
+TEXT=""
 SECRETLINE=""
 PRINT "Type a line to code in capital letters..."
-INPUT TEXT 					(* you type a line,
+INPUT TEXT                                   (* you type a line,
 FOR T=1 TO LEN(TEXT)
-CODECHAR=ASC(MIDS(TEXT,T,1)) 	(* look at each character in line.
-IF CODECHAR=90 THEN ( is it "Z"? If yes then
-CODECHAR=64 					(* make it one less than "A".
+CODECHAR=ASC(MIDS(TEXT,T,1))                 (* look at each character in line.
+IF CODECHAR=90 THEN                          (* is it "Z"? If yes then
+CODECHAR=64                                  (* make it one less than "A".
 ENDIF
-IF CODECHAR=32 THEN 			(* is character a space? If yes then
-CODECHAR=31 					(* decrease its value by one.
+IF CODECHAR=32 THEN                          (* is character a space? If yes then
+CODECHAR=31                                  (* decrease its value by one.
 ENDIF
-SECRETLINE=SECRETLINE+CHRS(CODECHAR+1) (* add 1 to characters.
+SECRETLINE=SECRETLINE+CHRS(CODECHAR+1)       (* add 1 to characters.
 NEXT T
-PRINT SECRETLINE 				(* print the secret code.
+PRINT SECRETLINE                             (* print the secret code.
 END
 ```
 
@@ -488,7 +483,7 @@ END
 **Syntax:** CHX dirpath
 
 ```text
-CHD dirpa th
+CHD dirpath
 ```
 
 **Function:** Changes the current execution or data directory.
@@ -500,7 +495,7 @@ dirpath: An existing execution or data directory.
 **Examples:**
 
 ```text
-CHX "/D1 /CMDS"
+CHX "/D1/CMDS"
 CHD "/D1/ACCOUNTS/RECEIVABLE"
 CHD “..”
 ```
