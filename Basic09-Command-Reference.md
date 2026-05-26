@@ -398,7 +398,7 @@ Parameters: 	None
 **Examples:**
 
 ```text
-INPUT "Pre55 ENTER to return to the system.";Z$
+INPUT "Press ENTER to return to the system.";Z$
 BYE
 ```
 
@@ -987,8 +987,8 @@ Arrays can be either of the standard BASIC09 type or of a user-defined type. For
 ```text
 DIM logica1:H00LEAN
 DIM a,b,c:INTEGER
-DIM name,addre55,zip:STRING
-DIM name:STRINGL25l; addre55:STRINGt30J; zip: INTEGER
+DIM name,address,zip:STRING
+DIM name:STRINGL25l; address:STRING[30]; zip: INTEGER
 DIM not,not,no3:REAL;no4,noS,no6:INTEGER; no7:BYTE
 ```
 
@@ -1714,7 +1714,7 @@ linenumber The number of the line where procedure execution is to continue.
 **Examples:**
 
 ```text
-GOSUH 1 0 0
+GOSUB 1 0 0
 ```
 
 **Sample Program:**
@@ -2651,8 +2651,8 @@ This procedure stores the answers to eight "yes" or "no" questions in one byte, 
   END
   DATA "Uses more than one computer"
   DATA "Plays games"
-  DATA "Uses the computer for word proce55ing"
-  DATA "U5e5 the computer for bu5ine55"
+  DATA "Uses the computer for word processing"
+  DATA "Uses the computer for business"
   DATA "Keeps a Color Computer at home"
   DATA "Keeps a Color Computer at the office"
   DATA "Uses the computer more than two hours a day"
@@ -3520,7 +3520,7 @@ PRINT USING "S9^","HELLO" HELLO
 PRINT USING "B9<",A<B True
 PRINT USING "B9>",A>B Fa1se
 PRINT USING "B9"",A=B Fa1se
-PRINT USING "'Addre55',X1,H4,X4,'Data',X1,H2",1000,100
+PRINT USING "'Address',X1,H4,X4,'Data',X1,H2",1000,100
 ```
 
 **Sample Program:**
@@ -3539,7 +3539,7 @@ This program looks at memory locations 32000 to 32010 and displays their content
   BI=""
   NUMBER=PEEK(Z)
   IF NUMBER>0 THEN
-  GOSUH 100
+  GOSUB 100
   ENDIF
   IF PEEK(Z)<32 THEN
   CHARACTER=""
