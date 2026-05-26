@@ -808,7 +808,7 @@ pathname: The complete pathlist to the file you want to delete, including the dr
 
 ```text
 DELETE "myfile"
-DELETE "/D1/ACCOUNTS/receivable5"
+DELETE "/D1/ACCOUNTS/receivables"
 ```
 
 **Sample Procedure:** close
