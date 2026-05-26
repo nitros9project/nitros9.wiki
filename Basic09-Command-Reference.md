@@ -474,9 +474,7 @@ PRINT CHR$(88)
 
 **Sample Procedure:** secret
 
-```text
 By increasing by one the ASCII values of characters you type, the following program creates a secret code. It uses CHR$ to display the secret code.
-```
 
 ```text
 DIM TEXT,SECRETLINE:STRING[80]
@@ -541,9 +539,6 @@ pathnum: The name of variable containing the path number or the actual number of
 CLOSE #FILEPATH, #PRINTERPATH, #TERMPATH
 CLOSE #5, x6, #7
 CLOSE #1 \ (* closes the standard output path *)
-```
-
-```text
 OPEN #PATH,"/T1"    \ (* redirects standard output *)
 ```
 
@@ -743,9 +738,6 @@ DIM WEEKDAY(7):STRING[9]
 MONTH=VAL(MID$(DATE$,4,2))     (* get month from DATE$.
 DAY=VAL(MID$(DATE$,7,2))       (* get day from DATE$.
 YEAR=VAL("19"$(LEFT$(DATE$,2)) (* get year from DATE$.
-```
-
-```text
 FOR X=1 TO 7
 READ WEEKDAY(X)
 NEXT X
@@ -761,9 +753,6 @@ INUM=HNUM+GNUM-FNUM+ENUM+DAY-1
 INUM=INUM-7*INT(INUM/7)+1
 PRINT
 PRINT "Today is "; WEEKDAY(INUM)
-```
-
-```text
 DATA "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
 DATA "Saturday"
 END
@@ -893,15 +882,9 @@ DIM VOWELS,VOWEL1,VOWEL2:STRING
 DIM MID1,MID2:STRING
 DIM T,RESPONSE:INTEGER
 VOWELS="aeiouy"
-```
-
-```text
 INPUT "How many alien names do you want to See?...",RESPONSE
 BEGIN="AHCDFGHJKLMNPRSTVWXZ"
 FINISH="ehlmnprstvwyz"
-```
-
-```text
 FOR T=1 TO RESPONSE
 B=MID$(BEGIN,RND(19)+1,1)
 F=MID$(FINISH,RND(12)+1,1)
@@ -911,9 +894,6 @@ VOWEL1=MID$(VOWELS,RND(5)+1,1)
 VOWEL2=MID$(VOWELS,RND(5)+1,1)
 PRINT B; VOWEL1; MID1; MID2; VOWEL2; F,
 NEXT T
-```
-
-```text
 PRINT
 END
 ```
@@ -1085,9 +1065,6 @@ path: The number of the path you are accessing. BASIC 09 automatically stores a 
 
 ```text
 IF EOF(xPATH) THEN
-```
-
-```text
 CLOSE #PATH
 ENDIF
 ```
@@ -1224,20 +1201,10 @@ PRINT A is less than H.
 ```text
 LOOP
 COUNT=COUNT+1
-```
-
-```text
 EXITIF COUNT>100 THEN
 DONE = TRUE
-```
-
 ENDEXIT
-
-```text
 PRINT COUNT
-```
-
-```text
 X = COUNT/2
 ENDLOOP
 ```
@@ -1429,9 +1396,6 @@ FOR/NEXT/STEP Establish a loop
 
 ```text
 FOR variable = init val TO end val [STEP value]
-```
-
-```text
 NEXT variable
 ```
 
@@ -1452,13 +1416,7 @@ Notes: If you provide an initial value that is greater than the final value, Bas
 
 ```text
 FOR COUNTER = 1 to 100 STEP.5 PRINT COUNTER NEXT COUNTER
-```
-
-```text
 FOR X = 1 0 TO 1 STEP -1 PRINT X NEXT X
-```
-
-```text
 FOR TEST = A TO B STEP RATE PRINT TEST NEXT TEST
 ```
 
@@ -1603,9 +1561,14 @@ GOTO 1
 40  PRINT NUM1 /NUM2 \ RETURN
 50  PRINT NUM1  NUM2 \ RETURN
 END
-IF/THEN/ELSE/ENDIF
-Vest a Boolean expression
-**Syntax:** IF condition THEN linenumber
+```
+
+## IF/THEN/ELSE/ENDIF: Test a Boolean expression
+
+**Syntax:**
+
+```text
+IF condition THEN linenumber
 [ELSE
 secondary action
 ENDIF]
@@ -1613,15 +1576,13 @@ IF condition THEN
 action
 [ELSE secondary action]
 ENDIF
+```
+
 **Function:** Tests a Boolean expression and executes action if the expression is true. Optionally, the statements execute a secondary action if the expression is not true. Each IF statement must be accompanied by THEN. If action is a line number, you can omit the ENDIF statement. For instance, both of the following statements operate in the same manner:
+
+```text
 IF T=5 THEN 10
-```
-
-```text
 IF T=5 THEN
-```
-
-```text
 GOTO 1 0
 ENDIF
 ```
@@ -1641,22 +1602,13 @@ action
 
 ```text
 IF AFB THEN 100
-```
-
-```text
 IF A<B THEN 100
 ELSE
 A=A-1
 ENDIF
-```
-
-```text
 IF TEST=TRUE THEN
 PRINT "The test is a success..."
 ENDIF
-```
-
-```text
 I F A < B THEN
 PRINT "A is 1es than B"
 ELSE
@@ -1711,16 +1663,9 @@ string: is a string variable into which INKEY stores the character you press.
 ```text
 DIM CHAR:STRING[1]
 CHAR=""
-```
-
-```text
 WHILE CHAR="" DO
 RUN INKEY(CHAR)
-```
-
 ENDWHILE
-
-```text
 PRINT ASC(CHAR)
 ```
 
@@ -1757,7 +1702,10 @@ ON FLAG GOTO 10,20,30,40,50,60,70
 70 PRINT FIRST>SECOND \ GOTO 1
 100 PRINT "Procedure Terminated Due to 0 Input..."
 END
-INPUT Get data from a device path
+```
+
+## INPUT: Get data from a device path
+
 **Syntax:** INPUT [#path,] [promp4] variable [,variable...]
 
 **Function:** INPUT accepts input from the specified path. (The default is the keyboard.) When a procedure encounters INPUT, it displays a question mark and awaits data from the specified path. If you provide a string type prompt for INPUT, it displays the text of the prompt, rather than a question mark.
@@ -1766,7 +1714,6 @@ Because INPUT sends data (the question mark prompt or the user-specified string 
 If the data received does not match the type of data INPUT expects, it displays the message:
 **INPUT ERROR - RETYPE**
 followed by a new prompt. You must then enter the entire input line, of the correct type, to satisfy INPUT. For more information, see GET
-```
 
 **Parameters:**
 
@@ -1865,9 +1812,6 @@ PROCEDURENAME$ = "AVERAGE"
 RUN PROCEDURENAME$
 KILL PROCEDURENAME$
 INPUT "Which test do you want to run? ",TEST$
-```
-
-```text
 RUN TEST$
 KILL TESTS
 ```
@@ -1910,13 +1854,7 @@ END
 ```text
 Decimal 5 = Binary 0101
 Decimal 6 = Binary 0110
-```
-
-```text
 0101
-```
-
-```text
 AND 0110
 = 0100 = 4 Decimal
 ```
@@ -1931,9 +1869,6 @@ num2: A byte- or integer-type number.
 
 ```text
 PRINT LAND(1 1, 1 2 )
-```
-
-```text
 PRINT LAND($20,$FF)
 ```
 
@@ -1967,11 +1902,13 @@ DATA "Do you use your Color Computer at home"
 DATA "Do you use your Color Computer at the office"
 DATA "Do you use your Color Computer more than two hours a day"
 DATA "Do you share your Color Computer with others"
-LEFT Returns characters from the left portion of a string
+```
+
+## LEFT$: Returns characters from the left portion of a string
+
 **Syntax:** LEFT$(stringlength)
 
 **Function:** Returns the specified number of characters from the specified string, beginning at the leftmost character. If length is the same as or greater than the number of characters in string, then LEFT$ returns all the characters in the string.
-```
 
 **Parameters:**
 
@@ -2018,13 +1955,7 @@ string: A literal string or a variable containing string characters.
 
 ```text
 PRINT LEN("AHCDEFGHIJKLM")
-```
-
-```text
 PRINT LEN(NAME$)
-```
-
-```text
 NAME$ = "JOE"
 ADDRESS$ _ "2244 LANCASTER"
 TOTALLEN = LEN(NAME$)+LEN(ADDRESS$)
@@ -2108,9 +2039,6 @@ value: Any decimal or hexadecimal integer or byte number. Precede hexadecimal nu
 
 ```text
 PRINT LNOT(88)
-```
-
-```text
 A = LNOT(B)
 A = LNOT($44)
 ```
@@ -2162,9 +2090,6 @@ number: Any integer, byte, or real number.
 
 ```text
 PRINT LOG(3. 1 41 59)
-```
-
-```text
 LOGVALUE = LOG(88/PI)
 ```
 
@@ -2212,14 +2137,20 @@ PRINT "The LOG of "; T; " to base 10 = "; LOG10(T)
 PRINT
 NEXT T
 END
-LOOP/ENDLOOP
-Establishes/Closes a loop
-**Syntax:** LOOP
+```
+
+## LOOP/ENDLOOP: Establish or close a loop
+
+**Syntax:**
+
+```text
+LOOP
 Statement(s)
 ENDLOOP
+```
+
 **Function:** Establishes a loop in which you can install EXITIF tests at any location. The LOOP and ENDLOOP statements define the body of the loop. EXITIF tests for a condition which, if TRUE, causes alternate actions, the transfer of procedure execution to another routine, or both.
 If you do not include an EXITIF statement, the loop cannot terminate.
-```
 
 **Parameters:**
 
@@ -2229,44 +2160,22 @@ statements): One or more procedure lines to execute within the loop.
 
 ```text
 LOOP
-```
-
-```text
 COUNT = COUNT+1
 EXITIF COUNT > 100 THEN
 DONE = TRUE
-```
-
 ENDEXIT
-
 PRINT
-
-```text
 PRINT COUNT
 X=COUNT/2
 ENDLOOP
 INPUT X,Y
 LOOP
-```
-
-```text
 EXITIF X<0 THEN
-```
-
 END ENDEXIT
-
-```text
 PRINT "X became 0 first"
-```
-
-```text
 X = X-1
 EXITIF Y=0 THEN
-```
-
 END ENDEXIT
-
-```text
 PRINT "Y became 0 first"
 Y=Y-1
 ENDLOOP
@@ -2359,9 +2268,6 @@ value2: A byte or integer number.
 
 ```text
 PRINT LXOR(11,12)
-```
-
-```text
 PRINT LXOR($20,$FF)
 ```
 
@@ -2390,9 +2296,6 @@ Decimal 6 = Binary 0110
 
 ```text
 0101
-```
-
-```text
 OR 0110
 = 	0111	 =  7  Decimal
 If one bit or the other bit is 1, LOR returns a result of 1. Otherwise, LOR returns a result of 0.
@@ -2408,9 +2311,6 @@ value2: A byte or integer number.
 
 ```text
 PRINT LOR(11,12)
-```
-
-```text
 PRINT LORC$20,$FF)
 ```
 
@@ -2579,11 +2479,7 @@ value: A Boolean value (True or False), or an expression resulting in a Boolean 
 ```text
 DIM TEST:BOOLEAN
 WHILE NOT(TEST) DO
-```
-
 ENDWHILE
-
-```text
 A=A+1
 TEST=A=H
 ```
@@ -2605,13 +2501,11 @@ CLOSE #PATH
 END
 ```
 
-```text
-ON ERROR/GOTO
-Establishes an error trap
+## ON ERROR/GOTO: Establish an error trap
+
 **Syntax:** ON ERROR [GOTO linenum]
 
 **Function:** Sets an error trap that transfers control to the specified line number in a procedure. This lets your program recover from an error and continue execution. To use these commands, your program must have at least one numbered line-the line to branch to in the event of an error.
-```
 
 **Parameters:**
 
@@ -2627,11 +2521,10 @@ Use ON ERROR GOTO with the ERR function (that returns the code of the last error
 
 **Examples:**
 
+```text
 10  INPUT "Name of file to create? ",FILENAME
 
 100  PRINT "That file already exists...please choose another name..."   GOTO 10
-
-```text
 DIM FILENAME:STRING
 DIM PATH: INTEGER
 ON ERROR GOTO 100
@@ -2675,11 +2568,13 @@ END
 100  PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
 GOTO 10
 END
-ON/GOSUB Jumps to subroutine on a specified condition
+```
+
+## ON/GOSUB: Jump to subroutine on a specified condition
+
 **Syntax:** ON pos GOSUB linenum [,linenum,...]
 
 **Function:** Transfers procedure control to the line number located at position pos in the list of line numbers immediately following the GOSUB command. For example, if pos equals 1, Basic09 branches to the first line number it encounters in the list. If pos equals 2, Basic09 branches to the second line number it encounters in the list. If pos is greater than the number of items in the list, execution continues with the next command line. To use ON/GOSUB you must have numbered lines to match the line numbers in your list. End the routines accessed by ON/GOSUB with a RETURN statement.
-```
 
 **Parameters:**
 
@@ -2692,9 +2587,6 @@ linenum: Any numbered line in the procedure.
 PRINT "You can now: C1) End the program C2) Print the results"
 PRINT " C3) Try again C4) Start a new program"
 INPUT "Type the letter of your-choice: ",CHOICE
-```
-
-```text
 ON CHOICE GOSUB 100, 200, 300, 400
 ```
 
@@ -2719,9 +2611,9 @@ END
 70  PRINT USING "S10^","***" \ RETURN
 80  PRINT USING "S10^","**" \ RETURN
 END
-ON/GOTO Jump to line number on a
-specified condition
 ```
+
+## ON/GOTO: Jump to line number on a specified condition
 
 **Syntax:** ON pos GOTO linenum [,linenum,...]
 
@@ -2738,9 +2630,6 @@ linenum: Any numbered line in the procedure.
 PRINT "You can now: (1) End the program (2) Print the results"
 PRINT " 			(3) Try again 		(4) Start a new program"
 INPUT "Type the letter of your choice: ",choice
-```
-
-```text
 ON CHOICE GOTO 100, 200, 300, 400
 ```
 
@@ -2873,9 +2762,7 @@ PRINT PHRASE
 END
 ```
 
-```text
-PARAME stablishes variables to receive from another procedure
-```
+## PARAM: Establish variables to receive from another procedure
 
 **Syntax:** PARAM variable[,...] [: type] [; variable] [,... ] [: type] [...]
 
@@ -3146,11 +3033,13 @@ ENDIF
 ENDWHILE
 SHELL "TMODE ECHO"
 END
-PRINT 	Displays text
+```
+
+## PRINT: Displays text
+
 **Syntax:** PRINT [#path] [TAB(pos);] data[;data...]
 
 **Function:** Prints numeric or string data on the video display unless another path is specified.
-```
 
 **Parameters:**
 
@@ -3170,19 +3059,10 @@ PRINT displays REAL numbers with nine or fewer digits in regular format. It disp
 PRINT A$
 PRINT "Menu Items"
 PRINT COUNT
-```
-
-```text
 PRINT VALUE,TEMP+Cn/2.5),LOCATION$
 PRINT #PRINTER-PATH,"The result i5 ";NUMBER
 PRINT #OUTPATH FMT$,COUNT,VALUE
-```
-
-```text
 PRINT "what is"+NAME$+`s age? ";
-```
-
-```text
 PRINT "INDEX: ";I;TAB(25);"VALUE ";VALUE
 ```
 
@@ -3209,11 +3089,13 @@ NEXT T
 PRINT
 ENDWHILE
 END
-PRINT USING Displays formatted text
+```
+
+## PRINT USING: Displays formatted text
+
 **Syntax:** PRINT [#path] USING [format,] data[;data...]
 
 **Function:** Prints data using a format you specify. This statement is especially useful for printing report headings, accounting reports, checks, or any document requiring a specific format. USING is actually an extension of the PRINT statement; therefore, the same rules that apply to the PRINT statement also apply to the PRINT USING statement (see PRINT).
-```
 
 **Parameters:**
 
@@ -3411,11 +3293,13 @@ RAD
 PRINT "Radians = "; ANGLE,SIN(ANGLE),COS(ANGLE), TAN(ANGLE)
 PRINT
 END
-READ Reads data from a device or DATA statement
+```
+
+## READ: Reads data from a device or DATA statement
+
 **Syntax:** READ [#path,] varname
 
 **Function:** Reads either an ASCII record from a sequential file or device, or an item from a DATA statement.
-```
 
 **Parameters:**
 
@@ -3435,9 +3319,6 @@ READ #PATH,DATA
 READ #1,RESPONSE$
 READ #INPUT,INDEXCX
 FOR T=1 TO 10
-```
-
-```text
 READ NAME$(T)
 NEXT T
 DATA "JIM","JOE","SUE","TINA","WENDY"
@@ -3790,9 +3671,7 @@ RUN PRINT(TEXT$)
 
 **Sample Procedure:** makelist
 
-```text
 Makelist creates and displays a list of fruit. Next, it asks you to type a word to insert. After you type and enter a new word,Makelist uses RUN to call a second procedure names Insert to look through the list and insert the new word in alphabetical order. After each insertion, the procedure asks for another word. Press only [ENTER] to terminate the program.
-```
 
 ```text
 DIM LIST(25),NEWORD,TEMPWORD:STRING[15]
@@ -3877,22 +3756,13 @@ BASE 0
 ON ERROR GOTO 10
 DELETE "test1"
 10  ON ERROR
-```
-
-```text
 CREATE #PATH,"test1":WRITE
-```
-
-```text
 FOR T=0 TO 9
 READ LINE$
 SEEK #PATH,LENGTH*T
 PUT #PATH,LINE$
 NEXT T
 CLOSE #PATH
-```
-
-```text
 OPEN #PATH,"test1":READ
 FOR T=9 TO 0 STEP –1
 SEEK #PATH,LENGTH*T
@@ -3901,9 +3771,6 @@ PRINT LINE
 NEXT T
 CLOSE #PATH
 END
-```
-
-```text
 DATA "This is a test line #1"
 DATA "This ia a test line #2"
 DATA "This ia a test line #3"
@@ -4089,11 +3956,13 @@ SEEK #PATH,(recnum-1)*SIZE(WORK_REC)
 PUT #PATH,WORK_REC
 ENDLOOP
 END
-SQ Returns the value of a number raised to the power of 2
+```
+
+## SQ: Returns the value of a number raised to the power of 2
+
 **Syntax:** SQ(number)
 
 **Function:** Calculates the value of a number raised to the power of 2.
-```
 
 **Parameters:**
 
@@ -4103,9 +3972,6 @@ number: The number you want raised to the power of 2.
 
 ```text
 PRINT SQC188)
-```
-
-```text
 PRINT PI·SQ(R)
 ```
 
@@ -4126,11 +3992,13 @@ PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
-SQR/SQRT Returns the square root of a number
+```
+
+## SQR/SQRT: Returns the square root of a number
+
 **Syntax:** SQR(number)
 SQRT(number)
 **Function:** Calculates the square root of a number. SQR and SQRT serve the same function.
-```
 
 **Parameters:**
 
@@ -4140,9 +4008,6 @@ number: The number for which you want the square root.
 
 ```text
 PRINT SQR(188)
-```
-
-```text
 PRINT PI*SQRT(R)
 ```
 
@@ -4163,12 +4028,14 @@ PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
-STEP Establishes the size of increments in a FOR loop
+```
+
+## STEP: Establishes the size of increments in a FOR loop
+
 **Syntax:** FOR variable = init val TO end val [STEP value] [procedure statements] NEXT variable
 
 **Function:** STEP provides an increment value in a FOR/NEXT loop. If you do not specify a STEP value, the loop steps in increments of 1.
 Basic09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by 1 (the default) or by the value given by STEP. If you give the loop an initial value that is greater than the final value, and specify a negative value for STEP, the loop decreases from the initial value to the end value.
-```
 
 **Parameters:**
 
@@ -4182,21 +4049,12 @@ value: Any numeric constant or variable. Procedure Procedure lines you want to b
 ```text
 FOR COUNTER = 1 to 100 STEP.S
 PRINT COUNTER
-```
-
-```text
 NEXT COUNTER
 FOR X = 1 0 TO 1 STEP -1
 PRINT X
-```
-
-```text
 NEXT X
 FOR TEST = A TO B STEP RATE
 PRINT TEST
-```
-
-```text
 NEXT TEST
 ```
 
@@ -4250,21 +4108,12 @@ number: Any numeric-type data.
 
 ```text
 PRINT STR$(1010)
-```
-
-```text
 DIM I:INTEGER
 I=44
 PRINT STR$(I)
-```
-
-```text
 DIM B:BYTE
 B=001
 PRINT STR$(H)
-```
-
-```text
 DIM R:REAL
 R=1234.56
 PRINT STR$(R)
@@ -4325,9 +4174,6 @@ searchstring: The string in which you want to find targetstring.
 
 ```text
 PRINT SUBSTR("THREE","ONETWOTHREEFOURFIVESIX")
-```
-
-```text
 X=SUBSTR(" ",FULLNAME$)
 ```
 
@@ -4413,9 +4259,6 @@ number: The column at which you want PRINT to begin.
 
 ```text
 PRINT TAB(20);TITLE$
-```
-
-```text
 PRINT TAH(X);ITEMNUMBER;ITEM$
 ```
 
@@ -4467,11 +4310,13 @@ PRINT "Angle","SINE","COSINE","TAN"
 PRINT ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 PRINT
 end
-TRIM$ Removes spaces from the end of a string
+```
+
+## TRIM$: Removes spaces from the end of a string
+
 **Syntax:** TRIM$(string)
 
 **Function:** Removes any trailing spaces from the end of the specified string. This function is particularly useful for trimming records you recover from a random access file.
-```
 
 **Parameters:**
 
@@ -4481,9 +4326,6 @@ string: The string or string variable from which you wish to remove trailing spa
 
 ```text
 PRINT TRIM$(A$)
-```
-
-```text
 GET A$,B$,C$
 PRINT TRIM$(A$),TRIM$(B$),TRIM$(C$)
 ```
@@ -4539,10 +4381,12 @@ SEEK #PATH,T*26
 ENDWHILE
 CLOSE #PATH
 END
-TRON/TROFF Turns on/off trace function
+```
+
+## TRON/TROFF: Turns trace function on or off
+
 **Syntax:** TRON
 TROFF
-```
 
 **Function:** Turns on or off the Basic09 trace mode. When trace is turned on (TRON), Basic09 decompiles and displays each statement in a procedure before execution. Basic09 also displays the result of each expression after evaluation. This function lets you follow program flow and is helpful in debugging and analyzing the execution of a procedure. After the procedure is debugged, remove the TRON statement.
 If you want to view only a portion of a procedure's execution, surround that portion with TRON and TROFF. Tracing begins immediately after the TRON statement and ends at the TROFF statement. The rest of the program executes normally.
@@ -4561,9 +4405,6 @@ N=1 +LEN(B$)
 FOR I=4 TO 1 STEP –1
 N=N-4
 A(I)=VAL(MID$(B$,N,4)
-```
-
-```text
 NEXT I
 ```
 
@@ -4693,16 +4534,10 @@ lines: expression A Boolean expression (the result must be either True or False)
 
 ```text
 REPEAT
-```
-
-```text
 COUNT = COUNT+1
 UNTIL COUNT > 100
 INPUT X,Y
 REPEAT
-```
-
-```text
 X = X-1
 Y = Y-1
 UNTIL X<1 OR Y<0
@@ -4738,9 +4573,6 @@ string: An ASCII string containing one or more of the following characters: 0123
 
 ```text
 PRINT VAL(123)
-```
-
-```text
 A$="44.66"
 PRINT VAL(A$)
 ```
@@ -4783,12 +4615,19 @@ NEXT T
 PRINT NUM; " to the power of 14 = "; A
 PRINT "= "; NEWEST
 END
-WHILE/DO/ENDWHILE Establishes a loop
-**Syntax:** WHILE expression DO
+```
+
+## WHILE/DO/ENDWHILE: Establishes a loop
+
+**Syntax:**
+
+```text
+WHILE expression DO
 procedure lines
 ENDWHILE
-**Function:** Establishes a loop that executes the encompassed procedure lines while the result of the expression following WHILE is true. Because the loop is tested at the top, the lines within the loop are never executed unless the expression is true.
 ```
+
+**Function:** Establishes a loop that executes the encompassed procedure lines while the result of the expression following WHILE is true. Because the loop is tested at the top, the lines within the loop are never executed unless the expression is true.
 
 **Parameters:**
 
@@ -4821,9 +4660,11 @@ SHELL "COPY "+JOB
 ENDWHILE
 CLOSE #PATH
 END
-WRITE Writes data to a sequential file or device
-**Syntax:** WRITE [#Path,] data
 ```
+
+## WRITE: Writes data to a sequential file or device
+
+**Syntax:** WRITE [#Path,] data
 
 **Function:** Writes an ASCII record to a sequential file or to a device.
 
@@ -4845,9 +4686,6 @@ WRITE #1,RESPONSE$
 WRITE #OUTPUT,INDEX(X)
 OPEN #PATH,"namefile":WRITE
 FOR T=1 TO 10
-```
-
-```text
 READ NAME$
 WRITE #PATH, NAME$
 NEXT T
@@ -4903,9 +4741,6 @@ operand1, operand2: Boolean values or expressions (that result in values of True
 
 ```text
 PRINT 02 XOR H>3
-```
-
-```text
 PRINT A$="YES" XOR H$="YES"
 ```
 
