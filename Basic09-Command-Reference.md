@@ -58,7 +58,7 @@ The procedure calculates the arccosine of a value you type and expresses the res
 DEG
 DIM NUM:REAL
 INPUT "Enter a number between -1 and 1",NUM
-PRINT "The arccorsine of "; NUM; " is ---“; ACS(NUM)
+PRINT "The arccorsine of "; NUM; " is ---"; ACS(NUM)
 END
 ```
 
@@ -86,7 +86,7 @@ DIM A:INTEGER
 DIM TEST:STRING
 INPUT "Type a String of characters...",TEST
 A=ADDR(TEST)
-PRINT "The String you typed it Stored at address”; A
+PRINT "The String you typed it Stored at address"; A
 PRINT "This is what it contains:..."
 FOR T=A TO A+LEN(TEST)
 PRINT CHR$(PEEK(T));
@@ -160,7 +160,7 @@ The following procedure determines whether the first character you enter is a he
 DIM A:INTEGER
 DIM HEXNUM:STRING
 LOOP
-INPUT "Enter a hexadecimal value...“,HEXNUM
+INPUT "Enter a hexadecimal value...",HEXNUM
 A=ASC(HEXNUM) \ (* GET THE ASCII CODE *)
 EXITIF A<48 OR A>57 AND A<65 OR A>70 THEN
 PRINT "Not a hex number."
@@ -226,7 +226,7 @@ INPUT "Enter a number ",NUM
 PRINT
 PRINT " ","Arcsine","Arccosine","Arctangent"
 PRINT "Number","Degrees","Degrees","Degrees"
-PRINT “-------------------------------------------------------------“
+PRINT "-------------------------------------------------------------"
 IF NUM>1 OR NUM<-1 THEN
 PRINT NUM,"UNDEF","UNDEF",ATN(NUM)
 PRINT
@@ -497,7 +497,7 @@ dirpath: An existing execution or data directory.
 ```text
 CHX "/D1/CMDS"
 CHD "/D1/ACCOUNTS/RECEIVABLE"
-CHD “..”
+CHD ".."
 ```
 
 ## CLOSE: Deallocate file or device path
@@ -759,10 +759,10 @@ This procedure calculates the sine, cosine, and tangent for a value you enter. B
 ```text
 DIM NUM:REAL
 DEG
-INPUT "Enter a number...”,NUM
+INPUT "Enter a number...",NUM
 PRINT
 PRINT "Number", "SINE","COSINE","TAN"
-PRINT “----------------------------------------------------------------“
+PRINT "----------------------------------------------------------------"
 PRINT NUM,SIN(NUM),COS(NUM),TAN(NUM)
 PRINT
 END
@@ -1135,7 +1135,7 @@ GOTO 100
 IF ERRNUM=216 THEN
 INPUT "File doesn't exist...continue? (Y/N)",RESPONSE
 IF RESPONSE="N" THEN
-END "Procedure terminated at your request…”
+END "Procedure terminated at your request…"
 ENDIF
 ENDIF
 ON ERROR         (* turn off error trap
@@ -1358,7 +1358,7 @@ MEASURE="centimeter "
 ELSE
 MEASURE="centimeters"
 ENDIF
-PRINT T; " "; MEASURE; “ is “; FLOAT(T)*.3937; " inches."
+PRINT T; " "; MEASURE; " is "; FLOAT(T)*.3937; " inches."
 NEXT T
 END
 FOR/NEXT/STEP Establish a loop
@@ -1408,7 +1408,7 @@ FOR TEST = A TO B STEP RATE PRINT TEST NEXT TEST
 This procedure uses two nested FOR/NEXT loops to produce a multiplication table.
 
 ```text
-PRINT USING "S45^",”MULTIPLICATION TABLE"
+PRINT USING "S45^","MULTIPLICATION TABLE"
 PRINT
 DIM I,J:INTEGER
 FOR I=1 TO 9
@@ -1420,7 +1420,7 @@ ENDIF
 NEXT J
 IF I=1 THEN
 PRINT ""
-PRINT “-------------------------------------------------------“
+PRINT "-------------------------------------------------------"
 ENDIF
 PRINT
 NEXT I
@@ -1462,7 +1462,7 @@ INPUT "Pathlist of directory to read...",DIRECTORY (* dir to copy.
 ON ERROR GOTO 10
 DELETE "dirfile"                                   (* if dirfile already exists, delete it.
 10  ON ERROR
-SHELL "DIR "+DIRECTORY+” > dirfile"                (* copy directory into file.
+SHELL "DIR "+DIRECTORY+" > dirfile"                (* copy directory into file.
 OPEN #PATH,"dirfile":READ                          (* open the file for reading.   REPEAT
 REM Get characters from the file until the first carriage return - the beginning of the first filename.
 GET xPATH,CHARACTER                                (* get characters from the file.
@@ -1629,7 +1629,7 @@ INPUT "Wildcard Character5...",WILDCARD
 FOR T=1 TO X
 ON ERROR GOTO 100
 IF SUHSTR(WILDCARD,NAME(T))>0 OR WILDCARD ="*" THEN
-PRINT "DELETING "; NAME(T); “......”
+PRINT "DELETING "; NAME(T); "......"
 DELETE NAME(T)
 ENDIF
 10  NEXT T
@@ -1674,7 +1674,7 @@ DIM FIRST,SECOND:REAL
 DIM FLAG:INTEGER
 LOOKUP="+-*/^<>"
 1 FLAG=0 \CHAR=""
-PRINT "Enter the first number to evaluate...”;
+PRINT "Enter the first number to evaluate...";
 INPUT FIRST
 IF FIRST=0 THEN
 GOTO 100
@@ -1682,7 +1682,7 @@ GOTO 100
 PRINT "Enter the Second number to evaluate...";
 INPUT SECOND
 PRINT "PreSS the key of the operator you want to use..."
-PRINT " + - * / w < >...”;
+PRINT " + - * / w < >...";
 WHILE CHAR="" DO
 RUN INKEY(CHAR)
 ENDWHILE
@@ -1752,7 +1752,7 @@ INUM=HNUM+GNUM-FNUM+ENUM+D-1
 INUM-INUM-7*INT(INUM/7)+1
 PRINT
 PRINT "The day of the week on "; M; "/"; D; "/"; Y; " i5..."; WEEKDAY (INUM)
-DATA “Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
+DATA "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
 END
 ```
 
@@ -2390,7 +2390,7 @@ PRINT "This is a heavy use situation."
 ENDIF
 TEST2=LAND(A,B)
 IF TEST2=1 THEN
-PRINT "This computer user uses the computer more than two”
+PRINT "This computer user uses the computer more than two"
 PRINT "hours per day and shares it with others. This is a"
 PRINT "super heavy use situation."
 ENDIF
@@ -2608,12 +2608,12 @@ INPUT "Wildcard Characters...",WILDCARD
 FOR T=1 TO X
 ON ERROR GOTO 100
 IF SUBSTR(WILDCARD,NAME(T))>0 OR WILDCARD="*" THEN
-PRINT "DELETING “; NAME(T); "...... "
+PRINT "DELETING "; NAME(T); "...... "
 DELETE NAME(T)
 ENDIF
 10  NEXT T
 END
-100  PRINT "*  *  *  ERROR,  "; NAME(T) ; “  cannot be deleted...continuing.
+100  PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
 GOTO 10
 END
 ON/GOSUB Jumps to subroutine on a specified condition
@@ -2653,9 +2653,9 @@ SHELL "TMODE PAU=1"
 END
 10  PRINT USING "S10^","*" \ RETURN
 20  PRINT USING "S10^","**" \ RETURN
-30  PRINT USING "S10^”,”***" \ RETURN
+30  PRINT USING "S10^","***" \ RETURN
 40  PRINT USING "S10^","****" \ RETURN
-50  PRINT USING "S10^”,”*****" \ RETURN
+50  PRINT USING "S10^","*****" \ RETURN
 60  PRINT USING "S10^","****" \ RETURN
 70  PRINT USING "S10^","***" \ RETURN
 80  PRINT USING "S10^","**" \ RETURN
@@ -2708,7 +2708,7 @@ ENDIF
 NUM=NUM/2
 UNTIL NUM<=1
 IF NUMHER>0 THEN
-BI=BI+”1"
+BI=BI+"1"
 ELSE^BI=BI+"0"
 ENDIF
 PRINT STORAGE; " = "; BI; " in binary."
@@ -2919,7 +2919,7 @@ HX=HX+MID$(TABLE,NUMBER,1)
 ELSE
 HX=HX+"0"
 ENDIF
-PRINT STORAGE; “ = “; HX; " in hexadecimal."
+PRINT STORAGE; " = "; HX; " in hexadecimal."
 PRINT
 END
 ```
@@ -3138,7 +3138,7 @@ TITLE="Word Reversing Program"
 INSTRUCTIONS="Type a word or phrase you want to reverse: "
 PRINT TITLE
 PRINT "____________________________"
-WHILE PHRASE<>”” DO
+WHILE PHRASE<>"" DO
 PRINT
 PRINT INSTRUCTIONS
 INPUT PHRASE
@@ -3210,7 +3210,7 @@ Boolean Use this format to display Boolean expression results. Basic09 converts 
 
 Control Specifiers You can also use control specifiers within PRINT USING formats. The three specifiers are: Tn Tab. n specifies a tab column at which to display the next data. Xn Spaces. n specifies a number of spaces to insert. `text' Constant string. text is a string that is constant to the format. An example and its result is:
 
-Address 03E8 Data 64 Repeat You can repeat identical sequences of specifications using parentheses within a format specification. Enclose the group of specifications you wish to repeat, preceded by a repetition count, such as: ”2(X2,r10.5” in place of “X2,R10.5,X2,R10.511” ”2(I2,2(X1,S4))" in place of "I2,X1,S4,X1,S4,I2,X1,S4,X1,S4"
+Address 03E8 Data 64 Repeat You can repeat identical sequences of specifications using parentheses within a format specification. Enclose the group of specifications you wish to repeat, preceded by a repetition count, such as: "2(X2,r10.5" in place of "X2,R10.5,X2,R10.511" "2(I2,2(X1,S4))" in place of "I2,X1,S4,X1,S4,I2,X1,S4,X1,S4"
 
 ```text
 PRINT USING "S9<","HELLO" HELLO
@@ -3259,7 +3259,7 @@ ENDIF
 NUM=NUM/2
 UNTIL NUM<=1
 IF NUMBER>0 THEN
-BI=BI+”1”
+BI=BI+"1"
 ELSE BI=BI+"0"
 ENDIF
 RETURN
@@ -3296,8 +3296,8 @@ DIM PATH:BYTE
 ON ERROR GOTO 10
 DELETE "inventory"
 10  ON ERROR
-CREATE #PATH,"inventory”
-WORK_REC.NAME=””
+CREATE #PATH,"inventory"
+WORK_REC.NAME=""
 WORK_REC.LIST=0
 WORK_REC.COST=0
 WORK_REC.QTY=0
@@ -3346,7 +3346,7 @@ DEG
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
 PRINT
 PRINT                   Angle","S1NE", -TOSINE" "TAN"
-PRINT "                  ----------------------------------------------------“
+PRINT "                  ----------------------------------------------------"
 PRINT "Degrees = "; ANGLE,SIN(ANGLE),COS(ANGLE), TAN(ANGLE)
 RAD
 PRINT "Radians = "; ANGLE,SIN(ANGLE),COS(ANGLE), TAN(ANGLE)
@@ -3382,7 +3382,7 @@ FOR T=1 TO 10
 READ NAME$(T)
 NEXT T
 DATA "JIM","JOE","SUE","TINA","WENDY"
-DATA "SALL","MICKIE","FRED",”MARV”,”WINNIE”
+DATA "SALL","MICKIE","FRED","MARV","WINNIE"
 ```
 
 **Sample Procedure:** randlist
@@ -3505,21 +3505,21 @@ The procedure sorts a disk file. In this case, it is written to sort the disk fi
 DIM BTEMP:BOOLEAN; TEMP,FILES(125):STRTING; TOP,BOTTOM,M,N:INTEGER
 DIM T,X,PATH:INTEGER
 FOR T=1 TO 125
-FILES(T)=””
+FILES(T)=""
 NEXT T
 T=0
-OPEN #PATH,:dirfile”:READ
-PRINT “LOADING:”
+OPEN #PATH,:dirfile":READ
+PRINT "LOADING:"
 WHILE NOT(EOF(PATH)) DO
 T=T+1
 READ #PATH,FILES(T)
 ENDWHILE
 TOP=T
 BOTTOM=1
-PRINT “SORTING: “;
+PRINT "SORTING: ";
 10  N=BOTTOM
 M=TOP
-PRINT “.”;
+PRINT ".";
 LOOP
 REPEAT
 BTEMP=FILES(N)<FILES(TOP)
@@ -3557,8 +3557,8 @@ BOTTOM=N+1
 GOTO 10
 ENDIF
 CLOSE #PATH
-DELETE “dirfile”
-CREATE #PATH,”dirfile”:WRITE
+DELETE "dirfile"
+CREATE #PATH,"dirfile":WRITE
 PRINT
 FOR Z=1 TO T
 WRITE #PATH,FILES(Z)
@@ -3602,8 +3602,8 @@ NEXT T
 RESTORE 10
 READ LINE
 PRINT LINE
-10  DATA “------------------------------“
-20  DATA “                                      ”
+10  DATA "------------------------------"
+20  DATA "                                      "
 END
 ```
 
@@ -3620,20 +3620,20 @@ This procedure draws a design of astgerisks down the display screen. It uses MOD
 
 ```text
 DIM T:INTEGER
-SHELL “TMODE –PAUSE”
+SHELL "TMODE –PAUSE"
 FOR T=1 TO 100
 ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
-SHELL “TMODE PAU=1”
+SHELL "TMODE PAU=1"
 END
-10  PRINT USING “S10^”,”*” \ RETURN
-20  PRINT USING “S10^”,”**” \ RETURN
-30  PRINT USING “S10^”,”***” \ RETURN
-40  PRINT USING “S10^”,”****” \ RETURN
-50  PRINT USING “S10^”,”*****” \ RETURN
-60  PRINT USING “S10^”,”****” \ RETURN
-70  PRINT USING “S10^”,”***” \ RETRUN
-80  PRINT USING “S10^”,”**” \ RETURN
+10  PRINT USING "S10^","*" \ RETURN
+20  PRINT USING "S10^","**" \ RETURN
+30  PRINT USING "S10^","***" \ RETURN
+40  PRINT USING "S10^","****" \ RETURN
+50  PRINT USING "S10^","*****" \ RETURN
+60  PRINT USING "S10^","****" \ RETURN
+70  PRINT USING "S10^","***" \ RETRUN
+80  PRINT USING "S10^","**" \ RETURN
 END
 ```
 
@@ -3651,7 +3651,7 @@ Length: The number of characters you want to access.
 **Examples:**
 
 ```text
-PRINT RIGHT$(“HOTDOG”,3)
+PRINT RIGHT$("HOTDOG",3)
 PRINT right$(a$,6)
 ```
 
@@ -3659,16 +3659,16 @@ PRINT right$(a$,6)
 
 ```text
 DIM NAMES:STRING: LASTNAME:STRING[10]
-PRINT “Here are the last names:”
+PRINT "Here are the last names:"
 FOR T=1 TO 10
-POINTER=SUBSTR(“ “,NAMES)
+POINTER=SUBSTR(" ",NAMES)
 POINTER=LEN(NAMES)-POINTER
 LASTNAME=RIGHT$(NAMES,POINTER)
 PRINT LASTNAME
 NEXT T
-DATA “Joe Blonski”,”Mike Marvel”,”Hal Skeemish”,”Fred Langly”
-DATA “Jane Misty”,”Wendy Paston”,”Martha Upshong”,”Jacqueline Rivers”
-DATA “Susy Reetmore”,”Wilson Creding”
+DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Langly"
+DATA "Jane Misty","Wendy Paston","Martha Upshong","Jacqueline Rivers"
+DATA "Susy Reetmore","Wilson Creding"
 END
 ```
 
@@ -3747,30 +3747,30 @@ Makelist creates and displays a list of fruit. Next, it asks you to type a word 
 DIM LIST(25),NEWORD,TEMPWORD:STRING[15]
 DIM T,LAST:INTEGER
 LAST=10
-PRINT “This is ytour list…”
+PRINT "This is ytour list…"
 FOR T=1 TO LAST
 READ LIST(T)
 PRINT LIST(T),
 LOOP
 PRINT
 PRINT
-INPUT “Type a word to insert…”,NEWORD
-EXITIF NEWORD=”” THEN
+INPUT "Type a word to insert…",NEWORD
+EXITIF NEWORD="" THEN
 PRINT
-END “I’ve ended the session at your request…”
+END "I’ve ended the session at your request…"
 ENDEXIT
 RUN Insert(LIST,NEWORD,LAST)
 PRINT
-PRINT “This is your new list…”
+PRINT "This is your new list…"
 FOR T=1 TO LAST
 PRINT LIST(T)
 NEXT T
 PRINT
 ENDLOOP
-DATA “APPLES”,”BANANAS”,”CANTALOPE”
-DATA “DATES”,”GRAPES”,”LEMONS”
-DATA “MANGOS”,”PEACHES”,”PLUMS”
-DATA “PEARS”
+DATA "APPLES","BANANAS","CANTALOPE"
+DATA "DATES","GRAPES","LEMONS"
+DATA "MANGOS","PEACHES","PLUMS"
+DATA "PEARS"
 ```
 
 **Procedure: insert**
@@ -3800,7 +3800,7 @@ END
 
 **Function:** Changes the file pointer address in the disk file. The pointer indicates the location in a file for the next READ or WRITE operation.
 You usually use SEEK with random access files to move the pointer from one record to another, in any order. You can also use SEEK with sequential access files tp rewind the pointer to the beginning of the file (to the first item or record).
-For information about storing data in random access files, see Chapter 8. “Disk Files.” Also see PUT, GET, and, SIZE.
+For information about storing data in random access files, see Chapter 8. "Disk Files." Also see PUT, GET, and, SIZE.
 Paramters:
 Path	A variable name you choose in which Basic09 stores the number of the path it opens to the file you specify.
 Number	The item or record number you weant to access. If you are rewinding a sequenctial, access file, specify a number 0.
@@ -3824,12 +3824,12 @@ DIM PATH:BYTE
 LENGTH=25
 BASE 0
 ON ERROR GOTO 10
-DELETE “test1”
+DELETE "test1"
 10  ON ERROR
 ```
 
 ```text
-CREATE #PATH,”test1”:WRITE
+CREATE #PATH,"test1":WRITE
 ```
 
 ```text
@@ -3842,7 +3842,7 @@ CLOSE #PATH
 ```
 
 ```text
-OPEN #PATH,”test1”:READ
+OPEN #PATH,"test1":READ
 FOR T=9 TO 0 STEP –1
 SEEK #PATH,LENGTH*T
 GET #PATH,LINE
@@ -3853,16 +3853,16 @@ END
 ```
 
 ```text
-DATA “This is a test line #1”
-DATA “This ia a test line #2”
-DATA “This ia a test line #3”
-DATA “This ia a test line #4”
-DATA “This ia a test line #5”
-DATA “This ia a test line #6”
-DATA “This ia a test line #7”
-DATA “This ia a test line #8”
-DATA “This ia a test line #9”
-DATA “This ia a test line #10”
+DATA "This is a test line #1"
+DATA "This ia a test line #2"
+DATA "This ia a test line #3"
+DATA "This ia a test line #4"
+DATA "This ia a test line #5"
+DATA "This ia a test line #6"
+DATA "This ia a test line #7"
+DATA "This ia a test line #8"
+DATA "This ia a test line #9"
+DATA "This ia a test line #10"
 ```
 
 ## SGN: Returns a value’s sigh
@@ -3890,18 +3890,18 @@ This procedure uses SGN to create half sine waves down the screen. SGN tests whe
 
 ```text
 DIM FORMULA,CALCULATE,POSITION:REAL
-SHELL “DISPLAY 0C”
+SHELL "DISPLAY 0C"
 FORMUA=(PI+2)/15
 CALCULATE=FORMULA
-SHELL “TMODE –PAUSE”
+SHELL "TMODE –PAUSE"
 FOR T=0 TO 100
 CALCULATE=CALCULATE+FORMULA
 POSITION=INT(SIN(CALCULATE)*10+16)
 IF SGN(SIN(CALCULATE))>0 THEN
-PRINT TAB(POSITION); “*”
+PRINT TAB(POSITION); "*"
 ENDIF
 NEXT T
-SHELL “TMODE PAU=1”
+SHELL "TMODE PAU=1"
 END
 ```
 
@@ -3978,8 +3978,8 @@ DEG
 DIM ANGLE:REAL
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
 PRINT
-PRINT "Angle","SINE","COSINE”,”TAN”
-PRINT “-------------------------------------------------------“
+PRINT "Angle","SINE","COSINE","TAN"
+PRINT "-------------------------------------------------------"
 PRINT ANGLE,SIN(ANGLE),COS(ANGLE).,TAN(ANGLE) OPRINT REND
 ```
 
@@ -4411,7 +4411,7 @@ This procedure calculates sine, cosine, and tangent values for a number you type
 DEG
 DIM ANGLE:REAL
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
-PRINT “-------------------------------------------------------------“
+PRINT "-------------------------------------------------------------"
 PRINT "Angle","SINE","COSINE","TAN"
 PRINT ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 PRINT
@@ -4470,7 +4470,7 @@ ENDLOOP
 PRINT \ PRINT
 PRINT "Lastname","Firstname","Initial
 REM Print underline (40 characters)
-PRINT "_________________________________________________”
+PRINT "_________________________________________________"
 PRINT
 SEEK #PATH,O
 T=0
@@ -4545,7 +4545,7 @@ PRINT QUESTION
 PRINT "(T) = TRUE              (F) = FALSE"
 PRINT "Select T or F:    ";
 GET #1,ANSWER
-IF ANSWER=”T” THEN
+IF ANSWER="T" THEN
 REPLY=TRUE
 ELSE
 REPLY=FALSE
@@ -4609,15 +4609,15 @@ BOOKS(T).TITLE=BT$
 EXITIF BOOKS(T).TITLE="" THEN
 GOTO 100
 ENDEXIT
-INPUT "Book Author...”BA$
+INPUT "Book Author..."BA$
 BOOKS(T).AUTHOR=BA$
 INPUT "Book Publisher...",BP$
 BOOKS(T).PUBLISHER=BP$
-INPUT "Reference Number...”,BOOKS(T).REFERENCE
+INPUT "Reference Number...",BOOKS(T).REFERENCE
 ENDLOOP
 100  FOR X=1 TO T-1
-PRINT BOOKS(X).TITLE; “, “; BOOKs(X).AUTHOR; “, “,
-BOOKS(X).PUHLISHER; ", “; BOOKS(X).REFERENCE
+PRINT BOOKS(X).TITLE; ", "; BOOKs(X).AUTHOR; ", ",
+BOOKS(X).PUHLISHER; ", "; BOOKS(X).REFERENCE
 NEXT X
 END
 ```
@@ -4812,7 +4812,7 @@ This procedure selects 100 random values between 1 and 10. It uses WRITE to plac
 ```text
 DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
-BUCKET="************************”
+BUCKET="************************"
 FOR T=1 TO 10
 SELECT(T)=0
 NEXT T
