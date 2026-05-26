@@ -67,8 +67,9 @@ X=ABS(Y)
 
 The following procedure asks you to type the temperature, and makes an appropriate comment. It uses ABS to get the absolute value of the temperature.
 
+**Procedure: temperature**
+
 ```text
-Procedure: temperature
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
@@ -80,7 +81,7 @@ PRINT "Zero degrees? That's mighty cold!"
 END
 END IF
 PRINT TEMP; " degrees above zero? That's kind of balmy..."
-REND
+END
 ```
 
 ### ACS: Return arccosine
@@ -136,9 +137,9 @@ This procedure displays the memory address where a variable named X resides:
 
 This procedure uses ADDR to tell you the memory location of the variable that stores your keyboard entry.
 
+**Procedure: address**
 
 ```text
-  Procedure: address
   DIM A:INTEGER
   DIM TEST:STRING
   INPUT "Type a String of characters...",TEST
