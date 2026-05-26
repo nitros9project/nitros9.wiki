@@ -25,7 +25,7 @@ Because pathname is italicized, you know that you must replace it with other tex
 Other syntax lines are more complex, such as the line for CREATE:
 
 ```text
-delete "/d1 /test"
+delete "/d1/test"
 ```
 
 ```text
@@ -48,7 +48,8 @@ The sample programs in this chapter are complete. That is, you can type them, ru
 
 ### ABS: Return absolute value
 
-Syntax: ABS(number) Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
+Syntax: ABS(number)
+Function: Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
 
 **Parameters:**
 
@@ -66,25 +67,17 @@ X=ABS(Y)
 
 The following procedure asks you to type the temperature, and makes an appropriate comment. It uses ABS to get the absolute value of the temperature.
 
-
-**Procedure: temperature**
-
 ```text
+Procedure: temperature
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
-PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr
+PRINT "That's "; ABS(TEMP); " below zero !   Brrrrrrr"
 END
-```
-
-```text
 END IF
 IF TEMP=0 THEN
 PRINT "Zero degrees? That's mighty cold!"
 END
-```
-
-```text
 END IF
 PRINT TEMP; " degrees above zero? That's kind of balmy..."
 REND
@@ -93,7 +86,7 @@ REND
 ### ACS: Return arccosine
 
 
-Syntax: 	ACS(number)
+Syntax: ACS(number)
 Function: Calculates the arccosine of number. Use the DEG or RAD commands to tell BASIC09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
 
 
@@ -104,7 +97,7 @@ number The number for which you want to compute the arccosine.
 **Examples:**
 
 ```text
-PRINT ASCC.6561)
+PRINT ASC(.6561)
 ```
 
 **Sample Program:**
@@ -123,15 +116,13 @@ The procedure calculates the arccosine of a value you type and expresses the res
   END
 ```
 
-```text
-ADDRReturn 	the location of a variable
-```
+
+### ADDR: Return the location of a variable
 
 
 Syntax: ADDR(name)
 Function: Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name. The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
 For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
-
 
 **Parameters:**
 
@@ -143,13 +134,11 @@ This procedure displays the memory address where a variable named X resides:
 
 **Sample Program:**
 
-
 This procedure uses ADDR to tell you the memory location of the variable that stores your keyboard entry.
 
 
-**Procedure: address**
-
 ```text
+  Procedure: address
   DIM A:INTEGER
   DIM TEST:STRING
   INPUT "Type a String of characters...",TEST
