@@ -264,18 +264,18 @@ This procedure determines how many times RND selects each number between 0 and 1
 
 ```text
 BASE 0 						(* set the array base at 0.
-DIM RND_ARRAY(12),X,R:INTEGER 	(* dimension array to hold results.
+DIM RND_ARRAY(12),X,R:INTEGER (* dimension array to hold results.
 FOR X=0 TO 11
 RND-ARRAY(X)=0 				(* initialize array elements at zero.
 NEXT X
 SHELL "TMODE PAU=0" 			(* turn off screen pause.
 FOR X=1 TO 1000
-R=RND(11) ( select random number 1000 times.
+R=RND(11) (* select random number 1000 times.
 RND-ARRAY(R)=RND-ARRAY(R)+1		(* add 1 to appropriate element,
 PRINT 1001-X 0 count down from 1000 to 1,
 NEXT X
 FOR X=0 TO 11 OPRINT "RND selected "; X; " "; RND-ARRAY(X); "times,
-(*display array
+(* display array
 NEXT X
 SHELL "TMODE PAU=1" 0 turn scroll lock back on,
 END
