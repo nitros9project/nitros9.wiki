@@ -2,7 +2,9 @@
 
 **Syntax:** ABS(number)
 
-**Function:** Computes the absolute value of number. A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
+**Function:** Computes the absolute value of number.
+
+A number's absolute value is its magnitude without regard to its sign. Absolute values are always positive or zero.
 
 **Parameters:**
 
@@ -38,7 +40,9 @@ END
 
 **Syntax:** ACS(number)
 
-**Function:** Calculates the arccosine of number. Use the DEG or RAD commands to tell Basic09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
+**Function:** Calculates the arccosine of number.
+
+Use the DEG or RAD commands to tell Basic09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
 
 **Parameters:**
 
@@ -66,7 +70,10 @@ END
 
 **Syntax:** ADDR(name)
 
-**Function:** Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name. The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
+**Function:** Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name.
+
+The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
+
 For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
 
 **Parameters:**
@@ -139,6 +146,7 @@ END
 **Syntax:** ASC (string)
 
 **Function:** Returns the ASCII code for the first character of string.
+
 ASC returns the value as a decimal number. If string is null (contains no characters) Basic09 returns Error 67 (Illegal Argument).
 
 **Parameters:**
@@ -175,7 +183,9 @@ END
 
 **Syntax:** ASN(number)
 
-**Function:** Calculates the arcsine of number. ASN expresses its result in radians unless you specify otherwise (see DEG).
+**Function:** Calculates the arcsine of number.
+
+ASN expresses its result in radians unless you specify otherwise (see DEG).
 
 **Parameters:**
 
@@ -245,8 +255,11 @@ END
 BASE 1
 ```
 
-**Function:** Sets a procedure's lowest array or data structure index to either 0 or 1. If you want to have the first elements in arrays set to 0, you must include B A S E 0 at the beginning of the procedure.
-The BASE statement does not affect string operations such as MID$, RIGHTS, and LEFTS. Basic09 always indexes the first character of a string as 1.
+**Function:** Sets a procedure's lowest array or data structure index to either 0 or 1.
+
+If you want to have the first elements in arrays set to 0, you must include BASE 0 at the beginning of the procedure.
+
+The BASE statement does not affect string operations such as MID$, RIGHT$, and LEFT$. Basic09 always indexes the first character of a string as 1.
 
 **Parameters:**
 
@@ -285,10 +298,15 @@ END
 
 **Syntax:** BYE
 
-**Function:** Ends execution of a procedure and terminates Basic09. The statement closes any open files, but you lose any unsaved procedures or data.
+**Function:** Ends execution of a procedure and terminates Basic09.
+
+The statement closes any open files, but you lose any unsaved procedures or data.
 
 Use BYE to exit packed programs that you call from OS-9 and especially programs that you call from procedure files.
-Parameters: 	None
+
+**Parameters:**
+
+None
 
 **Examples:**
 
@@ -330,8 +348,11 @@ END
 
 **Syntax:** CHAIN "module [parameters] [... ]"
 
-**Function:** CHAIN performs an OS-9 chain operation, passing module as the name of a program to execute. If you include other parameters, CHAIN passes them to the executing module. The module must be programmed to expect parameters of the type you provide.
+**Function:** CHAIN performs an OS-9 chain operation, passing module as the name of a program to execute.
+
+If you include other parameters, CHAIN passes them to the executing module. The module must be programmed to expect parameters of the type you provide.
 CHAIN exits Basic09, unlinks Basic09, and returns the freed memory to OS-9.
+
 CHAIN can begin execution of any module, not only Basic09 modules. It executes the module indirectly through the shell in order to take advantage of the shell's parameter processing. This has the side effect of leaving the initiated shells active. Programs that repeatedly chain to each other eventually fill memory with waiting shells. To prevent this, use the EX option to initialize a shell.
 Basic09 does not close files that are open when you execute CHAIN. However, the OS-9 FORK call passes only the standard I/O paths (0, 1, and 2) to a child process. Therefore, if you need to pass an open path to another program segment, use the EX shell option.
 
@@ -437,7 +458,9 @@ END
 
 **Syntax:** CHR$(code)
 
-**Function:** Returns the ASCII character for the value of code. CHR$ is the inverse of the ASC function, which returns the ASCII code for a given character.
+**Function:** Returns the ASCII character for the value of code.
+
+CHR$ is the inverse of the ASC function, which returns the ASCII code for a given character.
 
 **Parameters:**
 
@@ -504,7 +527,9 @@ CHD ".."
 
 **Syntax:** CLOSE #pathnum
 
-**Function:** Deallocates the file or device path specified by pathnum. When you OPEN or CREATE a file, Basic09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
+**Function:** Deallocates the file or device path specified by pathnum.
+
+When you OPEN or CREATE a file, Basic09 allocates a path number to the variable you supply in the OPEN or CREATE command. The system then knows the path by that number. If the path you CLOSE is to a non-shareable device (such as a printer), the system releases the device for other use. Do not close paths 0, 1, and 2 (the standard I/O paths) unless you immediately open a new path to take over the standard path number.
 
 **Parameters:**
 
@@ -544,7 +569,9 @@ END
 
 **Syntax:** COS(number)
 
-**Function:** Calculates the cosine of number. Unless you specify DEG, COS interprets the value of number in radians.
+**Function:** Calculates the cosine of number.
+
+Unless you specify DEG, COS interprets the value of number in radians.
 
 **Parameters:**
 
@@ -574,7 +601,9 @@ END
 
 **Syntax:** CREATE #path, "pathlist" [access mode] [ + access mode] [ +... ]
 
-**Function:** Creates a file on a disk. When you create a file, you can select one or more of the following access modes for the file:
+**Function:** Creates a file on a disk.
+
+When you create a file, you can select one or more of the following access modes for the file:
 
 Mode: Function
 
@@ -624,11 +653,13 @@ END
 
 **Syntax:** DATA "item" [,"item",... ]
 
-**Function:** Stores numeric and string constants to be accessed by a READ statement. A DATA line can contain up to 254 characters. Each item in the list must be separated by commas.
+**Function:** Stores numeric and string constants to be accessed by a READ statement.
+
+A DATA line can contain up to 254 characters. Each item in the list must be separated by commas.
 
 You can place DATA statements anywhere in a procedure that is convenient. Basic09 reads sequentially, starting with the first item in the first DATA statement, and ending with the last item in the last DATA statement.
 The following rules apply to data items: You must place all string data between quotation marks.
-To include quotes.n string-type data, use consecutive quotation marks, like this: DATA " H e 5 a i d, " " g o home"" to me".
+To include quotes.n string-type data, use consecutive quotation marks, like this: DATA "He said,""go home"" to me".
 You can use RESTORE to reset the data pointer. Using RESTORE without an argument resets the pointer to the beginning of the data items. Using RESTORE with a line number, resets the pointer to the first item in the specified line.
 The READ statement can support a list of one or more variable names of various types. The data types in DATA statements must match the variable types used in the corresponding READ statements.
 You can include arithmetic expressions in data items. READ causes the expressions to be evaluated and returns the result of the expression as the data item.
@@ -685,7 +716,9 @@ END
 
 **Syntax:** DATE$
 
-**Function:** Returns the date and time. The OS-9 internal date is kept in the format: year/month/day hour:minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATE$, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
+**Function:** Returns the date and time.
+
+The OS-9 internal date is kept in the format: year/month/day hour:minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATE$, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
 
 ```text
 SHELL "SETIME"
@@ -740,7 +773,9 @@ END
 
 **Syntax:** DEG
 
-**Function:** Causes a procedure to calculate trigonometric values in degrees. If you do not include the DEG statement, procedures produce radian values.
+**Function:** Causes a procedure to calculate trigonometric values in degrees.
+
+If you do not include the DEG statement, procedures produce radian values.
 
 **Parameters:**
 
@@ -772,7 +807,9 @@ END
 
 **Syntax:** DELETE "pathname"
 
-**Function:** DELETE removes a file from disk storage and releases the portion of the disk on which it resides. When you DELETE a file, it is permanently lost.
+**Function:** DELETE removes a file from disk storage and releases the portion of the disk on which it resides.
+
+When you DELETE a file, it is permanently lost.
 
 **Parameters:**
 
@@ -883,10 +920,15 @@ END
 
 ## DO: Execute procedure lines in a loop
 
-**Syntax:** WHILE expression DO
+**Syntax:**
+
+WHILE expression DO
 proclines
 ENDWHILE
-**Function:** Establishes a loop that executes the procedure lines between DO and ENDWHILE as long as the result of the expression following WHILE is true. Because the loop is tested at the top, the lines within the loop are never executed unless expression is true.
+
+**Function:** Establishes a loop that executes the procedure lines between DO and ENDWHILE as long as the result of the expression following WHILE is true.
+
+Because the loop is tested at the top, the lines within the loop are never executed unless expression is true.
 
 **Parameters:**
 
@@ -902,7 +944,9 @@ See WHILE/DO/ENDWHILE for more information.
 
 secondary action
 
-**Function:** ELSE provides access to a secondary action within an IF/THEN test. When the condition tested by IF is not true, Basic09 executes the secondary action preceded by ELSE.
+**Function:** ELSE provides access to a secondary action within an IF/THEN test.
+
+When the condition tested by IF is not true, Basic09 executes the secondary action preceded by ELSE.
 
 ```text
 ELSE
@@ -919,7 +963,9 @@ secondary: action One or more program statements. For more information, see IF/T
 
 **Syntax:** END ["text"]
 
-**Function:** Ends procedure execution and returns to the calling procedure, or to the highest level procedure. If you provide output text for END, it functions in the same manner as PRINT. You can use END several times in the same procedure. END is not required as the last statement in a procedure.
+**Function:** Ends procedure execution and returns to the calling procedure, or to the highest level procedure.
+
+If you provide output text for END, it functions in the same manner as PRINT. You can use END several times in the same procedure. END is not required as the last statement in a procedure.
 
 **Parameters:**
 
