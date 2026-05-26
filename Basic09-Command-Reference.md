@@ -571,25 +571,33 @@ DEG
 INPUT "Enter a number...",NUM
 PRINT "Number", "SINE","COSINE","TAN"
 PRINT
-PRINT ANGLE,SIN(NUM),COS(NUM),TAN(NUM) SPRINT
+PRINT ANGLE,SIN(NUM),COS(NUM),TAN(NUM)
 END
 ```
 
 ## CREATE: Establish a disk file.
 
-**Syntax:** CREATE # pa th, "pa thlist" [access mode] [ + access mode] [ +... ]
+**Syntax:** CREATE #path, "pathlist" [access mode] [ + access mode] [ +... ]
 
 **Function:** Creates a file on a disk. When you create a file, you can select one or more of the following access modes for the file:
-Mode 	Function
-READ 	Lets you read (receive) data from a file but does not let you write (send) data to the file.
-WRITE 	Lets you write data to a file but does not let you read data from a file.
-UPDATE 	Lets you both read from and write to a file.
+
+Mode: Function
+
+READ: Lets you read (receive) data from a file but does not let you write (send) data to the file.
+
+WRITE: Lets you write data to a file but does not let you read data from a file.
+
+UPDATE: Lets you both read from and write to a file.
 
 **Parameters:**
 
 path: The name of the variable in which Basic09 stores the number of the opened path.
+
 pathlist: The route to the file or device to be opened, including the filename, if appropriate.
-access: mode The type of access to be allowed for the file or device. Use plus symbols to allow more than one type of access with a single file. Notes: You can access files either sequentially or randomly. With random access, you must establish the filing system you want for a particular application. Files are byte-addressed, and you are not restricted by explicit record lengths. You can read the data one byte at a time, or in whatever size portions you want. A new file has a size of zero. OS-9 then expands the file automatically when PRINT, WRITE, or PUT statements write beyond the current end-of-file.
+
+access: mode The type of access to be allowed for the file or device. Use plus symbols to allow more than one type of access with a single file.
+
+Notes: You can access files either sequentially or randomly. With random access, you must establish the filing system you want for a particular application. Files are byte-addressed, and you are not restricted by explicit record lengths. You can read the data one byte at a time, or in whatever size portions you want. A new file has a size of zero. OS-9 then expands the file automatically when PRINT, WRITE, or PUT statements write beyond the current end-of-file.
 
 **Examples:**
 
@@ -607,10 +615,10 @@ This procedure CREATES a directory named TEST and makes it the data directory. I
 DIM PATH:BYTE
 SHELL "MAKDIR TEST"
 CHD "TEST"
-CREATE #PATH,"samplefile":WRITE 				(* create a file.
+CREATE #PATH,"samplefile":WRITE (* create a file.
 WRITE #PATH,"This file is for testing purposes only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
-CLOSE #PATH 								(* close the file.
+CLOSE #PATH (* close the file.
 SHELL "LIST samplefile"
 CHD ".."
 SHELL "DELDIR TEST"
@@ -622,6 +630,7 @@ END
 **Syntax:** DATA "item" [,"item",... ]
 
 **Function:** Stores numeric and string constants to be accessed by a READ statement. A DATA line can contain up to 254 characters. Each item in the list must be separated by commas.
+
 You can place DATA statements anywhere in a procedure that is convenient. Basic09 reads sequentially, starting with the first item in the first DATA statement, and ending with the last item in the last DATA statement.
 The following rules apply to data items: You must place all string data between quotation marks.
 To include quotes.n string-type data, use consecutive quotation marks, like this: DATA " H e 5 a i d, " " g o home"" to me".
@@ -679,9 +688,9 @@ END
 
 ## DATE$: Provide date and time
 
-**Syntax:** DATES
+**Syntax:** DATE$
 
-**Function:** Returns the date and time. The OS-9 internal date is kept in the format: yearlmonthl day hour: minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATES, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
+**Function:** Returns the date and time. The OS-9 internal date is kept in the format: year/month/day hour:minutes:seconds If your OS-9 Startup file contains the SETIME command, the system asks you to enter the date and time whenever it boots. If it does not contain the SETIME command, the date and time start from 86/09/01:00:00:00. You can use the normal string functions to access the data contained in DATE$, but you cannot use functions or operations that attempt to change or append to its values. To reset the date or time or both, use the SHELL command, such as:
 
 ```text
 SHELL "SETIME"
@@ -692,7 +701,7 @@ Parameters: None
 **Examples:**
 
 ```text
-PRINT DATES
+PRINT DATE$
 ```
 
 **Sample Procedure:** date
@@ -703,8 +712,9 @@ This program is essentially the same as the sample program for the DATA statemen
 DIM X,DAY,MONTH,YEAR,CALC:INTEGER
 DIM ANUM,HNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 DIM WEEKDAY(7):STRING[9]
-MONTH=VAL(MID$(DATE$,4,2)) 	(* get month from DATES.
-DAY=VAL(MID$(DATE$,7,2)) 		(* get day from DATE.   YEAR=VAL("19"$(LEFT$(DATE$,2))	(* get year from DATES.
+MONTH=VAL(MID$(DATE$,4,2)) (* get month from DATE$.
+DAY=VAL(MID$(DATE$,7,2)) (* get day from DATE$.
+YEAR=VAL("19"$(LEFT$(DATE$,2)) (* get year from DATE$.
 ```
 
 ```text
@@ -736,7 +746,10 @@ END
 **Syntax:** DEG
 
 **Function:** Causes a procedure to calculate trigonometric values in degrees. If you do not include the DEG statement, procedures produce radian values.
-Parameters: None
+
+**Parameters:**
+
+None
 
 **Examples:**
 
@@ -773,7 +786,7 @@ pathname: The complete pathlist to the file you want to delete, including the dr
 **Examples:**
 
 ```text
-DELETE "myf i 1 e"
+DELETE "myfile"
 DELETE "/D1/ACCOUNTS/receivable5"
 ```
 
@@ -783,16 +796,16 @@ This procedure creates a file named Samplefile, writes data to the file, then cl
 
 ```text
 DIM PATH:BYTE
-CREATE #PATH,"samplefile":WRITE 	(* create a file.
+CREATE #PATH,"Samplefile":WRITE (* create a file.
 WRITE #PATH,"This file is for testing purposes only."
 WRITE #PATH,"It will be destroyed when this procedure ends."
-CLOSE #PATH 					(* close the file.
-SHELL "LIST 5amplefile"
-DELETE "5amplefile"
+CLOSE #PATH (* close the file.
+SHELL "LIST Samplefile"
+DELETE "Samplefile"
 END
 ```
 
-## DIM: Assi variable storage
+## DIM: Assign variable storage
 
 **Syntax:** DIM variable[,...] [:type][;variable][,...][: type)[...]
 
@@ -801,7 +814,10 @@ END
 **Parameters:**
 
 variable: A simple variable, an array structure, or a complex data structure.
-type: BYTE, INTEGER, REAL, BOOLEAN, STRING, or user defined. Notes: You declare simple arrays with DIM by using the variable name, without a subscript. If you do not explicitly declare variables, the system makes them type real unless they are followed by a dollar sign ($). The system dimensions variables ending with a dollar sign ($) as strings, with a length of 32 bytes. You must declare types of all other simple variables as to type.
+
+type: BYTE, INTEGER, REAL, BOOLEAN, STRING, or user defined. 
+
+Notes: You declare simple arrays with DIM by using the variable name, without a subscript. If you do not explicitly declare variables, the system makes them type real unless they are followed by a dollar sign ($). The system dimensions variables ending with a dollar sign ($) as strings, with a length of 32 bytes. You must declare types of all other simple variables as to type.
 
 You can declare several variables of the same type by separating them with commas. To separate variables of different types, follow each type group with a colon, the type name, and then a semicolon.
 
@@ -829,13 +845,13 @@ Arrays can be either of the standard Basic09 type or of a user-defined type. For
 DIM logica1:H00LEAN
 DIM a,b,c:INTEGER
 DIM name,address,zip:STRING
-DIM name:STRINGL25l; address:STRING[30]; zip: INTEGER
-DIM not,not,no3:REAL;no4,noS,no6:INTEGER; no7:BYTE
+DIM name:STRING[25]; address:STRING[30]; zip: INTEGER
+DIM no1,no2,no3:REAL;no4,noS,no6:INTEGER; no7:BYTE
 ```
 
 **Sample Procedure:** alien
 
-This procedure randomly selects letters and vowels to create sixletter words that might look like alien names. It first DIMS nine string variables to contain the letters selected for each name. It DIMS two integer variables to provide a loop counter and to store the number of names you request.
+This procedure randomly selects letters and vowels to create six-letter words that might look like alien names. It first DIMs nine string variables to contain the letters selected for each name. It DIMs two integer variables to provide a loop counter and to store the number of names you request.
 
 When asked, type the number of names you want to have the procedure generate.
 
@@ -880,7 +896,8 @@ ENDWHILE
 **Parameters:**
 
 expression: A Boolean expression (produces a result of True or False).
-proclines: Are program lines to execute if the expression is true.
+
+proclines: Program lines to execute if the expression is true.
 
 See WHILE/DO/ENDWHILE for more information.
 
