@@ -97,14 +97,13 @@ END
 
 ## AND: Performs a logical AND operation
 
-**Syntax:** operandl AND operand2
+**Syntax:** operand1 AND operand2
 
 **Function:** Performs the logical AND operation on two or more values, returning a value of either TRUE or FALSE.
 
 **Parameters:**
 
-operandl: Can be either numeric or string values.
-operand2
+operand1, operand2: Can be either numeric or string values.
 
 **Examples:**
 
@@ -269,7 +268,7 @@ DIM RND_ARRAY(12),X,R:INTEGER 	(* dimension array to hold results.
 FOR X=0 TO 11
 RND-ARRAY(X)=0 				(* initialize array elements at zero.
 NEXT X
-SHELL "TMODE -PAUSE" 			(* turn off screen pause.
+SHELL "TMODE PAU=0" 			(* turn off screen pause.
 FOR X=1 TO 1000
 R=RND(11) ( select random number 1000 times.
 RND-ARRAY(R)=RND-ARRAY(R)+1		(* add 1 to appropriate element,
@@ -278,7 +277,7 @@ NEXT X
 FOR X=0 TO 11 OPRINT "RND selected "; X; " "; RND-ARRAY(X); "times,
 (*display array
 NEXT X
-SHELL "TMODE PAUSE" 0 turn scroll lock back on,
+SHELL "TMODE PAU=1" 0 turn scroll lock back on,
 END
 ```
 
@@ -2457,11 +2456,11 @@ This procedure uses MOD to execute repeatedly routines that display asterisks on
 
 ```text
 DIM T: INTEGER
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=1 TO 100
 ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 10  PRINT USING "S10^","*" \ RETURN
 20  PRINT USING "S10^","**" \ RETURN
@@ -2633,12 +2632,12 @@ ON CHOICE GOSUB 100, 200, 300, 400
 This procedure uses MOD to execute repeatedly a sequence of GOSUB commands. A loop of index of 80 causes execution to jump to each line number in the list 10 times.
 
 ```text
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 DIM T: INTEGER
 FOR T=1 TO 80
 ON MODCT,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 10  PRINT USING "S10^","*" \ RETURN
 20  PRINT USING "S10^","**" \ RETURN
@@ -2769,8 +2768,7 @@ END
 
 **Parameters:**
 
-operandl: Either numeric or string values.
-operand2
+operand1, operand2: Either numeric or string values.
 
 **Examples:**
 
@@ -2815,6 +2813,7 @@ PARAME stablishes variables to receive from another procedure
 **Parameters:**
 
 variable: A simple variable, an array structure, or a complex data structure.
+
 type: Byte, Integer, Real, Boolean, String, or user defined. Notes: Basic09 checks the size of each parameter to prevent accidental access to storage other than that assigned to the parameter. However, Basic09 does not check that parameters are of the proper type. In most cases you must be sure that types evaluated in RUN statements match the types defined in the PARAM statements.
 
 However, because Basic09 does not perform type checking, it is possible to perform useful but normally illegal type conversions of identically-sized data structures. For example, you could pass a string of 80 characters to a procedure expecting a byte array of 80 elements. Each character in the string is assigned a corresponding position in the array.
@@ -2831,8 +2830,8 @@ Basic09 uses a default length of 32 characters for strings. You can declare shor
 
 ```text
 PARAM NUMBER: INTEGER
-PARAM NAME:STRINGL25];ADDRESS:STRINGL30J;ZIP: INTEGER
-PARAM N01,N02,NO3:REAL;NO4,NO5,NOG:INTEGER;NO7: BYTE
+PARAM NAME:STRING[25];ADDRESS:STRING[30];ZIP: INTEGER
+PARAM NO1,NO2,NO3:REAL;NO4,NO5,NO6:INTEGER;NO7:BYTE
 ```
 
 **Sample Procedure:** convert
@@ -2851,7 +2850,7 @@ INPUT "Choose: (1) Binary or (2) Hex...",CHOICE
 ON CHOICE GOTO 20,30
 20  RUN BINARY(NUMBER)
 GOTO 10
-30  RUN HEXCNUMBER)
+30  RUN HEX(NUMBER)
 GOTO 10
 END
 ```
@@ -2888,7 +2887,7 @@ END
 **Procedure: hex**
 
 ```text
-DIM NUM,X,STORAGE:INTEGER; TABLE,HX:STRING; ARRAYC50,2):STRING
+DIM NUM,X,STORAGE:INTEGER; TABLE,HX:STRING; ARRAY(50,2):STRING
 PARAM NUMBER:INTEGER
 TABLE="123456789ABCDEF"
 HX="" \NUM=0 \X=0 \STORAGE=0
@@ -2918,6 +2917,7 @@ END
 **Syntax:** PAUSE text
 
 **Function:** Suspends the execution of a procedure and causes Basic09 to enter the DEBUG mode. If you include text with the PAUSE command, it is displayed on the screen.
+
 Place PAUSE statements in a program temporarily to observe the way in which the procedure operates and to track down programming errors. When the procedure is operating correctly, remove the PAUSE statement.
 After using DEBUG, you can continue execution of the paused procedure with the CONT command.
 
@@ -2927,15 +2927,16 @@ text: A message you want PAUSE to display on the screen when Basic09 executes th
 
 **Examples:**
 
+```text
 PAUSE
-
-## PAUSE: The array is now full.
+PAUSE: The array is now full.
+```
 
 ## PEEK: Returns the value in a memory location
 
 **Syntax:** PEEK(mem)
 
-**Function:** Returns the value of a memory byte as a decimal integer. The value returned is in the range 0 to 255. PEEK is the complement of the POKE statement. See also ADDR.
+**Function:** Returns the value of a memory byte as a decimal integer. The value returned is in the range 0 to 255. PEEK is the complement of the POKE statement. See also [ADDR].
 
 **Parameters:**
 
@@ -2945,9 +2946,6 @@ mem: An integer value representing the location of the memory byte you want to e
 
 ```text
 PRINT PEEKC15250)
-```
-
-```text
 MEMVAL = PEEKC4450)
 ```
 
@@ -2976,12 +2974,15 @@ END
 **Syntax:** PI
 
 **Function:** Returns the constant value 3.14159265.
-Parameters: 	None
+
+**Parameters:***
+
+None
 
 **Examples:**
 
 ```text
-PRINT "The area of a circle with a radius of 6 inches ir 11;PI*6A
+PRINT "The area of a circle with a radius of 6 inches is:";PI*6A
 ```
 
 **Sample Procedure:** picalc
@@ -2993,13 +2994,13 @@ DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
 CALCULATE=FORMULA
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=0 TO 100
 CALCULATE=CALCULATE+FORMULA
 POSITION=INT(SIN(CALCULATE)*10+16)
 PRINT TAB(POSITION); "*"
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 ```
 
@@ -3611,7 +3612,7 @@ SHELL “TMODE –PAUSE”
 FOR T=1 TO 100
 ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
-SHELL “TMODE PAUSE”
+SHELL “TMODE PAU=1”
 END
 10  PRINT USING “S10^”,”*” \ RETURN
 20  PRINT USING “S10^”,”**” \ RETURN
@@ -3889,7 +3890,7 @@ IF SGN(SIN(CALCULATE))>0 THEN
 PRINT TAB(POSITION); “*”
 ENDIF
 NEXT T
-SHELL “TMODE PAUSE”
+SHELL “TMODE PAU=1”
 END
 ```
 
@@ -4055,13 +4056,13 @@ DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
 CALCULATE=FORMULA
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=0 TO 200
 CALCULATE=CALCULATE+SQ(FORMULA)
 POSITION=INT(SIN(CALCULATE)*12+16)
 PRINT TAB(POSITION); "*"
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 SQR/SQRT Returns the square root of a number
 **Syntax:** SQR(number)
@@ -4092,13 +4093,13 @@ DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=PI/15
 CALCULATE=FORMULA
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=0 TO 200
 CALCULATE=CALCULATE+SQRT(FORMULA).
 POSITION=INT(SIN(CALCULATE)*12+16)
 PRINT TAB(POSITION); "*"
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 STEP Establishes the size of increments in a FOR loop
 **Syntax:** FOR variable = init val TO end val [STEP value] [procedure statements] NEXT variable
@@ -4365,13 +4366,13 @@ DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
 CALCULATE=FORMULA
-SHELL "TMODE -PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=0 TO 200
 CALCULATE=CALCULATE+SQ(FORMULA)
 POSITION=INT(SIN(CALCULATE)*12+16)
 PRINT TAB(POSITION); "*"
 NEXT T
-SHELL "TMODE PAUSE"
+SHELL "TMODE PAU=1"
 END
 ```
 
@@ -4828,14 +4829,13 @@ END
 
 ## XOR: Returns the exclusive OR of two values
 
-**Syntax:** operandl XOR operand2
+**Syntax:** operand1 XOR operand2
 
 **Function:** Performs the logical exclusive OR operation on two or more values, returning a value of either TRUE or FALSE.
 
 **Parameters:**
 
-operandl: Boolean values or expressions (that result in values of True or False).
-operand2
+operand1, operand2: Boolean values or expressions (that result in values of True or False).
 
 **Examples:**
 
