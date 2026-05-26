@@ -3474,8 +3474,10 @@ END
 ## REM: Inserts remarks in a procedure
 
 **Syntax:** REM [text]
-(* [text][*)]
-**Function:** Inserts remarks inside a procedure. Basic09 ignores these remarks; they serve only to document a procedure and its functions. Use remarks to title a procedure, show its creation date, show the name of the programmer, or to explain particular features and operations of a procedure.
+
+**Function:** Inserts remarks inside a procedure.
+
+Basic09 ignores these remarks; they serve only to document a procedure and its functions. Use remarks to title a procedure, show its creation date, show the name of the programmer, or to explain particular features and operations of a procedure.
 
 **Parameters:**
 
@@ -3485,9 +3487,8 @@ Text: Comments you want to include within a procedure Notes: You can insert rema
 
 ```text
 REM this is a comment
-```
-
 (* Insert text between parentheses and asterisks*) (* or use only one parenthesis and asterisk
+```
 
 **Sample Procedure:** copydir
 
@@ -3496,9 +3497,9 @@ This procedure uses the various forms of REM to explain its operations.
 ```text
 REM Use this program with the
 (* GET sample program to *)
-(* create a file of directory*)
-(* filenames, then copy they*)
-(* files to another directory*)
+(* create a file of directory *)
+(* filenames, then copy they  *)
+(* files to another directory *)
 DIM PATH,T,COUNT:INTEGER; FILE,JOH,DIRNAME:STRING
 OPEN #PATH,"dirfile":READ                (* open the file
 INPUT "Name of new directory...",DIRNAME (* get the directory
@@ -3509,21 +3510,24 @@ READ #PATH,FILE                          (* get a filename
 JOB=FILE+" "+DIRNAME+"/"+FILE            (* create the COPY syntax
 ON ERROR GOTO 10
 PRINT "COPY "; JOB                       (* display the operation
-SHELL "COPY "+JOB ( copy the file
-10  0N ERROR
+SHELL "COPY "+JOB                        (* copy the file
+10  0N ERROR  
 ENDWHILE
 CLOSE #PATH
 END
-REPEAT/UNTIL Establish a loop/Terminates on specific condition
-**Syntax:** REPEAT
-Procedure lines
 ```
+
+## REPEAT/UNTIL Establish a loop/Terminates on specific condition
+
+**Syntax:** REPEAT
 
 ```text
 UNTIL expression
 ```
 
-**Function:** Establishes a loop that executes the encompassed procedure lines until the result of the expression following UNTIL is true. Because the loop is tested at the bottom, the lines within the loop are executged at least once.
+**Function:** Establishes a loop that executes the encompassed procedure lines until the result of the expression following UNTIL is true.
+
+Because the loop is tested at the bottom, the lines within the loop are executged at least once.
 
 **Parameters:**
 
@@ -3533,16 +3537,10 @@ expression: A Boolean expression (returns either True or False). Procedure State
 
 ```text
 REPEAT
-```
-
-```text
 COUNT = COUNT+1
 UNTIL COUNT > 100
 INPUT X,Y
 REPEAT
-```
-
-```text
 X = X-1
 Y = Y-1
 UNTIL X<1 OR Y<0
@@ -3552,7 +3550,7 @@ UNTIL X<1 OR Y<0
 
 The procedure sorts a disk file. In this case, it is written to sort the disk file created by the GET sample program__a directory listing. It uses a REPEAT/UNTIL loop to compare a string in the file with the first string in the file. If the first string is greater than the comparison string, the procedure swaps them.
 
-**Procedure: dirsort**
+**Procedure:** dirsort
 
 ```text
 DIM BTEMP:BOOLEAN; TEMP,FILES(125):STRTING; TOP,BOTTOM,M,N:INTEGER
@@ -3570,7 +3568,7 @@ ENDWHILE
 TOP=T
 BOTTOM=1
 PRINT "SORTING: ";
-10  N=BOTTOM
+10 N=BOTTOM
 M=TOP
 PRINT ".";
 LOOP
@@ -3581,9 +3579,6 @@ UNTIL NOT(BTEMP)
 N=N-1
 EXITIF N=M THEN
 ENDEXIT
-```
-
-```text
 TEMP=FILES(M)
 FILES(M)=FILES(N)
 FILES(N)=TEMP
@@ -3598,9 +3593,6 @@ FILES(N))=FILES(TOP)
 FILES(TOP)=TEMP
 ENDIF
 ENDIF
-```
-
-```text
 IF BOTTOM<N-1 THEN
 TOP=N-1
 GOTO 10
@@ -3627,11 +3619,11 @@ END
 
 **Function:** Sets the pointer for the READ command to the specified line number. RESTORE without a line number sets the data pointer to the first data statement in the procedure.
 
-Paramenter: linenumber The line number of the DATA items you want READ to access.
+**Paramenter:**
 
-```text
+linenumber: The line number of the DATA items you want READ to access.
+
 READ assigns the items in a DATA statement to variable storage. When you read an item, the pointer automatically advances to the next item. Using RESTORE you can skip backwards or forwards to data items at a specific line number.
-```
 
 **Examples:**
 
