@@ -1,51 +1,3 @@
-BASIC09 is made of keywords (functions and statements) that you use, with their parameters, to instruct the computer to perform certain operations. This chapter is a complete reference for all of BASIC09's keywords.
-
-## Keyword Format
-
-The reference to each keyword is organized in this manner: The keyword. The proper syntax (spelling and form) for using the keyword. A brief description of the keyword's purpose or effect. Descriptions of any parameters or arguments for the keyword. Notes about special features or requirements of the keyword, when appropriate. One or more examples for using the keyword. One or more sample procedures.
-
-This format can vary slightly, depending on the complexity of each keyword. For instance, some keywords require parameters or arguments, and others do not. Some keywords are self explanatory and do not require a sample procedure.
-
-## The Syntax Line
-
-The second line in each command or keyword reference is the syntax line. This line uses keyword constants and keyword Variables to show you how to construct a command line. Constants are words, numbers, or symbols that you type exactly as they appear. Variables are words that only represent the actual words, numbers, or symbols that you must supply for the command. All variables are italic. When you see an italicized word, you know that you must supply some other word, name, symbol, or value in place of that word. If a word, symbol, or value is not italicized, type it exactly the way it appears in the syntax line.
-
-The syntax line also uses symbols to help you understand how to construct a command line. These symbols are: [ ] Words, names, value, or symbols contained between right and left brackets are optional. You can use them or not, depending on what you want to accomplish with the command.
-
-… Ellipsis indicates that the last parameter can be repeated.
-
-The following syntax line for DELETE requires only one parameter, the variable pathname.
-
-```text
-DELETE "pathname"
-```
-
-If you wanted to delete a file named "test" from the ROOT directory of drive /D1, this syntax line tells you that you must type:
-
-```text
-DELETE "/d1/test"
-```
-
-Other syntax lines are more complex, such as the line for CREATE:
-
-```text
-CREATE *path,"pathlist" [accessmode)
-[+access mode][+...]
-```
-
-
-This line tells you how to create a path to a file or device. Because the number symbol (#) is not italicized, you type it after the blank space following the keyword. However, path,pathlist, and access mode are all italicized. You must replace them with other names or values. The access mode variable is contained within brackets. This tells you that it is optional. You can include an access mode, or not. If you don't, BASIC09 opens the path in the Update Mode. The second access mode shows that the command allows two access mode parameters, preceded by a plus symbol. The ellipsis shows that you can have even more access mode parameters. Other syntax lines show that no parameters are required, such as:
-
-This command returns the current date. There is nothing it requires, and you can do nothing else with it.
-
-```text
-DATE$
-```
-
-## Sample Programs
-
-The sample programs in this chapter are complete. That is, you can type them, run them, and get a result. The procedures let you see the syntax and form of a command, as well as showing you how it might be used in a program. Because the programs are executable, the manual shows unformatted listings (without relative address, indented control structures, and so on). This helps. eliminate confusion for you when you type the program. You can type it exactly as it appears, exit the editor, and run the procedure.
-
 ## ABS: Return absolute value
 
 **Syntax:** ABS(number)
@@ -121,6 +73,7 @@ The procedure calculates the arccosine of a value you type and expresses the res
 **Syntax:** ADDR(name)
 
 **Function:** Returns the absolute location in a process's address space of the variable, array, or data structure assigned to name. The address returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
+
 For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
 
 **Parameters:**
@@ -152,15 +105,13 @@ This procedure uses ADDR to tell you the memory location of the variable that st
 
 ## AND: Performs a logical AND operation
 
-
 **Syntax:** operandl AND operand2
 
 **Function:** Performs the logical AND operation on two or more values, returning a value of either TRUE or FALSE.
 
-
 **Parameters:**
 
-operandl Can be either numeric or string values. operand2
+operand1, operand2: Can be either numeric or string values.
 
 **Examples:**
 
@@ -172,7 +123,6 @@ PRINT A$="YES" AND H$="YES"
 **Sample Procedure:** policy
 
 The following program calculates an insurance premium rate that is based on the answers to some lifestyle questions. Every time you press E, the premium rate goes up. The procedure uses AND to increase the rate by two percent if you both smoke and drink.
-
 
 ```text
   DIM POLICY-VALUE,RATE:REAL
@@ -194,16 +144,14 @@ The following program calculates an insurance premium rate that is based on the 
 
 ## ASC: Returns ASCII code
 
-
 **Syntax:** ASC (string)
 
 **Function:** Returns the ASCII code for the first character of string.
 ASC returns the value as a decimal number. If string is null (contains no characters) BASIC09 returns Error 67 (Illegal Argument).
 
-
 **Parameters:**
 
-string Any string type variable or constant.
+string: Any string type variable or constant.
 
 **Examples:**
 
@@ -215,7 +163,6 @@ x = ASC(A$)
 **Sample Procedure:** hexcheck
 
 The following procedure determines whether the first character you enter is a hexadecimal digit. To do this, it gets the ASCII value of the character and compares it to the ranges for characters between 1 and 0 and A and F.
-
 
 ```text
   DIM A:INTEGER
@@ -234,15 +181,13 @@ The following procedure determines whether the first character you enter is a he
 
 ## ASN: Returns arcsine
 
-
 **Syntax:** ASN(number)
 
 **Function:** Calculates the arcsine of number. ASN expresses its result in radians unless you specify otherwise (see DEG).
 
-
 **Parameters:**
 
-number The number for which you want to calculate the arcsine.
+number: The number for which you want to calculate the arcsine.
 
 **Examples:**
 
