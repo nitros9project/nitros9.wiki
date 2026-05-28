@@ -14,17 +14,17 @@ any size or complexity. Its main features are:
 * Full support for modular ROMed software.
 
 This guide provides the necessary information to install,
-maintain, expand, and develop write assembly-language software for OS-9 systems.
+maintain, expand, and develop assembly-language software for OS-9 systems.
 It assumes that the reader is familiar with the 6809 architecture,
 instruction set, and assembly language.
 
 ## History and design philosophy
 
-OS-9 Level One is one of the products of the BASIC09 Advanced 6809
+OS-9 Level One is one of the products of the Basic09 Advanced 6809
 Programming Language development effort undertaken by Microware and
 Motorola from 1978 to 1980. During the course of the project it became
 evident that a fairly sophisticated operating system would be required
-to support BASIC09 and similar high-performance 6809 software.
+to support Basic09 and similar high-performance 6809 software.
 
 OS-9's design was modeled after Bell Telephone Laboratories' UNIX
 operating system, which is becoming widely recognized as a standard for
@@ -104,7 +104,7 @@ particular application):
 -   6809 CPU
 
 -   24K Bytes RAM Memory for Assembly Language Development. 40K Bytes
-    RAM Memory for High Level Languages such as BASIC09 (RAM must be
+    RAM Memory for High Level Languages such as Basic09 (RAM must be
     contiguous from address $0000 upward)
 
 -   4K Bytes of ROM: 2K must be addressed at $F800 - $FFFF, the other
@@ -174,10 +174,10 @@ OS-9 system.
 ```
 *OS-9 component module organization*
 
-Notice that the diagram on the previous page indicates a multilevel
+Notice that the diagram above indicates a multilevel
 organization.
 
-The first level is the kernel (`krn` / `krnp2`) and the `clock` modules. The kernel provide
+The first level is the kernel (`krn` / `krnp2`) and the `clock` modules. The kernel provides
 basic system services such as multitasking, memory management, and links
 all other system modules. The `clock` module is a software handler for the
 specific real-time-clock hardware. `init` is an initialization table used
@@ -185,7 +185,7 @@ by the kernel during system startup. It specifies initial table sizes,
 initial system device names, etc.
 
 The second level is the input/output manager (`ioman`). It provides common
-processing all I/O operations. It is required if any OS-supported I/O is
+processing for all I/O operations. It is required if any OS-supported I/O is
 to be performed.
 
 The third level is the file manager. File managers perform I/O
@@ -198,13 +198,13 @@ classes of devices not covered by `scf` or `rbf`.
 
 The fourth level is the device driver. Device drivers handle basic
 physical I/O functions for specific I/O controller hardware. Standard
-OS-9 systems are typically supplied with a disk driver, a ACIA driver
+OS-9 systems are typically supplied with a disk driver, an ACIA driver
 for terminals and serial printers, and a PIA driver for parallel
 printers. Many users add customized drivers of their own design or
 purchased from a hardware vendor.
 
 The fifth level is the device descriptor. These modules are small
-tables that are associate specific I/O ports with their logical names,
+tables that associate specific I/O ports with their logical names,
 and the port's device driver and file manager. They also contain the
 physical address of the port and initialization data. By use of device
 descriptors, only one copy of each driver is required for each specific
@@ -243,7 +243,7 @@ The kernel's main functions are:
 
 Notice that input/output functions are not included in the list above;
 this is because the kernel does not directly process them. The kernel
-passes I/O service requests directly to`ioman`) module for processing.
+passes I/O service requests directly to `ioman` module for processing.
 
 After a hardware reset, the kernel will initialize the system which
 involves: locating ROMs in memory, determining the amount of RAM
@@ -409,7 +409,7 @@ New processes are created when an existing process executes a
 program module (called the **primary module**) that the new process is to
 initially execute. OS-9 first attempts to find the module in the module
 directory, which includes the names of all program modules already
-present in memory. If the module cannot be found there. OS-9 usually
+present in memory. If the module cannot be found there, OS-9 usually
 attempts to load into memory a mass-storage file using the requested
 module name as a file name.
 
@@ -497,8 +497,7 @@ activated, the ages of all other processes are incremented.
 Upon conclusion of the currently executing process' time slice, the
 scheduler selects the process having the highest age to be executed
 next. Because the queue is kept sorted by age, this process will be at
-the bead of the queue. At this time the ages of all other active
-processes are incremented (ages are never incremented beyond 255).
+the head of the queue. At this time the ages of all other activeprocesses are incremented (ages are never incremented beyond 255).
 
 An exception is newly-active processes that were previously deactivated
 while they were in the system state. These processes are noted and given
@@ -606,7 +605,7 @@ are not normally used by OS-9 and point to RTI instructions.
 A secondary vector table located at $FFE0 contains the addresses of the
 routines that the RAM vectors are initialized to. They may be used when
 it is necessary to restore the original service routines after altering
-the RAM vectors. On the next page are the definitions of both the actual
+the RAM vectors. Below are the definitions of both the actual
 hardware interrupt vector table, and the secondary vector table:
 
 | **VECTOR** | ADDRESS |  |
@@ -643,7 +642,7 @@ includes a sophisticated polling system that automatically identifies
 the source of the interrupt and dispatches to its associated
 user-defined service routine. The information required for IRQ polling
 is maintained in a data structure called the **IRQ polling table**. The
-table has a 9-byte entry for each possible IRQ-generatinq device. The
+table has a 9-byte entry for each possible IRQ-generating device. The
 table size is static and defined by an initialization constant in the
 System Configuration Module.
 
@@ -690,7 +689,7 @@ The device's static storage address and service routine address is read
 from the table and executed.
 
 > [!NOTE]
-> The interrupt service routine should terminate with an an *RTS*, not an
+> The interrupt service routine should terminate with an *RTS*, not an
 > RTI instruction.
 
 Entries can be made to the IRQ polling table by use of a special OS-9
@@ -724,16 +723,16 @@ subroutines.
 Each module has three parts; a module header, module body and a
 cyclic-redundancy-check (CRC) value. The header contains information
 that describes the module and its use. This information includes: the
-modules size, its type (machine language. BASIC09 compiled code, etc);
+module's size, its type (machine language, Basic09 compiled code, etc);
 attributes (executable, reentrant, etc), data storage memory
 requirements, execution starting address, etc. The CRC value is used to
 verify the integrity of a module.
 
 There are several different kinds of modules, each type having a
 different usage and function. Modules do not have to be complete
-programs, or even 6809 machine language. They may contain BASIC09
+programs, or even 6809 machine language. They may contain Basic09
 I-code, constants, single subroutines, subroutine packages, etc. The
-main requirements are that modules do not modify themselves arid that
+main requirements are that modules do not modify themselves and that
 they be position-independent so OS-9 can load or relocate them wherever
 memory space is available. In this respect, the module format is the
 OS-9 equivalent of load records used in older-style operating systems.
@@ -742,19 +741,20 @@ OS-9 equivalent of load records used in older-style operating systems.
 
 At the beginning (lowest address) of the module is the module header,
 which can have several forms depending on the module's usage. OS-9
-family software such as BASIC09, Pascal, C, the assembler, and many
+family software such as Basic09, Pascal, C, the assembler, and many
 utility programs automatically generate modules and headers. Following
 the header is the program/constant section which is usually pure code.
 The module name string is included somewhere in this area. The last
 three bytes of the module are a three-byte Cyclic Redundancy Check (CRC)
 value used to verify the integrity of the module.
 
+```
   MODULE HEADER
 
   PROGRAM OR CONSTANTS
 
   CRC
-
+```
 
 The 24-bit CRC is performed over the entire module from the first byte
 of the module header to the byte just before the CRC itself. The CRC
@@ -775,7 +775,7 @@ The first nine bytes of all module headers are identical:
 | **$4,$5** | Offset to Module Name. The address of the module name string relative to the start (first sync byte) of the module. The name string can be located anywhere in the module and consists of a string of ASCII characters having the sign bit set on the last character. |
 | **$6** | Module type/language type. |
 | **$7** | Attributes/revision level. |
-| **$8** | Header Check. The one's compliment of (the vertical parity (exclusive OR) of) the previous eight bytes. |
+| **$8** | Header Check. The one's complement of (the vertical parity (exclusive OR) of) the previous eight bytes. |
 
 ### Type/language byte
 
@@ -1045,7 +1045,7 @@ hardware and load another device descriptor. Device descriptors can be
 in ROM or loaded into RAM from mass-storage files while the system is
 running.
 
-The diagram on the next page illustrates the device descriptor module
+The diagram below illustrates the device descriptor module
 format.
 
 ```
@@ -1125,7 +1125,7 @@ universally for all file managers and device drivers, as shown below.
 | **PD.DEV** | $03 | 2 | Address of associated device table entry |
 | **PD.CPR** | $05 | 1 | Requester's process ID |
 | **PD.RGS** | $06 | 2 | Caller's MPU register stack address |
-| **PD.BUF** | $08 | 2 | Address of 236-byte data buffer (if used) |
+| **PD.BUF** | $08 | 2 | Address of 256-byte data buffer (if used) |
 | **PD.FST** | $0A | 22 | Defined by file manager |
 | **PD.OPT** | $20 | 32 | Reserved for GETSTAT/SETSTAT options |
 
@@ -1226,9 +1226,8 @@ number of bytes in this sector which are actually used in the map.
 
 Each bit in the map corresponds to a cluster of sectors on the disk. The
 number of sectors per cluster is specified by the `DD.BIT` variable in
-the identification sector, and is always an integral power of two, i,e.,
-1, 2, 4, 8, 16, etc. There are a maximum of 4096 bits in the map, so
-media such as double-density double-sided floppy disks and hard disks
+the identification sector, and is always an integral power of two, i.e.,
+1, 2, 4, 8, 16, etc. There are a maximum of 4096 bits in the map, somedia such as double-density double-sided floppy disks and hard disks
 will use a cluster size of two or more sectors. Each bit is cleared if
 the corresponding cluster is available for allocation, or set if the
 sector is already allocated, non-existent, or physically defective. The
@@ -1284,7 +1283,7 @@ before writing any other data.
 
 Disk directories are files that have the `D` attribute set. Directory
 files contain an integral number of directory entries each of which can
-bold the name and LSN of a single regular or directory file.
+hold the name and LSN of a single regular or directory file.
 
 Each directory entry is 32 bytes long, consisting of 29 bytes for the
 file name followed by a three byte logical sector number of the file's
@@ -1317,14 +1316,14 @@ Universal section (same for all file managers):
 
 | **Name** | Addr | Size | Description |
 | --- | --- | --- | --- |
-| **PD.SMF** | $0A | 1 | State flags (see next page) |
+| **PD.SMF** | $0A | 1 | State flags (see below) |
 | **PD.CP** | $0B | 4 | Current logical file position (byte addr) |
 | **PD.SIZ** | $0F | 4 | File size |
 | **PD.SBL** | $13 | 3 | Segment beginning logical sector number |
 | **PD.SBP** | $16 | 3 | Segment beginning physical sector number |
 | **PD.SSZ** | $19 | 2 | Segment size |
 | **PD.DSK** | $15 | 2 | Disk ID (for internal use only) |
-| **PD.DTB** | $lD | 2 | Address of drive table |
+| **PD.DTB** | $1D | 2 | Address of drive table |
 
 `rbf` option section definitions (copied from device descriptor):
 
@@ -1618,7 +1617,7 @@ parameters.
 
 | **NAME** | READ |
 | --- | --- |
-| **INPUT** | (U) = ADDRESS OF THE DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF THE PATH DESCRIPTOR<br>(B) = NSB OF DISK LOGICAL SECTOR NUMBER<br>(X) = LSB's OF DISK LOGICAL SECTOR NUMBER |
+| **INPUT** | (U) = ADDRESS OF THE DEVICE STATIC STORAGE<br>(Y) = ADDRESS OF THE PATH DESCRIPTOR<br>(B) = MSB OF DISK LOGICAL SECTOR NUMBER<br>(X) = LSB's OF DISK LOGICAL SECTOR NUMBER |
 | **OUTPUT** | SECTOR IS RETURNED IN THE SECTOR BUFFER |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 | **FUNCTION** | READ A 256 BYTE SECTOR |
@@ -1670,7 +1669,7 @@ to the corresponding drive table as follows:
 Write the sector buffer (256 bytes) to the disk. Below are the things
 that a disk driver must do:
 
-1\. Get the sector buffer address from `PD.BUF in the path descriptor.
+1\. Get the sector buffer address from `PD.BUF` in the path descriptor.
 
 2\. Get the drive number from `PD.DRV` in the path descriptor.
 
@@ -1697,7 +1696,7 @@ verified.
 NOTE 2: Use the drive number (`PD.DRV`) to compute the offset to the
 corresponding drive table as shown for the READ routine.
 
-### NAME: GETSTA PUTSTA
+### NAME: GETSTA/PUTSTA
 
 | **NAME** | GETSTA/PUTSTA |
 | --- | --- |
@@ -1759,7 +1758,7 @@ writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) serv
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
 
 Although this routine is not included in the device driver module branch
-table and is not called directly by `rbf`, it is an key routine in
+table and is not called directly by `rbf`, it is a key routine in
 interrupt-driven device drivers. Its function is to:
 
 1\. Service device interrupts.
@@ -1772,11 +1771,11 @@ indeed occurred.
 
 > [!NOTE]
 > When the IRQ service routine finishes servicing an interrupt it
-> must clear the array and exit with an RTS instruction.
+> must clear the carry and exit with an RTS instruction.
 
 ### NAME: `BOOT` (Bootstrap Module)
 
-| **NAME** | TERM |
+| **NAME** | BOOT |
 | --- | --- |
 | **INPUT** | None |
 | **OUTPUT** | (U) = Size of the bootfile (in bytes)<br>(X) = Address where the bootfile was loaded in memory |
@@ -1884,7 +1883,7 @@ If `PD.DEL` \<\> 0, `scf` will recognize `PD.DEL` the delete line character
 `PD.DLO` = 0, or echo CR/LF if `PD.DLO` \<\> 0.
 
 `PD.EOR` defines the end of record character. This is the last character
-an each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and terminates the output
+on each line entered ([I$ReadLn](#ireadln---read-a-text-line-with-editing)), and terminates the output
 ([I$WritLn](#iwritln---write-line-of-text-with-editing)) when this character is sent. Normally `PD.EOR`
 will be set to $0D. If it is set to zero, `scf`'s [I$ReadLn](#ireadln---read-a-text-line-with-editing)
 will NEVER terminate, unless an EOF occurs.
@@ -1907,15 +1906,13 @@ input for [I$ReadLn](#ireadln---read-a-text-line-with-editing).
 
 If `PD.INT` \<\> 0, and is received on input, a keyboard interrupt signal
 is sent to the last user of this path. Also it will terminate the
-current I/O request (it any) with an error identical to the keyboard
-interrupt signal code. This location normally is set to a [
-+control+C]{.keycombo} character.
+current I/O request (if any) with an error identical to the keyboard
+interrupt signal code. This location normally is set to a Ctrl-C character.
 
 If `PD.QUT` \<\> 0, and is received on input, a keyboard abort signal is
 sent to the last user of this path. Also it will terminate the current
 I/O request (if any) with an error code identical to the keyboard
-interrupt signal code. This location is normally set to a [
-+control+Q]{.keycombo} character.
+interrupt signal code. This location is normally set to a Ctrl-Q character.
 
 If `PD.OVF` \<\> 0, It is echoed when [I$ReadLn](#ireadln---read-a-text-line-with-editing) has satisfied
 its input byte count without finding a `PD.EOR` character.
@@ -2053,7 +2050,7 @@ identical I/O controllers. For each incarnation of the driver, `ioman`
 will allocate a static storage area for that device. The size of the
 storage area is given in the device driver module header. Some of this
 storage area will be used by `ioman` and `scf`, the device driver is free
-to use the remainder in any way (typically as variables and butters).
+to use the remainder in any way (typically as variables and buffers).
 This static storage is defined as:
 
 | **OFFSET** |  | ORG 0 |  |
@@ -2062,15 +2059,15 @@ This static storage is defined as:
 | **$1** | V.PORT | RMB 2 | DEVICE BASE ADDRESS |
 | **$3** | V.LPRC | RMB 1 | LAST ACTIVE PROCESS ID |
 | **$4** | V.BUSY | RMB 1 | ACTIVE PROCESS ID (0 NOT BUSY) |
-| **$5** | V. WAKE | RMB 1 | PROCESS ID TO REAWAKEN |
+| **$5** | V.WAKE | RMB 1 | PROCESS ID TO REAWAKEN |
 | **$6** | V.TYPE | RMB 1 | DEVICE TYPE OR PARITY |
 | **$7** | V.LINE | RMB 1 | LINES LEFT TILL END OF PAGE |
 | **$8** | V.PAUS | RMB 1 | PAUSE REQUEST (0 = NO PAUSE) |
 | **$9** | V.DEV2 | RMB 2 | ATTACHED DEVICE STATIC STORAGE |
-| **$B** | V. INTR | RMB 1 | INTERRUPT CHARACTER |
+| **$B** | V.INTR | RMB 1 | INTERRUPT CHARACTER |
 | **$C** | V.QUIT | RMB 1 | QUIT CHARACTER |
 | **$D** | V.PCHR | RMB 1 | PAUSE CHARACTER |
-| **$E** | V. ERR | RMB 1 | ERROR ACCUMULATOR |
+| **$E** | V.ERR | RMB 1 | ERROR ACCUMULATOR |
 | **$F** | V.SCF | EQU . | END OF scf DEFINITIONS |
 
 `V.PAGE`, `V.PORT` These three bytes are defined by `ioman` to be the 24 bit
@@ -2129,7 +2126,7 @@ reported later when `scf` calls one of the device driver routines.
 
 As with all device drivers. `scf` device drivers use a standard
 executable memory module format with a module type of "device driver"
-(CODE $5). The execution offset address in the module header points to
+(CODE $E). The execution offset address in the module header points to
 a branch table that has six three byte entries. Each entry is typically
 a LBRA to the corresponding subroutine. The branch table is as follows:
 
@@ -2188,7 +2185,7 @@ device to complete I/O. If so, the IRQ service routine should send a
 wakeup signal to it.
 
 > [!NOTE]
-> Data buffers are *not* automatically allocated. It any are used, they should be defined in the device's static storage area.
+> Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage area.
 
 ### NAME: WRITE
 
@@ -2200,17 +2197,17 @@ wakeup signal to it.
 | **FUNCTION** | OUTPUT A CHARACTER |
 
 This routine places a data byte into an output buffer and enables the
-device output interrupts. It the data buffer is already full, this
+device output interrupts. If the data buffer is already full, this
 routine should copy its process ID from `V.BUSY` into `V.WAKE` and then put
 itself to sleep.
 
 Later when the IRQ service routine transmits a character and makes room
 for more data in the buffer, it will check `V.WAKE` to see if there is a
-process waiting for the device to complete I/O. It there is, it will
+process waiting for the device to complete I/O. If there is, it will
 send a wake up signal to that process.
 
 > [!NOTE]
-> This routine must ensure that the IRQ service routine will start up when data is placed into the buffer. After an interrupt is generated the IRQ service routine will continue to transmit data until the data butter is empty, and then it will disable the device's `ready to transmit` interrupts.
+> This routine must ensure that the IRQ service routine will start up when data is placed into the buffer. After an interrupt is generated the IRQ service routine will continue to transmit data until the data buffer is empty, and then it will disable the device's `ready to transmit` interrupts.
 
 > [!NOTE]
 > Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage.
@@ -2247,7 +2244,7 @@ may be used to access any particular value in the register packet:
 | **$8** | R$U       R | MB        2 | U | REGISTER |
 | **$A** | R$PC      R | MB        2 | P | ROGRAM COUNTER |
 
-### NAME. TERM
+### NAME: TERM
 
 | **NAME** | TERM |
 | --- | --- |
@@ -2347,7 +2344,7 @@ Programs executed as processes (by [F$Fork](#ffork---create-a-new-process) and
 memory area for variables, stacks, and data structures at
 execution-time. The addresses cannot be determined or specified ahead of
 time. However, a minimum size for this area is specified in the
-program's module header. Again, thanks to the 6809's full compliment
+program's module header. Again, thanks to the 6809's full complement
 of addressing modes this presents no problem to the OS-9 programmer.
 
 When the program is first entered, the Y register will have the address
@@ -2442,7 +2439,7 @@ entered (they are inherited from the parent process). Programs should
 *not* close these paths except under very special circumstances.
 
 Standard I/O paths are always assigned path numbers zero, one, and two,
-as down below:
+as shown below:
 
 Path 0 - Standard Input. Analogous to the keyboard or other main data
 input source.
@@ -2520,7 +2517,7 @@ page as an example of assembly language programming.
 Thanks to OS-9's modular structure, it is easily portable to almost any
 6809-based computer, and in fact it has been installed on an incredible
 variety of hardware. Usually only device driver and device descriptor
-modules need by rewritten or modified for the target system's specific
+modules need to be rewritten or modified for the target system's specific
 hardware devices. The larger and more complex kernel and file manager
 modules almost never need adaptation.
 
@@ -2576,10 +2573,10 @@ The first step in designing a ROM-based system is to select which OS-9
 modules to include in ROM. The following checklist is designed to help
 you do so:
 
-a.  Include `krnp2`, `krnp2`, `sysgo`, and `init`. These modules are required in
+a.  Include `krn`, `krnp2`, `sysgo`, and `init`. These modules are required in
     any OS-9 system.
 
-b.  If the target system is perform any I/O or interrupt functions
+b.  If the target system is to perform any I/O or interrupt functions
     include `ioman`.
 
 c.  If the target system is to perform I/O to character-oriented I/O
@@ -2601,7 +2598,7 @@ e.  If the target system requires multiprogramming, time-of-day, or
     started,. You may want to ROM the `setime` command, or have `sysgo`
     start the clock.
 
-f.  It the target system will receive commands manually, or if any
+f.  If the target system will receive commands manually, or if any
     application program uses Shell functions, include the SHELL and
     `sysgo` modules, otherwise include a modified `sysgo` module which calls
     your application program instead of Shell.
@@ -2631,7 +2628,7 @@ begins with the standard header followed by:
 start-up sequence. Its function is threefold:
 
 -   It does additional high-level system initialization, for example,
-    disk system `sysgo` call the shell to process the `Startup` shell
+    disk system `sysgo` calls the shell to process the `Startup` shell
     procedure file.
 
 -   It starts the first user process.
@@ -2652,8 +2649,8 @@ based systems unless it is modified to:
 
 |  |  |
 | --- | --- |
-| **fcs /userpqm/** | (object code module `userpgm`) |
-| **fcs /RunB userpgm/** | (compiled Basie09 program using RunB run-time-only system) |
+| **fcs /userpgm/** | (object code module `userpgm`) |
+| **fcs /RunB userpgm/** | (compiled Basic09 program using RunB run-time-only system) |
 | **fcs /Basic09 userpgm/** | (compiled Basic09 program using Basic09) |
 
 # OS-9 service request descriptions
@@ -2667,7 +2664,7 @@ categories:
     3. I/O requests
 
 System mode function requests are privileged and may be executed only
-while OS-9 is in the system state (when it is processinq another service
+while OS-9 is in the system state (when it is processing another service
 request, executing a file manager, device drivers, etc.). They are
 included in this manual primarily for the benefit of those programmers
 who will be writing device drivers and other system-level applications.
@@ -2790,7 +2787,7 @@ area and registers for the new module.
 ```
 
 Y (top of memory pointer) and U (bottom of memory pointer) will always
-have a values at 256-byte page boundaries. If the parent does not
+have values at 256-byte page boundaries. If the parent does not
 specify a parameter area, Y, X, and SP will be the same, and D will
 equal zero. The minimum overall data area size is one page (256 bytes).
 
@@ -2832,7 +2829,7 @@ set.
 | **OUTPUT** | CRC accumulator is updated |
 | **ERROR OUTPUT** | None |
 
-This service request calculates the CRC (cyclic redundancy count) for
+This service request calculates the CRC (cyclic redundancy check) for
 use by compilers, assemblers, or other module generators. The CRC is
 calculated starting at the source address over byte count bytes, it is
 not necessary to cover an entire module in one call, since the CRC may
@@ -2922,7 +2919,7 @@ The system parses the name string of the new process' "primary
 module" - the program that will initially be executed. Then the system
 module directory is searched to see if the program is already in memory.
 If so, the module is linked to and executed. If not, the name string is
-used as the pathlist of the file which is to loaded into memory. Then
+used as the pathlist of the file which is to be loaded into memory. Then
 the first module in this file is linked to and executed (several modules
 may have been loaded from a single file).
 
@@ -2930,8 +2927,7 @@ The primary module's module header is used to determine the process'
 initial data area size. OS-9 then attempts to allocate a contiguous RAM
 area equal to the required data storage size, (includes the parameter
 passing area, which is copied from the parent process' data area). The
-new process' registers are set up as shown in the diagram on the next
-page. The execution offset given in the module header is used to set the
+new process' registers are set up as shown in the diagram below. The execution offset given in the module header is used to set the
 PC to the module's entry point.
 
 When the shell processes a command line it passes a string in the
@@ -2971,7 +2967,7 @@ area and registers for a newly-created process.
 ```
 
 Y (top of memory pointer) and U (bottom of memory pointer) will always
-have a values at 256-byte page boundaries. If the parent does not
+have values at 256-byte page boundaries. If the parent does not
 specify a parameter area, Y, X, and SP will be the same, and D will
 equal zero. The minimum overall data area size is one page (256 bytes).
 Shell will always pass at least an end of line character in the
@@ -2998,8 +2994,7 @@ will be executed. A signal will abort any process which has not used the
 [F$Icpt](#ficpt---set-up-a-signal-intercept-trap) service request to set a signal trap, and its
 termination status (B register) will be the signal code. Many
 interactive programs will set up an intercept routine to handle keyboard
-abort ([ +controlQ]{.keycombo}), and keyboard interrupt ([
-+controlC]{.keycombo}).
+abort (Ctrl-Q), and keyboard interrupt (Ctrl-C).
 
 The intercept routine is entered asynchronously because a signal may be
 sent at any time (it is like an interrupt) and is passed the following:
@@ -3309,8 +3304,7 @@ request handler routines. This table has the following format:
               !                      !
               !                      !
               +----------------------+
-              !         $80          !   <--- End of table mark
-              +----------------------+
+              !         $80          !   <--- End of table mark              +----------------------+
 
 > [!NOTE]
 > If the sign bit of the function code is set, only the system table will be updated. Otherwise both the system and user tables will be updated. Privileged system service requests may be called only while executing a system routine.
@@ -3482,12 +3476,12 @@ See the [F$Exit](#fexit---terminate-the-calling-process) description for more re
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$All64 |
 | **MACHINE CODE** | 103F 30 |
-| **INPUT** | (X) = Ba se address of page table (zero if the page table has not yet been allocated) |
+| **INPUT** | (X) = Base address of page table (zero if the page table has not yet been allocated) |
 | **OUTPUT** | (A) = Block number<br>(X) = Base address of page table<br>(Y) = Address of block |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 This system mode service request is used to dynamically allocate 64 byte
-blocks of memory by splitting whole pages (256 byte) into tour sections.
+blocks of memory by splitting whole pages (256 byte) into four sections.
 The first 64 bytes of the base page are used as a page table, which
 contains the MSB of all pages in the memory structure. Passing a value
 of zero in the X register will cause the [F$All64](#fall64---allocate-a-64-byte-memory-block) service
@@ -3556,7 +3550,7 @@ state, it is inserted according to its age.
 
 This system mode service request will return the address of a 64 byte
 memory block as described in the [F$All64](#fall64---allocate-a-64-byte-memory-block) service request.
-OS-9 used this service request to find process descriptors and path
+OS-9 uses this service request to find process descriptors and path
 descriptors when given their number.
 
 Block numbers range from 1..N
@@ -3734,9 +3728,9 @@ verify that it is already attached. The device's name string is used to
 search the system module directory to see if a device descriptor module
 with the same name is in memory (this is the name the device will be
 known by). The descriptor module will contain the name of the device's
-file manager, device driver and other related information. It it is
+file manager, device driver and other related information. If it is
 found and the device is not already attached, OS-9 will link to its file
-manager and device driver, and then place their address' in a new
+manager and device driver, and then place their addresses in a new
 device table entry. Any permanent storage needed by the device driver is
 allocated, and the driver's initialization routine is called (which
 usually initializes the hardware).
@@ -3823,7 +3817,7 @@ change the files/devices they correspond to.
 | **ASSEMBLER CALL** | I$Create |
 | **MACHINE CODE** | 103F 83 |
 | **INPUT** | (X) = Address of the pathlist<br>(A) = Access mode<br>(B) = File attributes |
-| **OUTPUT** | (X) = Upd ated past the pathlist (trailing blanks skipped)<br>(A) = Path number |
+| **OUTPUT** | (X) = Updated past the pathlist (trailing blanks skipped)<br>(A) = Path number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Used to create a new file on a multifile mass storage device. The
@@ -3843,7 +3837,7 @@ The access mode parameter passed in register A must be either `WRITE` or
 `UPDATE`. This only affects the file until it is closed; it can be
 reopened later in any access mode allowed by the file attributes (see
 [I$Open](#iopen---open-a-path-to-a-file-or-device)). Files open for `WRITE` may allow faster data
-transfer than `UPDATE`, which sometimes needs to preread setors. These
+transfer than `UPDATE`, which sometimes needs to preread sectors. These
 access codes are defined as given below:
 
     2 = Write only
@@ -3895,7 +3889,7 @@ file must have write permission attributes (public write if not the
 owner), and reside on a multi-file mass storage device. Attempts to
 delete devices will result in error.
 
-The access mode is used to specify the current working directory or me
+The access mode is used to specify the current working directory or the
 current execution directory (but not both) in the absence of a full
 pathlist. If the access mode is read, write, or update, the current data
 directory is assumed. If the access mode is execute, the current
@@ -3932,7 +3926,7 @@ no use) to the typical user. `scf` also uses
 [I$Attach](#iattach---attach-a-new-device-to-the-system)/[I$Detach](#idetach---remove-a-device-from-the-system) to setup its second (echo)
 device.
 
-## I$Dup Duplicate a path
+## I$Dup - Duplicate a path
 
 |  |  |
 | :--- | :--- |
@@ -4035,7 +4029,7 @@ the section of this manual on path descriptors.
 | **SS.ScSiz (code 38):** | Return screen size for COCO (`scf` supported devices only) |
 | --- | --- |
 | **INPUT** | (A) = Path number<br>(B) = Function code 38 |
-| **OUTPUT** | (X) = Wid th of screen in characters. Typically 32 or 80 |
+| **OUTPUT** | (X) = Width of screen in characters. Typically 32 or 80 |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 ## I$MakDir - Make a new directory
@@ -4170,7 +4164,7 @@ After all data in the file has been read, the next
 [I$ReadLn](#ireadln---read-a-text-line-with-editing) service request will return an end of file error.
 
 > [!NOTE]
-> For more information on line editing, see 7.1.
+> For more information on line editing, see the SCF Line Editing section.
 
 ## I$Seek - Reposition the logical file pointer
 
@@ -4320,7 +4314,7 @@ also activated for character-oriented devices such as terminals,
 printers, etc. The line editing refers to auto line feed, null padding
 at end of line, etc.
 
-For more information about line editing, see section 7.1.
+For more information about line editing, see the SCF Line Editing section.
 
 # Memory module diagrams
 
@@ -4356,7 +4350,7 @@ OFFSET
  $0C    |                              |              |
         +------------------------------+              |
  $0D    |                              |              |
-        |  (Add&#39;l optional header      |              |
+        |  (Add'l optional header      |              |
         |   extensions located here    |              |
         |                              |              |
         |  .  .  .  .  .  .  .  .  .   |              |
@@ -4643,7 +4637,7 @@ OFFSET
 | --- | --- |
 | **$0** | Data |
 | **$1** | 6809 Object code |
-| **$2** | BASIC09 I-code |
+| **$2** | Basic09 I-code |
 | **$3** | Pascal P-Code |
 | **$4** | C I-code |
 | **$5** | Cobol I-code |
@@ -4673,7 +4667,7 @@ programming languages or user programs.
 | **$CC** | 204 | DEVICE TABLE FULL - Can't add another device |
 | **$CD** | 205 | ILLEGAL MODULE HEADER - module not loaded because its sync code, header parity, or CRC is incorrect. |
 | **$CE** | 206 | MODULE DIRECTORY FULL - Can't add another module |
-| **$CF** | 207 | MEMORY FULL - Level One: not enough contiquous RAM free. Level Two: process address space full |
+| **$CF** | 207 | MEMORY FULL - Level One: not enough contiguous RAM free. Level Two: process address space full |
 | **$D0** | 208 | ILLEGAL SERVICE REQUEST - System call had an illegal code number |
 | **$D1** | 209 | MODULE BUSY - non-sharable module is in use by another process. |
 | **$D2** | 210 | BOUNDARY ERROR - Memory allocation or deallocation request not on a page boundary. |
@@ -4863,7 +4857,7 @@ in the system may be viewed in this way.
 | **OUTPUT** | (X) = Logical address |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Converts a DAT imaqe block number and block offset to its equivalent
+Converts a DAT image block number and block offset to its equivalent
 logical address.
 
 > [!NOTE]
@@ -4894,7 +4888,7 @@ Builds a temporary DAT image to access the given memory block.
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Deallocated memory from the process' address space.
+Deallocates memory from the process' address space.
 
 > [!NOTE]
 > This is a privileged system mode service request.
@@ -5024,7 +5018,7 @@ inspection.
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | F$GModD |
+| **ASSEMBLER CALL** | F$GModDr |
 | **MACHINE CODE** | 103F 1A |
 | **INPUT** | (X) = 2048 byte buffer pointer |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
@@ -5043,7 +5037,7 @@ inspection.
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Copies a process descriptor into the calling process' buffer for
-inspection There is no way to change data in a process descriptor.
+inspection. There is no way to change data in a process descriptor.
 
 ## F$GProcP - Get process pointer
 
@@ -5175,8 +5169,6 @@ Releases the specified DAT Task number.
 
 ## F$ResTsk - Reserve task number
 
-DAT task number.
-
 |  |  |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$ResTsk |
@@ -5285,11 +5277,11 @@ current address space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SUser Set user ID number
+## F$SUser - Set user ID number
 
 |  |  |
 | :--- | :--- |
-| **ASSEMBLER CALL** | F$SUse |
+| **ASSEMBLER CALL** | F$SUser |
 | **MACHINE CODE** | 103F 1C |
 | **INPUT** | (Y) = desired User ID number |
 | **OUTPUT** | None |
@@ -5307,7 +5299,7 @@ Alters the current user ID to that specified, without error checking.
 | **OUTPUT** | None |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-Locates the module to the module directory, decrements its link count
+Locates the module in the module directory, decrements its link count
 and removes it from the directory if the count reaches zero. Note that
-this call differs from F$UnLink in that the a pointer to module name is
+this call differs from F$UnLink in that a pointer to module name is
 supplied rather than the address of the module header.
