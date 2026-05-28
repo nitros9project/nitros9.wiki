@@ -55,7 +55,7 @@ ACS computes the arccosine of a number in the range -1 to 1 and returns the angl
 ### Examples
 
 ```text
-PRINT ASC(.6561)
+PRINT ACS(.6561)
 ```
 
 ### Sample
@@ -66,7 +66,7 @@ The procedure calculates the arccosine of a value you type and expresses the res
 DEG
 DIM NUM:REAL
 INPUT "Enter a number between -1 and 1",NUM
-PRINT "The arccorsine of "; NUM; " is ---"; ACS(NUM)
+PRINT "The arccosine of "; NUM; " is ---"; ACS(NUM)
 END
 ```
 
@@ -97,7 +97,7 @@ DIM A:INTEGER
 DIM TEST:STRING
 INPUT "Type a String of characters...",TEST
 A=ADDR(TEST)
-PRINT "The String you typed it Stored at address"; A
+PRINT "The String you typed is stored at address"; A
 PRINT "This is what it contains:..."
 FOR T=A TO A+LEN(TEST)
   PRINT CHR$(PEEK(T));
@@ -297,18 +297,18 @@ This procedure determines how many times RND selects each number between 0 and 1
 BASE 0 (* set the array base at 0.
 DIM RND_ARRAY(12),X,R:INTEGER (* dimension array to hold results.
 FOR X=0 TO 11
-  RND-ARRAY(X)=0 (* initialize array elements at zero.
+  RND_ARRAY(X)=0 (* initialize array elements at zero.
 NEXT X
 SHELL "TMODE PAU=0" (* turn off screen pause.
 FOR X=1 TO 1000
   R=RND(11) (* select random number 1000 times.
-  RND-ARRAY(R)=RND-ARRAY(R)+1 (* add 1 to appropriate element,
-  PRINT 1001-X 0 count down from 1000 to 1,
+  RND_ARRAY(R)=RND_ARRAY(R)+1 (* add 1 to appropriate element.
+  PRINT 1001-X (* count down from 1000 to 1.
 NEXT X
-FOR X=0 TO 11 OPRINT "RND selected "; X; " "; RND-ARRAY(X); "times,
- (* display array
+FOR X=0 TO 11
+  PRINT "RND selected "; X; " "; RND_ARRAY(X); " times." (* display array
 NEXT X
-SHELL "TMODE PAU=1" 0 turn scroll lock back on,
+SHELL "TMODE PAU=1" (* turn scroll lock back on.
 END
 ```
 
@@ -340,16 +340,16 @@ BYE
 This procedure calculates the payments and interest of a loan. When it is through, it exits the procedure and Basic09 with a BYE statement.
 
 ```text
-DIM PRIN,LENG.,RATE,MONPAY:REAL
+DIM PRIN,LENG,RATE,MONPAY:REAL
 DIM RESPONSE:STRING[1]
 REPEAT
   PRINT "Amortization Program"
-  DINPUT "How much do you want to borrow?...",PRIN
+  INPUT "How much do you want to borrow?...",PRIN
   INPUT "For how many months?...",LENG
   INPUT "At what interest rate?...",RATE
   A=RATE/1200.
   B=1-1/(1+A)^LENG
-  MONPAY=PRIN*A/H
+  MONPAY=PRIN*A/B
   MONPAY=INT(MONPAY*100+.5)/100
   PRINT "Monthly payments are...$";
   PRINT USING "R12.2<",MONPAY
@@ -471,7 +471,7 @@ WRITE #PATH,"It will be destroyed when this procedure ends."
 CLOSE #PATH
 SHELL "LIST samplefile" (* list the new file.
 CHD ".." (* make the ROOT the data directory.
-SHELL "DEL TEST/samplefile" . (* delete the file.
+SHELL "DEL TEST/samplefile" (* delete the file.
 SHELL "DELDIR TEST" (* delete the directory.
 END
 ```
@@ -508,14 +508,14 @@ SECRETLINE=""
 PRINT "Type a line to code in capital letters..."
 INPUT TEXT (* you type a line,
 FOR T=1 TO LEN(TEXT)
-  CODECHAR=ASC(MIDS(TEXT,T,1)) (* look at each character in line.
+  CODECHAR=ASC(MID$(TEXT,T,1)) (* look at each character in line.
   IF CODECHAR=90 THEN (* is it "Z"? If yes then
     CODECHAR=64 (* make it one less than "A".
   ENDIF
   IF CODECHAR=32 THEN (* is character a space? If yes then
     CODECHAR=31 (* decrease its value by one.
   ENDIF
-  SECRETLINE=SECRETLINE+CHRS(CODECHAR+1) (* add 1 to characters.
+  SECRETLINE=SECRETLINE+CHR$(CODECHAR+1) (* add 1 to characters.
 NEXT T
 PRINT SECRETLINE (* print the secret code.
 END
@@ -559,7 +559,7 @@ When you OPEN or CREATE a file, Basic09 allocates a path number to the variable 
 
 ```text
 CLOSE #FILEPATH, #PRINTERPATH, #TERMPATH
-CLOSE #5, x6, #7
+CLOSE #5, #6, #7
 CLOSE #1 \ (* closes the standard output path *)
 OPEN #PATH,"/T1"    \ (* redirects standard output *)
 ```
@@ -569,7 +569,7 @@ OPEN #PATH,"/T1"    \ (* redirects standard output *)
 This procedure creates a directory named TEST and changes it to the data directory. It then creates a file named Samplefile and writes data to the file. Finally it changes back to the parent directory and deletes Samplefile and TEST.
 
 ```text
-DIM PATH;BYTE
+DIM PATH:BYTE
 SHELL "MAKDIR TEST"
 CHD "TEST"
 CREATE #PATH,"samplefile";WRITE (* create a new file.
@@ -612,7 +612,7 @@ DEG
 INPUT "Enter a number...",NUM
 PRINT "Number", "SINE","COSINE","TAN"
 PRINT
-PRINT ANGLE,SIN(NUM),COS(NUM),TAN(NUM)
+PRINT NUM,SIN(NUM),COS(NUM),TAN(NUM)
 END
 ```
 
@@ -681,7 +681,7 @@ The following rules apply to data items: You must place all string data between 
 To include quotes for string-type data, use consecutive quotation marks, like this:
 
 ```text
-DATA "He said,""go home"" to me".
+DATA "He said,""go home"" to me"
 ```
 
 You can use RESTORE to reset the data pointer. Using RESTORE without an argument resets the pointer to the beginning of the data items. Using RESTORE with a line number, resets the pointer to the first item in the specified line.
@@ -889,7 +889,7 @@ DIM reserves memory and establishes the data type for variables, arrays, and com
 
 You can declare several variables of the same type by separating them with commas. To separate variables of different types, follow each type group with a colon, the type name, and then a semicolon.
 
-Define a maximum length for a string variable by enclosing the length in brackets following the type, like this: DIM name:5tring[25]
+Define a maximum length for a string variable by enclosing the length in brackets following the type, like this: DIM name:STRING[25]
 
 If you do not define a maximum length, Basic09 uses a default length of 32 characters. You can declare a shorter length or a longer length, up to the capacity of Basic09's memory. If you try to extend a string beyond its declared length, or beyond the default length, the system ignores all extra characters. Thus the following:
 
@@ -911,11 +911,11 @@ Arrays can be either of the standard Basic09 type or of a user-defined type. For
 ### Examples
 
 ```text
-DIM logica1:H00LEAN
+DIM logical:BOOLEAN
 DIM a,b,c:INTEGER
 DIM name,address,zip:STRING
 DIM name:STRING[25]; address:STRING[30]; zip: INTEGER
-DIM no1,no2,no3:REAL;no4,noS,no6:INTEGER; no7:BYTE
+DIM no1,no2,no3:REAL;no4,no5,no6:INTEGER; no7:BYTE
 ```
 
 ### Sample
@@ -1042,7 +1042,7 @@ REPEAT
   MONTH=MONTH-YEARS*12
   PRINT " The Term of Your Loan is "; YEARS; " years and "; MONTH; " months."
   INPUT "Calculate another or Quit (C/Q)?...", RESPONSE
-UNTIL RESPONSE<>"C" AND RESPONSE<),"c"
+UNTIL RESPONSE<>"C" AND RESPONSE<>"c"
 END "Goodbye - I hope I helped you."
 ```
 
@@ -1085,7 +1085,7 @@ ENDIF
 ### Parameters
 
 - *condition*: A Boolean expression (produces a result of True or False).
-- *action*: A line number to which the procedure is totransfer execution. Action can also be a program statement. If action is a line number, do not include the ENDIF statement in the IF test.
+- *action*: A line number to which the procedure is to transfer execution. Action can also be a program statement. If action is a line number, do not include the ENDIF statement in the IF test.
 - *secondary*: A program statement.
 - *action*: For more information, see IF/THEN/ELSE/ENDIF.
 
@@ -1191,7 +1191,7 @@ This procedure displays the contents of a file you select. If the file doesn't e
 
 ```text
 DIM READFILE:STRING; A:STRING[80]; PATH:BYTE
-10 INPUT "Type the pathli5t of the file to read...",READFILE
+10 INPUT "Type the pathlist of the file to read...",READFILE
 ON ERROR GOTO 100 (* if an error occurs, skip to line 100.
 OPEN #PATH,READFILE:READ
 WHILE EOF(#PATH)<>TRUE DO
@@ -1201,7 +1201,7 @@ ENDWHILE
 CLOSE #PATH
 END
 100 ERRNUM=ERR (* store the error code in ERRNUM.
-IF ERRNUM=216 THEN (* if file doesn't exist say 5o.
+IF ERRNUM=216 THEN (* if file doesn't exist say so.
   PRINT "I can't find the file...Please try again."
   ON ERROR
   GOTO 10
@@ -1240,7 +1240,7 @@ ENDIF
 This program creates a file named Testl. Before creating the file, it checks to see if it already exists. If the file exists, the procedure deletes it. An error trap catches any error that might occur. To test if the trap works for Error 216, "Pathname not found", the statement ERROR 216 is inserted as the fourth line. After testing the ~ trap to make sure it works, delete this line to use the procedure
 
 ```text
-DIM PATH,ERRNUM:HYTE; RESPONSE:STRING[1]
+DIM PATH,ERRNUM:BYTE; RESPONSE:STRING[1]
 BASE 0
 ON ERROR GOTO 10 (* set error trap
 ERROR 216 (* simulate error
@@ -1310,10 +1310,10 @@ PRINT \ PRINT "You have $"; STAKE; " to play with."
 FOR T=1 TO 8
   READ FRUIT(T)
 NEXT T
-L00P
+LOOP
 FRUIT1=RND(7)+1 \FRUIT2=RND(7)+1 \FRUIT3=RND(7)+1
 PRINT FRUIT(FRUIT1); " "; FRUIT(FRUIT2); " "; FRUIT(FRUIT3)
-IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)= FRUITCFRUIT3) THEN STAKE=STAKE+10
+IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)= FRUIT(FRUIT3) THEN STAKE=STAKE+10
 ELSE
   IF FRUIT(FRUIT1)=FRUIT(FRUIT2) OR FRUIT(FRUIT1)= FRUIT(FRUIT3) OR   FRUIT(FRUIT2)=FRUIT(FRUIT3) THEN
     STAKE=STAKE+ 1
@@ -1395,12 +1395,12 @@ The procedure uses a Boolean variable to store True or False, depending on wheth
 
 ```text
 DIM REPLY,VALUE:BOOLEAN; ANSWER:STRING[1]; QUESTION:STRING[80]
-FOR T-1 TO 5
+FOR T=1 TO 5
   READ QUESTION,VALUE
   PRINT QUESTION
   PRINT "(T) = TRUE              (F) = FALSE"
   PRINT "Select T or F:    ";
-  GET x1,ANSWER
+  GET #0,ANSWER
   IF ANSWER="T" THEN
     REPLY=TRUE
   ELSE
@@ -1413,7 +1413,9 @@ FOR T-1 TO 5
   ENDIF
   PRINT \ PRINT \ PRINT
 NEXT T
-DATA "In computer talk, CPU stands for Central Packaging Unit.", FALSE   DATA "The actual value of 64K is 6SS36 bytes.",TRUE ODATA "The bits in a byte are normally numbered 0 through 7?",TRUE
+DATA "In computer talk, CPU stands for Central Packaging Unit.",FALSE
+DATA "The actual value of 64K is 65536 bytes.",TRUE
+DATA "The bits in a byte are normally numbered 0 through 7.",TRUE
 DATA "Basic09 has four data types.",FALSE
 DATA "The LAND function is a Boolean type operator.",FALSE
 END
@@ -1484,7 +1486,7 @@ This procedure uses FLOAT to produce a real number result of an inch to centimet
 
 ```text
 DIM T: INTEGER; MEASURE:STRING[11]
-FOR T=1 TO 1 0
+FOR T=1 TO 10
   IF T=1 THEN
     MEASURE="centimeter "
   ELSE
@@ -1525,7 +1527,7 @@ statements
 
 ```text
 FOR COUNTER = 1 to 100 STEP.5 \ PRINT COUNTER \ NEXT COUNTER
-FOR X = 1 0 TO 1 STEP -1 \ PRINT X \ NEXT X
+FOR X = 10 TO 1 STEP -1 \ PRINT X \ NEXT X
 FOR TEST = A TO B STEP RATE \ PRINT TEST \ NEXT TEST
 ```
 
@@ -1610,7 +1612,7 @@ EXITIF CHARACTER<=" " OR CHARACTER>"z" THEN
   GOTO 100
 ENDEXIT
 FILENAME=FILENAME+CHARACTER (* build the filename.
-ENDL00P
+ENDLOOP
 100 WHILE NOT(EOF(#PATH)) DO
 GET #PATH,CHARACTER (* check for non-valid filename characters.
 EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN (* check if valid char,   COUNT=COUNT+1
@@ -1623,8 +1625,8 @@ ENDEXIT
 ENDWHILE
 200 CLOSE #PATH
 DELETE "dirfile" (* names are all in array so delete file.
-CREATE OPATH,"dirfile":WRITE (* create the file again.
-FOR T-1 TO COUNT
+CREATE #PATH,"dirfile":WRITE (* create the file again.
+FOR T=1 TO COUNT
   WRITE #PATH,FILES(T) (* fill the file with individual filenames.
 NEXT T
 CLOSE #PATH
@@ -1699,7 +1701,7 @@ Tests a Boolean expression and executes action if the expression is true. Option
 ```text
 IF T=5 THEN 10
 IF T=5 THEN
-  GOTO 1 0
+  GOTO 10
 ENDIF
 ```
 
@@ -1714,7 +1716,7 @@ action
 ### Examples
 
 ```text
-IF AFB THEN 100
+IF A<B THEN 100
 IF A<B THEN 100
 ELSE
   A=A-1
@@ -1722,10 +1724,10 @@ ENDIF
 IF TEST=TRUE THEN
   PRINT "The test is a success..."
 ENDIF
-I F A < B THEN
-PRINT "A is 1es than B"
+IF A < B THEN
+PRINT "A is less than B"
 ELSE
-  PRINT "B is 1ess than A"
+  PRINT "B is less than A"
 ENDIF
 ```
 
@@ -1738,7 +1740,7 @@ Use this program carefully. Be sure you are in the right directory and that the 
 
 ```text
 DIM PATH: INTEGER
-DIM NAMEC100):STRING
+DIM NAME(100):STRING
 DIM WILDCARD:STRING
 X=0
 OPEN #PATH,"dirfile":READ
@@ -1747,18 +1749,18 @@ WHILE NOT(EOF(#PATH)) DO
   READ #PATH,NAME(X)
 ENDWHILE
 FOR T=1 TO X
-  [‘]PRINT NAME(T),
+  PRINT NAME(T),
 NEXT T
-INPUT "Wildcard Character5...",WILDCARD
+INPUT "Wildcard Characters...",WILDCARD
 FOR T=1 TO X
   ON ERROR GOTO 100
-  IF SUHSTR(WILDCARD,NAME(T))>0 OR WILDCARD ="*" THEN
+  IF SUBSTR(WILDCARD,NAME(T))>0 OR WILDCARD ="*" THEN
     PRINT "DELETING "; NAME(T); "......"
     DELETE NAME(T)
   ENDIF
   10 NEXT T
   END
-  100 PRINT "* * * ERROR * * * "; NAME(T) " cannot be deleted..continuing."   GOTO 10
+  100 PRINT "* * * ERROR * * * "; NAME(T); " cannot be deleted...continuing." \ GOTO 10
 ```
 
 ## INKEY: Read a keypress
@@ -1808,7 +1810,7 @@ IF FIRST=0 THEN
     RUN INKEY(CHAR)
   ENDWHILE
   PRINT
-  FLAG=SUHSTR(CHAR,LOOKUP)
+  FLAG=SUBSTR(CHAR,LOOKUP)
   ON FLAG GOTO 10,20,30,40,50,60,70
   10 PRINT FIRST+SECOND \ GOTO 1
   20 PRINT FIRST-SECOND \ GOTO 1
@@ -1915,7 +1917,7 @@ The RND function produces real numbers. This procedure uses INT to convert the r
 
 ```text
 DIM T: INTEGER
-FOR T=1 TO 1 0
+FOR T=1 TO 10
   R=RND(50)-25
   PRINT R,INT(R)
 NEXT T
@@ -2004,7 +2006,7 @@ AND 0110
 ### Examples
 
 ```text
-PRINT LAND(1 1, 1 2 )
+PRINT LAND(11, 12)
 PRINT LAND($20,$FF)
 ```
 
@@ -2013,9 +2015,9 @@ PRINT LAND($20,$FF)
 The following procedure asks eight questions and uses the eight bits of one byte (contained in the variable STORAGE) to indicate either a "yes" or "no" answer. If the answer is "yes," it sets a corresponding bit to 1. If the answer is "no," it sets a corresponding bit to 0, using LAND. This procedure operates in conjunction with the sample program for LXOR
 
 ```text
-DIM QUESTION;STRING[68]; T;INTEGER; X,STORAGE;BYTE
-DIM ANSWER;STRING[1]
-X-1
+DIM QUESTION:STRING[68]; T:INTEGER; X,STORAGE:BYTE
+DIM ANSWER:STRING[1]
+X=1
 FOR T=1 TO 8
   READ QUESTION
   PRINT QUESTION; " (Y/N)? ";
@@ -2026,7 +2028,7 @@ FOR T=1 TO 8
   ELSE
     STORAGE=LAND(STORAGE,LNOT(X)) (* LAND STORAGE with NOT value if no.
   ENDIF
-  X=X#2
+  X=X*2
 NEXT T
 RUN summary(STORAGE)
 END
@@ -2203,7 +2205,7 @@ A = LNOT($44)
 This procedure uses one byte (contained in the variable STORAGE) to indicate the results of eight questions. Each bit in the byte indicates a Yes or No answer (Yes =1 and No = 0). The combination logic of LAND and LNOT masks the byte X so that it affects only the appropriate bit of STORAGE to set it to 0 if the answer is No. LOR sets the appropriate bit to 1 if the answer is Yes. The procedure operates in conjunction with the LXOR sample program
 
 ```text
-DIM QUESTION;STRING[60]; T;INTEGER; X,STORAGE;BYTE
+DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
 DIM ANSWER;STRING[1]
 X=1
 FOR T=1 TO 8
@@ -2259,8 +2261,8 @@ This procedure calculates the natural log and the log to base 10 of the values 1
 ```text
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
-  PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
-  PRINT "The LOG of "; T; " to base 1 0 = "; LOG10(T)
+  PRINT "The LOG of "; T; " to the natural base = "; LOG(T)
+  PRINT "The LOG of "; T; " to base 10 = "; LOG10(T)
   PRINT
 NEXT T
 END
@@ -2270,7 +2272,7 @@ END
 
 ### Syntax
 
-`LOG 10(number)`
+`LOG10(number)`
 
 ### Overview
 
@@ -2295,7 +2297,7 @@ This procedure calculates the natural log and the log to base 10 of the values 1
 ```text
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
-  PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
+  PRINT "The LOG of "; T; " to the natural base = "; LOG(T)
   PRINT "The LOG of "; T; " to base 10 = "; LOG10(T)
   PRINT
 NEXT T
@@ -2512,7 +2514,7 @@ NEXT T
 IF LAND(STORAGE,128)>0 THEN
   A =1
 ENDIF
-]IF LAND(STORAGE,64)>0 THEN
+IF LAND(STORAGE,64)>0 THEN
 B =1
 ENDIF
 TEST2=LXOR(A,B)
@@ -3487,7 +3489,7 @@ WORK_REC.QTY=0
 FOR N=1 TO 100
   PUT #PATH,WORK_REC
 NEXT N
-L00P
+LOOP
 INPUT "Record number? ",recnum
 IF recnum<1 OR recnum>100 THEN
   PRINT
@@ -3498,11 +3500,11 @@ IF recnum<1 OR recnum>100 THEN
 ENDIF
 INPUT "Item name? ",WORK_REC.NAME
 INPUT "List price? ",WORK_REC.LIST
-INPUT "Cost price? " WORK_REC.COST
+INPUT "Cost price? ",WORK_REC.COST
 INPUT "Quantity? ",WORK_REC.QTY
-SEEK #PATH,(recnum-1)*SIZECWORK_REC)
+SEEK #PATH,(recnum-1)*SIZE(WORK_REC)
 PUT #PATH,WORK_REC
-ENDL00P
+ENDLOOP
 END
 ```
 
@@ -3589,7 +3591,7 @@ FOR T=1 TO 10
 NEXT T
 ON ERROR GOTO 10
 SHELL "DEL RANDFILE"
-10 0N ERROR
+10 ON ERROR
 CREATE #PATH,"randfile":UPDATE
 FOR T=1 TO 100
   R=RND(9)+1
@@ -3651,7 +3653,7 @@ WHILE NOT(EOF(#PATH)) DO
   ON ERROR GOTO 10
   PRINT "COPY "; JOB (* display the operation
   SHELL "COPY "+JOB (* copy the file
-  10 0N ERROR
+  10 ON ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -4157,7 +4159,7 @@ WHILE NOT(EOF(#PATH)) DO
   ON ERROR GOTO 10
   PRINT "COPY "; JOB
   SHELL "COPY "+JOB
-  10 0N ERROR
+  10 ON ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -4194,7 +4196,7 @@ INPUT "Enter the angle of two sides of a triangle...",ANGLE
 PRINT
 PRINT "Angle","SINE","COSINE","TAN"
 PRINT "-------------------------------------------------------"
-PRINT ANGLE,SIN(ANGLE),COS(ANGLE).,TAN(ANGLE) OPRINT REND
+PRINT ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 ```
 
 ## SIZE: Returns the size of a data structure
@@ -4230,7 +4232,7 @@ DIM WORK_REC:INV_ITEM
 DIM PATH:BYTE
 ON ERROR GOTO 10
 DELETE "inventory"
-10 0N ERROR
+10 ON ERROR
 CREATE #PATH,"inventory"
 WORK_REC.NAME="
 WORK_REC.LIST= 0
@@ -4364,7 +4366,7 @@ STEP specifies how much the loop variable changes after each iteration of a FOR/
 FOR COUNTER = 1 to 100 STEP.S
   PRINT COUNTER
 NEXT COUNTER
-FOR X = 1 0 TO 1 STEP -1
+FOR X = 10 TO 1 STEP -1
   PRINT X
 NEXT X
 FOR TEST = A TO B STEP RATE
@@ -4533,17 +4535,20 @@ END
 
 Lets you execute any OS-9 system call from Basic09. Use this command to directly manipulate your system or data or to directly access devices.
 Be careful! Used improperly, SYSCALL can cause undesirable results you might unintentionally format a disk or destroy disk or memory data. Before using SYSCALL, you should be familiar with assembly language programming and should understand the system call information in the OS-9 Technical Reference manual. The OS-9 Technical Reference manual provides information about all OS-9 system calls.
-To pass required register values to the SYSCALL command, create a complex data structure that contains values for all registers. Fbr example:
+To pass required register values to the SYSCALL command, create a complex data structure that contains values for all registers. For example:
 
 ```text
-TYPE REGISTERS=CC,A,B,DP:HYTE; X,Y,U:INTEGER DIM REGS:REGISTERS DIM CALLCODE:BYTE
-The complex data type REGISTERS contains values for all registers. Unless you specifically assign values to variables (for instance, REGS.CC, REGS.A, and REGS.B in the previous example), they contain random values. See the TYPE command for further information.
+TYPE REGISTERS=CC,A,B,DP:BYTE; X,Y,U:INTEGER
+DIM REGS:REGISTERS
+DIM CALLCODE:BYTE
 ```
+
+The complex data type REGISTERS contains values for all registers. Unless you specifically assign values to variables (for instance, REGS.CC, REGS.A, and REGS.B in the previous example), they contain random values. See the TYPE command for further information.
 
 ### Parameters
 
 - *callcode*: is the request code of the system call you wish to use. All system call codes are referenced in the OS-9 Technical Reference manual.
-- *registers*: is a list of the register entry values required for the system call you are using. Examples: see "Sample Programs." Sample Programs: The following programs set up a data type (REGISTERS) for the register variables. Before executing SYSCALL, the procedures store the required register entry values in the complex data structure REGS. The procedures also establish CALLCODE as a variable to hold the request code of the system call you want to use. The Writecall procedure uses the string variable TEST to store text that it writes to the screen through Path 0 (the standard output path) using System Call $8A, I$Write. Before the procedure calls I$Write, it stores the appropriate path number (0) in Register A. The ADDR command calculates the address of the variable TEST, and the LEN command determines the length of the variable. The procedure stores these two values in Registers X and Y. The Readcall uses System Call $8B, I$ReadLn to perform a function that is the opposite of Writecall. Readcall establishes TEST as a string variable into which it writes the characters you type. Because the length of TEST is restricted to ten characters (DIM TEST: STRING[ 1 0 1 ), the terminal bell sounds if you attempt to type more than 10 characters. Pressing [ENTER] terminates the call and the procedure prints the contents of TEST the characters you typed
+- *registers*: is a list of the register entry values required for the system call you are using. Examples: see "Sample Programs." Sample Programs: The following programs set up a data type (REGISTERS) for the register variables. Before executing SYSCALL, the procedures store the required register entry values in the complex data structure REGS. The procedures also establish CALLCODE as a variable to hold the request code of the system call you want to use. The Writecall procedure uses the string variable TEST to store text that it writes to the screen through Path 0 (the standard output path) using System Call $8A, I$Write. Before the procedure calls I$Write, it stores the appropriate path number (0) in Register A. The ADDR command calculates the address of the variable TEST, and the LEN command determines the length of the variable. The procedure stores these two values in Registers X and Y. The Readcall uses System Call $8B, I$ReadLn to perform a function that is the opposite of Writecall. Readcall establishes TEST as a string variable into which it writes the characters you type. Because the length of TEST is restricted to ten characters (DIM TEST:STRING[10]), the terminal bell sounds if you attempt to type more than 10 characters. Pressing [ENTER] terminates the call and the procedure prints the contents of TEST the characters you typed
 
 ### Procedure: WriteCall
 
@@ -4552,7 +4557,7 @@ TYPE REGISTERS=CC,A,B,DP:BYTE; X,Y,U:INTEGER
 DIM REGS:REGISTERS
 DIM PATH,CALLCODE:BYTE
 DIM TEST:STRING[50]
-TEST="This is a test of I$Write,,Sy5tem call $8A..."
+TEST="This is a test of I$Write, System call $8A..."
 REGS.A=0
 REGS.X=ADDR(TEST)
 REGS.Y=LEN(TEST)
@@ -4685,14 +4690,14 @@ DIM NAMES,TEMP1,NAME(100):STRING[26]; FIRST,LAST: STRING[15];INITIAL:STRING[1]
 DIM PATH,T:INTEGER
 NAMES=""
 ON ERROR GOTO 10
-DELETE "nameliSt"
+DELETE "namelist"
 10 ON ERROR
-CREATE #PATH,"nameliSt":UPDATE
+CREATE #PATH,"namelist":UPDATE
 FOR T=1 TO 100
   NAME(T)
 NEXT T
 T=0
-L00P
+LOOP
 INPUT "First Name: ",FIRST
 EXITIF FIRST="" THEN
   CLOSE #PATH
@@ -4707,21 +4712,21 @@ SEEK #PATH,T*26
 ENDLOOP
 100 OPEN #PATH,"namelist":READ
 PRINT \ PRINT
-PRINT "Lastname","Firstname","Initial
+PRINT "Lastname","Firstname","Initial"
 REM Print underline (40 characters)
 PRINT "_________________________________________________"
 PRINT
-SEEK #PATH,O
+SEEK #PATH,0
 T=0
 WHILE NOT(EOF(#PATH)) DO
   GET #PATH,NAMES
   T=T+ 1
   NAMES=TRIM$(NAMES)
-  X=SUHSTR(" ",NAMES)
+  X=SUBSTR(" ",NAMES)
   FIRST=LEFT$(NAMES,X-1)
   TEMP1=RIGHT$(NAMES,LEN(NAMES)-X+1)
   INITIAL=MID$(TEMP1,2,1)
-  LAST=RIGHT$CTEMP1,LENCTEMP1)-3)
+  LAST=RIGHT$(TEMP1,LEN(TEMP1)-3)
   PRINT LAST,FIRST,INITIAL
   SEEK #PATH,T*26
 ENDWHILE
@@ -4848,21 +4853,21 @@ This procedure builds an array to contain a book reference list, including the b
 TYPE LIBRARY=TITLE,AUTHOR,PUBLISHER:STRING[30]; REFERENCE:INTEGER
 DIM BOOKS(100):LIBRARY
 T=0
-L00P
+LOOP
 T=T+ 1
 INPUT "BOOK TITLE...",BT$
 BOOKS(T).TITLE=BT$
 EXITIF BOOKS(T).TITLE="" THEN
   GOTO 100
 ENDEXIT
-INPUT "Book Author..."BA$
+INPUT "Book Author...",BA$
 BOOKS(T).AUTHOR=BA$
 INPUT "Book Publisher...",BP$
 BOOKS(T).PUBLISHER=BP$
 INPUT "Reference Number...",BOOKS(T).REFERENCE
 ENDLOOP
 100 FOR X=1 TO T-1
-PRINT BOOKS(X).TITLE; ", "; BOOKs(X).AUTHOR; ", ",
+PRINT BOOKS(X).TITLE; ", "; BOOKS(X).AUTHOR; ", ",
 BOOKS(X).PUBLISHER; ", "; BOOKS(X).REFERENCE
 NEXT X
 END
@@ -5089,7 +5094,7 @@ FOR T=1 TO 100
   READ #PATH,NUM
   SELECT(NUM)=SELECT(NUM)+1
 NEXT T
-FOR T=1 TO 1 0
+FOR T=1 TO 10
   SHOW=RIGHT$(BUCKET,SELECT(T))
   PRINT USING "S6<,I3<,S2<,S20<","Number",T,":",SHOW
 NEXT T
