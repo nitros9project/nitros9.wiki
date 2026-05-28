@@ -508,7 +508,7 @@ Some common device names are:
 |  d1               | Floppy drive unit one             |
 |  s0               | SD card drive unit zero           |
 |  s1               | SD card drive unit one            |
-|  pipe             | Iinterprocess communication       |
+|  pipe             | Interprocess communication        |
 
 Device names are the first element of a pathlist, and begin with  \"/\".
 If the device isn't a disk or similar device, the
