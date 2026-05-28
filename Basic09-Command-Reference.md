@@ -1907,7 +1907,7 @@ FNUM=INT(DNUM)
 GNUM-INT(5*HNUM/4)
 HNUM=INT(13*(CNUM+1)/5)
 INUM=HNUM+GNUM-FNUM+ENUM+D-1
-INUM-INUM-7*INT(INUM/7)+1
+INUM=INUM-7*INT(INUM/7)+1
 PRINT
 PRINT "The day of the week on "; M; "/"; D; "/"; Y; " is..."; WEEKDAY(INUM)
 DATA "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
@@ -1987,7 +1987,7 @@ This procedure calls a procedure named Show to display ASCII values on the scree
 PROCEDURE ShowAsciiTable
 DIM T,U:INTEGER
 DIM NUM,NUM1,NUM2,TABLE,PROCNAME:STRING
-PROCNAME=SHOW
+PROCNAME="SHOW"
 TABLE="123456789AHCDEF"
 FOR T=8 TO 15
   FOR U=1 TO 15
@@ -2130,10 +2130,10 @@ Returns the number of characters in a string. Counts blanks or spaces as charact
 ### Examples
 
 ```text
-PRINT LEN("AHCDEFGHIJKLM")
+PRINT LEN("ABCDEFGHIJKLM")
 PRINT LEN(NAME$)
 NAME$ = "JOE"
-ADDRESS$ _ "2244 LANCASTER"
+ADDRESS$ = "2244 LANCASTER"
 TOTALLEN = LEN(NAME$)+LEN(ADDRESS$)
 ```
 
@@ -2144,7 +2144,7 @@ The following procedure uses LEN to determine which name in a list is longest.
 ```text
 PROCEDURE LongestName
 DIM NAMES,LNAME:STRING; LONGEST,LENGTH:INTEGER
-NAMES-"" \LNAME="" \LENGTH=0 \LONGEST=0
+NAMES="" \LNAME="" \LENGTH=0 \LONGEST=0
 FOR T=1 TO 10
   READ NAMES
   LENGTH=LEN(NAMES)
@@ -2157,7 +2157,7 @@ PRINT "The longest name is "; LNAME; " with "; LONGEST; " characters,"
 END
 DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Laungly"
 DATA "Jane Misty","Wendy Paston","Martha Upshong","Jacqueline Rivers"
-DATA "Susy Reetmore","Wilson Creding
+DATA "Susy Reetmore","Wilson Creding"
 ```
 
 ## LET: Assigns a variable's value
@@ -2183,8 +2183,8 @@ Assigns a value to a variable. Basic09 does not require the LET statement to ass
 LET A = 5
 LET A := H
 ANSWER = A * H
-LET NAME$ :_ "JOE"
-NAME $ = FIRSTNAME$ + " " + LASTNAME$
+LET NAME$ := "JOE"
+NAME$ = FIRSTNAME$ + " " + LASTNAME$
 ```
 
 ### Sample
@@ -2244,13 +2244,13 @@ X=1
 FOR T=1 TO 8
   READ QUESTION
   PRINT QUESTION; " (Y/N)? ";
-  GET #O,ANSWER
+  GET #0,ANSWER
   PRINT
   IF ANSWER="y" OR ANSWER="Y" THEN
     STORAGE=LOR(STORAGE,X) (* Answer is yes, set bit to 1,
   ELSE
     STORAGE=LAND(STORAGE,LNOT(X)) (* Answer is no, set bit to 0,
-    END I F
+    ENDIF
     X=X*2
   NEXT T
   PRINT STORAGE
@@ -2283,7 +2283,7 @@ Computes the natural logarithm of a number that is greater than zero. Basic09 re
 ### Examples
 
 ```text
-PRINT LOG(3. 1 41 59)
+PRINT LOG(3.14159)
 LOGVALUE = LOG(88/PI)
 ```
 
@@ -2424,7 +2424,7 @@ X=1
 FOR T=1 TO 8
   READ QUESTION
   PRINT QUESTION; " (Y/N)? ";
-  GET #O,ANSWER
+  GET #0,ANSWER
   PRINT
   IF ANSWER="y" OR ANSWER="Y" THEN
     STORAGE=LOR(STORAGE,X)
@@ -2443,7 +2443,7 @@ DATA "Do you use your Color Computer for business applications"
 DATA "Do you use your Color Computer at home"
 DATA "Do you use your Color Computer at the office"
 DATA "Do you use your Color Computer more than two hours a day"
-DATA "Do you share your Color Computer with others
+DATA "Do you share your Color Computer with others"
 ```
 
 ## LXOR: Returns logical XOR of two numbers
@@ -2523,7 +2523,7 @@ If one bit or the other bit is 1, LOR returns a result of 1. Otherwise, LOR retu
 
 ```text
 PRINT LOR(11,12)
-PRINT LORC$20,$FF)
+PRINT LOR($20,$FF)
 ```
 
 ### Sample
@@ -2597,8 +2597,8 @@ Returns a substring length characters long, beginning at begin. Use MID$ to "tak
 ```text
 NAME$ = "JONES, JOHN M."
 LASTNAME$ = MID$(NAME$,8,6)
-FIRSTNAME$ = MID$(NAME$,1,S)
-INITIAL$ = MID$(NAME$,1S,2)
+FIRSTNAME$ = MID$(NAME$,1,5)
+INITIAL$ = MID$(NAME$,15,2)
 ```
 
 ### Sample
@@ -2660,7 +2660,7 @@ END
 20 PRINT USING "S10^","**" \ RETURN
 30 PRINT USING "S10^","***" \ RETURN
 40 PRINT USING "S10^","****" \ RETURN
-50 PRINT USING "S10"","*****" \ RETURN
+50 PRINT USING "S10^","*****" \ RETURN
 60 PRINT USING "S10^","****" \ RETURN
 70 PRINT USING "S10^","***" \ RETURN
 80 PRINT USING "S10^","**" \ RETURN
@@ -3353,10 +3353,10 @@ PRINT displays REAL numbers with nine or fewer digits in regular format. It disp
 PRINT A$
 PRINT "Menu Items"
 PRINT COUNT
-PRINT VALUE,TEMP+Cn/2.5),LOCATION$
-PRINT #PRINTER_PATH,"The result i5 ";NUMBER
+PRINT VALUE,TEMP+(N/2.5),LOCATION$
+PRINT #PRINTER_PATH,"The result is ";NUMBER
 PRINT #OUTPATH FMT$,COUNT,VALUE
-PRINT "what is"+NAME$+`s age? ";
+PRINT "what is "+NAME$+"'s age? ";
 PRINT "INDEX: ";I;TAB(25);"VALUE ";VALUE
 ```
 
@@ -3420,14 +3420,14 @@ Follow the identifier letter with a constant number that specifies the field wid
 - Exponential: Use this format to display real, integer, or byte values in the scientific notation format-using a mantissa and decimal exponent. The field has two parts: the first part must allow for six overhead positions for the mantissa sign, decimal point, and exponent characters. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. Some examples and their results are:
 
 ```text
-PRINT USING 1IR8.2<11,5678.123 5678.12
-PRINT USING 1IR8.2>11,5678.123 5678.12
+PRINT USING "R8.2<",5678.123 5678.12
+PRINT USING "R8.2>",5678.123 5678.12
 PRINT USING "R8.2>",12.3 12.30
 PRINT USING "R8.2>",-555.9 -555.90
 PRINT USING "R10.2^",-6722.4599 6722.46-
-PRINT USING "E1 2. 3",1 234.567 1.235E+03
+PRINT USING "E12.3",1234.567 1.235E+03
 PRINT USING "E13.6>",-.001234 -1.234000E-03
-PRINT USING "E18. 5>",1 23456789 1.23457E+08
+PRINT USING "E18.5>",123456789 1.23457E+08
 ```
 
 - Integer: Use this format to display integer, byte, or real type numbers in an integer or byte format. The field width must allow for one position of overhead for the sign. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. ^ Right justify with leading sign and zeroes. Some examples and their results are:
@@ -3456,8 +3456,8 @@ PRINT USING "S9<","HELLO" HELLO
 PRINT USING "S9>","HELLO" HELLO
 PRINT USING "S9^","HELLO" HELLO
 PRINT USING "B9<",A<B True
-PRINT USING "B9>",A>B Fa1se
-PRINT USING "B9"",A=B Fa1se
+PRINT USING "B9>",A>B False
+PRINT USING "B9<",A=B False
 PRINT USING "'Address',X1,H4,X4,'Data',X1,H2",1000,100
 ```
 
@@ -3902,7 +3902,7 @@ END
 40 PRINT USING "S10^","****" \ RETURN
 50 PRINT USING "S10^","*****" \ RETURN
 60 PRINT USING "S10^","****" \ RETURN
-70 PRINT USING "S10^","***" \ RETRUN
+70 PRINT USING "S10^","***" \ RETURN
 80 PRINT USING "S10^","**" \ RETURN
 END
 ```
@@ -4222,7 +4222,7 @@ You must use this procedure with the GET sample program. Using the two programs 
 ```text
 PROCEDURE CopyDirectory
 DIM PATH,T,COUNT:INTEGER; FILE,JOB,DIRNAME:STRING
-OPEN #PATH,"dirfi1e":READ
+OPEN #PATH,"dirfile":READ
 INPUT "Name of new directory...",DIRNAME
 SHELL "MAKDIR "+DIRNAME
 SHELL "LOAD COPY"
@@ -4767,7 +4767,7 @@ PRINT TRIM$(A$),TRIM$(B$),TRIM$(C$)
 
 ### Sample
 
-This program takes names you type and puts them in a random access disk file. Because random access files use the same amount of storage for each item, short names are pfd with extra spaces. When reading the names back from the file, the procedure uses TRIM$ to remove these extra spaces.
+This program takes names you type and puts them in a random access disk file. Because random access files use the same amount of storage for each item, short names are padded with extra spaces. When reading the names back from the file, the procedure uses TRIM$ to remove these extra spaces.
 
 ```text
 PROCEDURE NameDatabase
@@ -4866,7 +4866,7 @@ TRUE is a Boolean function that always returns True. You can use TRUE and FALSE 
 ### Examples
 
 ```text
-DIM TEST:HOOLEAN
+DIM TEST:BOOLEAN
 TEST=TRUE
 ```
 
@@ -4927,7 +4927,7 @@ TYPE LIBRARY=TITLE,AUTHOR,PUBLISHER:STRING[25];
 REFERENCE: INTEGER
 DIM BOOK(500):LIBRARY
 TYPE PARTS=ITEM,LOCATION:STRING[20]; CAT:REAL;
-QUANTITY;INTEGER
+QUANTITY:INTEGER
 DIM INVENTORY(1000):PARTS
 ```
 
@@ -5047,9 +5047,9 @@ ZERO="000000000000000000000000000000000000"
 NEW="" \NEWEST=""
 INPUT "What number do you want to raise to the power of 14?...",NUM
 A=NUM^14
-B=STR$CA)
+B=STR$(A)
 EX=SUBSTR("E",H)
-SIGN=MID$(H,EX+1,1
+SIGN=MID$(H,EX+1,1)
 PLACES=RIGHT$(B,LEN(B)-EX-1)
 FOR T=1 TO LEN(B)
   C=MID$(B,T,1)
