@@ -46,7 +46,7 @@ END
 
 ### Overview
 
-Use the DEG or RAD commands to tell Basic09 if number is in degrees or radians. If you do not specify degrees or radians, the default is radians.
+ACS computes the arccosine of a number in the range -1 to 1 and returns the angle whose cosine equals that number. By default the result is expressed in radians; use the DEG statement before calling ACS if you want the result in degrees.
 
 ### Parameters
 
@@ -78,9 +78,7 @@ END
 
 ### Overview
 
-The value returned is that of the first character in the variable. If the variable is numeric, one or more of the locations might contain zero.
-
-For instance, if you use ADDR to obtain the address of an integer variable that contains the value 44, the first address location (byte) contains 0, and the second location contains 44.
+ADDR returns the memory address of the first byte of a variable's storage, expressed as a decimal integer. You can use this address with PEEK and POKE to directly inspect or modify the variable's raw memory contents. For numeric variables, some of the bytes at that address may contain zero, depending on the variable's value and type.
 
 ### Parameters
 
@@ -116,7 +114,7 @@ END
 
 ### Overview
 
-Operands can be either numeric or string values. This operation returns a value of either TRUE or FALSE.
+AND evaluates two or more operands and returns TRUE only when every operand is true. Operands can be numeric or string expressions, and the result is a Boolean value. Use AND when you need all conditions in a compound test to be satisfied simultaneously.
 
 ### Parameters
 
@@ -201,7 +199,7 @@ END
 
 ### Overview
 
-ASN expresses its result in radians unless you specify otherwise (see DEG).
+ASN computes the arcsine of a number in the range -1 to 1 and returns the angle whose sine equals that number. By default the result is expressed in radians; place a DEG statement before calling ASN if you need the result in degrees instead.
 
 ### Parameters
 
@@ -233,7 +231,7 @@ END
 
 ### Overview
 
-Calculates the arctangent of number.
+ATN calculates the arctangent of a number and returns the angle whose tangent equals that number. The result is expressed in radians unless you have issued a DEG statement, and it always falls in the range -90 to +90 degrees (or -PI/2 to +PI/2 radians).
 
 ### Parameters
 
@@ -449,7 +447,7 @@ END
 
 ### Overview
 
-This command changes the current data within Basic09.
+CHD changes the current data directory for the running Basic09 session, so that subsequent file operations that do not specify an absolute path are relative to the new directory. Use ".." to move up one level in the directory hierarchy.
 
 ### Parameters
 
@@ -535,7 +533,7 @@ END
 
 ### Overview
 
-This command changes the current execution directory within Basic09.
+CHX changes the current execution directory for the running Basic09 session, which is the directory searched when Basic09 loads external procedures and other executable files. Use this command when your procedures reside in a directory other than the default execution directory.
 
 ### Parameters
 
@@ -883,7 +881,7 @@ END
 
 ### Overview
 
-Assigns storage space and declares types for variables, arrays, or complex data structures.
+DIM reserves memory and establishes the data type for variables, arrays, and complex data structures before they are used. Declaring variables explicitly with DIM gives you precise control over their types and sizes; without a DIM declaration Basic09 defaults undeclared numeric variables to type REAL and string variables (ending in $) to a 32-character STRING.
 
 ### Parameters
 
@@ -1649,11 +1647,7 @@ end
 
 ### Overview
 
-Branches program execution to the specified line number.
-Basic09 lets you write programs with line numbers or without. You can also mix numbered and un-numbered lines within a single procedure. This means that, to use GOSUB, you need to number only the first line of the subroutine to which you want to branch.
-Every subroutine you access with GOSUB must contain a RETURN statement. You can call a subroutine in this manner as many times as you want. When Basic09 encounters the RETURN, it transfers program execution to the line following the GOSUB statement.
-You can precede GOSUB with a test statement, such as IF or WHEN, that makes branching conditional.
-You can nest GOSUB statements to any depth, depending on your computer's free memory.
+GOSUB transfers execution to a numbered line that begins a subroutine, saving the return address so that a RETURN statement at the end of the subroutine can resume execution on the line following the GOSUB. This lets you reuse a block of code by calling it from multiple places in a procedure. GOSUB calls can be nested to any depth limited only by available memory.
 
 ### Parameters
 
@@ -1780,7 +1774,7 @@ FOR T=1 TO X
 
 ### Overview
 
-Reads a keypress, and stores the character of the key in the specified string variable.
+INKEY reads a single keypress from the keyboard without requiring the user to press ENTER and stores the character in the specified string variable. If no key has been pressed, INKEY stores an empty string, so it is typically called inside a loop that waits until the variable is non-empty.
 
 ### Parameters
 
@@ -1906,7 +1900,7 @@ END
 
 ### Overview
 
-Converts a real number to a whole number by truncating any fractional part of the real number.
+INT discards the fractional part of a real number and returns the remaining whole number as a real-type value. Unlike FIX, INT always rounds toward negative infinity, so INT(-8.12) returns -9, not -8. Use INT when you need to isolate the integer portion of a calculation or when combining with MOD to perform integer arithmetic.
 
 ### Parameters
 
@@ -2285,7 +2279,7 @@ END
 
 ### Overview
 
-Basic09 returns the logarithm as a real number.
+LOG10 computes the base-10 logarithm of a positive number and returns the result as a real value. It is useful for scaling data, working with decibel calculations, or determining the number of digits in an integer. LOG10 is the inverse of raising 10 to a power: LOG10(1000) returns 3.
 
 ### Parameters
 
@@ -2649,7 +2643,7 @@ NEXT variable
 
 ### Overview
 
-NEXT forms the bottom end of a FOR/NEXT loop. Any program statements between FOR and NEXT are executed once for each repetition of the loop, from the initial value to end value.
+NEXT marks the bottom of a FOR/NEXT loop and causes Basic09 to increment (or decrement) the loop variable by the STEP value, then test whether the loop should repeat. Any procedure statements between FOR and NEXT execute once per iteration, from the initial value to the end value.
 
 ### Parameters
 
@@ -2667,7 +2661,7 @@ NEXT forms the bottom end of a FOR/NEXT loop. Any program statements between FOR
 
 ### Overview
 
-Returns the logical complement of a Boolean value or expression.
+NOT inverts a Boolean value: it returns TRUE when its operand is FALSE, and FALSE when its operand is TRUE. Use NOT to simplify conditional tests, such as testing when a flag has not yet been set or when the end of a file has not been reached.
 
 ### Parameters
 
@@ -3164,7 +3158,7 @@ END
 
 ### Overview
 
-Returns the constant value 3.14159265.
+PI is a predefined constant that supplies the mathematical value 3.14159265, representing the ratio of a circle's circumference to its diameter. Use PI wherever geometric or trigonometric calculations require this constant, such as computing areas, circumferences, or converting between degrees and radians.
 
 ### Parameters
 
@@ -3246,7 +3240,7 @@ END
 
 ### Overview
 
-Returns the current column position of the cursor.
+POS returns an integer indicating the column number at which the cursor currently sits on the screen, counting from 1 at the left margin. You can use POS before a PRINT statement to decide whether to insert a line break, making it useful for implementing word-wrap or columnar output.
 
 ### Parameters
 
@@ -3287,7 +3281,7 @@ END
 
 ### Overview
 
-Prints numeric or string data on the video display unless another path is specified.
+PRINT sends numeric or string data to the video screen or to any other output path you specify. It supports tab stops, semicolon- and comma-separated item lists, and optional path numbers for redirecting output to files or devices. When no trailing punctuation follows the last item, PRINT advances to the next line automatically.
 
 ### Parameters
 
@@ -3528,7 +3522,7 @@ END
 
 ### Overview
 
-Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because this is the Basic09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
+Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because This is the Basic09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
 
 ### Parameters
 
@@ -3631,9 +3625,7 @@ END
 
 ### Overview
 
-Inserts remarks inside a procedure.
-
-Basic09 ignores these remarks; they serve only to document a procedure and its functions. Use remarks to title a procedure, show its creation date, show the name of the programmer, or to explain particular features and operations of a procedure.
+REM lets you embed explanatory comments anywhere in a procedure without affecting execution. Basic09 ignores all text following the REM keyword on that line. Comments can also be written in Pascal style using `(* text *)`, and the exclamation mark `!` may be used as a shorthand for REM when editing. Note that the PACK command strips remarks from compiled procedures.
 
 ### Parameters
 
@@ -3642,7 +3634,7 @@ Basic09 ignores these remarks; they serve only to document a procedure and its f
 ### Examples
 
 ```text
-REM this is a comment
+REM This is a comment
 (* Insert text between parentheses and asterisks*) (* or use only one parenthesis and asterisk
 ```
 
@@ -3824,7 +3816,7 @@ END
 
 ### Overview
 
-Retuens procedure execution to the line immediate following the last GOSUB statement.
+RETURN transfers execution back to the statement immediately following the GOSUB that called the current subroutine. Every subroutine reached via GOSUB must end with a RETURN; omitting it causes execution to fall through into unintended code.
 
 ### Parameters
 
@@ -4074,15 +4066,15 @@ NEXT T
 CLOSE #PATH
 END
 DATA "This is a test line #1"
-DATA "This ia a test line #2"
-DATA "This ia a test line #3"
-DATA "This ia a test line #4"
-DATA "This ia a test line #5"
-DATA "This ia a test line #6"
-DATA "This ia a test line #7"
-DATA "This ia a test line #8"
-DATA "This ia a test line #9"
-DATA "This ia a test line #10"
+DATA "This is a test line #2"
+DATA "This is a test line #3"
+DATA "This is a test line #4"
+DATA "This is a test line #5"
+DATA "This is a test line #6"
+DATA "This is a test line #7"
+DATA "This is a test line #8"
+DATA "This is a test line #9"
+DATA "This is a test line #10"
 ```
 
 ## SGN: Returns a value’s sign
@@ -4093,8 +4085,7 @@ DATA "This ia a test line #10"
 
 ### Overview
 
-Determines whether a number’s sign is positive or negative
-If number is less than 0, then SGN returns –1. If number equals 0, then SGN returns 0. If number is greater than 0, then SGN returns 1.
+SGN examines a number and returns -1 if it is negative, 0 if it is zero, and 1 if it is positive. This function is useful for normalizing a value to its direction without regard to magnitude, and for branching logic that needs to treat positive, zero, and negative cases separately.
 
 ### Parameters
 
@@ -4283,7 +4274,7 @@ END
 
 ### Overview
 
-Calculates the value of a number raised to the power of 2.
+SQ raises a number to the power of 2 (squares it), returning the result as a real value. It is a convenience function equivalent to writing `number * number` or `number ^ 2`, and is commonly used in geometric formulas such as computing areas or distances.
 
 ### Parameters
 
@@ -4326,7 +4317,7 @@ SQRT(number)
 
 ### Overview
 
-Calculates the square root of a number. SQR and SQRT serve the same function.
+SQR and SQRT are interchangeable functions that compute the square root of a non-negative number, returning the result as a real value. They are the inverse of squaring a number: SQR(SQ(x)) equals x for any non-negative x.
 
 ### Parameters
 
@@ -4366,8 +4357,7 @@ END
 
 ### Overview
 
-STEP provides an increment value in a FOR/NEXT loop. If you do not specify a STEP value, the loop steps in increments of 1.
-Basic09 executes the lines following the FOR statement until it encounters a NEXT statement. Then it either increases or decreases the initial value by 1 (the default) or by the value given by STEP. If you give the loop an initial value that is greater than the final value, and specify a negative value for STEP, the loop decreases from the initial value to the end value.
+STEP specifies how much the loop variable changes after each iteration of a FOR/NEXT loop. Without STEP, the loop variable increments by 1 each time; a negative STEP value lets the loop count downward. If the initial value already exceeds the end value and STEP is positive (or vice versa), Basic09 skips the loop body entirely.
 
 ### Parameters
 
@@ -5057,7 +5047,7 @@ END
 
 ### Overview
 
-Writes an ASCII record to a sequential file or to a device.
+WRITE sends one or more data items as an ASCII record to a sequential file or device, appending a carriage-return terminator after each record. Multiple items in a single WRITE statement are separated by null characters in the output stream. Use WRITE for sequential disk files that will later be read back with READ.
 
 ### Parameters
 
@@ -5125,7 +5115,7 @@ END
 
 ### Overview
 
-Performs the logical exclusive OR operation on two or more values, returning a value of either TRUE or FALSE.
+XOR evaluates two Boolean operands and returns TRUE only when exactly one of them is true — not both, and not neither. This "exclusive-or" behavior makes XOR useful for situations where you need to ensure that one condition holds but not simultaneously with another.
 
 ### Parameters
 
@@ -5150,8 +5140,8 @@ PRINT "Person 1 and who will be Person 2."
 PRINT "Then, enter numbers between 1 and 10"
 PRINT "when requested."
 PRINT
-R=RND(1 0
-10  INPUT "Person 1, type a number and press ENTER...",NUM1
+R=RND(10)
+10 INPUT "Person 1, type a number and press ENTER...",NUM1
 INPUT "Person 2, type a number and press ENTER...",NUM2
 A=NUM1=R XOR NUM2=R
 IF A=FALSE THEN
