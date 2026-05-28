@@ -21,7 +21,7 @@ To master NitrOS-9, study this manual section by section, trying out each comman
 NitrOS-9 supports various platforms. Choose a guide below to get started:
 
 * [Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
-* [Foenix F256](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Foenix-F256)
+* [Wildbits](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Wildbits)
 
 ### Using the keyboard and disks
 
