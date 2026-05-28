@@ -545,7 +545,7 @@ CHX "/D1/CMDS"
 
 ### Syntax
 
-`CLOSE #pathnum`
+`CLOSE #path`
 
 ### Overview
 
@@ -553,7 +553,7 @@ When you OPEN or CREATE a file, Basic09 allocates a path number to the variable 
 
 ### Parameters
 
-- *pathnum*: The name of variable containing the path number or the actual number of the path to a file or device.
+- *path*: The name of variable containing the path number or the actual number of the path to a file or device.
 
 ### Examples
 
@@ -1575,7 +1575,7 @@ For information about storing data in random access files, see Chapter 8, "Disk 
 ```text
 GET #PATH,DATA$
 GET #1,RESPONSE$
-GET #INPUT,INDEXCX)
+GET #INPUT,INDEX(X)
 ```
 
 ### Sample
@@ -1597,7 +1597,7 @@ SHELL "DIR "+DIRECTORY+" > dirfile"                (* copy directory into file.
 OPEN #PATH,"dirfile":READ                          (* open the file for reading.   REPEAT
 REM Get characters from the file until the first carriage return - the beginning of the first filename.
 GET xPATH,CHARACTER                                (* get characters from the file.
-UNTII CHARACTER=CHRS(13)
+UNTIL CHARACTER=CHR$(13)
 REM
 20  LOOP
 EXITIF EOF(#PATH) THEN
@@ -2880,7 +2880,7 @@ END
 
 ### Syntax
 
-`OPEN # path,"pathlist" [access model][+ access model][+...]`
+`OPEN #path,"pathlist" [access model][+ access model][+...]`
 
 ### Overview
 
