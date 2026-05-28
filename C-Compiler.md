@@ -12,7 +12,7 @@ herein is subject to change without notice.
 
 ## Acknowledgements
 
-The OS-9 C Compiler was written by James McCosh with OS-9 implementation assistance from Terry Crane
+The OS-9 C Compiler was written by James McCosh with OS-9 implementation assistance from Larry Crane
 and Kim Kempf. The Relocatable Assembler, Linker, and Profiler was edited by Wes Camden and Ken
 Kaplan.
 
