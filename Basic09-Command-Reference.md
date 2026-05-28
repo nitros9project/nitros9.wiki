@@ -422,17 +422,13 @@ ON RESPONSE GOTO 100,200,300 (* select appropriate function.
 100 CHAIN "ex basic09 dirlook" (* chain to list directory.
 200 CHAIN "ex basic09 display" (* chain to list file.
 300 BYE
-```
 
-```text
 PROCEDURE dirlook
 REM Lists the specified directory
 SHELL "dir" (* execute dir command.
 CHAIN "ex basic09 chaining" (* chain back to calling proc.
 END
-```
 
-```text
 PROCEDURE display
 REM Lists the specified file.
 DIM FILE,JOB:STRING
@@ -1299,12 +1295,7 @@ You can also use EXITIF and ENDEXIT with types of loop constructions other than 
 ### Parameters
 
 - *boolean*: A comparison operation that returns either expression True or False, such as A=B, A<B, or A=B=C.
-
 - *statement*: An operation to be performed if the Boolean expression tested by EXITIF is True, such as:
-
-```text
-PRINT A is less than H.
-```
 
 ### Examples
 
@@ -1479,7 +1470,7 @@ PRINT FIX(1.5)
 PRINT FIX(1.8)
 PRINT FIX(99.566666)
 PRINT FIX(50.1 )
-PRINT FIX (.7654321 )
+PRINT FIX(.7654321 )
 PRINT FIX(-12.44)
 PRINT FIX(-9.99)
 ```
@@ -1625,9 +1616,10 @@ ON ERROR GOTO 10
 DELETE "dirfile" (* if dirfile already exists, delete it.
 10 ON ERROR
 SHELL "DIR "+DIRECTORY+" > dirfile" (* copy directory into file.
-OPEN #PATH,"dirfile":READ (* open the file for reading.   REPEAT
-REM Get characters from the file until the first carriage return - the beginning of the first filename.
-GET xPATH,CHARACTER (* get characters from the file.
+OPEN #PATH,"dirfile":READ (* open the file for reading.
+REPEAT
+  REM Get characters from the file until the first carriage return - the beginning of the first filename.
+  GET #PATH,CHARACTER (* get characters from the file.
 UNTIL CHARACTER=CHR$(13)
 REM
 20 LOOP
@@ -1649,7 +1641,7 @@ EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN (* check if valid char,   COUNT=CO
   PRINT FILENAME, (* display the extracted filename.
   FILENAME="" (* set variable to NULL.
   FILENAME=FILENAME+CHARACTER (* last character begins new filename.
-  GOTO 28 (* go get the rest of filename.
+  GOTO 20 (* go get the rest of filename.
 ENDEXIT
 ENDWHILE
 200 CLOSE #PATH
@@ -1833,26 +1825,26 @@ PRINT "Enter the first number to evaluate...";
 INPUT FIRST
 IF FIRST=0 THEN
   GOTO 100
-  ]ENDIF
-  PRINT "Enter the Second number to evaluate...";
-  INPUT SECOND
-  PRINT "PreSS the key of the operator you want to use..."
-  PRINT " + - * / w < >...";
-  WHILE CHAR="" DO
-    RUN INKEY(CHAR)
-  ENDWHILE
-  PRINT
-  FLAG=SUBSTR(CHAR,LOOKUP)
-  ON FLAG GOTO 10,20,30,40,50,60,70
-  10 PRINT FIRST+SECOND \ GOTO 1
-  20 PRINT FIRST-SECOND \ GOTO 1
-  30 PRINT FIRST*SECOND \ GOTO 1
-  40 PRINT FIRST/SECOND \ GOTO 1
-  50 PRINT FIRST^SECOND \ GOTO 1
-  60 PRINT FIRST<SECOND \ GOTO 1
-  70 PRINT FIRST>SECOND \ GOTO 1
-  100 PRINT "Procedure Terminated Due to 0 Input..."
-  END
+ENDIF
+PRINT "Enter the Second number to evaluate...";
+INPUT SECOND
+PRINT "Press the key of the operator you want to use..."
+PRINT " + - * / w < >...";
+WHILE CHAR="" DO
+  RUN INKEY(CHAR)
+ENDWHILE
+PRINT
+FLAG=SUBSTR(CHAR,LOOKUP)
+ON FLAG GOTO 10,20,30,40,50,60,70
+10 PRINT FIRST+SECOND \ GOTO 1
+20 PRINT FIRST-SECOND \ GOTO 1
+30 PRINT FIRST*SECOND \ GOTO 1
+40 PRINT FIRST/SECOND \ GOTO 1
+50 PRINT FIRST^SECOND \ GOTO 1
+60 PRINT FIRST<SECOND \ GOTO 1
+70 PRINT FIRST>SECOND \ GOTO 1
+100 PRINT "Procedure terminated due to 0 input..."
+END
 ```
 
 ## INPUT: Get data from a device path
@@ -1895,18 +1887,18 @@ This procedure calculates the day of the week for a specified date. It asks you 
 
 ```text
 PROCEDURE DayOfWeekInput
-DIM X,Y,D,M,CALC:INTEGER; DAY,MONTH:STRING[2]; YEAR:STRING[4]; WEEKDAY (7):STRING[9]
+DIM X,Y,D,M,CALC:INTEGER; DAY,MONTH:STRING[2]; YEAR:STRING[4]; WEEKDAY(7):STRING[9]
 DIM ANUM,BNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 PRINT USING "S80 ","Day of the Week Program","For any year after 1752"
 PRINT
 PRINT "Enter day (e.g. 08): "; \ INPUT DAY
-PRINT " Enter month (e.g. 12): "; \ INPUT MONTH
-PRINT " Enter year (e.g. 1986): "; \ INPUT YEAR
+PRINT "Enter month (e.g. 12): "; \ INPUT MONTH
+PRINT "Enter year (e.g. 1986): "; \ INPUT YEAR
 Y=VAL(YEAR) \M=VAL(MONTH) \D=VAL(DAY)
 FOR X=1 TO 7
   READ WEEKDAY(X)
 NEXT X
-ANUM= INT(.6+1/M)
+ANUM=INT(.6+1/M)
 BNUM=Y-ANUM
 CNUM=M+12*ANUM
 DNUM=BNUM/100
@@ -1917,7 +1909,7 @@ HNUM=INT(13*(CNUM+1)/5)
 INUM=HNUM+GNUM-FNUM+ENUM+D-1
 INUM-INUM-7*INT(INUM/7)+1
 PRINT
-PRINT "The day of the week on "; M; "/"; D; "/"; Y; " i5..."; WEEKDAY (INUM)
+PRINT "The day of the week on "; M; "/"; D; "/"; Y; " is..."; WEEKDAY(INUM)
 DATA "Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"
 END
 ```
@@ -2183,7 +2175,7 @@ Assigns a value to a variable. Basic09 does not require the LET statement to ass
 - *variable*: The variable to which you want to assign a value.
 - *expression*: Either a numeric or string constant or a numeric or string expression.
 
->Notes: The result of the LET expression must be of the same type as, or compatible with, the variable in which it is stored. Basic09's assignment function accepts either = or : = as assignment operators. The : = form helps to distinguish assignment operations from comparisons (test for equality) and is compatible with Pascal programming. Use Basic09's assignment function to copy entire arrays or complex data structures to another array or complex data structure. The data structures do not need to be of the same type or shape, but the size of the destination structure must be the same as or larger than the source structure. This means the assignment function can perform unusual type conversions. For example, you can copy a string variable of 80 characters into a one-dimensional array of 80 bytes.
+>Note: The result of the LET expression must be of the same type as, or compatible with, the variable in which it is stored. Basic09's assignment function accepts either = or : = as assignment operators. The : = form helps to distinguish assignment operations from comparisons (test for equality) and is compatible with Pascal programming. Use Basic09's assignment function to copy entire arrays or complex data structures to another array or complex data structure. The data structures do not need to be of the same type or shape, but the size of the destination structure must be the same as or larger than the source structure. This means the assignment function can perform unusual type conversions. For example, you can copy a string variable of 80 characters into a one-dimensional array of 80 bytes.
 
 ### Examples
 
@@ -2405,7 +2397,7 @@ FOR T=1 TO 10
   READ FRUIT(T)
 NEXT T
 LOOP
-  FRUIT1=RNDC9)+1 \FRUIT2=RNDC9)+1 \FRUIT3=RNDC9)+1
+  FRUIT1=RND(9)+1 \FRUIT2=RND(9)+1 \FRUIT3=RND(9)+1
   PRINT FRUIT(FRUIT1); " "; FRUIT(FRUIT2); " "; FRUIT(FRUIT3)
   IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)=FRUIT(FRUIT3) THEN
     STAKE=STAKE+10
@@ -2751,9 +2743,9 @@ Sets an error trap that transfers control to the specified line number in a proc
 
 ### Parameters
 
-- *linenum*: The line to which you want Basic09 to branch should an error occur. Notes:
+- *linenum*: The line to which you want Basic09 to branch should an error occur.
 
-ON ERROR GOTO is effective only with non-fatal, runtime errors. If such an error occurs without a preceding ON ERROR GOTO statement, Basic09 enters the DEBUG mode. You must specify ON ERROR GOTO before an error occurs.
+>Note: ON ERROR GOTO is effective only with non-fatal, runtime errors. If such an error occurs without a preceding ON ERROR GOTO statement, Basic09 enters the DEBUG mode. You must specify ON ERROR GOTO before an error occurs.
 
 You turn on error trapping by specifying ON ERROR GOTO linenum. You turn off error trapping by specifying ON ERROR without a line number.
 
@@ -2782,7 +2774,7 @@ This procedure uses ON ERROR to let the procedure continue, even if a directory 
 ```text
 PROCEDURE DeleteByPattern
 REM Use caution with this procedure
-REM He Sure to Specify key characters
+REM Be Sure to Specify key characters
 REM that exist only in the files you
 REM want to delete!
 DIM PATH: INTEGER
@@ -2915,9 +2907,10 @@ PRINT
 COUNT=COUNT+1
 ARRAY(COUNT,1)=STR$(STORAGE)
 ARRAY(COUNT,2)=BI
-12 PRINT "Do you want to: C1) Convert another number."
-PRINT "                                (2) Disp1ay all ca1cu1ations thus far."
-PRINT "                                (3) End the program."
+12 PRINT "Do you want to:"
+PRINT " (1) Convert another number."
+PRINT " (2) Disp1ay all ca1cu1ations thus far."
+PRINT " (3) End the program."
 INPUT "Enter 1, 2, or 3...",choice
 ON choice GOTO 10,20,30
 END
@@ -2938,18 +2931,20 @@ END
 ### Overview
 
 Opens an input/output path to a disk file or to a device. When you open a file, you can select one or more of the following access modes:
-Mode 	Function
-READ 	Lets you read (receive) data from a file or device but does not allow you to write (send) data.
-WRITE 	Lets you write data to a file or device but does not allow you to read data.
-UPDATE 	Lets you both read from and write to a file ordevice.
-EXEC 	Specifies that the file you want to access is in the current execution directory.
-DIR 	Specifies that the file you want to access is a directory-type file.
+
+- READ: Lets you read (receive) data from a file or device but does not allow you to write (send) data.
+- WRITE: Lets you write data to a file or device but does not allow you to read data.
+- UPDATE: Lets you both read from and write to a file ordevice.
+- EXEC: Specifies that the file you want to access is in the current execution directory.
+- DIR: Specifies that the file you want to access is a directory-type file.
 
 ### Parameters
 
 - *path*: The variable in which Basic09 stores the number of the newly opened path.
 - *pathlist*: The route to the file or device to be opened, including the filename if appropriate.
-- *access*: mode The type of access the system is to allow for the file or device. Use a plus symbol to specify more than one type of access. Notes: The access mode defines the direction of I/O transfers. Because OS-9 files are byte-addressed and are unformatted, you can set up the filing system you want for a particular application. Your system can read the data contained in a file as single bytes or in groups of any size you want. You can expand a file using PRINT, WRITE, or PUT statements to write beyond the current end-of-file.
+- *access*: mode The type of access the system is to allow for the file or device. Use a plus symbol to specify more than one type of access.
+
+>Note: The access mode defines the direction of I/O transfers. Because OS-9 files are byte-addressed and are unformatted, you can set up the filing system you want for a particular application. Your system can read the data contained in a file as single bytes or in groups of any size you want. You can expand a file using PRINT, WRITE, or PUT statements to write beyond the current end-of-file.
 
 ### Examples
 
@@ -3037,7 +3032,9 @@ Defines the parameters that a called procedure expects to receive from the proce
 
 - *variable*: A simple variable, an array structure, or a complex data structure.
 
-- *type*: Byte, Integer, Real, Boolean, String, or user defined. Notes: Basic09 checks the size of each parameter to prevent accidental access to storage other than that assigned to the parameter. However, Basic09 does not check that parameters are of the proper type. In most cases you must be sure that types evaluated in RUN statements match the types defined in the PARAM statements.
+- *type*: Byte, Integer, Real, Boolean, String, or user defined.
+
+>Note: Basic09 checks the size of each parameter to prevent accidental access to storage other than that assigned to the parameter. However, Basic09 does not check that parameters are of the proper type. In most cases you must be sure that types evaluated in RUN statements match the types defined in the PARAM statements.
 
 However, because Basic09 does not perform type checking, it is possible to perform useful but normally illegal type conversions of identically-sized data structures. For example, you could pass a string of 80 characters to a procedure expecting a byte array of 80 elements. Each character in the string is assigned a corresponding position in the array.
 
@@ -3053,7 +3050,7 @@ Basic09 uses a default length of 32 characters for strings. You can declare shor
 
 ```text
 PARAM NUMBER: INTEGER
-PARAM NAME:STRING[25];ADDRESS:STRING[30];ZIP: INTEGER
+PARAM NAME:STRING[25];ADDRESS:STRING[30];ZIP:INTEGER
 PARAM NO1,NO2,NO3:REAL;NO4,NO5,NO6:INTEGER;NO7:BYTE
 ```
 
@@ -3175,8 +3172,8 @@ Returns the value of a memory byte as a decimal integer. The value returned is i
 ### Examples
 
 ```text
-PRINT PEEKC15250)
-MEMVAL = PEEKC4450)
+PRINT PEEK(15250)
+MEMVAL=PEEK(4450)
 ```
 
 ### Sample
@@ -3260,7 +3257,7 @@ See also ADDR.
 ### Examples
 
 ```text
-POKE 1 5250, 1 3
+POKE 15250,13
 ```
 
 ### Sample
@@ -3314,7 +3311,7 @@ DIM CHARACTER:STRING[1]
 PRINT USING "S32^"; "Word Wrap Program"
 PRINT USING "S32^"; "Press [CTRL][C] to Exit"
 PRINT
-SHELL "TMODE -ECHO"
+SHELL "TMODE EKO=0"
 WHILE CHARACTER<>" " DO
   GET #1,CHARACTER
   PRINT CHARACTER;
@@ -3322,7 +3319,7 @@ WHILE CHARACTER<>" " DO
     PRINT CHR$(13)
   ENDIF
 ENDWHILE
-SHELL "TMODE ECHO"
+SHELL "TMODE EKO=1"
 END
 ```
 
@@ -3340,7 +3337,9 @@ PRINT sends numeric or string data to the video screen or to any other output pa
 
 - *path*: The number corresponding to an opened device or file. If you do not specify path, the default is # 1, the video screen (standard output device). To print to another device or file, first OPEN a path to that file or device (see OPEN).
 - *pos*: A column number that tells TAB where to begin printing. Specify any number from 0 to the width of your video display.
-- *data*: Any numeric or string constant or variable. Enclose string constants within quotation marks. All data items must be separated by a semicolon or comma. Notes: If you specify more than one data item in the statement, separate them with commas or semicolons. If you use commas, PRINT automatically advances to the next tab zone before printing the next item. In Basic09, tab zones are 16 characters apart. If you use semicolons or spaces to separate data items, Basic09 prints the items without any spaces between them. Basic09 begins the next print item immediately following the end of the last print item. If you end a print item without any trailing punctuation, PRINT begins printing at the beginning of the next line If the data being printed is longer than the display screen width, PRINT moves to the next line and continues printing the data. TAB causes Basic09 to begin displaying the specified data at the column position specified by TAB. If the output line is already past the specified TAB position, PRINT ignores TAB. You can concatenate items for printing using the plus (+ symbol, for example: print "hello "+name$+" +lastname$.
+- *data*: Any numeric or string constant or variable. Enclose string constants within quotation marks. All data items must be separated by a semicolon or comma.
+
+Note: If you specify more than one data item in the statement, separate them with commas or semicolons. If you use commas, PRINT automatically advances to the next tab zone before printing the next item. In Basic09, tab zones are 16 characters apart. If you use semicolons or spaces to separate data items, Basic09 prints the items without any spaces between them. Basic09 begins the next print item immediately following the end of the last print item. If you end a print item without any trailing punctuation, PRINT begins printing at the beginning of the next line If the data being printed is longer than the display screen width, PRINT moves to the next line and continues printing the data. TAB causes Basic09 to begin displaying the specified data at the column position specified by TAB. If the output line is already past the specified TAB position, PRINT ignores TAB. You can concatenate items for printing using the plus (+ symbol, for example: print "hello "+name$+" +lastname$.
 
 You must enclose string constants within quotation marks.
 
@@ -3355,7 +3354,7 @@ PRINT A$
 PRINT "Menu Items"
 PRINT COUNT
 PRINT VALUE,TEMP+Cn/2.5),LOCATION$
-PRINT #PRINTER-PATH,"The result i5 ";NUMBER
+PRINT #PRINTER_PATH,"The result i5 ";NUMBER
 PRINT #OUTPATH FMT$,COUNT,VALUE
 PRINT "what is"+NAME$+`s age? ";
 PRINT "INDEX: ";I;TAB(25);"VALUE ";VALUE
@@ -3401,7 +3400,9 @@ Prints data using a format you specify. This statement is especially useful for 
 
 - *path*: The number corresponding to an opened device or file. If you do not specify pith, the default is # 1, the video screen (standard output device). To print to another device or file, first OPEN a path to that file or device (see OPEN).
 - *format*: An expression specifying the arrangement of the displayed data.
-- *data*: Any numeric or string constant or variable. Always enclose string constants within quotation marks. Each data item must be separated by semicolons or commas. Notes: Each PRINT USING format specifier begins with a single identifier letter that specifies the type of format, as shown in the following table:
+- *data*: Any numeric or string constant or variable. Always enclose string constants within quotation marks. Each data item must be separated by semicolons or commas.
+
+>Note: Each PRINT USING format specifier begins with a single identifier letter that specifies the type of format, as shown in the following table:
 
 - *B*: Boolean format
 - *E*: exponential format
@@ -3597,11 +3598,11 @@ DIM ANGLE:REAL
 DEG
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
 PRINT
-PRINT                   Angle","S1NE", -TOSINE" "TAN"
-PRINT "                  ----------------------------------------------------"
-PRINT "Degrees = "; ANGLE,SIN(ANGLE),COS(ANGLE), TAN(ANGLE)
+PRINT "Angle","SINE","COSINE","TAN"
+PRINT "----------------------------------------------------"
+PRINT "Degrees = "; ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 RAD
-PRINT "Radians = "; ANGLE,SIN(ANGLE),COS(ANGLE), TAN(ANGLE)
+PRINT "Radians = "; ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 PRINT
 END
 ```
@@ -3619,7 +3620,9 @@ Reads either an ASCII record from a sequential file or device, or an item from a
 ### Parameters
 
 - *path*: A variable containing the path number of the file you want to access. You can also specify one of the standard I/O paths (0, 1, or 2).
-- *varname*: The variable in which you want to store the data read from a file, device, or DATA line. Notes: The following information deals with reading sequential disk files: To read file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the READ or UPDATE access mode. The command begins reading records at the first record in the file. After it reads each item, it updates the pointer to the next item. Records can be of any length within a file. Make sure the variable you use to store the records is dimensioned large enough to store each item. If the variable storage is too small, Basic09 truncates the record to the maximum size for which you dimensioned the variable. If you do not indicate a variable size with the DIM statement, the default -is 32 characters. Basic09 separates individual data items in the input record with ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character The following information deals with reading DATA items:
+- *varname*: The variable in which you want to store the data read from a file, device, or DATA line.
+
+>Note: The following information deals with reading sequential disk files: To read file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the READ or UPDATE access mode. The command begins reading records at the first record in the file. After it reads each item, it updates the pointer to the next item. Records can be of any length within a file. Make sure the variable you use to store the records is dimensioned large enough to store each item. If the variable storage is too small, Basic09 truncates the record to the maximum size for which you dimensioned the variable. If you do not indicate a variable size with the DIM statement, the default -is 32 characters. Basic09 separates individual data items in the input record with ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character The following information deals with reading DATA items:
 
 Each READ command copies an item into the specified variable storage and updates the data pointer to the next item, if any. You can independently move the pointer to a selected DATA statement. To do this, use line numbers with the DATA lines See the DATA and RESTORE commands for more information on using this function of READ.
 
@@ -3684,7 +3687,9 @@ REM lets you embed explanatory comments anywhere in a procedure without affectin
 
 ### Parameters
 
-- *text*: Comments you want to include within a procedure Notes: You can insert remarks at any point in a procedure. The second form of REM, using parentheses and asterisks, is compatible with Pascal programming structure. When editing programs, you can use the exclamation character "!" in place of the keyword REM. Basic09's initial compilation retains remarks, but the PACK compile command strips them from procedures.
+- *text*: Comments you want to include within a procedure
+
+>Note: You can insert remarks at any point in a procedure. The second form of REM, using parentheses and asterisks, is compatible with Pascal programming structure. When editing programs, you can use the exclamation character "!" in place of the keyword REM. Basic09's initial compilation retains remarks, but the PACK compile command strips them from procedures.
 
 ### Examples
 
@@ -3704,7 +3709,7 @@ REM Use this program with the
 (* create a file of directory *)
 (* filenames, then copy they  *)
 (* files to another directory *)
-DIM PATH,T,COUNT:INTEGER; FILE,JOH,DIRNAME:STRING
+DIM PATH,T,COUNT:INTEGER; FILE,JOB,DIRNAME:STRING
 OPEN #PATH,"dirfile":READ (* open the file
 INPUT "Name of new directory...",DIRNAME (* get the directory
 SHELL "MAKDIR "+DIRNAME (* create a newdirectory
@@ -3760,13 +3765,13 @@ The procedure sorts a disk file. In this case, it is written to sort the disk fi
 
 ```text
 PROCEDURE dirsort
-DIM BTEMP:BOOLEAN; TEMP,FILES(125):STRTING; TOP,BOTTOM,M,N:INTEGER
+DIM BTEMP:BOOLEAN; TEMP,FILES(125):STRING; TOP,BOTTOM,M,N:INTEGER
 DIM T,X,PATH:INTEGER
 FOR T=1 TO 125
   FILES(T)=""
 NEXT T
 T=0
-OPEN #PATH,:dirfile":READ
+OPEN #PATH,"dirfile":READ
 PRINT "LOADING:"
 WHILE NOT(EOF(PATH)) DO
   T=T+1
@@ -3860,7 +3865,7 @@ RESTORE 10
 READ LINE
 PRINT LINE
 10 DATA "------------------------------"
-20 DATA "                                      "
+20 DATA "                              "
 END
 ```
 
@@ -3885,7 +3890,7 @@ This procedure draws a design of astgerisks down the display screen. It uses MOD
 ```text
 PROCEDURE AsteriskDesign
 DIM T:INTEGER
-SHELL "TMODE –PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=1 TO 100
   ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
@@ -4007,7 +4012,9 @@ RUN can call a procedure existing within the workspace, a procedure previously c
 ### Parameters
 
 - *procname*: The name of the procedure to execute. The procname can be the literal name of the procedure to execute, or it can be a variable name containing the procedure name.
-- *param*: One or more parameters that the called procedure needs for execution. The parameters can be variables or constants, or the names of entire arrays or data structures. Notes: You can pass all types of data to a called program except byte type. However, you can pass byte arrays. If a parameter is a constant or expressing, Basic09 passes it by value. That is, Basic09 evaluates the constant or expression and places it in temporay storage. It passes the address of the temporary storage location to the called procedure. The called program can change the passed values, but the changes are not reflected in the calling procedure. If a parameter is the name of a variable, array, or data structure, Basic09 passes it to the called program by reference. That is, it passes the address of the variable storage to the called procrdure. Thus, the value can be changed by the receiving procedure, and these changes are reflected in the calling procedure. If the procedure names by RUN is not in the workspace, Basic09 looks outside the workspace. If it cannot find it there, it looks in the current execution directory for a diskfile with the proper name. If the file is on disk, Basic09 loads and execute it, regardless of whether it is a packed Basic09 program or a machine language program. If the program is a machine language module, Basic09 executes a JSR (jump to subroutine) instruction to its entry point and executes it as 6809 native code. The machine language program returns to the original calling procedure by executing a RTS (return from subroutine) instruction. After you call an external procedure, and no longer need it, use KILL to remove it from memory to free space for other operations. Machine language modules return error status by setting the C bit of the MPU condition code register, and by setting the B register to the appropriate error code.
+- *param*: One or more parameters that the called procedure needs for execution. The parameters can be variables or constants, or the names of entire arrays or data structures.
+
+>Note: You can pass all types of data to a called program except byte type. However, you can pass byte arrays. If a parameter is a constant or expressing, Basic09 passes it by value. That is, Basic09 evaluates the constant or expression and places it in temporay storage. It passes the address of the temporary storage location to the called procedure. The called program can change the passed values, but the changes are not reflected in the calling procedure. If a parameter is the name of a variable, array, or data structure, Basic09 passes it to the called program by reference. That is, it passes the address of the variable storage to the called procrdure. Thus, the value can be changed by the receiving procedure, and these changes are reflected in the calling procedure. If the procedure names by RUN is not in the workspace, Basic09 looks outside the workspace. If it cannot find it there, it looks in the current execution directory for a diskfile with the proper name. If the file is on disk, Basic09 loads and execute it, regardless of whether it is a packed Basic09 program or a machine language program. If the program is a machine language module, Basic09 executes a JSR (jump to subroutine) instruction to its entry point and executes it as 6809 native code. The machine language program returns to the original calling procedure by executing a RTS (return from subroutine) instruction. After you call an external procedure, and no longer need it, use KILL to remove it from memory to free space for other operations. Machine language modules return error status by setting the C bit of the MPU condition code register, and by setting the B register to the appropriate error code.
 
 ### Examples
 
@@ -4039,7 +4046,7 @@ FOR T=1 TO LAST
     ENDEXIT
     RUN Insert(LIST,NEWORD,LAST)
     PRINT
-    PRINT "This is your new list…"
+    PRINT "This is your new list..."
     FOR T=1 TO LAST
       PRINT LIST(T)
     NEXT T
@@ -4049,9 +4056,7 @@ FOR T=1 TO LAST
   DATA "DATES","GRAPES","LEMONS"
   DATA "MANGOS","PEACHES","PLUMS"
   DATA "PEARS"
-```
 
-```text
 PROCEDURE insert
 PARAM LIST(25),NEWORD:STRING[15]
 PARAM LAST:INTEGER
@@ -4169,7 +4174,7 @@ DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMUA=(PI+2)/15
 CALCULATE=FORMULA
-SHELL "TMODE –PAUSE"
+SHELL "TMODE PAU=0"
 FOR T=0 TO 100
   CALCULATE=CALCULATE+FORMULA
   POSITION=INT(SIN(CALCULATE)*10+16)
@@ -4207,7 +4212,7 @@ SHELL "COPY FILE1 FILE2"
 SHELL "COPY FILE1 FILE2&"
 SHELL "COPY "+FILE$+" "+DIRNAME+"/"FILE$
 SHELL "LIST DOCUMENT"
-SHELL "KILL "+STR$CN)
+SHELL "KILL "+STR$(N)
 ```
 
 ### Sample
@@ -4309,7 +4314,7 @@ WORK_REC.LIST= 0
 WORK_REC.COST= 0
 WORK_REC.QTY=0
 FOR N=1 TO 100
-  PUT `PATH,WORK-REC
+  PUT #PATH,WORK-REC
 NEXT N
 LOOP
   INPUT "Record number? ",recnum
@@ -4347,7 +4352,7 @@ SQ raises a number to the power of 2 (squares it), returning the result as a rea
 ### Examples
 
 ```text
-PRINT SQC188)
+PRINT SQ(188)
 PRINT PI·SQ(R)
 ```
 
@@ -4679,7 +4684,7 @@ Causes PRINT to display the next PRINT item in the column specified by number. I
 
 ```text
 PRINT TAB(20);TITLE$
-PRINT TAH(X);ITEMNUMBER;ITEM$
+PRINT TAB(X);ITEMNUMBER;ITEM$
 ```
 
 ### Sample
@@ -4893,7 +4898,7 @@ NEXT T
 DATA "In computer talk, CPU stands for Central Packaging Unit.",FALSE
 DATA "The actual value of 64K is 65536 bytes.",TRUE
 DATA "The bits in a byte are normally numbered 0 through 7.",TRUE
-DATA "HASIC09 has four data types.",FALSE
+DATA "Basic09 has four data types.",FALSE
 DATA "The LAND function is a Boolean type operator.",FALSE
 END
 ```
@@ -4913,7 +4918,7 @@ Defines new data types (complex data structures). New data types are vectors (on
 - *name*: The name you select for the new data type.
 - *typedecrar*: One or more type declarations, which can consist of field names, type declarations, and sub scripts. Separate different types or different lengths of string declarations with semicolons.
 
->Notes: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, Basic09 establishes and defines element positions at compilation time. This saves time and overhead at run time because Basic09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
+>Note: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, Basic09 establishes and defines element positions at compilation time. This saves time and overhead at run time because Basic09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
 
 ### Examples
 
@@ -5131,11 +5136,9 @@ WRITE sends one or more data items as an ASCII record to a sequential file or de
 ### Parameters
 
 - *path*: A variable containing the path number of the file or device to which you want to send data. path can be one of the the standard I/O paths (0, 1, 2).
-- *data*: The data you want to send over the specified path. Notes:
+- *data*: The data you want to send over the specified path.
 
-The following information deals with writing sequential disk files:
-
-To write file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the WRITE or UPDATE access mode. Records can be of any length within a file. Individual data items in the input record are separated by ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character.
+>Note: The following information deals with writing sequential disk files: To write file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the WRITE or UPDATE access mode. Records can be of any length within a file. Individual data items in the input record are separated by ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character.
 
 ### Examples
 
