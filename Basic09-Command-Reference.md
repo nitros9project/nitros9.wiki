@@ -730,7 +730,7 @@ INUM=HNUM+GNUM-FNUM+ENUM+DAY-1
 INUM=INUM-7*INT(INUM/7)+1
 PRINT
 PRINT "The day of the week on "; DAY; "/"; MONTH;
-PRINT "/"; YEAR; " is..."; WEEKDAYCINUM)
+PRINT "/"; YEAR; " is..."; WEEKDAY(INUM)
 DATA "Sunday","Monday","Tuesday","Wednesday", "Thursday"
 DATA "Friday","Saturday"
 END
@@ -4751,11 +4751,6 @@ None
 
 ```text
 TRON
-
-TROFF
-```
-
-```text
 H$="00000000000000000000"+B$
 N=1 +LEN(B$)
 FOR I=4 TO 1 STEP –1
@@ -4809,9 +4804,10 @@ FOR T=1 TO 5
   ENDIF
   PRINT \ PRINT \ PRINT
 NEXT T
-DATA "In computer talk, CPU stands for Central Packaging Unit.", FALSE
+DATA "In computer talk, CPU stands for Central Packaging Unit.",FALSE
 DATA "The actual value of 64K is 65536 bytes.",TRUE
-DATA "The bits in a byte are normally numbered 0 through 7.",TRUE   DATA "HASIC09 has four data types.",FALSE
+DATA "The bits in a byte are normally numbered 0 through 7.",TRUE
+DATA "HASIC09 has four data types.",FALSE
 DATA "The LAND function is a Boolean type operator.",FALSE
 END
 ```
@@ -4829,7 +4825,9 @@ Defines new data types (complex data structures). New data types are vectors (on
 ### Parameters
 
 - *name*: The name you select for the new data type.
-- *typedecrar*: One or more type declarations, which can consist of field names, type declarations, and sub scripts. Separate different types or different lengths of string declarations with semicolons. Notes: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, Basic09 establishes and defines element positions at compilation time. This saves time and overhead at run time because Basic09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
+- *typedecrar*: One or more type declarations, which can consist of field names, type declarations, and sub scripts. Separate different types or different lengths of string declarations with semicolons.
+
+>Notes: Complex data structures allow you to create data types that are appropriate for a specific task. You can organize, read, and write associated data naturally. Also, Basic09 establishes and defines element positions at compilation time. This saves time and overhead at run time because Basic09 can access the elements of a data structure faster than it can access the elements of an array. When you define new data structures using TYPE, you can can include any of the five existing data types (string, real, integer, byte, and Boolean), or you can include data structure types that you previously defined with TYPE. This means that your structures can be simple or very complex, such as non-rectangular data lists or trees. TYPE does not create storage. You create storage using the DIM statement, after using TYPE. To access elements of a data structure, use the field name as well as any appropriate element index. For more information on creating and using complex data types, see "Complex Data Types" in Chapter 6.
 
 ### Examples
 
@@ -4865,7 +4863,7 @@ INPUT "Reference Number...",BOOKS(T).REFERENCE
 ENDLOOP
 100 FOR X=1 TO T-1
 PRINT BOOKS(X).TITLE; ", "; BOOKs(X).AUTHOR; ", ",
-BOOKS(X).PUHLISHER; ", "; BOOKS(X).REFERENCE
+BOOKS(X).PUBLISHER; ", "; BOOKS(X).REFERENCE
 NEXT X
 END
 ```
@@ -5062,8 +5060,8 @@ FOR T=1 TO 10
   WRITE #PATH, NAME$
 NEXT T
 CLOSE #PATH
-DATA "JIM", "JOE","SUE","TINA","WENDY"
-DATA "SALL", "MICKIE","FRED","MARV","WINNIE"
+DATA "JIM","JOE","SUE","TINA","WENDY"
+DATA "SALL","MICKIE","FRED","MARV","WINNIE"
 ```
 
 ### Sample
