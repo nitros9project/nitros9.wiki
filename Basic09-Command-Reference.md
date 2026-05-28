@@ -567,7 +567,6 @@ When you OPEN or CREATE a file, Basic09 allocates a path number to the variable 
 CLOSE #FILEPATH, #PRINTERPATH, #TERMPATH
 CLOSE #5, #6, #7
 CLOSE #1 \ (* closes the standard output path *)
-OPEN #PATH,"/T1"    \ (* redirects standard output *)
 ```
 
 ### Sample
