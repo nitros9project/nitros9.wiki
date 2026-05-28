@@ -778,7 +778,7 @@ DIM ANUM,HNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 DIM WEEKDAY(7):STRING[9]
 MONTH=VAL(MID$(DATE$,4,2)) (* get month from DATE$.
 DAY=VAL(MID$(DATE$,7,2)) (* get day from DATE$.
-YEAR=VAL("19"$(LEFT$(DATE$,2)) (* get year from DATE$.
+YEAR=VAL("19"+LEFT$(DATE$,2)) (* get year from DATE$.
 FOR X=1 TO 7
   READ WEEKDAY(X)
 NEXT X
@@ -881,7 +881,7 @@ END
 
 ### Syntax
 
-`DIM variable[,...] [:type][;variable][,...][: type)[...]`
+`DIM variable[,...] [:type][;variable][,...][: type][...]`
 
 ### Overview
 
@@ -1263,7 +1263,7 @@ GOTO 100
 IF ERRNUM=216 THEN
   INPUT "File doesn't exist...continue? (Y/N)",RESPONSE
   IF RESPONSE="N" THEN
-    END "Procedure terminated at your request…"
+    END "Procedure terminated at your request..."
   ENDIF
 ENDIF
 ON ERROR (* turn off error trap
@@ -1631,7 +1631,7 @@ FILENAME=FILENAME+CHARACTER (* build the filename.
 ENDLOOP
 100 WHILE NOT(EOF(#PATH)) DO
 GET #PATH,CHARACTER (* check for non-valid filename characters.
-EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN (* check if valid char,   COUNT=COUNT+1
+EXITIF CHARACTER>" " AND CHARACTER<="z" THEN (* check if valid char,   COUNT=COUNT+1
   FILES(COUNT)=FILENAME (* store filename in array.
   PRINT FILENAME, (* display the extracted filename.
   FILENAME="" (* set variable to NULL.
@@ -1824,7 +1824,7 @@ ENDIF
 PRINT "Enter the Second number to evaluate...";
 INPUT SECOND
 PRINT "Press the key of the operator you want to use..."
-PRINT " + - * / w < >...";
+PRINT " + - * / ^ < >...";
 WHILE CHAR="" DO
   RUN INKEY(CHAR)
 ENDWHILE
@@ -2793,7 +2793,7 @@ FOR T=1 TO X
   ENDIF
   10 NEXT T
   END
-  100 PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
+  100 PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing."
   GOTO 10
   END
 ```
@@ -3209,7 +3209,7 @@ None
 ### Examples
 
 ```text
-PRINT "The area of a circle with a radius of 6 inches is:";PI*6A
+PRINT "The area of a circle with a radius of 6 inches is:";PI*6^2
 ```
 
 ### Sample
@@ -3410,7 +3410,7 @@ Follow the identifier letter with a constant number that specifies the field wid
 
 >Note: Do not use any spaces within format expressions. The following are the format type descriptions:
 
-- Real: Use this format for real, integer, or byte type numbers. The total field width specification must include two overhead positions for the sign and decimal point. The field width has two parts, separated by a period. The first part specifies the integer portion of the field. The second part specifies how many fractional digits to display to the right of the decimal point. If a number has more significant digits than the field allows, Basic09 uses the undisplayed digits to round the number within the correct field width. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. >ight justify with leading spaces and sign. ^ight justify with leading spaces and trailing sign (financial format). Some examples and their results are:
+- Real: Use this format for real, integer, or byte type numbers. The total field width specification must include two overhead positions for the sign and decimal point. The field width has two parts, separated by a period. The first part specifies the integer portion of the field. The second part specifies how many fractional digits to display to the right of the decimal point. If a number has more significant digits than the field allows, Basic09 uses the undisplayed digits to round the number within the correct field width. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. ^ Right justify with leading spaces and trailing sign (financial format). Some examples and their results are:
 
 - Exponential: Use this format to display real, integer, or byte values in the scientific notation format-using a mantissa and decimal exponent. The field has two parts: the first part must allow for six overhead positions for the mantissa sign, decimal point, and exponent characters. The justification modes are: < Left justify with leading sign and trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces and sign. Some examples and their results are:
 
@@ -3571,7 +3571,7 @@ END
 
 ### Overview
 
-Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because This is the Basic09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
+Set a procedure's state flag so that a procedure uses radians in SIN, COS, TAN, ACS, ASN, and ATN functions. Because this is the Basic09 default, you do not need to use the RAD statement unless you previously used a DEG statement in the procedure.
 
 ### Parameters
 
@@ -3644,7 +3644,7 @@ This procedure puts random values between 1 and 10 into a disk file, then READS 
 PROCEDURE RandomDistributionFile
 DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
-BUCKET="************************'I
+BUCKET="************************"
 FOR T=1 TO 10
   SELECT(T)=0
 NEXT T
@@ -3997,7 +3997,7 @@ END
 
 ### Syntax
 
-`RUN procname [(param[,param,…])]`
+`RUN procname [(param[,param,...])]`
 
 ### Overview
 
@@ -4027,17 +4027,17 @@ PROCEDURE MakeList
 DIM LIST(25),NEWORD,TEMPWORD:STRING[15]
 DIM T,LAST:INTEGER
 LAST=10
-PRINT "This is ytour list…"
+PRINT "This is your list..."
 FOR T=1 TO LAST
   READ LIST(T)
   PRINT LIST(T),
   LOOP
     PRINT
     PRINT
-    INPUT "Type a word to insert…",NEWORD
+    INPUT "Type a word to insert...",NEWORD
     EXITIF NEWORD="" THEN
       PRINT
-      END "I’ve ended the session at your request…"
+      END "I’ve ended the session at your request..."
     ENDEXIT
     RUN Insert(LIST,NEWORD,LAST)
     PRINT
@@ -5130,7 +5130,7 @@ WRITE sends one or more data items as an ASCII record to a sequential file or de
 
 ### Parameters
 
-- *path*: A variable containing the path number of the file or device to which you want to send data. path can be one of the the standard I/O paths (0, 1, 2).
+- *path*: A variable containing the path number of the file or device to which you want to send data. path can be one of the standard I/O paths (0, 1, 2).
 - *data*: The data you want to send over the specified path.
 
 >Note: The following information deals with writing sequential disk files: To write file records, you must first dimension a variable to contain the path number of the file, then use OPEN or CREATE to open a file in the WRITE or UPDATE access mode. Records can be of any length within a file. Individual data items in the input record are separated by ASCII null characters. You can also separate numeric items with comma or space character delimiters. Each input record is terminated by a carriage return character.
