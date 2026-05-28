@@ -27,12 +27,12 @@ The following procedure asks you to type the temperature, and makes an appropria
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
-PRINT "That's "; ABS(TEMP); " below zero! Brrrrrrr..."
-END
+  PRINT "That's "; ABS(TEMP); " below zero! Brrrrrrr..."
+  END
 ENDIF
 IF TEMP=0 THEN
-PRINT "Zero degrees? That's mighty cold!"
-END
+  PRINT "Zero degrees? That's mighty cold!"
+  END
 ENDIF
 PRINT TEMP; " degrees above zero? That's kind of balmy..."
 END
@@ -102,7 +102,7 @@ A=ADDR(TEST)
 PRINT "The String you typed it Stored at address"; A
 PRINT "This is what it contains:..."
 FOR T=A TO A+LEN(TEST)
-PRINT CHR$(PEEK(T));
+  PRINT CHR$(PEEK(T));
 NEXT T
 PRINT
 END
@@ -144,7 +144,7 @@ INPUT "Do you smoke? (Y/N)...",SMOKE
 INPUT "Do you drink? (Y/N)...",DRINK
 IF SMOKE="Y" AND DRINK="Y" THEN RATE=RATE+.02
 ELSE
-IF SMOKE="Y" THEN RATE=RATE+.01
+  IF SMOKE="Y" THEN RATE=RATE+.01
 ENDIF
 IF DRINK="Y" THEN RATE=RATE+.01
 ENDIF
@@ -182,13 +182,13 @@ The following procedure determines whether the first character you enter is a he
 DIM A:INTEGER
 DIM HEXNUM:STRING
 LOOP
-INPUT "Enter a hexadecimal value...",HEXNUM
-A=ASC(HEXNUM) \ (* GET THE ASCII CODE *)
-EXITIF A<48 OR A>57 AND A<65 OR A>70 THEN
-PRINT "Not a hex number."
-END
-ENDEXIT
-PRINT "Ok."
+  INPUT "Enter a hexadecimal value...",HEXNUM
+  A=ASC(HEXNUM) \ (* GET THE ASCII CODE *)
+  EXITIF A<48 OR A>57 AND A<65 OR A>70 THEN
+    PRINT "Not a hex number."
+    END
+  ENDEXIT
+  PRINT "Ok."
 ENDLOOP
 END
 ```
@@ -258,9 +258,9 @@ PRINT " ","Arcsine","Arccosine","Arctangent"
 PRINT "Number","Degrees","Degrees","Degrees"
 PRINT "-------------------------------------------------------------"
 IF NUM>1 OR NUM<-1 THEN
-PRINT NUM,"UNDEF","UNDEF",ATN(NUM)
-PRINT
-END
+  PRINT NUM,"UNDEF","UNDEF",ATN(NUM)
+  PRINT
+  END
 ENDIF
 PRINT NUM,ASN(NUM),ACS(NUM),ATN(NUM)
 PRINT
@@ -303,16 +303,16 @@ This procedure determines how many times RND selects each number between 0 and 1
 BASE 0                        (* set the array base at 0.
 DIM RND_ARRAY(12),X,R:INTEGER (* dimension array to hold results.
 FOR X=0 TO 11
-RND-ARRAY(X)=0                (* initialize array elements at zero.
+  RND-ARRAY(X)=0                (* initialize array elements at zero.
 NEXT X
 SHELL "TMODE PAU=0"           (* turn off screen pause.
 FOR X=1 TO 1000
-R=RND(11)                     (* select random number 1000 times.
-RND-ARRAY(R)=RND-ARRAY(R)+1   (* add 1 to appropriate element,
-PRINT 1001-X 0 count down from 1000 to 1,
+  R=RND(11)                     (* select random number 1000 times.
+  RND-ARRAY(R)=RND-ARRAY(R)+1   (* add 1 to appropriate element,
+  PRINT 1001-X 0 count down from 1000 to 1,
 NEXT X
 FOR X=0 TO 11 OPRINT "RND selected "; X; " "; RND-ARRAY(X); "times,
-(* display array
+  (* display array
 NEXT X
 SHELL "TMODE PAU=1" 0 turn scroll lock back on,
 END
@@ -349,22 +349,22 @@ This procedure calculates the payments and interest of a loan. When it is throug
 DIM PRIN,LENG.,RATE,MONPAY:REAL
 DIM RESPONSE:STRING[1]
 REPEAT
-PRINT "Amortization Program"
-DINPUT "How much do you want to borrow?...",PRIN
-INPUT "For how many months?...",LENG
-INPUT "At what interest rate?...",RATE
-A=RATE/1200.
-B=1-1/(1+A)^LENG
-MONPAY=PRIN*A/H
-MONPAY=INT(MONPAY*100+.5)/100
-PRINT "Monthly payments are...$";
-PRINT USING "R12.2<",MONPAY
-PRINT "The total interest to pay is...$";
-PRINT USING "r12.2<",MONPAY*LENG-PRIN
-PRINT
-INPUT "Do another calculation?...",RESPONSE
-PRINT
-PRINT
+  PRINT "Amortization Program"
+  DINPUT "How much do you want to borrow?...",PRIN
+  INPUT "For how many months?...",LENG
+  INPUT "At what interest rate?...",RATE
+  A=RATE/1200.
+  B=1-1/(1+A)^LENG
+  MONPAY=PRIN*A/H
+  MONPAY=INT(MONPAY*100+.5)/100
+  PRINT "Monthly payments are...$";
+  PRINT USING "R12.2<",MONPAY
+  PRINT "The total interest to pay is...$";
+  PRINT USING "r12.2<",MONPAY*LENG-PRIN
+  PRINT
+  INPUT "Do another calculation?...",RESPONSE
+  PRINT
+  PRINT
 UNTIL RESPONSE<>"Y"
 BYE
 END
@@ -514,14 +514,14 @@ SECRETLINE=""
 PRINT "Type a line to code in capital letters..."
 INPUT TEXT                             (* you type a line,
 FOR T=1 TO LEN(TEXT)
-CODECHAR=ASC(MIDS(TEXT,T,1))           (* look at each character in line.
-IF CODECHAR=90 THEN                    (* is it "Z"? If yes then
-CODECHAR=64                            (* make it one less than "A".
-ENDIF
-IF CODECHAR=32 THEN                    (* is character a space? If yes then
-CODECHAR=31                            (* decrease its value by one.
-ENDIF
-SECRETLINE=SECRETLINE+CHRS(CODECHAR+1) (* add 1 to characters.
+  CODECHAR=ASC(MIDS(TEXT,T,1))           (* look at each character in line.
+  IF CODECHAR=90 THEN                    (* is it "Z"? If yes then
+    CODECHAR=64                            (* make it one less than "A".
+  ENDIF
+  IF CODECHAR=32 THEN                    (* is character a space? If yes then
+    CODECHAR=31                            (* decrease its value by one.
+  ENDIF
+  SECRETLINE=SECRETLINE+CHRS(CODECHAR+1) (* add 1 to characters.
 NEXT T
 PRINT SECRETLINE                       (* print the secret code.
 END
@@ -722,7 +722,7 @@ INPUT "Enter day of the month as two digits, such as 08...",DAY
 INPUT "Enter month as two digits, such as 12...",MONTH
 INPUT "Enter year as four digits, such as 1986...",YEAR
 FOR X=1 TO 7
-READ WEEKDAY(X)
+  READ WEEKDAY(X)
 NEXT X
 ANUM=INT(.6+1/MONTH)
 BNUM=YEAR-ANUM
@@ -780,7 +780,7 @@ MONTH=VAL(MID$(DATE$,4,2))     (* get month from DATE$.
 DAY=VAL(MID$(DATE$,7,2))       (* get day from DATE$.
 YEAR=VAL("19"$(LEFT$(DATE$,2)) (* get year from DATE$.
 FOR X=1 TO 7
-READ WEEKDAY(X)
+  READ WEEKDAY(X)
 NEXT X
 ANUM=INT(.6+1/MONTH)
 BNUM=YEAR-ANUM
@@ -940,13 +940,13 @@ INPUT "How many alien names do you want to See?...",RESPONSE
 BEGIN="AHCDFGHJKLMNPRSTVWXZ"
 FINISH="ehlmnprstvwyz"
 FOR T=1 TO RESPONSE
-B=MID$(BEGIN,RND(19)+1,1)
-F=MID$(FINISH,RND(12)+1,1)
-MID1=CHR$(RND(25)+97)
-MID2=CHR$(RND(25)+97)
-VOWEL1=MID$(VOWELS,RND(5)+1,1)
-VOWEL2=MID$(VOWELS,RND(5)+1,1)
-PRINT B; VOWEL1; MID1; MID2; VOWEL2; F,
+  B=MID$(BEGIN,RND(19)+1,1)
+  F=MID$(FINISH,RND(12)+1,1)
+  MID1=CHR$(RND(25)+97)
+  MID2=CHR$(RND(25)+97)
+  VOWEL1=MID$(VOWELS,RND(5)+1,1)
+  VOWEL2=MID$(VOWELS,RND(5)+1,1)
+  PRINT B; VOWEL1; MID1; MID2; VOWEL2; F,
 NEXT T
 PRINT
 END
@@ -958,7 +958,7 @@ END
 
 ```text
 WHILE expression DO
-proclines
+  proclines
 ENDWHILE
 ```
 
@@ -1034,20 +1034,20 @@ This procedure calculates a loan's term, using END to terminate routines.
 DIM YOUPAY,PRINCIPLE,INTEREST,NUMPAY,YEARS,MONTHS:REAL
 DIM RESPONSE:STRING[1]
 REPEAT
-PRINT
-PRINT USING "S45^","Loan Terms"
-PRINT
-INPUT " Amount of Regular Payments ",YOUPAY
-INPUT " Enter the Principle ",PRINCIPLE
-INPUT " Enter the Annual Interest Rate ",INTEREST
-INPUT " Enter the Number of Payments Yearly",NUMPAY
-YEARS=-(LOG(1-PRINCIPLE*(INTEREST/100)/(NUMPAY*YOUPAY))/
-(LOG(1+INTEREST/100/NUMPAY)* NUMPAY))
-MONTH=INT(YEARS*12+.5)
-YEARS= INT(MONTH/12)
-MONTH=MONTH-YEARS*12
-PRINT " The Term of Your Loan is "; YEARS; " years and "; MONTH; " months."
-INPUT "Calculate another or Quit (C/Q)?...", RESPONSE
+  PRINT
+  PRINT USING "S45^","Loan Terms"
+  PRINT
+  INPUT " Amount of Regular Payments ",YOUPAY
+  INPUT " Enter the Principle ",PRINCIPLE
+  INPUT " Enter the Annual Interest Rate ",INTEREST
+  INPUT " Enter the Number of Payments Yearly",NUMPAY
+  YEARS=-(LOG(1-PRINCIPLE*(INTEREST/100)/(NUMPAY*YOUPAY))/
+  (LOG(1+INTEREST/100/NUMPAY)* NUMPAY))
+  MONTH=INT(YEARS*12+.5)
+  YEARS= INT(MONTH/12)
+  MONTH=MONTH-YEARS*12
+  PRINT " The Term of Your Loan is "; YEARS; " years and "; MONTH; " months."
+  INPUT "Calculate another or Quit (C/Q)?...", RESPONSE
 UNTIL RESPONSE<>"C" AND RESPONSE<),"c"
 END "Goodbye - I hope I helped you."
 ```
@@ -1058,7 +1058,7 @@ END "Goodbye - I hope I helped you."
 
 ```text
 EXITIF condition THEN
-Proclines
+  Proclines
 ENDEXIT
 ```
 
@@ -1146,7 +1146,7 @@ Tests for the end of a disk file. The function returns a value of True when it e
 
 ```text
 IF EOF(PATH) THEN
-CLOSE #PATH
+  CLOSE #PATH
 ENDIF
 ```
 
@@ -1160,8 +1160,8 @@ DIM PATH:BYTE
 SHELL "DIR > dirfile"
 OPEN #PATH,"dirfile":READ
 WHILE NOT EOF(PATH) DO
-READ #PATH,A
-PRINT A
+  READ #PATH,A
+  PRINT A
 ENDWHILE
 CLOSE #PATH
 END
@@ -1187,7 +1187,7 @@ None
 ```text
 ERRNUM = ERR
 IF ERRNUM = 218 THEN
-PRINT "File already exists. Please use another filename."
+  PRINT "File already exists. Please use another filename."
 ENDIF
 ```
 
@@ -1201,16 +1201,16 @@ DIM READFILE:STRING; A:STRING[80]; PATH:BYTE
 ON ERROR GOTO 100  (* if an error occurs, skip to line 100.
 OPEN #PATH,READFILE:READ
 WHILE EOF(#PATH)<>TRUE DO
-READ #PATH,A
-PRINT A
+  READ #PATH,A
+  PRINT A
 ENDWHILE
 CLOSE #PATH
 END
 100 ERRNUM=ERR     (* store the error code in ERRNUM.
 IF ERRNUM=216 THEN (* if file doesn't exist say 5o.
-PRINT "I can't find the file...Please try again."
-ON ERROR
-GOTO 10
+  PRINT "I can't find the file...Please try again."
+  ON ERROR
+  GOTO 10
 ENDIF
 PRINT "Sorry, I can't handle error number "; ERRNUM (* other error.
 CLOSE #PATH
@@ -1237,7 +1237,7 @@ Simulates the error specified by code. You would mainly use this command to test
 ERROR 207
 ERRNUM = ERR
 IF ERRNUM = 207 THEN
-PRINT "Memory is full. The current data is being saved to disk."
+  PRINT "Memory is full. The current data is being saved to disk."
 ENDIF
 ```
 
@@ -1254,10 +1254,10 @@ DELETE "test1"
 GOTO 100
 10  ERRNUM=ERR
 IF ERRNUM=216 THEN
-INPUT "File doesn't exist...continue? (Y/N)",RESPONSE
-IF RESPONSE="N" THEN
-END "Procedure terminated at your request…"
-ENDIF
+  INPUT "File doesn't exist...continue? (Y/N)",RESPONSE
+  IF RESPONSE="N" THEN
+    END "Procedure terminated at your request…"
+  ENDIF
 ENDIF
 ON ERROR         (* turn off error trap
 100  CREATE #PATH, "test 1 ":WRITE
@@ -1270,7 +1270,7 @@ END
 
 ```text
 EXITIF condition THEN
-statement
+  statement
 ENDEXIT
 ```
 
@@ -1294,12 +1294,12 @@ PRINT A is less than H.
 
 ```text
 LOOP
-COUNT=COUNT+1
-EXITIF COUNT>100 THEN
-DONE = TRUE
-ENDEXIT
-PRINT COUNT
-X = COUNT/2
+  COUNT=COUNT+1
+  EXITIF COUNT>100 THEN
+    DONE = TRUE
+  ENDEXIT
+  PRINT COUNT
+  X = COUNT/2
 ENDLOOP
 ```
 
@@ -1314,23 +1314,23 @@ DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(8): STRING[6]
 STAKE=25
 PRINT \ PRINT "You have $"; STAKE; " to play with."
 FOR T=1 TO 8
-READ FRUIT(T)
+  READ FRUIT(T)
 NEXT T
 L00P
 FRUIT1=RND(7)+1 \FRUIT2=RND(7)+1 \FRUIT3=RND(7)+1
 PRINT FRUIT(FRUIT1); " "; FRUIT(FRUIT2); " "; FRUIT(FRUIT3)
 IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)= FRUITCFRUIT3) THEN STAKE=STAKE+10
 ELSE
-IF FRUIT(FRUIT1)=FRUIT(FRUIT2) OR FRUIT(FRUIT1)= FRUIT(FRUIT3) OR   FRUIT(FRUIT2)=FRUIT(FRUIT3) THEN
-STAKE=STAKE+ 1
-ELSE
-STAKE=STAKE-1
-ENDIF
+  IF FRUIT(FRUIT1)=FRUIT(FRUIT2) OR FRUIT(FRUIT1)= FRUIT(FRUIT3) OR   FRUIT(FRUIT2)=FRUIT(FRUIT3) THEN
+    STAKE=STAKE+ 1
+  ELSE
+    STAKE=STAKE-1
+  ENDIF
 ENDIF
 REM exit play loop is Stake is less than $1.
 EXITIF STAKE<1 THEN
-PRINT
-PRINT "You're Busted...Better go home."
+  PRINT
+  PRINT "You're Busted...Better go home."
 ENDEXIT
 PRINT "Your stake is now $"; STAKE; "."
 PRINT
@@ -1369,7 +1369,7 @@ This procedure calculates the exponent of values in the range 0-1.
 
 ```text
 FOR T=0 TO 1 STEP.03
-PRINT EXP(T),EXP(T+.01),EXP(T+.02)
+  PRINT EXP(T),EXP(T+.01),EXP(T+.02)
 NEXT T
 END
 ```
@@ -1402,22 +1402,22 @@ The procedure uses a Boolean variable to store True or False, depending on wheth
 ```text
 DIM REPLY,VALUE:BOOLEAN; ANSWER:STRING[1]; QUESTION:STRING[80]
 FOR T-1 TO 5
-READ QUESTION,VALUE
-PRINT QUESTION
-PRINT "(T) = TRUE              (F) = FALSE"
-PRINT "Select T or F:    ";
-GET x1,ANSWER
-IF ANSWER="T" THEN
-REPLY=TRUE
-ELSE
-REPLY=FALSE
-ENDIF
-IF REPLY=VALUE THEN
-PRINT \ PRINT "That's Correct...Good Show!"
-ELSE
-PRINT "Sorry, you're wrong...Better Luck next time."
-ENDIF
-PRINT \ PRINT \ PRINT
+  READ QUESTION,VALUE
+  PRINT QUESTION
+  PRINT "(T) = TRUE              (F) = FALSE"
+  PRINT "Select T or F:    ";
+  GET x1,ANSWER
+  IF ANSWER="T" THEN
+    REPLY=TRUE
+  ELSE
+    REPLY=FALSE
+  ENDIF
+  IF REPLY=VALUE THEN
+    PRINT \ PRINT "That's Correct...Good Show!"
+  ELSE
+    PRINT "Sorry, you're wrong...Better Luck next time."
+  ENDIF
+  PRINT \ PRINT \ PRINT
 NEXT T
 DATA "In computer talk, CPU stands for Central Packaging Unit.", FALSE   DATA "The actual value of 64K is 6SS36 bytes.",TRUE ODATA "The bits in a byte are normally numbered 0 through 7?",TRUE
 DATA "Basic09 has four data types.",FALSE
@@ -1492,12 +1492,12 @@ This procedure uses FLOAT to produce a real number result of an inch to centimet
 ```text
 DIM T: INTEGER; MEASURE:STRING[11]
 FOR T=1 TO 1 0
-IF T=1 THEN
-MEASURE="centimeter "
-ELSE
-MEASURE="centimeters"
-ENDIF
-PRINT T; " "; MEASURE; " is "; FLOAT(T)*.3937; " inches."
+  IF T=1 THEN
+    MEASURE="centimeter "
+  ELSE
+    MEASURE="centimeters"
+  ENDIF
+  PRINT T; " "; MEASURE; " is "; FLOAT(T)*.3937; " inches."
 NEXT T
 END
 ```
@@ -1545,17 +1545,17 @@ PRINT USING "S45^","MULTIPLICATION TABLE"
 PRINT
 DIM I,J:INTEGER
 FOR I=1 TO 9
-FOR J=1 TO 9
-IF J>1 THEN
-PRINT I*J; TAB(5*J);
-ELSE PRINT I*J; "|";
-ENDIF
-NEXT J
-IF I=1 THEN
-PRINT ""
-PRINT "-------------------------------------------------------"
-ENDIF
-PRINT
+  FOR J=1 TO 9
+    IF J>1 THEN
+      PRINT I*J; TAB(5*J);
+    ELSE PRINT I*J; "|";
+    ENDIF
+  NEXT J
+  IF I=1 THEN
+    PRINT ""
+    PRINT "-------------------------------------------------------"
+  ENDIF
+  PRINT
 NEXT I
 END
 ```
@@ -1594,7 +1594,7 @@ DIM DIRECTORY,FILENAME:STRING; CHARACTER:STRING[1]; FILES(125):STRING[15]; PATH,
 COUNT=0
 FILENAME=""
 FOR T=1 TO 125                                     (* initialize array elements to null.
-FILES(T)=""
+  FILES(T)=""
 NEXT T
 INPUT "Pathlist of directory to read...",DIRECTORY (* dir to copy.
 ON ERROR GOTO 10
@@ -1608,31 +1608,31 @@ UNTII CHARACTER=CHRS(13)
 REM
 20  LOOP
 EXITIF EOF(#PATH) THEN
-GOTO 200                                           (* quit when end of file.
+  GOTO 200                                           (* quit when end of file.
 ENDEXIT
 REM get a character from the file until it finds a. non-valid filename character.
 GET #PATH,CHARACTER
 REM
 EXITIF CHARACTER<=" " OR CHARACTER>"z" THEN
-GOTO 100
+  GOTO 100
 ENDEXIT
 FILENAME=FILENAME+CHARACTER                        (* build the filename.
 ENDL00P
 100 WHILE NOT(EOF(#PATH)) DO
 GET #PATH,CHARACTER                                (* check for non-valid filename characters.
 EXITIF CHARACTER>" " AND CHARACTERS<="z" THEN      (* check if valid char,   COUNT=COUNT+1
-FILES(COUNT)=FILENAME                              (* store filename in array.
-PRINT FILENAME,                                    (* display the extracted filename.
-FILENAME=""                                        (* set variable to NULL.
-FILENAME=FILENAME+CHARACTER                        (* last character begins new filename.
-GOTO 28                                            (* go get the rest of filename.
+  FILES(COUNT)=FILENAME                              (* store filename in array.
+  PRINT FILENAME,                                    (* display the extracted filename.
+  FILENAME=""                                        (* set variable to NULL.
+  FILENAME=FILENAME+CHARACTER                        (* last character begins new filename.
+  GOTO 28                                            (* go get the rest of filename.
 ENDEXIT
 ENDWHILE
 200 CLOSE #PATH
 DELETE "dirfile"                                   (* names are all in array so delete file.
 CREATE OPATH,"dirfile":WRITE                       (* create the file again.
 FOR T-1 TO COUNT
-WRITE #PATH,FILES(T)                               (* fill the file with individual filenames.
+  WRITE #PATH,FILES(T)                               (* fill the file with individual filenames.
 NEXT T
 CLOSE #PATH
 PRINT
@@ -1673,19 +1673,19 @@ The following procedure asks you for two numbers and an operator. It determines 
 DIM NUM1,NUM2:REAL; OP:STRING[1]; A:INTEGER
 1 INPUT "NUMBER 1 ";NUM1
 IF NUM1 <0 THEN
-END
-ENFIF
-INPUT "NUMBER 2 ";NUM2
-INPUT "OPERATOR ";OP
-A=SUBSTR(OP,"+-*/^")
-ON A GOSUB 10,20,30,40,50
-GOTO 1
-10  PRINT NUM1 + NUM2 \ RETURN
-20  PRINT NUM1 - NUM2 \ RETURN
-30  PRINT NUM1 * NUM2 \ RETURN
-40  PRINT NUM1 / NUM2 \ RETURN
-50  PRINT NUM1 ^ NUM2 \ RETURN
-END
+  END
+  ENFIF
+  INPUT "NUMBER 2 ";NUM2
+  INPUT "OPERATOR ";OP
+  A=SUBSTR(OP,"+-*/^")
+  ON A GOSUB 10,20,30,40,50
+  GOTO 1
+  10  PRINT NUM1 + NUM2 \ RETURN
+  20  PRINT NUM1 - NUM2 \ RETURN
+  30  PRINT NUM1 * NUM2 \ RETURN
+  40  PRINT NUM1 / NUM2 \ RETURN
+  50  PRINT NUM1 ^ NUM2 \ RETURN
+  END
 ```
 
 ## IF/THEN/ELSE/ENDIF: Test a Boolean expression
@@ -1698,8 +1698,8 @@ IF condition THEN linenumber
 secondary action
 ENDIF]
 IF condition THEN
-action
-[ELSE secondary action]
+  action
+  [ELSE secondary action]
 ENDIF
 ```
 
@@ -1710,7 +1710,7 @@ Tests a Boolean expression and executes action if the expression is true. Option
 ```text
 IF T=5 THEN 10
 IF T=5 THEN
-GOTO 1 0
+  GOTO 1 0
 ENDIF
 ```
 
@@ -1728,15 +1728,15 @@ action
 IF AFB THEN 100
 IF A<B THEN 100
 ELSE
-A=A-1
+  A=A-1
 ENDIF
 IF TEST=TRUE THEN
-PRINT "The test is a success..."
+  PRINT "The test is a success..."
 ENDIF
 I F A < B THEN
 PRINT "A is 1es than B"
 ELSE
-PRINT "B is 1ess than A"
+  PRINT "B is 1ess than A"
 ENDIF
 ```
 
@@ -1754,22 +1754,22 @@ DIM WILDCARD:STRING
 X=0
 OPEN #PATH,"dirfile":READ
 WHILE NOT(EOF(#PATH)) DO
-X=X+1
-READ #PATH,NAME(X)
+  X=X+1
+  READ #PATH,NAME(X)
 ENDWHILE
 FOR T=1 TO X
-[‘]PRINT NAME(T),
+  [‘]PRINT NAME(T),
 NEXT T
 INPUT "Wildcard Character5...",WILDCARD
 FOR T=1 TO X
-ON ERROR GOTO 100
-IF SUHSTR(WILDCARD,NAME(T))>0 OR WILDCARD ="*" THEN
-PRINT "DELETING "; NAME(T); "......"
-DELETE NAME(T)
-ENDIF
-10 NEXT T
-END
-100 PRINT "* * * ERROR * * * "; NAME(T) " cannot be deleted..continuing."   GOTO 10
+  ON ERROR GOTO 100
+  IF SUHSTR(WILDCARD,NAME(T))>0 OR WILDCARD ="*" THEN
+    PRINT "DELETING "; NAME(T); "......"
+    DELETE NAME(T)
+  ENDIF
+  10 NEXT T
+  END
+  100 PRINT "* * * ERROR * * * "; NAME(T) " cannot be deleted..continuing."   GOTO 10
 ```
 
 ## INKEY: Read a keypress
@@ -1792,7 +1792,7 @@ Reads a keypress, and stores the character of the key in the specified string va
 DIM CHAR:STRING[1]
 CHAR=""
 WHILE CHAR="" DO
-RUN INKEY(CHAR)
+  RUN INKEY(CHAR)
 ENDWHILE
 PRINT ASC(CHAR)
 ```
@@ -1809,27 +1809,27 @@ LOOKUP="+-*/^<>"
 PRINT "Enter the first number to evaluate...";
 INPUT FIRST
 IF FIRST=0 THEN
-GOTO 100
-]ENDIF
-PRINT "Enter the Second number to evaluate...";
-INPUT SECOND
-PRINT "PreSS the key of the operator you want to use..."
-PRINT " + - * / w < >...";
-WHILE CHAR="" DO
-RUN INKEY(CHAR)
-ENDWHILE
-PRINT
-FLAG=SUHSTR(CHAR,LOOKUP)
-ON FLAG GOTO 10,20,30,40,50,60,70
-10 PRINT FIRST+SECOND \ GOTO 1
-20 PRINT FIRST-SECOND \ GOTO 1
-30 PRINT FIRST*SECOND \ GOTO 1
-40 PRINT FIRST/SECOND \ GOTO 1
-50 PRINT FIRST^SECOND \ GOTO 1
-60 PRINT FIRST<SECOND \ GOTO 1
-70 PRINT FIRST>SECOND \ GOTO 1
-100 PRINT "Procedure Terminated Due to 0 Input..."
-END
+  GOTO 100
+  ]ENDIF
+  PRINT "Enter the Second number to evaluate...";
+  INPUT SECOND
+  PRINT "PreSS the key of the operator you want to use..."
+  PRINT " + - * / w < >...";
+  WHILE CHAR="" DO
+    RUN INKEY(CHAR)
+  ENDWHILE
+  PRINT
+  FLAG=SUHSTR(CHAR,LOOKUP)
+  ON FLAG GOTO 10,20,30,40,50,60,70
+  10 PRINT FIRST+SECOND \ GOTO 1
+  20 PRINT FIRST-SECOND \ GOTO 1
+  30 PRINT FIRST*SECOND \ GOTO 1
+  40 PRINT FIRST/SECOND \ GOTO 1
+  50 PRINT FIRST^SECOND \ GOTO 1
+  60 PRINT FIRST<SECOND \ GOTO 1
+  70 PRINT FIRST>SECOND \ GOTO 1
+  100 PRINT "Procedure Terminated Due to 0 Input..."
+  END
 ```
 
 ## INPUT: Get data from a device path
@@ -1880,7 +1880,7 @@ PRINT " Enter month (e.g. 12): "; \ INPUT MONTH
 PRINT " Enter year (e.g. 1986): "; \ INPUT YEAR
 Y=VAL(YEAR) \M=VAL(MONTH) \D=VAL(DAY)
 FOR X=1 TO 7
-READ WEEKDAY(X)
+  READ WEEKDAY(X)
 NEXT X
 ANUM= INT(.6+1/M)
 BNUM=Y-ANUM
@@ -1927,8 +1927,8 @@ The RND function produces real numbers. This procedure uses INT to convert the r
 ```text
 DIM T: INTEGER
 FOR T=1 TO 1 0
-R=RND(50)-25
-PRINT R,INT(R)
+  R=RND(50)-25
+  PRINT R,INT(R)
 NEXT T
 END
 ```
@@ -1972,12 +1972,12 @@ DIM NUM,NUM1,NUM2,TABLE,PROCNAME:STRING
 PROCNAME=SHOW
 TABLE="123456789AHCDEF"
 FOR T=8 TO 15
-FOR U=1 TO 15
-NUM1=MID$(TABLE,T,1)
-NUM2=MID$(TABLE,U,1)
-NUM=NUM1+NUM2 (* parameter to pass to Show.
-RUN PROCNAME(NUM)
-NEXT U
+  FOR U=1 TO 15
+    NUM1=MID$(TABLE,T,1)
+    NUM2=MID$(TABLE,U,1)
+    NUM=NUM1+NUM2 (* parameter to pass to Show.
+    RUN PROCNAME(NUM)
+  NEXT U
 NEXT T
 KILL "PROCNAME" (* remove Show from the workspace.
 END
@@ -2028,16 +2028,16 @@ DIM QUESTION;STRING[68]; T;INTEGER; X,STORAGE;BYTE
 DIM ANSWER;STRING[1]
 X-1
 FOR T=1 TO 8
-READ QUESTION
-PRINT QUESTION; " (Y/N)? ";
-GET #0,ANSWER
-PRINT
-IF ANSWER="y" OR ANSWER="Y" THEN
-STORAGE=LOR(STORAGE,X)        (* OR STORAGE if yes.
-ELSE
-STORAGE=LAND(STORAGE,LNOT(X)) (* LAND STORAGE with NOT value if no.
-ENDIF
-X=X#2
+  READ QUESTION
+  PRINT QUESTION; " (Y/N)? ";
+  GET #0,ANSWER
+  PRINT
+  IF ANSWER="y" OR ANSWER="Y" THEN
+    STORAGE=LOR(STORAGE,X)        (* OR STORAGE if yes.
+  ELSE
+    STORAGE=LAND(STORAGE,LNOT(X)) (* LAND STORAGE with NOT value if no.
+  ENDIF
+  X=X#2
 NEXT T
 RUN summary(STORAGE)
 END
@@ -2081,10 +2081,10 @@ The following procedure extracts the first name from a list of ten names with th
 DIM NAMES:STRING; FIRSTNAME:STRING[10]
 PRINT "Here are the first names:"
 FOR T=1 TO 10
-READ NAMES
-POINTER=SUBSTR(" ",NAMES)        (* find space between first and last names.
-FIRSTNAME=LEFT$(NAMES,POINTER-1) (* extract first name,
-PRINT FIRSTNAME                  (* print first name.
+  READ NAMES
+  POINTER=SUBSTR(" ",NAMES)        (* find space between first and last names.
+  FIRSTNAME=LEFT$(NAMES,POINTER-1) (* extract first name,
+  PRINT FIRSTNAME                  (* print first name.
 NEXT T
 END
 DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Laungly"
@@ -2124,12 +2124,12 @@ The following procedure uses LEN to determine which name in a list is longest.
 DIM NAMES,LNAME:STRING; LONGEST,LENGTH:INTEGER
 NAMES-"" \LNAME="" \LENGTH=0 \LONGEST=0
 FOR T=1 TO 10
-READ NAMES
-LENGTH=LEN(NAMES)
-IF LONGEST<LENGTH THEN
-LONGEST=LENGTH
-LNAME=NAMES
-ENDIF
+  READ NAMES
+  LENGTH=LEN(NAMES)
+  IF LONGEST<LENGTH THEN
+    LONGEST=LENGTH
+    LNAME=NAMES
+  ENDIF
 NEXT T
 PRINT "The longest name is "; LNAME; " with "; LONGEST; " characters,"
 END
@@ -2172,8 +2172,8 @@ This procedure uses LET to assign a random value to the variable R.
 ```text
 DIM T: INTEGER
 FOR T=1 TO 10
-LET R=RND(50)-25
-PRINT R,INT(R)
+  LET R=RND(50)-25
+  PRINT R,INT(R)
 NEXT T
 END
 ```
@@ -2218,28 +2218,28 @@ DIM QUESTION;STRING[60]; T;INTEGER; X,STORAGE;BYTE
 DIM ANSWER;STRING[1]
 X=1
 FOR T=1 TO 8
-READ QUESTION
-PRINT QUESTION; " (Y/N)? ";
-GET #O,ANSWER
-PRINT
-IF ANSWER="y" OR ANSWER="Y" THEN
-STORAGE=LOR(STORAGE,X)        (* Answer is yes, set bit to 1,
-ELSE
-STORAGE=LAND(STORAGE,LNOT(X)) (* Answer is no, set bit to 0,
-END I F
-X=X*2
-NEXT T
-PRINT STORAGE
-RUN summary(STORAGE)
-END
-DATA "Do you have more than one Color Computer"
-DATA "Do you use your Color Computer for games"
-DATA "Do you use your Color Computer for word processing"
-DATA "Do you use your Color Computer for business applications"
-DATA "Do you use your Color Computer at home"
-DATA "Do you use your Color Computer at the office"
-DATA "Do you use your Color Computer more than two hours a day"
-DATA "Do you share your Color Computer with others"
+  READ QUESTION
+  PRINT QUESTION; " (Y/N)? ";
+  GET #O,ANSWER
+  PRINT
+  IF ANSWER="y" OR ANSWER="Y" THEN
+    STORAGE=LOR(STORAGE,X)        (* Answer is yes, set bit to 1,
+  ELSE
+    STORAGE=LAND(STORAGE,LNOT(X)) (* Answer is no, set bit to 0,
+    END I F
+    X=X*2
+  NEXT T
+  PRINT STORAGE
+  RUN summary(STORAGE)
+  END
+  DATA "Do you have more than one Color Computer"
+  DATA "Do you use your Color Computer for games"
+  DATA "Do you use your Color Computer for word processing"
+  DATA "Do you use your Color Computer for business applications"
+  DATA "Do you use your Color Computer at home"
+  DATA "Do you use your Color Computer at the office"
+  DATA "Do you use your Color Computer more than two hours a day"
+  DATA "Do you share your Color Computer with others"
 ```
 
 ## LOG: Returns natural logarithm
@@ -2270,9 +2270,9 @@ This procedure calculates the natural log and the log to base 10 of the values 1
 ```text
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
-PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
-PRINT "The LOG of "; T; " to base 1 0 = "; LOG10(T)
-PRINT
+  PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
+  PRINT "The LOG of "; T; " to base 1 0 = "; LOG10(T)
+  PRINT
 NEXT T
 END
 ```
@@ -2306,9 +2306,9 @@ This procedure calculates the natural log and the log to base 10 of the values 1
 ```text
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
-PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
-PRINT "The LOG of "; T; " to base 10 = "; LOG10(T)
-PRINT
+  PRINT "The LOG of "; T; " to the natural base = "· LOG(T)
+  PRINT "The LOG of "; T; " to base 10 = "; LOG10(T)
+  PRINT
 NEXT T
 END
 ```
@@ -2319,7 +2319,7 @@ END
 
 ```text
 LOOP
-Statement(s)
+  Statement(s)
 ENDLOOP
 ```
 
@@ -2336,24 +2336,24 @@ If you do not include an EXITIF statement, the loop cannot terminate.
 
 ```text
 LOOP
-COUNT = COUNT+1
-EXITIF COUNT > 100 THEN
-DONE = TRUE
-ENDEXIT
-PRINT
-PRINT COUNT
-X=COUNT/2
+  COUNT = COUNT+1
+  EXITIF COUNT > 100 THEN
+    DONE = TRUE
+  ENDEXIT
+  PRINT
+  PRINT COUNT
+  X=COUNT/2
 ENDLOOP
 INPUT X,Y
 LOOP
-EXITIF X<0 THEN
-END \ ENDEXIT
-PRINT "X became 0 first"
-X = X-1
-EXITIF Y=0 THEN
-END \ ENDEXIT
-PRINT "Y became 0 first"
-Y=Y-1
+  EXITIF X<0 THEN
+    END \ ENDEXIT
+  PRINT "X became 0 first"
+  X = X-1
+  EXITIF Y=0 THEN
+    END \ ENDEXIT
+  PRINT "Y became 0 first"
+  Y=Y-1
 ENDLOOP
 ```
 
@@ -2367,26 +2367,26 @@ DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(10):STRING[G]
 STAKE=25
 PRINT \ PRINT "You have $"; STAKE; " to play with."
 FOR T=1 TO 10
-READ FRUIT(T)
+  READ FRUIT(T)
 NEXT T
 LOOP
-FRUIT1=RNDC9)+1 \FRUIT2=RNDC9)+1 \FRUIT3=RNDC9)+1
-PRINT FRUIT(FRUIT1); " "; FRUIT(FRUIT2); " "; FRUIT(FRUIT3)
-IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)=FRUIT(FRUIT3) THEN
-STAKE=STAKE+10
-ELSE
-IF FRUIT(FRUIT1)=FRUIT(FRUIT2) OR FRUIT(FRUIT2)=FRUIT(FRUIT3) THEN
-STAKE=STAKE+2
-ELSE
-IF FRUIT(FRUIT1)=FRUIT(FRUIT3) THEN
-STAKE=STAKE+1
-ELSE STAKE=STAKE-1
-ENDIF
-ENDIF
-ENDIF
-EXITIF STAKE<1 THEN
-PRINT
-PRINT "You're Busted...Hetter go home."
+  FRUIT1=RNDC9)+1 \FRUIT2=RNDC9)+1 \FRUIT3=RNDC9)+1
+  PRINT FRUIT(FRUIT1); " "; FRUIT(FRUIT2); " "; FRUIT(FRUIT3)
+  IF FRUIT(FRUIT1)=FRUIT(FRUIT2) AND FRUIT(FRUIT1)=FRUIT(FRUIT3) THEN
+    STAKE=STAKE+10
+  ELSE
+    IF FRUIT(FRUIT1)=FRUIT(FRUIT2) OR FRUIT(FRUIT2)=FRUIT(FRUIT3) THEN
+      STAKE=STAKE+2
+    ELSE
+      IF FRUIT(FRUIT1)=FRUIT(FRUIT3) THEN
+        STAKE=STAKE+1
+      ELSE STAKE=STAKE-1
+      ENDIF
+    ENDIF
+  ENDIF
+  EXITIF STAKE<1 THEN
+    PRINT
+    PRINT "You're Busted...Hetter go home."
 ```
 
 ### Procedure: questions
@@ -2396,16 +2396,16 @@ DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
 DIM ANSWER:STRING[1]
 X=1
 FOR T=1 TO 8
-READ QUESTION
-PRINT QUESTION; " (Y/N)? ";
-GET #O,ANSWER
-]PRINT
-IF ANSWER="y" OR ANSWER="Y" THEN
-STORAGE=LOR(STORAGE,X)
-ELSE
-STORAGE=LAND(STORAGE,LNOT(X))
-ENDIF
-X=X*2
+  READ QUESTION
+  PRINT QUESTION; " (Y/N)? ";
+  GET #O,ANSWER
+  ]PRINT
+  IF ANSWER="y" OR ANSWER="Y" THEN
+    STORAGE=LOR(STORAGE,X)
+  ELSE
+    STORAGE=LAND(STORAGE,LNOT(X))
+  ENDIF
+  X=X*2
 NEXT T
 PRINT STORAGE
 RUN summary(STORAGE)
@@ -2513,30 +2513,30 @@ PRINT
 PRINT "The surveyee: "
 X=1
 FOR T=1 TO 8
-TEST=LAND(STORAGE,X)
-READ SUMMARY
-IF TEST>0 THEN
-PRINT TAB(10); SUMMARY
-ENDIF
-X=X*2
+  TEST=LAND(STORAGE,X)
+  READ SUMMARY
+  IF TEST>0 THEN
+    PRINT TAB(10); SUMMARY
+  ENDIF
+  X=X*2
 NEXT T
 IF LAND(STORAGE,128)>0 THEN
-A =1
+  A =1
 ENDIF
 ]IF LAND(STORAGE,64)>0 THEN
 B =1
 ENDIF
 TEST2=LXOR(A,B)
 IF TEST2=1 THEN
-PRINT "This computer owner either uses the computer"
-PRINT "more than two hours a day or shares it with others."
-PRINT "This is a heavy use situation."
+  PRINT "This computer owner either uses the computer"
+  PRINT "more than two hours a day or shares it with others."
+  PRINT "This is a heavy use situation."
 ENDIF
 TEST2=LAND(A,B)
 IF TEST2=1 THEN
-PRINT "This computer user uses the computer more than two"
-PRINT "hours per day and shares it with others. This is a"
-PRINT "super heavy use situation."
+  PRINT "This computer user uses the computer more than two"
+  PRINT "hours per day and shares it with others. This is a"
+  PRINT "super heavy use situation."
 ENDIF
 END
 DATA "Uses more than one computer"
@@ -2585,7 +2585,7 @@ INPUT PHRASE
 BEGIN=LEN(PHRASE)
 PRINT "This is how your phrase looks backwards:"
 FOR T=BEGIN TO 1 STEP -1
-PRINT MID$(PHRASE,T,1);
+  PRINT MID$(PHRASE,T,1);
 NEXT T
 PRINT
 END
@@ -2622,7 +2622,7 @@ This procedure uses MOD to execute repeatedly routines that display asterisks on
 DIM T: INTEGER
 SHELL "TMODE PAU=0"
 FOR T=1 TO 100
-ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
+  ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -2643,7 +2643,7 @@ END
 
 ```text
 FOR variable = init val TO end val [STEP value]
-[procedure statements]
+  [procedure statements]
 NEXT variable
 ```
 
@@ -2693,8 +2693,8 @@ DIM PATH:BYTE
 SHELL "DIR > dirfile"
 OPEN #PATH,"dirfile":READ
 WHILE NOT EOF(#PATH) DO
-READ #PATH,A
-PRINT A
+  READ #PATH,A
+  PRINT A
 ENDWHILE
 CLOSE #PATH
 END
@@ -2751,24 +2751,24 @@ DIM WILDCARD:STRING
 X=0
 OPEN #PATH,"dirfile":READ
 WHILE NOT(EOF(#PATH)) DO
-X=X+1
-READ #PATH,NAME(X)
+  X=X+1
+  READ #PATH,NAME(X)
 ENDWHILE
 FOR T=1 TO X
-PRINT NAME(T),
+  PRINT NAME(T),
 NEXT T
 INPUT "Wildcard Characters...",WILDCARD
 FOR T=1 TO X
-ON ERROR GOTO 100
-IF SUBSTR(WILDCARD,NAME(T))>0 OR WILDCARD="*" THEN
-PRINT "DELETING "; NAME(T); "...... "
-DELETE NAME(T)
-ENDIF
-10  NEXT T
-END
-100  PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
-GOTO 10
-END
+  ON ERROR GOTO 100
+  IF SUBSTR(WILDCARD,NAME(T))>0 OR WILDCARD="*" THEN
+    PRINT "DELETING "; NAME(T); "...... "
+    DELETE NAME(T)
+  ENDIF
+  10  NEXT T
+  END
+  100  PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
+  GOTO 10
+  END
 ```
 
 ## ON/GOSUB: Jump to subroutine on a specified condition
@@ -2803,7 +2803,7 @@ This procedure uses MOD to execute repeatedly a sequence of GOSUB commands. A lo
 SHELL "TMODE PAU=0"
 DIM T: INTEGER
 FOR T=1 TO 80
-ON MODCT,8)+1 GOSUB 10,20,30,40,50,60,70,80
+  ON MODCT,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -2857,15 +2857,15 @@ ENDIF
 NUM=LOG10(NUMHER)/.3
 NUM=2^NUM \STORAGE=NUMBER
 REPEAT
-X=NUMBER/NUM
-IF X>0 THEN BI=BI+"1"
-NUMHER=MOD(NUMHER,NUM)
+  X=NUMBER/NUM
+  IF X>0 THEN BI=BI+"1"
+  NUMHER=MOD(NUMHER,NUM)
 ELSE BI=BI+"0"
 ENDIF
 NUM=NUM/2
 UNTIL NUM<=1
 IF NUMHER>0 THEN
-BI=BI+"1"
+  BI=BI+"1"
 ELSE^BI=BI+"0"
 ENDIF
 PRINT STORAGE; " = "; BI; " in binary."
@@ -2926,8 +2926,8 @@ DIM A:STRING[80]
 DIM PATH:BYTE
 OPEN #PATH,"/D0/SYS/ERRMSG":READ
 WHILE EOF(#PATH)<>TRUE DO
-READ #PATH,A
-PRINT A
+  READ #PATH,A
+  PRINT A
 ENDWHILE
 CLOSE #PATH
 END
@@ -2964,14 +2964,14 @@ NEWSTRING="" \PHRASE=""
 PRINT "Type a phrase in lowercase and I will make it uppercase."
 INPUT PHRASE
 FOR T=1 TO LEN(PHRASE)
-CHARACTER=MID$(PHRASE,T,1)
-X=ASC(CHARACTER)
-IF X<97 OR X>122 THEN
-NEWSTRING=NEWSTRING+CHARACTER
-ELSE
-X=X-32
-NEWSTRING=NEWSTRING+CHR$(X)
-ENDIF
+  CHARACTER=MID$(PHRASE,T,1)
+  X=ASC(CHARACTER)
+  IF X<97 OR X>122 THEN
+    NEWSTRING=NEWSTRING+CHARACTER
+  ELSE
+    X=X-32
+    NEWSTRING=NEWSTRING+CHR$(X)
+  ENDIF
 NEXT T
 PHRASE=NEWSTRING
 NEWSTRING=""
@@ -3023,7 +3023,7 @@ PRINT USING "S80^"; "Hexadecimal – Binary Conversion Program"
 PRINT
 10  INPUT "Number to convert...",NUMBER
 IF NUMBER=0 THEN
-END
+  END
 ENDIF
 INPUT "Choose: (1) Binary or (2) Hex...",CHOICE
 ON CHOICE GOTO 20,30
@@ -3044,19 +3044,19 @@ BI="" \NUM=0 \X=0 \STORAGE=0
 NUM=LOG10CNUMBER)/.3
 NUM=2^NUM \STORAGE=NUMBER
 REPEAT
-X=NUMBER/NUM
-IF X>0 THEN
-BI=BI+"1 "
-NUMBER=MOD(NUMBER,NUM)
-ELSE
-BI=BI+"0"
-ENDIF
-NUM=NUM/2
+  X=NUMBER/NUM
+  IF X>0 THEN
+    BI=BI+"1 "
+    NUMBER=MOD(NUMBER,NUM)
+  ELSE
+    BI=BI+"0"
+  ENDIF
+  NUM=NUM/2
 UNTIL NUM<=1
 IF NUMBER>0 THEN
-BI=BI+"1"
+  BI=BI+"1"
 ELSE
-BI=BI+"0"
+  BI=BI+"0"
 ENDIF
 PRINT STORAGE; " = "; BI; " in binary."
 PRINT
@@ -3073,18 +3073,18 @@ HX="" \NUM=0 \X=0 \STORAGE=0
 NUM=LOG10(NUMBER)/1.2
 NUM=16^NUM \STORAGE=NUMBER
 REPEAT
-X=NUMBER/NUM
-IF X>0 THEN
-HX=HX+MID$(TABLE,X,1)
-NUMBER=MOD(NUMBER,NUM)
-ELSE HX=HX+"0"
-ENDIF
-NUM=NUM/ 16
+  X=NUMBER/NUM
+  IF X>0 THEN
+    HX=HX+MID$(TABLE,X,1)
+    NUMBER=MOD(NUMBER,NUM)
+  ELSE HX=HX+"0"
+  ENDIF
+  NUM=NUM/ 16
 UNTIL NUM<=1
 IF NUMBER>O THEN
-HX=HX+MID$(TABLE,NUMBER,1)
+  HX=HX+MID$(TABLE,NUMBER,1)
 ELSE
-HX=HX+"0"
+  HX=HX+"0"
 ENDIF
 PRINT STORAGE; " = "; HX; " in hexadecimal."
 PRINT
@@ -3146,11 +3146,11 @@ PRINT "Type a phrase in UPPERCASE and I'll make it lowercase."
 INPUT PHRASE
 LOC=ADDR(PHRASE)
 FOR T=LOC TO LOC+LEN(PHRASE)
-X=PEEK(T)
-IF X>32 AND X<91 THEN
-X=X+32
-POKE T,X
-ENDIF
+  X=PEEK(T)
+  IF X>32 AND X<91 THEN
+    X=X+32
+    POKE T,X
+  ENDIF
 NEXT T
 PRINT PHRASE
 END
@@ -3187,9 +3187,9 @@ FORMULA=(PI+2)/15
 CALCULATE=FORMULA
 SHELL "TMODE PAU=0"
 FOR T=0 TO 100
-CALCULATE=CALCULATE+FORMULA
-POSITION=INT(SIN(CALCULATE)*10+16)
-PRINT TAB(POSITION); "*"
+  CALCULATE=CALCULATE+FORMULA
+  POSITION=INT(SIN(CALCULATE)*10+16)
+  PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -3228,11 +3228,11 @@ PRINT "Type a phrase in UPPERCASE and I'll make it lowercase."
 INPUT PHRASE
 LOC=ADDR(PHRASE)
 FOR T=LOC TO LOC+LEN(PHRASE)
-X=PEEK(T)
-IF X>32 AND X<91 THEN
-X=X+32
-POKE T,X
-ENDIF
+  X=PEEK(T)
+  IF X>32 AND X<91 THEN
+    X=X+32
+    POKE T,X
+  ENDIF
 NEXT T
 PRINT PHRASE
 END
@@ -3269,11 +3269,11 @@ PRINT USING "S32^"; "Press [CTRL][C] to Exit"
 PRINT
 SHELL "TMODE -ECHO"
 WHILE CHARACTER<>" " DO
-GET #1,CHARACTER
-PRINT CHARACTER;
-IF POS>25 AND CHARACTER=" " THEN
-PRINT CHR$(13)
-ENDIF
+  GET #1,CHARACTER
+  PRINT CHARACTER;
+  IF POS>25 AND CHARACTER=" " THEN
+    PRINT CHR$(13)
+  ENDIF
 ENDWHILE
 SHELL "TMODE ECHO"
 END
@@ -3326,15 +3326,15 @@ INSTRUCTIONS="Type a word or phrase you want to reverse: "
 PRINT TITLE
 PRINT "____________________________"
 WHILE PHRASE<>"" DO
-PRINT
-PRINT INSTRUCTIONS
-INPUT PHRASE
-BEGIN=LEN(PHRASE)
-PRINT "This is how your phrase looks backwards:"
-FOR T=BEGIN TO 1 STEP -1
-PRINT MID$(PHRASE,T,1);
-NEXT T
-PRINT
+  PRINT
+  PRINT INSTRUCTIONS
+  INPUT PHRASE
+  BEGIN=LEN(PHRASE)
+  PRINT "This is how your phrase looks backwards:"
+  FOR T=BEGIN TO 1 STEP -1
+    PRINT MID$(PHRASE,T,1);
+  NEXT T
+  PRINT
 ENDWHILE
 END
 ```
@@ -3424,35 +3424,35 @@ DIM NUMBER,T,MEM,VALUE:INTEGER
 DIM X,NUM:INTEGER; CHARACTER,BI:STRING
 PRINT "  Addr.  Dec.  Hex.  Bin            ASCII"
 FOR Z=32000 TO 32010
-BI=""
-NUMBER=PEEK(Z)
-IF NUMBER>0 THEN
-GOSUB 100
-ENDIF
-IF PEEK(Z)<32 THEN
-CHARACTER=""
-ELSE
-CHARACTER=CHR$(PEEK(Z))
-ENDIF
-IF PEEK(Z)>0 THEN
-PRINT USING "I6<,T7,I4<,X2,H4<,X1,S8<,X2,S1",Z,PEEK(Z),PEEK(Z),
-BI,CHARACTER
-ELSE PRINT USING "I6<,T7,I4<,X2,H4<,X1,S8>,X2,S1",Z,0,0,"0000"," "
-ENDIF
+  BI=""
+  NUMBER=PEEK(Z)
+  IF NUMBER>0 THEN
+    GOSUB 100
+  ENDIF
+  IF PEEK(Z)<32 THEN
+    CHARACTER=""
+  ELSE
+    CHARACTER=CHR$(PEEK(Z))
+  ENDIF
+  IF PEEK(Z)>0 THEN
+    PRINT USING "I6<,T7,I4<,X2,H4<,X1,S8<,X2,S1",Z,PEEK(Z),PEEK(Z),
+    BI,CHARACTER
+  ELSE PRINT USING "I6<,T7,I4<,X2,H4<,X1,S8>,X2,S1",Z,0,0,"0000"," "
+  ENDIF
 NEXT Z
 END
 100  NUM=LOG10(NUMBER)/.3
 NUM=2^NUM
 REPEAT
-X=NUMBER/NUM
-IF X>0 THEN BI=BI+"1"
-NUMBER=MOD(NUMBER,NUM)
+  X=NUMBER/NUM
+  IF X>0 THEN BI=BI+"1"
+  NUMBER=MOD(NUMBER,NUM)
 ELSE BI=BI+"0"
 ENDIF
 NUM=NUM/2
 UNTIL NUM<=1
 IF NUMBER>0 THEN
-BI=BI+"1"
+  BI=BI+"1"
 ELSE BI=BI+"0"
 ENDIF
 RETURN
@@ -3499,16 +3499,16 @@ WORK_REC.LIST=0
 WORK_REC.COST=0
 WORK_REC.QTY=0
 FOR N=1 TO 100
-PUT #PATH,WORK_REC
+  PUT #PATH,WORK_REC
 NEXT N
 L00P
 INPUT "Record number? ",recnum
 IF recnum<1 OR recnum>100 THEN
-PRINT
-PRINT "End of Session"
-PRINT
-CLOSE #PATH
-END
+  PRINT
+  PRINT "End of Session"
+  PRINT
+  CLOSE #PATH
+  END
 ENDIF
 INPUT "Item name? ",WORK_REC.NAME
 INPUT "List price? ",WORK_REC.LIST
@@ -3584,7 +3584,7 @@ READ #PATH,DATA
 READ #1,RESPONSE$
 READ #INPUT,INDEXCX
 FOR T=1 TO 10
-READ NAME$(T)
+  READ NAME$(T)
 NEXT T
 DATA "JIM","JOE","SUE","TINA","WENDY"
 DATA "SALL","MICKIE","FRED","MARV","WINNIE"
@@ -3599,25 +3599,25 @@ DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
 BUCKET="************************'I
 FOR T=1 TO 10
-SELECT(T)=0
+  SELECT(T)=0
 NEXT T
 ON ERROR GOTO 10
 SHELL "DEL RANDFILE"
 10  0N ERROR
 CREATE #PATH,"randfile":UPDATE
 FOR T=1 TO 100
-R=RND(9)+1
-WRITE #PATH,R
+  R=RND(9)+1
+  WRITE #PATH,R
 NEXT T
 PRINT "Random Distribution"
 SEEK #PATH,0
 FOR T=1 TO 100
-READ #PATH,NUM
-SELECT(NUM)=SELECT(NUM)+1
+  READ #PATH,NUM
+  SELECT(NUM)=SELECT(NUM)+1
 NEXT T
 FOR T=1 TO 10
-SHOW=RIGHT$(BUCKET,SELECT(T))
-PRINT USING "S6<,I3<,S2<,S20<","Number",T,":",SHOW
+  SHOW=RIGHT$(BUCKET,SELECT(T))
+  PRINT USING "S6<,I3<,S2<,S20<","Number",T,":",SHOW
 NEXT T
 CLOSE #PATH
 END
@@ -3662,12 +3662,12 @@ INPUT "Name of new directory...",DIRNAME (* get the directory
 SHELL "MAKDIR "+DIRNAME                  (* create a newdirectory
 SHELL "LOAD COPY"
 WHILE NOT(EOF(#PATH)) DO
-READ #PATH,FILE                          (* get a filename
-JOB=FILE+" "+DIRNAME+"/"+FILE            (* create the COPY syntax
-ON ERROR GOTO 10
-PRINT "COPY "; JOB                       (* display the operation
-SHELL "COPY "+JOB                        (* copy the file
-10  0N ERROR  
+  READ #PATH,FILE                          (* get a filename
+  JOB=FILE+" "+DIRNAME+"/"+FILE            (* create the COPY syntax
+  ON ERROR GOTO 10
+  PRINT "COPY "; JOB                       (* display the operation
+  SHELL "COPY "+JOB                        (* copy the file
+  10  0N ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -3697,12 +3697,12 @@ Because the loop is tested at the bottom, the lines within the loop are executge
 
 ```text
 REPEAT
-COUNT = COUNT+1
+  COUNT = COUNT+1
 UNTIL COUNT > 100
 INPUT X,Y
 REPEAT
-X = X-1
-Y = Y-1
+  X = X-1
+  Y = Y-1
 UNTIL X<1 OR Y<0
 ```
 
@@ -3716,14 +3716,14 @@ The procedure sorts a disk file. In this case, it is written to sort the disk fi
 DIM BTEMP:BOOLEAN; TEMP,FILES(125):STRTING; TOP,BOTTOM,M,N:INTEGER
 DIM T,X,PATH:INTEGER
 FOR T=1 TO 125
-FILES(T)=""
+  FILES(T)=""
 NEXT T
 T=0
 OPEN #PATH,:dirfile":READ
 PRINT "LOADING:"
 WHILE NOT(EOF(PATH)) DO
-T=T+1
-READ #PATH,FILES(T)
+  T=T+1
+  READ #PATH,FILES(T)
 ENDWHILE
 TOP=T
 BOTTOM=1
@@ -3732,42 +3732,42 @@ PRINT "SORTING: ";
 M=TOP
 PRINT ".";
 LOOP
-REPEAT
-BTEMP=FILES(N)<FILES(TOP)
-N=N+1
-UNTIL NOT(BTEMP)
-N=N-1
-EXITIF N=M THEN
-ENDEXIT
-TEMP=FILES(M)
-FILES(M)=FILES(N)
-FILES(N)=TEMP
-N=N+1
-EXITIF N=M THEN
-ENDEXIT
+  REPEAT
+    BTEMP=FILES(N)<FILES(TOP)
+    N=N+1
+  UNTIL NOT(BTEMP)
+  N=N-1
+  EXITIF N=M THEN
+  ENDEXIT
+  TEMP=FILES(M)
+  FILES(M)=FILES(N)
+  FILES(N)=TEMP
+  N=N+1
+  EXITIF N=M THEN
+  ENDEXIT
 ENDLOOP
 IF N<>TOP THEN
-IF FILES(N)<>FILES(TOP) THEN
-TEMP=FILES(N)
-FILES(N))=FILES(TOP)
-FILES(TOP)=TEMP
-ENDIF
+  IF FILES(N)<>FILES(TOP) THEN
+    TEMP=FILES(N)
+    FILES(N))=FILES(TOP)
+    FILES(TOP)=TEMP
+  ENDIF
 ENDIF
 IF BOTTOM<N-1 THEN
-TOP=N-1
-GOTO 10
+  TOP=N-1
+  GOTO 10
 ENDIF
 IF N+1<TOP THEN
-BOTTOM=N+1
-GOTO 10
+  BOTTOM=N+1
+  GOTO 10
 ENDIF
 CLOSE #PATH
 DELETE "dirfile"
 CREATE #PATH,"dirfile":WRITE
 PRINT
 FOR Z=1 TO T
-WRITE #PATH,FILES(Z)
-PRINT FILES(Z),
+  WRITE #PATH,FILES(Z)
+  PRINT FILES(Z),
 NEXT Z
 CLOSE #PATH
 END
@@ -3804,9 +3804,9 @@ DIM LINE:STRING
 READ LINE
 PRINT LINE
 FOR T=1 TO 10
-RESTORE 20
-READ LINE
-PRINT LINE
+  RESTORE 20
+  READ LINE
+  PRINT LINE
 NEXT T
 RESTORE 10
 READ LINE
@@ -3838,7 +3838,7 @@ This procedure draws a design of astgerisks down the display screen. It uses MOD
 DIM T:INTEGER
 SHELL "TMODE –PAUSE"
 FOR T=1 TO 100
-ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
+  ON MOD(T,8)+1 GOSUB 10,20,30,40,50,60,70,80
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -3881,10 +3881,10 @@ PRINT right$(a$,6)
 DIM NAMES:STRING: LASTNAME:STRING[10]
 PRINT "Here are the last names:"
 FOR T=1 TO 10
-POINTER=SUBSTR(" ",NAMES)
-POINTER=LEN(NAMES)-POINTER
-LASTNAME=RIGHT$(NAMES,POINTER)
-PRINT LASTNAME
+  POINTER=SUBSTR(" ",NAMES)
+  POINTER=LEN(NAMES)-POINTER
+  LASTNAME=RIGHT$(NAMES,POINTER)
+  PRINT LASTNAME
 NEXT T
 DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Langly"
 DATA "Jane Misty","Wendy Paston","Martha Upshong","Jacqueline Rivers"
@@ -3925,19 +3925,19 @@ This procedure presents addition problems for you to solve. It uses RND to selec
 ```text
 DIM A,B,ANSWER,C:INTEGER
 FOR T=1 TO 5
-A=RND(20)
-B=RND(20)
-C=A+B
-PRINT USING "'What is:  ',13",A
-PRINT USING "'              +  ',13",B
-PRINT "                  ------"
-INPUT "                    ",ANSWER
-IF ANSWER=C THEN
-PRINT "CORRECT"
-ELSE
-PRINT "WRONG"
-ENDIF
-PRINT
+  A=RND(20)
+  B=RND(20)
+  C=A+B
+  PRINT USING "'What is:  ',13",A
+  PRINT USING "'              +  ',13",B
+  PRINT "                  ------"
+  INPUT "                    ",ANSWER
+  IF ANSWER=C THEN
+    PRINT "CORRECT"
+  ELSE
+    PRINT "WRONG"
+  ENDIF
+  PRINT
 NEXT T
 END
 ```
@@ -3975,28 +3975,28 @@ DIM T,LAST:INTEGER
 LAST=10
 PRINT "This is ytour list…"
 FOR T=1 TO LAST
-READ LIST(T)
-PRINT LIST(T),
-LOOP
-PRINT
-PRINT
-INPUT "Type a word to insert…",NEWORD
-EXITIF NEWORD="" THEN
-PRINT
-END "I’ve ended the session at your request…"
-ENDEXIT
-RUN Insert(LIST,NEWORD,LAST)
-PRINT
-PRINT "This is your new list…"
-FOR T=1 TO LAST
-PRINT LIST(T)
-NEXT T
-PRINT
-ENDLOOP
-DATA "APPLES","BANANAS","CANTALOPE"
-DATA "DATES","GRAPES","LEMONS"
-DATA "MANGOS","PEACHES","PLUMS"
-DATA "PEARS"
+  READ LIST(T)
+  PRINT LIST(T),
+  LOOP
+    PRINT
+    PRINT
+    INPUT "Type a word to insert…",NEWORD
+    EXITIF NEWORD="" THEN
+      PRINT
+      END "I’ve ended the session at your request…"
+    ENDEXIT
+    RUN Insert(LIST,NEWORD,LAST)
+    PRINT
+    PRINT "This is your new list…"
+    FOR T=1 TO LAST
+      PRINT LIST(T)
+    NEXT T
+    PRINT
+  ENDLOOP
+  DATA "APPLES","BANANAS","CANTALOPE"
+  DATA "DATES","GRAPES","LEMONS"
+  DATA "MANGOS","PEACHES","PLUMS"
+  DATA "PEARS"
 ```
 
 ### Procedure: insert
@@ -4008,12 +4008,12 @@ DIM TEMPWORD:STRING[15]
 DIM T,X:INTEGER
 T=1
 WHILE NEWORD>LIST(T)DO
-T=T+1
+  T=T+1
 ENDWHILE
 FOR X=T TO LAST
-TEMPWORD=LIST(X)
-LIST(X)=NEWORD
-NEWORD=TEMPWORD
+  TEMPWORD=LIST(X)
+  LIST(X)=NEWORD
+  NEWORD=TEMPWORD
 NEXT X
 LAST=LAST+1
 LIST(LAST)=NEWORD
@@ -4060,16 +4060,16 @@ DELETE "test1"
 10  ON ERROR
 CREATE #PATH,"test1":WRITE
 FOR T=0 TO 9
-READ LINE$
-SEEK #PATH,LENGTH*T
-PUT #PATH,LINE$
+  READ LINE$
+  SEEK #PATH,LENGTH*T
+  PUT #PATH,LINE$
 NEXT T
 CLOSE #PATH
 OPEN #PATH,"test1":READ
 FOR T=9 TO 0 STEP –1
-SEEK #PATH,LENGTH*T
-GET #PATH,LINE
-PRINT LINE
+  SEEK #PATH,LENGTH*T
+  GET #PATH,LINE
+  PRINT LINE
 NEXT T
 CLOSE #PATH
 END
@@ -4119,11 +4119,11 @@ FORMUA=(PI+2)/15
 CALCULATE=FORMULA
 SHELL "TMODE –PAUSE"
 FOR T=0 TO 100
-CALCULATE=CALCULATE+FORMULA
-POSITION=INT(SIN(CALCULATE)*10+16)
-IF SGN(SIN(CALCULATE))>0 THEN
-PRINT TAB(POSITION); "*"
-ENDIF
+  CALCULATE=CALCULATE+FORMULA
+  POSITION=INT(SIN(CALCULATE)*10+16)
+  IF SGN(SIN(CALCULATE))>0 THEN
+    PRINT TAB(POSITION); "*"
+  ENDIF
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -4169,12 +4169,12 @@ INPUT "Name of new directory...",DIRNAME
 SHELL "MAKDIR "+DIRNAME
 SHELL "LOAD COPY"
 WHILE NOT(EOF(#PATH)) DO
-READ #PATH,FILE
-JOB=FILE+" "+DIRNAME+"/"+FILE
-ON ERROR GOTO 10
-PRINT "COPY "; JOB
-SHELL "COPY "+JOB
-10  0N ERROR
+  READ #PATH,FILE
+  JOB=FILE+" "+DIRNAME+"/"+FILE
+  ON ERROR GOTO 10
+  PRINT "COPY "; JOB
+  SHELL "COPY "+JOB
+  10  0N ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -4254,23 +4254,23 @@ WORK_REC.LIST= 0
 WORK_REC.COST= 0
 WORK_REC.QTY=0
 FOR N=1 TO 100
-PUT `PATH,WORK-REC
+  PUT `PATH,WORK-REC
 NEXT N
 LOOP
-INPUT "Record number? ",recnum
-IF recnum<1 OR recnum>100 THEN
-PRINT
-PRINT "End of Session"
-PRINT
-CLOSE #PATH
-END
-ENDIF
-INPUT "Item name? ",WORK_REC.NAME
-INPUT "List price? ",WORK_REC.LIST
-INPUT "Cost price? ",WORK_REC.COST
-INPUT "Quantity? ",WORK_REC.QTY
-SEEK #PATH,(recnum-1)*SIZE(WORK_REC)
-PUT #PATH,WORK_REC
+  INPUT "Record number? ",recnum
+  IF recnum<1 OR recnum>100 THEN
+    PRINT
+    PRINT "End of Session"
+    PRINT
+    CLOSE #PATH
+    END
+  ENDIF
+  INPUT "Item name? ",WORK_REC.NAME
+  INPUT "List price? ",WORK_REC.LIST
+  INPUT "Cost price? ",WORK_REC.COST
+  INPUT "Quantity? ",WORK_REC.QTY
+  SEEK #PATH,(recnum-1)*SIZE(WORK_REC)
+  PUT #PATH,WORK_REC
 ENDLOOP
 END
 ```
@@ -4307,9 +4307,9 @@ FORMULA=(PI+2)/15
 CALCULATE=FORMULA
 SHELL "TMODE PAU=0"
 FOR T=0 TO 200
-CALCULATE=CALCULATE+SQ(FORMULA)
-POSITION=INT(SIN(CALCULATE)*12+16)
-PRINT TAB(POSITION); "*"
+  CALCULATE=CALCULATE+SQ(FORMULA)
+  POSITION=INT(SIN(CALCULATE)*12+16)
+  PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -4350,9 +4350,9 @@ FORMULA=PI/15
 CALCULATE=FORMULA
 SHELL "TMODE PAU=0"
 FOR T=0 TO 200
-CALCULATE=CALCULATE+SQRT(FORMULA).
-POSITION=INT(SIN(CALCULATE)*12+16)
-PRINT TAB(POSITION); "*"
+  CALCULATE=CALCULATE+SQRT(FORMULA).
+  POSITION=INT(SIN(CALCULATE)*12+16)
+  PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -4380,13 +4380,13 @@ Basic09 executes the lines following the FOR statement until it encounters a NEX
 
 ```text
 FOR COUNTER = 1 to 100 STEP.S
-PRINT COUNTER
+  PRINT COUNTER
 NEXT COUNTER
 FOR X = 1 0 TO 1 STEP -1
-PRINT X
+  PRINT X
 NEXT X
 FOR TEST = A TO B STEP RATE
-PRINT TEST
+  PRINT TEST
 NEXT TEST
 ```
 
@@ -4402,7 +4402,7 @@ INPUT PHRASE
 BEGIN=LEN(PHRASE)
 PRINT "This is how your phrase looks backwards:"
 FOR T=BEGIN TO 1 STEP –1
-PRINT MID$(PHRASE,T,1);
+  PRINT MID$(PHRASE,T,1);
 NEXT T
 PRINT
 END
@@ -4475,27 +4475,27 @@ EX=SUBSTR("E",H)
 SIGN=MID$(H,EX+1,1)
 PLACES=RIGHT$(B,LEN(B)-EX-1)
 FOR T=1 TO LEN(B)
-C=MID$(H,T,1)
-IF C="." THEN
-DECIMAL=0
-GOTO 10
-ENDIF
-DECIMAL=DECIMAL+1
-IF C="E" THEN 100
-NEW=NEW+C
-10  NEXT T
-100  NEWCOUNT=VAL(PLACES)-DECIMAL
-NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
-FOR T=LEN(NEW) TO 1 STEP –1
-COUNT=COUNT+1
-NEWEST=MID$(NEW,T,1)+NEWEST
-IF MOD(COUNT,3)=2 AND T>,1 THEN
-NEWEST=","+NEWEST
-ENDIF
-NEXT T
-[  PRINT NUM; " to the power of 14 = "; a
-PRINT "_ "; NEWEST
-END
+  C=MID$(H,T,1)
+  IF C="." THEN
+    DECIMAL=0
+    GOTO 10
+  ENDIF
+  DECIMAL=DECIMAL+1
+  IF C="E" THEN 100
+  NEW=NEW+C
+  10  NEXT T
+  100  NEWCOUNT=VAL(PLACES)-DECIMAL
+  NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
+  FOR T=LEN(NEW) TO 1 STEP –1
+    COUNT=COUNT+1
+    NEWEST=MID$(NEW,T,1)+NEWEST
+    IF MOD(COUNT,3)=2 AND T>,1 THEN
+      NEWEST=","+NEWEST
+    ENDIF
+  NEXT T
+  [  PRINT NUM; " to the power of 14 = "; a
+  PRINT "_ "; NEWEST
+  END
 ```
 
 ## SUBSTR: Searches for specified characters in a string
@@ -4529,11 +4529,11 @@ This procedure selects the last name from a string containing both a first name 
 DIM NAMES:STRING; LASTNAME:STRING[10]
 PRINT "Here are the last names:"
 FOR T=1 TO 10
-READ NAMES
-POINTER=SUBSTR(" ",NAMES)
-POINTER=LEN(NAMES)-POINTER
-LASTNAME=RIGHT$(NAMES,POINTER)
-PRINT LASTNAME
+  READ NAMES
+  POINTER=SUBSTR(" ",NAMES)
+  POINTER=LEN(NAMES)-POINTER
+  LASTNAME=RIGHT$(NAMES,POINTER)
+  PRINT LASTNAME
 NEXT T
 DATA "Joe Blonski","Mike Marvel","Hal Skeemish","Fred Laungly"
 DATA "Jane Misty","Wendy Paston","Martha Upshong","Jacqueline Rivers"
@@ -4629,9 +4629,9 @@ FORMULA=(PI+2)/15
 CALCULATE=FORMULA
 SHELL "TMODE PAU=0"
 FOR T=0 TO 200
-CALCULATE=CALCULATE+SQ(FORMULA)
-POSITION=INT(SIN(CALCULATE)*12+16)
-PRINT TAB(POSITION); "*"
+  CALCULATE=CALCULATE+SQ(FORMULA)
+  POSITION=INT(SIN(CALCULATE)*12+16)
+  PRINT TAB(POSITION); "*"
 NEXT T
 SHELL "TMODE PAU=1"
 END
@@ -4707,14 +4707,14 @@ DELETE "nameliSt"
 10  ON ERROR
 CREATE #PATH,"nameliSt":UPDATE
 FOR T=1 TO 100
-NAME(T)
+  NAME(T)
 NEXT T
 T=0
 L00P
 INPUT "First Name: ",FIRST
 EXITIF FIRST="" THEN
-CLOSE #PATH
-GOTO 100
+  CLOSE #PATH
+  GOTO 100
 ENDEXIT
 INPUT "Initial: ",INITIAL
 INPUT "Last: ",LAST
@@ -4732,16 +4732,16 @@ PRINT
 SEEK #PATH,O
 T=0
 WHILE NOT(EOF(#PATH)) DO
-GET #PATH,NAMES
-T=T+ 1
-NAMES=TRIM$(NAMES)
-X=SUHSTR(" ",NAMES)
-FIRST=LEFT$(NAMES,X-1)
-TEMP1=RIGHT$(NAMES,LEN(NAMES)-X+1)
-INITIAL=MID$(TEMP1,2,1)
-LAST=RIGHT$CTEMP1,LENCTEMP1)-3)
-PRINT LAST,FIRST,INITIAL
-SEEK #PATH,T*26
+  GET #PATH,NAMES
+  T=T+ 1
+  NAMES=TRIM$(NAMES)
+  X=SUHSTR(" ",NAMES)
+  FIRST=LEFT$(NAMES,X-1)
+  TEMP1=RIGHT$(NAMES,LEN(NAMES)-X+1)
+  INITIAL=MID$(TEMP1,2,1)
+  LAST=RIGHT$CTEMP1,LENCTEMP1)-3)
+  PRINT LAST,FIRST,INITIAL
+  SEEK #PATH,T*26
 ENDWHILE
 CLOSE #PATH
 END
@@ -4777,8 +4777,8 @@ TROFF
 H$="00000000000000000000"+B$
 N=1 +LEN(B$)
 FOR I=4 TO 1 STEP –1
-N=N-4
-A(I)=VAL(MID$(B$,N,4)
+  N=N-4
+  A(I)=VAL(MID$(B$,N,4)
 NEXT I
 ```
 
@@ -4810,23 +4810,23 @@ This procedure asks five questions. If your answer is correct, it stores the Boo
 ```text
 DIM REPLY,VALUE:BOOLEAN; ANSWER:STRING[1]; QUESTION:STRING[80]
 FOR T=1 TO 5
-READ QUESTION,VALUE
-PRINT QUESTION
-PRINT "(T) = TRUE              (F) = FALSE"
-PRINT "Select T or F:    ";
-GET #1,ANSWER
-IF ANSWER="T" THEN
-REPLY=TRUE
-ELSE
-REPLY=FALSE
-ENDIF
-IF REPLY=VALUE THEN
-PRINT \ PRINT "That's Correct...Good Show!"
-ELSE
-PRINT "Sorry, you're wrong...Hetter Luck next time."
-ENDIF
-PRINT \ PRINT \ PRINT
-NEXT T  
+  READ QUESTION,VALUE
+  PRINT QUESTION
+  PRINT "(T) = TRUE              (F) = FALSE"
+  PRINT "Select T or F:    ";
+  GET #1,ANSWER
+  IF ANSWER="T" THEN
+    REPLY=TRUE
+  ELSE
+    REPLY=FALSE
+  ENDIF
+  IF REPLY=VALUE THEN
+    PRINT \ PRINT "That's Correct...Good Show!"
+  ELSE
+    PRINT "Sorry, you're wrong...Hetter Luck next time."
+  ENDIF
+  PRINT \ PRINT \ PRINT
+NEXT T
 DATA "In computer talk, CPU stands for Central Packaging Unit.", FALSE
 DATA "The actual value of 64K is 65536 bytes.",TRUE
 DATA "The bits in a byte are normally numbered 0 through 7.",TRUE   DATA "HASIC09 has four data types.",FALSE
@@ -4873,7 +4873,7 @@ T=T+ 1
 INPUT "BOOK TITLE...",BT$
 BOOKS(T).TITLE=BT$
 EXITIF BOOKS(T).TITLE="" THEN
-GOTO 100
+  GOTO 100
 ENDEXIT
 INPUT "Book Author..."BA$
 BOOKS(T).AUTHOR=BA$
@@ -4894,7 +4894,7 @@ END
 
 ```text
 REPEAT
-procedure lines
+  procedure lines
 UNTIL expression
 ```
 
@@ -4911,12 +4911,12 @@ Ends a REPEAT loop. REPEAT establishes a loop that executes the encompassed proc
 
 ```text
 REPEAT
-COUNT = COUNT+1
+  COUNT = COUNT+1
 UNTIL COUNT > 100
 INPUT X,Y
 REPEAT
-X = X-1
-Y = Y-1
+  X = X-1
+  Y = Y-1
 UNTIL X<1 OR Y<0
 ```
 
@@ -4979,27 +4979,27 @@ EX=SUBSTR("E",H)
 SIGN=MID$(H,EX+1,1
 PLACES=RIGHT$(B,LEN(B)-EX-1)
 FOR T=1 TO LEN(B)
-C=MID$(B,T,1)
-IF C="." THEN
-DECIMAL=0
-GOTO 10
-ENDIF
-DECIMAL=DECIMAL+1
-IF C="E" THEN 100
-NEW=NEW+C
-10  NEXT T
-100  NEWCOUNT=VAL(PLACES)-DECIMAL
-NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
-FOR T=LEN(NEW) TO 1 STEP -1
-COUNT=COUNT+1
-NEWEST=MID$(NEW,T,1)+NEWEST
-IF MOD(COUNT,3)=2 AND T>1 THEN
-NEWEST=","+NEWEST
-ENDIF
-NEXT T
-PRINT NUM; " to the power of 14 = "; A
-PRINT "= "; NEWEST
-END
+  C=MID$(B,T,1)
+  IF C="." THEN
+    DECIMAL=0
+    GOTO 10
+  ENDIF
+  DECIMAL=DECIMAL+1
+  IF C="E" THEN 100
+  NEW=NEW+C
+  10  NEXT T
+  100  NEWCOUNT=VAL(PLACES)-DECIMAL
+  NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
+  FOR T=LEN(NEW) TO 1 STEP -1
+    COUNT=COUNT+1
+    NEWEST=MID$(NEW,T,1)+NEWEST
+    IF MOD(COUNT,3)=2 AND T>1 THEN
+      NEWEST=","+NEWEST
+    ENDIF
+  NEXT T
+  PRINT NUM; " to the power of 14 = "; A
+  PRINT "= "; NEWEST
+  END
 ```
 
 ## WHILE/DO/ENDWHILE: Establishes a loop
@@ -5008,7 +5008,7 @@ END
 
 ```text
 WHILE expression DO
-procedure lines
+  procedure lines
 ENDWHILE
 ```
 
@@ -5038,12 +5038,12 @@ INPUT "Name of new directory...",DIRNAME
 SHELL "MAKDIR "+DIRNAME
 SHELL "LOAD COPY"
 WHILE NOT(EOF(#PATH)) DO
-READ #PATH,FILE
-JOB=FILE+" "+DIRNAME+"/"+FILE
-ON ERROR GOTO 10
-PRINT "COPY "; JOB
-SHELL "COPY "+JOB
-10  ON ERROR
+  READ #PATH,FILE
+  JOB=FILE+" "+DIRNAME+"/"+FILE
+  ON ERROR GOTO 10
+  PRINT "COPY "; JOB
+  SHELL "COPY "+JOB
+  10  ON ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -5076,8 +5076,8 @@ WRITE #1,RESPONSE$
 WRITE #OUTPUT,INDEX(X)
 OPEN #PATH,"namefile":WRITE
 FOR T=1 TO 10
-READ NAME$
-WRITE #PATH, NAME$
+  READ NAME$
+  WRITE #PATH, NAME$
 NEXT T
 CLOSE #PATH
 DATA "JIM", "JOE","SUE","TINA","WENDY"
@@ -5093,25 +5093,25 @@ DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
 BUCKET="************************"
 FOR T=1 TO 10
-SELECT(T)=0
+  SELECT(T)=0
 NEXT T
 ON ERROR GOTO 10
 SHELL "DEL RANDFILE"
 10   ON ERROR
 CREATE #PATH,"randfile":UPDATE
 FOR T=1 TO 100
-R=RND(9)+1
-WRITE #PATH,R
+  R=RND(9)+1
+  WRITE #PATH,R
 NEXT T
 PRINT "Random Distribution"
 SEEK #PATH,0
 FOR T=1 TO 100
-READ #PATH,NUM
-SELECT(NUM)=SELECT(NUM)+1
+  READ #PATH,NUM
+  SELECT(NUM)=SELECT(NUM)+1
 NEXT T
 FOR T=1 TO 1 0
-SHOW=RIGHT$(BUCKET,SELECT(T))
-PRINT USING "S6<,I3<,S2<,S20<","Number",T,":",SHOW
+  SHOW=RIGHT$(BUCKET,SELECT(T))
+  PRINT USING "S6<,I3<,S2<,S20<","Number",T,":",SHOW
 NEXT T
 CLOSE #PATH
 END
@@ -5155,15 +5155,15 @@ R=RND(1 0
 INPUT "Person 2, type a number and press ENTER...",NUM2
 A=NUM1=R XOR NUM2=R
 IF A=FALSE THEN
-PRINT "You'll have to try again..."
-PRINT
-GOTO 10
+  PRINT "You'll have to try again..."
+  PRINT
+  GOTO 10
 ENDIF
 IF NUM1 =R THEN
-PRINT "You win, Person 1"
+  PRINT "You win, Person 1"
 ENDIF
 IF NUM2=R THEN
-PRINT "You win, Person 2"
+  PRINT "You win, Person 2"
 ENDIF
 PRINT "The Number was..."; R
 END
