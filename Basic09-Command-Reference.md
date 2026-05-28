@@ -86,10 +86,6 @@ ADDR returns the memory address of the first byte of a variable's storage, expre
 
 - *name*: The name of a string, a numeric variable, an array, or a data structure.
 
-### Examples
-
-This procedure displays the memory address where a variable named X resides:
-
 ### Sample
 
 This procedure uses ADDR to tell you the memory location of the variable that stores your keyboard entry.
@@ -147,9 +143,9 @@ INPUT "Do you drink? (Y/N)...",DRINK
 IF SMOKE="Y" AND DRINK="Y" THEN RATE=RATE+.02
 ELSE
   IF SMOKE="Y" THEN RATE=RATE+.01
-ENDIF
-IF DRINK="Y" THEN RATE=RATE+.01
-ENDIF
+  ENDIF
+  IF DRINK="Y" THEN RATE=RATE+.01
+  ENDIF
 ENDIF
 PRINT "Your premium is "; RATE* POLICY_VALUE
 END
