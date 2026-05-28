@@ -1246,7 +1246,7 @@ ON ERROR GOTO 10 (* set error trap
 ERROR 216 (* simulate error
 DELETE "test1"
 GOTO 100
-10  ERRNUM=ERR
+10 ERRNUM=ERR
 IF ERRNUM=216 THEN
   INPUT "File doesn't exist...continue? (Y/N)",RESPONSE
   IF RESPONSE="N" THEN
@@ -1254,7 +1254,7 @@ IF ERRNUM=216 THEN
   ENDIF
 ENDIF
 ON ERROR (* turn off error trap
-100  CREATE #PATH, "test 1 ":WRITE
+100 CREATE #PATH, "test 1 ":WRITE
 END
 ```
 
@@ -1592,14 +1592,14 @@ NEXT T
 INPUT "Pathlist of directory to read...",DIRECTORY (* dir to copy.
 ON ERROR GOTO 10
 DELETE "dirfile" (* if dirfile already exists, delete it.
-10  ON ERROR
+10 ON ERROR
 SHELL "DIR "+DIRECTORY+" > dirfile" (* copy directory into file.
 OPEN #PATH,"dirfile":READ (* open the file for reading.   REPEAT
 REM Get characters from the file until the first carriage return - the beginning of the first filename.
 GET xPATH,CHARACTER (* get characters from the file.
 UNTIL CHARACTER=CHR$(13)
 REM
-20  LOOP
+20 LOOP
 EXITIF EOF(#PATH) THEN
   GOTO 200 (* quit when end of file.
 ENDEXIT
@@ -1669,11 +1669,11 @@ IF NUM1 <0 THEN
   A=SUBSTR(OP,"+-*/^")
   ON A GOSUB 10,20,30,40,50
   GOTO 1
-  10  PRINT NUM1 + NUM2 \ RETURN
-  20  PRINT NUM1 - NUM2 \ RETURN
-  30  PRINT NUM1 * NUM2 \ RETURN
-  40  PRINT NUM1 / NUM2 \ RETURN
-  50  PRINT NUM1 ^ NUM2 \ RETURN
+  10 PRINT NUM1 + NUM2 \ RETURN
+  20 PRINT NUM1 - NUM2 \ RETURN
+  30 PRINT NUM1 * NUM2 \ RETURN
+  40 PRINT NUM1 / NUM2 \ RETURN
+  50 PRINT NUM1 ^ NUM2 \ RETURN
   END
 ```
 
@@ -2615,14 +2615,14 @@ FOR T=1 TO 100
 NEXT T
 SHELL "TMODE PAU=1"
 END
-10  PRINT USING "S10^","*" \ RETURN
-20  PRINT USING "S10^","**" \ RETURN
-30  PRINT USING "S10^","***" \ RETURN
-40  PRINT USING "S10^","****" \ RETURN
-50  PRINT USING "S10"","*****" \ RETURN
-60  PRINT USING "S10^","****" \ RETURN
-70  PRINT USING "S10^","***" \ RETURN
-80  PRINT USING "S10^","**" \ RETURN
+10 PRINT USING "S10^","*" \ RETURN
+20 PRINT USING "S10^","**" \ RETURN
+30 PRINT USING "S10^","***" \ RETURN
+40 PRINT USING "S10^","****" \ RETURN
+50 PRINT USING "S10"","*****" \ RETURN
+60 PRINT USING "S10^","****" \ RETURN
+70 PRINT USING "S10^","***" \ RETURN
+80 PRINT USING "S10^","**" \ RETURN
 END
 ```
 
@@ -2712,9 +2712,9 @@ Use ON ERROR GOTO with the ERR function (that returns the code of the last error
 ### Examples
 
 ```text
-10  INPUT "Name of file to create? ",FILENAME
+10 INPUT "Name of file to create? ",FILENAME
 
-100  PRINT "That file already exists...please choose another name..."   GOTO 10
+100 PRINT "That file already exists...please choose another name..."   GOTO 10
 DIM FILENAME:STRING
 DIM PATH: INTEGER
 ON ERROR GOTO 100
@@ -2753,9 +2753,9 @@ FOR T=1 TO X
     PRINT "DELETING "; NAME(T); "...... "
     DELETE NAME(T)
   ENDIF
-  10  NEXT T
+  10 NEXT T
   END
-  100  PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
+  100 PRINT "*  *  *  ERROR,  "; NAME(T) ; "  cannot be deleted...continuing.
   GOTO 10
   END
 ```
@@ -2796,14 +2796,14 @@ FOR T=1 TO 80
 NEXT T
 SHELL "TMODE PAU=1"
 END
-10  PRINT USING "S10^","*" \ RETURN
-20  PRINT USING "S10^","**" \ RETURN
-30  PRINT USING "S10^","***" \ RETURN
-40  PRINT USING "S10^","****" \ RETURN
-50  PRINT USING "S10^","*****" \ RETURN
-60  PRINT USING "S10^","****" \ RETURN
-70  PRINT USING "S10^","***" \ RETURN
-80  PRINT USING "S10^","**" \ RETURN
+10 PRINT USING "S10^","*" \ RETURN
+20 PRINT USING "S10^","**" \ RETURN
+30 PRINT USING "S10^","***" \ RETURN
+40 PRINT USING "S10^","****" \ RETURN
+50 PRINT USING "S10^","*****" \ RETURN
+60 PRINT USING "S10^","****" \ RETURN
+70 PRINT USING "S10^","***" \ RETURN
+80 PRINT USING "S10^","**" \ RETURN
 END
 ```
 
@@ -2839,7 +2839,7 @@ This procedure converts decimal numbers to binary. It uses ON GOTO to execute th
 DIM  NUMBER,NUM,X,STORAGE:INTEGER;  BI:STRING;
 ARRAY(50,2):STRING
 COUNT=0
-10  BI="" \NUMHER=0 \NUM=0 \X=0 \STORAGE=0
+10 BI="" \NUMHER=0 \NUM=0 \X=0 \STORAGE=0
 INPUT "Number to convert to binary ",NUMBER
 IF NUMBER=0 THEN END
 ENDIF
@@ -2862,17 +2862,17 @@ PRINT
 COUNT=COUNT+1
 ARRAY(COUNT,1)=STR$(STORAGE)
 ARRAY(COUNT,2)=BI
-12  PRINT "Do you want to: C1) Convert another number."
+12 PRINT "Do you want to: C1) Convert another number."
 PRINT "                                (2) Disp1ay all ca1cu1ations thus far."
 PRINT "                                (3) End the program."
 INPUT "Enter 1, 2, or 3...",choice
 ON choice GOTO 10,20,30
 END
-20  FOR T=1 TO COUNT
+20 FOR T=1 TO COUNT
 PRINT ARRAY(T,1); " = "; ARRAY(T,2)
 NEXT T
 GOTO 12
-30  PRINT \ PRINT " Program Terminated"
+30 PRINT \ PRINT " Program Terminated"
 END
 ```
 
@@ -3010,15 +3010,15 @@ The first procedure asks you to enter a decimal number. Then, it asks you to cho
 DIM NUMBER,CHOICE:INTEGER
 PRINT USING "S80^"; "Hexadecimal – Binary Conversion Program"
 PRINT
-10  INPUT "Number to convert...",NUMBER
+10 INPUT "Number to convert...",NUMBER
 IF NUMBER=0 THEN
   END
 ENDIF
 INPUT "Choose: (1) Binary or (2) Hex...",CHOICE
 ON CHOICE GOTO 20,30
-20  RUN BINARY(NUMBER)
+20 RUN BINARY(NUMBER)
 GOTO 10
-30  RUN HEX(NUMBER)
+30 RUN HEX(NUMBER)
 GOTO 10
 END
 ```
@@ -3427,7 +3427,7 @@ FOR Z=32000 TO 32010
   ENDIF
 NEXT Z
 END
-100  NUM=LOG10(NUMBER)/.3
+100 NUM=LOG10(NUMBER)/.3
 NUM=2^NUM
 REPEAT
   X=NUMBER/NUM
@@ -3478,7 +3478,7 @@ DIM WORK_REC:INV_ITEM
 DIM PATH:BYTE
 ON ERROR GOTO 10
 DELETE "inventory"
-10  ON ERROR
+10 ON ERROR
 CREATE #PATH,"inventory"
 WORK_REC.NAME=""
 WORK_REC.LIST=0
@@ -3589,7 +3589,7 @@ FOR T=1 TO 10
 NEXT T
 ON ERROR GOTO 10
 SHELL "DEL RANDFILE"
-10  0N ERROR
+10 0N ERROR
 CREATE #PATH,"randfile":UPDATE
 FOR T=1 TO 100
   R=RND(9)+1
@@ -3651,7 +3651,7 @@ WHILE NOT(EOF(#PATH)) DO
   ON ERROR GOTO 10
   PRINT "COPY "; JOB (* display the operation
   SHELL "COPY "+JOB (* copy the file
-  10  0N ERROR
+  10 0N ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -3795,8 +3795,8 @@ NEXT T
 RESTORE 10
 READ LINE
 PRINT LINE
-10  DATA "------------------------------"
-20  DATA "                                      "
+10 DATA "------------------------------"
+20 DATA "                                      "
 END
 ```
 
@@ -3826,14 +3826,14 @@ FOR T=1 TO 100
 NEXT T
 SHELL "TMODE PAU=1"
 END
-10  PRINT USING "S10^","*" \ RETURN
-20  PRINT USING "S10^","**" \ RETURN
-30  PRINT USING "S10^","***" \ RETURN
-40  PRINT USING "S10^","****" \ RETURN
-50  PRINT USING "S10^","*****" \ RETURN
-60  PRINT USING "S10^","****" \ RETURN
-70  PRINT USING "S10^","***" \ RETRUN
-80  PRINT USING "S10^","**" \ RETURN
+10 PRINT USING "S10^","*" \ RETURN
+20 PRINT USING "S10^","**" \ RETURN
+30 PRINT USING "S10^","***" \ RETURN
+40 PRINT USING "S10^","****" \ RETURN
+50 PRINT USING "S10^","*****" \ RETURN
+60 PRINT USING "S10^","****" \ RETURN
+70 PRINT USING "S10^","***" \ RETRUN
+80 PRINT USING "S10^","**" \ RETURN
 END
 ```
 
@@ -4041,7 +4041,7 @@ LENGTH=25
 BASE 0
 ON ERROR GOTO 10
 DELETE "test1"
-10  ON ERROR
+10 ON ERROR
 CREATE #PATH,"test1":WRITE
 FOR T=0 TO 9
   READ LINE$
@@ -4157,7 +4157,7 @@ WHILE NOT(EOF(#PATH)) DO
   ON ERROR GOTO 10
   PRINT "COPY "; JOB
   SHELL "COPY "+JOB
-  10  0N ERROR
+  10 0N ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -4230,7 +4230,7 @@ DIM WORK_REC:INV_ITEM
 DIM PATH:BYTE
 ON ERROR GOTO 10
 DELETE "inventory"
-10  0N ERROR
+10 0N ERROR
 CREATE #PATH,"inventory"
 WORK_REC.NAME="
 WORK_REC.LIST= 0
@@ -4465,8 +4465,8 @@ FOR T=1 TO LEN(B)
   DECIMAL=DECIMAL+1
   IF C="E" THEN 100
   NEW=NEW+C
-  10  NEXT T
-  100  NEWCOUNT=VAL(PLACES)-DECIMAL
+  10 NEXT T
+  100 NEWCOUNT=VAL(PLACES)-DECIMAL
   NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
   FOR T=LEN(NEW) TO 1 STEP –1
     COUNT=COUNT+1
@@ -4686,7 +4686,7 @@ DIM PATH,T:INTEGER
 NAMES=""
 ON ERROR GOTO 10
 DELETE "nameliSt"
-10  ON ERROR
+10 ON ERROR
 CREATE #PATH,"nameliSt":UPDATE
 FOR T=1 TO 100
   NAME(T)
@@ -4705,7 +4705,7 @@ NAME(T)=FIRST+" "+INITIAL+" "+LAST
 PUT #PATH,NAME(T)
 SEEK #PATH,T*26
 ENDLOOP
-100  OPEN #PATH,"namelist":READ
+100 OPEN #PATH,"namelist":READ
 PRINT \ PRINT
 PRINT "Lastname","Firstname","Initial
 REM Print underline (40 characters)
@@ -4863,7 +4863,7 @@ INPUT "Book Publisher...",BP$
 BOOKS(T).PUBLISHER=BP$
 INPUT "Reference Number...",BOOKS(T).REFERENCE
 ENDLOOP
-100  FOR X=1 TO T-1
+100 FOR X=1 TO T-1
 PRINT BOOKS(X).TITLE; ", "; BOOKs(X).AUTHOR; ", ",
 BOOKS(X).PUHLISHER; ", "; BOOKS(X).REFERENCE
 NEXT X
@@ -4969,8 +4969,8 @@ FOR T=1 TO LEN(B)
   DECIMAL=DECIMAL+1
   IF C="E" THEN 100
   NEW=NEW+C
-  10  NEXT T
-  100  NEWCOUNT=VAL(PLACES)-DECIMAL
+  10 NEXT T
+  100 NEWCOUNT=VAL(PLACES)-DECIMAL
   NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
   FOR T=LEN(NEW) TO 1 STEP -1
     COUNT=COUNT+1
@@ -5025,7 +5025,7 @@ WHILE NOT(EOF(#PATH)) DO
   ON ERROR GOTO 10
   PRINT "COPY "; JOB
   SHELL "COPY "+JOB
-  10  ON ERROR
+  10 ON ERROR
 ENDWHILE
 CLOSE #PATH
 END
@@ -5079,7 +5079,7 @@ FOR T=1 TO 10
 NEXT T
 ON ERROR GOTO 10
 SHELL "DEL RANDFILE"
-10   ON ERROR
+10 ON ERROR
 CREATE #PATH,"randfile":UPDATE
 FOR T=1 TO 100
   R=RND(9)+1
@@ -5116,7 +5116,7 @@ XOR evaluates two Boolean operands and returns TRUE only when exactly one of the
 ### Examples
 
 ```text
-PRINT 02 XOR H>3
+PRINT H2 XOR H1>3
 PRINT A$="YES" XOR H$="YES"
 ```
 
