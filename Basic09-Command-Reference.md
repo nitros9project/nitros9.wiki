@@ -24,7 +24,7 @@ X=ABS(Y)
 The following procedure asks you to type the temperature, and makes an appropriate comment. It uses ABS to get the absolute value of the temperature.
 
 ```text
-PROCEDURE ABS
+PROCEDURE AbsoluteValue
 DIM TEMP:INTEGER
 INPUT "What's the temperature outside? (Degrees F)...",TEMP
 IF TEMP<0 THEN
@@ -64,7 +64,7 @@ PRINT ACS(.6561)
 The procedure calculates the arccosine of a value you type and expresses the result in degrees.
 
 ```text
-PROCEDURE ACS
+PROCEDURE Arccosine
 DEG
 DIM NUM:REAL
 INPUT "Enter a number between -1 and 1",NUM
@@ -95,7 +95,7 @@ This procedure displays the memory address where a variable named X resides:
 This procedure uses ADDR to tell you the memory location of the variable that stores your keyboard entry.
 
 ```text
-PROCEDURE ADDR
+PROCEDURE MemoryAddress
 DIM A:INTEGER
 DIM TEST:STRING
 INPUT "Type a String of characters...",TEST
@@ -137,7 +137,7 @@ PRINT A$="YES" AND H$="YES"
 The following program calculates an insurance premium rate that is based on the answers to some lifestyle questions. Every time you press E, the premium rate goes up. The procedure uses AND to increase the rate by two percent if you both smoke and drink.
 
 ```text
-PROCEDURE AND
+PROCEDURE PremiumCalculator
 DIM POLICY_VALUE,RATE:REAL
 DIM SMOKE,DRINK:STRING[1]
 POLICY_VALUE=1000000.
@@ -181,7 +181,7 @@ x = ASC(A$)
 The following procedure determines whether the first character you enter is a hexadecimal digit. To do this, it gets the ASCII value of the character and compares it to the ranges for characters between 1 and 0 and A and F.
 
 ```text
-PROCEDURE ASC
+PROCEDURE AsciiValues
 DIM A:INTEGER
 DIM HEXNUM:STRING
 LOOP
@@ -221,7 +221,7 @@ PRINT ASN(.6561)
 The following program calculates the arcsine of a number you enter and expresses the result in degrees.
 
 ```text
-PROCEDURE ASN
+PROCEDURE Arcsine
 DIM NUM:REAL
 DEG
 INPUT "Enter a number (-1 to 1) ",NUM
@@ -254,7 +254,7 @@ PRINT ATN(.6561)
 This procedure calculates arcsine, arccosine, and arctangent for a value you enter.
 
 ```text
-PROCEDURE ATN
+PROCEDURE Arctangent
 DIM NUM:REAL
 DEG
 INPUT "Enter a number ",NUM
@@ -301,7 +301,7 @@ BASE 0
 This procedure determines how many times RND selects each number between 0 and 11 out of 1000 selections. It stores the results in an array of 12 elements. Because it specifies BASE 0, one of the elements in the array is 0. Whenever the procedure picks a random number, it increments the value in the corresponding array number by one.
 
 ```text
-PROCEDURE BASE
+PROCEDURE RandomDistribution
 BASE 0 (* set the array base at 0.
 DIM RND_ARRAY(12),X,R:INTEGER (* dimension array to hold results.
 FOR X=0 TO 11
@@ -348,7 +348,7 @@ BYE
 This procedure calculates the payments and interest of a loan. When it is through, it exits the procedure and Basic09 with a BYE statement.
 
 ```text
-PROCEDURE BYE
+PROCEDURE LoanAmortization
 DIM PRIN,LENG,RATE,MONPAY:REAL
 DIM RESPONSE:STRING[1]
 REPEAT
@@ -409,7 +409,7 @@ CHAIN "dir; echo *** Copying Directory ***; ex basic09 copydir"
 This procedure chains to two others to display a directory or a file. It uses CHAIN to call the procedures.
 
 ```text
-PROCEDURE CHAIN
+PROCEDURE DirectoryViewer
 DIM RESPONSE:BYTE
 PRINT USING "S26","- MENU -" (* print menu title.
 PRINT
@@ -469,7 +469,7 @@ CHD ".."
 This procedure creates a directory, and makes it the data directory. Then, it creates a file in the new directory, exits the new directory, and deletes the file and the directory.
 
 ```text
-PROCEDURE CHD
+PROCEDURE FileSystemDemo
 DIM PATH:BYTE
 SHELL "MAKDIR TEST" (* create new directory named TEST.
 CHD "TEST" (* make TEST the data directory.
@@ -510,7 +510,7 @@ PRINT CHR$(88)
 By increasing by one the ASCII values of characters you type, the following program creates a secret code. It uses CHR$ to display the secret code.
 
 ```text
-PROCEDURE CHR$
+PROCEDURE SecretCode
 DIM TEXT,SECRETLINE:STRING[80]
 DIM T,CODECHAR:INTEGER
 TEXT=""
@@ -579,7 +579,7 @@ OPEN #PATH,"/T1"    \ (* redirects standard output *)
 This procedure creates a directory named TEST and changes it to the data directory. It then creates a file named Samplefile and writes data to the file. Finally it changes back to the parent directory and deletes Samplefile and TEST.
 
 ```text
-PROCEDURE CLOSE
+PROCEDURE FilePathDemo
 DIM PATH:BYTE
 SHELL "MAKDIR TEST"
 CHD "TEST"
@@ -618,7 +618,7 @@ PRINT COS(45)
 This procedure calculates sine, cosine, and tangent of a value you enter.
 
 ```text
-PROCEDURE COS
+PROCEDURE TrigTable
 DIM NUM:REAL
 DEG
 INPUT "Enter a number...",NUM
@@ -665,7 +665,7 @@ CREATE #OUTPATH,name$:UPDATE+EXEC
 This procedure CREATES a directory named TEST and makes it the data directory. It creates a file in TEST named Samplefile, writes data to the file, then resets the parent directory as the data directory. Finally, it deletes Samplefile and TEST.
 
 ```text
-PROCEDURE CREATE
+PROCEDURE FileCreateDemo
 DIM PATH:BYTE
 SHELL "MAKDIR TEST"
 CHD "TEST"
@@ -719,7 +719,7 @@ DATA "The rain in Spain","falls mainly on the plain"
 This procedure calculates the day of the week for a date you enter. A data statement contains the names of the weekdays.
 
 ```text
-PROCEDURE DATA
+PROCEDURE DayOfWeek
 DIM X,DAY,MONTH,YEAR,CALC:INTEGER
 DIM ANUM,HNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM: INTEGER
 DIM WEEKDAY(7):STRING[9]
@@ -781,7 +781,7 @@ PRINT DATE$
 This program is essentially the same as the sample program for the DATA statement, except that it gets the day, month, and year from DATE$.
 
 ```text
-PROCEDURE DATE$
+PROCEDURE DayOfWeekFromDate
 DIM X,DAY,MONTH,YEAR,CALC:INTEGER
 DIM ANUM,HNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 DIM WEEKDAY(7):STRING[9]
@@ -835,7 +835,7 @@ DEG
 This procedure calculates the sine, cosine, and tangent for a value you enter. Because it uses the DEG statement, it displays the results in degrees.
 
 ```text
-PROCEDURE DEG
+PROCEDURE DegreesDemo
 DIM NUM:REAL
 DEG
 INPUT "Enter a number...",NUM
@@ -875,7 +875,7 @@ DELETE "/D1/ACCOUNTS/receivables"
 This procedure creates a file named Samplefile, writes data to the file, then closes it. It then lists the file before deleting it.
 
 ```text
-PROCEDURE DELETE
+PROCEDURE FileOperations
 DIM PATH:BYTE
 CREATE #PATH,"Samplefile":WRITE (* create a file.
 WRITE #PATH,"This file is for testing purposes only."
@@ -942,7 +942,7 @@ This procedure randomly selects letters and vowels to create six-letter words th
 When asked, type the number of names you want to have the procedure generate.
 
 ```text
-PROCEDURE DIM
+PROCEDURE AlienNameGenerator
 DIM B,BEGIN,F,FINISH:STRING
 DIM VOWELS,VOWEL1,VOWEL2:STRING
 DIM MID1,MID2:STRING
@@ -1043,7 +1043,7 @@ END LAST
 This procedure calculates a loan's term, using END to terminate routines.
 
 ```text
-PROCEDURE END
+PROCEDURE LoanTermCalc
 DIM YOUPAY,PRINCIPLE,INTEREST,NUMPAY,YEARS,MONTHS:REAL
 DIM RESPONSE:STRING[1]
 REPEAT
@@ -1168,7 +1168,7 @@ ENDIF
 This procedure redirects a listing of the current directory into a file named `dirfile`. It then lists `dirfile` to the screen. EOF tells the WHILE/ENDWHILE loop when the READ operation reaches the end of the file.
 
 ```text
-PROCEDURE EOF
+PROCEDURE DirectoryListing
 DIM A:STRING[80]
 DIM PATH:BYTE
 SHELL "DIR > dirfile"
@@ -1210,7 +1210,7 @@ ENDIF
 This procedure displays the contents of a file you select. If the file doesn't exist (Error 216, Pathname not found), the procedure uses ERR to tell you. If an error other than Error 216 occurs, the procedure displays I can't handle error x x, where xx is the code of the error.
 
 ```text
-PROCEDURE ERR
+PROCEDURE FileReader
 DIM READFILE:STRING; A:STRING[80]; PATH:BYTE
 10 INPUT "Type the pathlist of the file to read...",READFILE
 ON ERROR GOTO 100 (* if an error occurs, skip to line 100.
@@ -1261,7 +1261,7 @@ ENDIF
 This program creates a file named Testl. Before creating the file, it checks to see if it already exists. If the file exists, the procedure deletes it. An error trap catches any error that might occur. To test if the trap works for Error 216, "Pathname not found", the statement ERROR 216 is inserted as the fourth line. After testing the ~ trap to make sure it works, delete this line to use the procedure
 
 ```text
-PROCEDURE ERROR
+PROCEDURE FileCreateWithTrap
 DIM PATH,ERRNUM:BYTE; RESPONSE:STRING[1]
 BASE 0
 ON ERROR GOTO 10 (* set error trap
@@ -1326,7 +1326,7 @@ This procedure simulates a gambling machine by randomly selecting among several 
 If your stake drops to zero, an EXITIF statement ends the procedure and tells you that you're broke.
 
 ```text
-PROCEDURE EXITIF
+PROCEDURE SlotMachine
 DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(8): STRING[6]
 STAKE=25
 PRINT \ PRINT "You have $"; STAKE; " to play with."
@@ -1385,7 +1385,7 @@ PRINT EXP(2)
 This procedure calculates the exponent of values in the range 0-1.
 
 ```text
-PROCEDURE EXP
+PROCEDURE ExponentialTable
 FOR T=0 TO 1 STEP.03
   PRINT EXP(T),EXP(T+.01),EXP(T+.02)
 NEXT T
@@ -1418,7 +1418,7 @@ TEST=FALSE
 The procedure uses a Boolean variable to store True or False, depending on whether you answer some questions correctly or incorrectly.
 
 ```text
-PROCEDURE FALSE
+PROCEDURE FalseValueQuiz
 DIM REPLY,VALUE:BOOLEAN; ANSWER:STRING[1]; QUESTION:STRING[80]
 FOR T=1 TO 5
   READ QUESTION,VALUE
@@ -1472,7 +1472,7 @@ PRINT FIX(A)
 This procedure displays the FIXed values of seven constants.
 
 ```text
-PROCEDURE FIX
+PROCEDURE FixedValues
 PRINT FIX(1.2)
 PRINT FIX(1.3)
 PRINT FIX(1.5)
@@ -1511,7 +1511,7 @@ PRINT FLOAT(TEST)/3
 This procedure uses FLOAT to produce a real number result of an inch to centimeter conversion.
 
 ```text
-PROCEDURE FLOAT
+PROCEDURE InchToCentimeter
 DIM T: INTEGER; MEASURE:STRING[11]
 FOR T=1 TO 10
   IF T=1 THEN
@@ -1563,7 +1563,7 @@ FOR TEST = A TO B STEP RATE \ PRINT TEST \ NEXT TEST
 This procedure uses two nested FOR/NEXT loops to produce a multiplication table.
 
 ```text
-PROCEDURE FOR
+PROCEDURE MultiplicationTable
 PRINT USING "S45^","MULTIPLICATION TABLE"
 PRINT
 DIM I,J:INTEGER
@@ -1613,7 +1613,7 @@ GET #INPUT,INDEX(X)
 This procedure directs a directory listing to a file named Dirfile. GET then reads the file, one character at a time in order to determine which characters are valid filename character. The procedure creates a file containing all the filenames in the directory
 
 ```text
-PROCEDURE GET
+PROCEDURE DirectoryFiles
 DIM DIRECTORY,FILENAME:STRING; CHARACTER:STRING[1]; FILES(125):STRING[15]; PATH,COUNT,T:INTEGER
 COUNT=0
 FILENAME=""
@@ -1690,7 +1690,7 @@ GOSUB 100
 The following procedure asks you for two numbers and an operator. It determines the line to jump to by the position of the operator in a table. GOSUB sends the procedure to execute the proper routine. RETURN sends the execution back to the main routine. To quit, enter a negative value.
 
 ```text
-PROCEDURE GOSUB
+PROCEDURE SimpleCalculator
 DIM NUM1,NUM2:REAL; OP:STRING[1]; A:INTEGER
 1 INPUT "NUMBER 1 ";NUM1
 IF NUM1 <0 THEN
@@ -1769,7 +1769,7 @@ For instance, if you have four files named Test, File 1, Filet, and File3, and y
 Use this program carefully. Be sure you are in the right directory and that the wildcard characters you type are not contained in filenames other than the ones you want to delete. You might want to add a prompt to the procedure that lets you confirm each deletion before it happens.
 
 ```text
-PROCEDURE IF
+PROCEDURE FilePurge
 DIM PATH: INTEGER
 DIM NAME(100):STRING
 DIM WILDCARD:STRING
@@ -1822,7 +1822,7 @@ PRINT ASC(CHAR)
 ### Sample
 
 ```text
-PROCEDURE INKEY
+PROCEDURE KeypressDemo
 DIM CHAR : STRING[1]
 DIM LOOKUP:STRING[7]
 DIM FIRST,SECOND:REAL
@@ -1894,7 +1894,7 @@ INPUT #HOST,"What's your ID number? ",IDNUM
 This procedure calculates the day of the week for a specified date. It asks you for the date using the INPUT command.
 
 ```text
-PROCEDURE INPUT
+PROCEDURE DayOfWeekInput
 DIM X,Y,D,M,CALC:INTEGER; DAY,MONTH:STRING[2]; YEAR:STRING[4]; WEEKDAY (7):STRING[9]
 DIM ANUM,BNUM,CNUM,DNUM,ENUM,FNUM,GNUM,HNUM,INUM:INTEGER
 PRINT USING "S80 ","Day of the Week Program","For any year after 1752"
@@ -1949,7 +1949,7 @@ PRINT INT(-8.12)
 The RND function produces real numbers. This procedure uses INT to convert the real RND output to integer values.
 
 ```text
-PROCEDURE INT
+PROCEDURE IntegerConversion
 DIM T: INTEGER
 FOR T=1 TO 10
   R=RND(50)-25
@@ -1992,7 +1992,7 @@ KILL TESTS
 This procedure calls a procedure named Show to display ASCII values on the screen. When it no longer needs the Show procedure, it removes Show from memory using KILL.
 
 ```text
-PROCEDURE KILL
+PROCEDURE ShowAsciiTable
 DIM T,U:INTEGER
 DIM NUM,NUM1,NUM2,TABLE,PROCNAME:STRING
 PROCNAME=SHOW
@@ -2010,7 +2010,7 @@ END
 ```
 
 ```text
-PROCEDURE KILL
+PROCEDURE Show
 PARAM NUM:STRING
 SHELL "DISPLAY "+NUM
 END
@@ -2051,7 +2051,7 @@ PRINT LAND($20,$FF)
 The following procedure asks eight questions and uses the eight bits of one byte (contained in the variable STORAGE) to indicate either a "yes" or "no" answer. If the answer is "yes," it sets a corresponding bit to 1. If the answer is "no," it sets a corresponding bit to 0, using LAND. This procedure operates in conjunction with the sample program for LXOR
 
 ```text
-PROCEDURE LAND
+PROCEDURE BooleanQuestions
 DIM QUESTION:STRING[68]; T:INTEGER; X,STORAGE:BYTE
 DIM ANSWER:STRING[1]
 X=1
@@ -2106,7 +2106,7 @@ PRINT LEFT$(A$,6)
 The following procedure extracts the first name from a list of ten names with the LEFT$ function.
 
 ```text
-PROCEDURE LEFT$
+PROCEDURE ExtractFirstName
 DIM NAMES:STRING; FIRSTNAME:STRING[10]
 PRINT "Here are the first names:"
 FOR T=1 TO 10
@@ -2150,7 +2150,7 @@ TOTALLEN = LEN(NAME$)+LEN(ADDRESS$)
 The following procedure uses LEN to determine which name in a list is longest.
 
 ```text
-PROCEDURE LEN
+PROCEDURE LongestName
 DIM NAMES,LNAME:STRING; LONGEST,LENGTH:INTEGER
 NAMES-"" \LNAME="" \LENGTH=0 \LONGEST=0
 FOR T=1 TO 10
@@ -2200,7 +2200,7 @@ NAME $ = FIRSTNAME$ + " " + LASTNAME$
 This procedure uses LET to assign a random value to the variable R.
 
 ```text
-PROCEDURE LET
+PROCEDURE RandomLetter
 DIM T: INTEGER
 FOR T=1 TO 10
   LET R=RND(50)-25
@@ -2245,7 +2245,7 @@ A = LNOT($44)
 This procedure uses one byte (contained in the variable STORAGE) to indicate the results of eight questions. Each bit in the byte indicates a Yes or No answer (Yes =1 and No = 0). The combination logic of LAND and LNOT masks the byte X so that it affects only the appropriate bit of STORAGE to set it to 0 if the answer is No. LOR sets the appropriate bit to 1 if the answer is Yes. The procedure operates in conjunction with the LXOR sample program
 
 ```text
-PROCEDURE LNOT
+PROCEDURE BitMaskQuestions
 DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
 DIM ANSWER;STRING[1]
 X=1
@@ -2300,7 +2300,7 @@ LOGVALUE = LOG(88/PI)
 This procedure calculates the natural log and the log to base 10 of the values 1-7.
 
 ```text
-PROCEDURE LOG
+PROCEDURE NaturalLogTable
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
   PRINT "The LOG of "; T; " to the natural base = "; LOG(T)
@@ -2337,7 +2337,7 @@ PRINT LOG10(A/12)
 This procedure calculates the natural log and the log to base 10 of the values 1-7.
 
 ```text
-PROCEDURE LOG10
+PROCEDURE Log10Table
 DIM NUM,T:INTEGER
 FOR T=1 TO 7
   PRINT "The LOG of "; T; " to the natural base = "; LOG(T)
@@ -2397,7 +2397,7 @@ This procedure simulates a gambling machine that awards cash returns depending o
 The program uses LOOP/ENDLOOP to keep operating until you run out of cash.
 
 ```text
-PROCEDURE LOOP
+PROCEDURE FruitSlotMachine
 DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(10):STRING[G]
 STAKE=25
 PRINT \ PRINT "You have $"; STAKE; " to play with."
@@ -2490,7 +2490,7 @@ PRINT LXOR($20,$FF)
 The following program summarizes the results of the sample program for LOR. The LOR program stored the answers to eight questions in a single byte. This procedure reads the byte and displays appropriate comments. LXOR checks to see if two of the answers are "yes" or "no".
 
 ```text
-PROCEDURE LXOR
+PROCEDURE XorSummary
 ENDEXIT
 PRINT "Your Stake is now $"; STAKE; "."
 PRINT
@@ -2539,7 +2539,7 @@ PRINT LORC$20,$FF)
 This procedure stores the answers to eight "yes" or "no" questions in one byte, named STORAGE. If you answer "yes" to a prompt, the procedure sets a corresponding bit to 1. If you answer "no" to a prompt, the procedure sets a corresponding bit to 0. The procedure uses LOR to set bits to 1 by masking all bits except the one it needs to set. The procedure operates in conjunction with the LXOR sample program
 
 ```text
-PROCEDURE LOR
+PROCEDURE BitFlagQuestions
 DIM T: INTEGER; A,H,X,TEST,TEST2:BYTE; SUMMARY:STRING[50]
 PARAM STORAGE:BYTE
 A=0 \H=0
@@ -2614,7 +2614,7 @@ INITIAL$ = MID$(NAME$,1S,2)
 This procedure reverses a word or phrase you type. MID$ reads each character in your phrase from the end to the beginning.
 
 ```text
-PROCEDURE MID$
+PROCEDURE PhraseReversal
 DIM PHRASE:STRING; T,BEGIN:INTEGER
 PRINT "Type a word or phrase you want to reverse:";
 PRINT
@@ -2656,7 +2656,7 @@ PRINT MOD(99,5)
 This procedure uses MOD to execute repeatedly routines that display asterisks on the screen. There are eight subroutines that the MOD function selects over and over through 100 passes.
 
 ```text
-PROCEDURE MOD
+PROCEDURE AsteriskDisplay
 DIM T: INTEGER
 SHELL "TMODE PAU=0"
 FOR T=1 TO 100
@@ -2726,7 +2726,7 @@ TEST=A=H
 This procedure redirects the current directory listing to a file named Dirfile. It then opens Dirfile and reads the contents, displaying each line on the screen. It uses NOT in a WHILE/ENDWHILE loop to make sure that the end of the file has not been reached before trying to read another entry.
 
 ```text
-PROCEDURE NOT
+PROCEDURE DirectoryReader
 DIM A:STRING[80]
 DIM PATH:BYTE
 SHELL "DIR > dirfile"
@@ -2780,7 +2780,7 @@ If you want to delete all the files in the directory, type an asterisk (*) when 
 This procedure uses ON ERROR to let the procedure continue, even if a directory entry cannot be deleted if an entry is a subdirectory. Without the ON ERROR function, the procedure would produce an error and cease execution when it tried to delete a subdirectory.
 
 ```text
-PROCEDURE ON
+PROCEDURE DeleteByPattern
 REM Use caution with this procedure
 REM He Sure to Specify key characters
 REM that exist only in the files you
@@ -2840,7 +2840,7 @@ ON CHOICE GOSUB 100, 200, 300, 400
 This procedure uses MOD to execute repeatedly a sequence of GOSUB commands. A loop of index of 80 causes execution to jump to each line number in the list 10 times.
 
 ```text
-PROCEDURE ON
+PROCEDURE GosubLoop
 SHELL "TMODE PAU=0"
 DIM T: INTEGER
 FOR T=1 TO 80
@@ -2888,7 +2888,7 @@ ON CHOICE GOTO 100, 200, 300, 400
 This procedure converts decimal numbers to binary. It uses ON GOTO to execute the operation you select from a menu: Convert a number, display the result of all conversions, or end the program.
 
 ```text
-PROCEDURE ON
+PROCEDURE DecimalConverter
 DIM  NUMBER,NUM,X,STORAGE:INTEGER;  BI:STRING;
 ARRAY(50,2):STRING
 COUNT=0
@@ -2964,7 +2964,7 @@ OPEN #OUTPATH,name$:UPDATE+EXEC
 This procedure opens a path to both the SYS directory on Drive /DO and the error message file.
 
 ```text
-PROCEDURE OPEN
+PROCEDURE OpenFileDemo
 DIM A:STRING[80]
 DIM PATH:BYTE
 OPEN #PATH,"/D0/SYS/ERRMSG":READ
@@ -3002,7 +3002,7 @@ PRINT A$="YES" or B$="YES"
 This procedure asks you to type a word or phrase, then converts all lowercase characters to uppercase. It uses OR to test for a character in your word or phrase that is outside of the ASCII values for lowercase letters. If it is, the character does not need converting.
 
 ```text
-PROCEDURE OR
+PROCEDURE UppercaseConverter
 DIM PHRASE,NEWSTRING:STRING[80]; CHARACTER: STRING[1]; T,X:INTEGER
 NEWSTRING="" \PHRASE=""
 PRINT "Type a phrase in lowercase and I will make it uppercase."
@@ -3062,7 +3062,7 @@ PARAM NO1,NO2,NO3:REAL;NO4,NO5,NO6:INTEGER;NO7:BYTE
 The first procedure asks you to enter a decimal number. Then, it asks you to choose whether you want to convert the number to binary or hexadecimal. Depending on your choice, the procedure calls (using RUN) either a procedure named Binary or a procedure named Hex. It passes the number you typed to the appropriate procedure for conversion
 
 ```text
-PROCEDURE PARAM
+PROCEDURE NumberConverter
 DIM NUMBER,CHOICE:INTEGER
 PRINT USING "S80^"; "Hexadecimal – Binary Conversion Program"
 PRINT
@@ -3184,7 +3184,7 @@ MEMVAL = PEEKC4450)
 This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where Basic09 stores the phrase. Next, it reads each character from memory with PEEK, converts it to lowercase if necessary, and pokes the new value back into the same location. When the procedure displays the contents of the phrase, it is all lowercase.
 
 ```text
-PROCEDURE PEEK
+PROCEDURE UpperToLowercase
 DIM LOC,T:INTEGER; PHRASE:STRING[80]
 PRINT "Type a phrase in UPPERCASE and I'll make it lowercase."
 INPUT PHRASE
@@ -3225,7 +3225,7 @@ PRINT "The area of a circle with a radius of 6 inches is:";PI*6A
 This procedure uses the formula (PI + 2)/15 as a basis for calculating a screen position. Taking the sine of the formula, it prints a sine wave of asterisks down the screen.
 
 ```text
-PROCEDURE PI
+PROCEDURE SineWave
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
@@ -3268,7 +3268,7 @@ POKE 1 5250, 1 3
 This procedure asks you to type a phrase in uppercase characters. It then uses ADDR to locate the area in memory where Basic09 stores the phrase. Next, it reads each character from memory, converts it to lowercase if necessary, and uses POKE to store the new value back in the same location. When the procedure next displays the contents of the phrase, it is all lowercase.
 
 ```text
-PROCEDURE POKE
+PROCEDURE UpperToLowercasePoke
 DIM LOC,T:INTEGER; PHRASE:STRING[80]
 PRINT "Type a phrase in UPPERCASE and I'll make it lowercase."
 INPUT PHRASE
@@ -3309,7 +3309,7 @@ PRINT POS
 This procedure is a simple typing program that uses POS to make sure that words are not split when you type to the end of the screen. After you type 25 characters on a line, the procedure breaks the line at the next space character.
 
 ```text
-PROCEDURE POS
+PROCEDURE TypewriterDemo
 DIM CHARACTER:STRING[1]
 PRINT USING "S32^"; "Word Wrap Program"
 PRINT USING "S32^"; "Press [CTRL][C] to Exit"
@@ -3366,7 +3366,7 @@ PRINT "INDEX: ";I;TAB(25);"VALUE ";VALUE
 This procedure asks you to type a word or phrase, then displays it backwards by reading each character from end to beginning and using PRINT to display it on the screen.
 
 ```text
-PROCEDURE PRINT
+PROCEDURE ReversePhrase
 DIM PHRASE,TITLE:STRING; T,BEGIN:INTEGER
 DIM INSTRUCTIONS:STRING[43]
 TITLE="Word Reversing Program"
@@ -3465,7 +3465,7 @@ PRINT USING "'Address',X1,H4,X4,'Data',X1,H2",1000,100
 This program looks at memory locations 32000 to 32010 and displays their contents in decimal, hexadecimal, and binary. PRINT USING formats the display in columns.
 
 ```text
-PROCEDURE PRINT
+PROCEDURE MemoryDisplay
 DIM NUMBER,T,MEM,VALUE:INTEGER
 DIM X,NUM:INTEGER; CHARACTER,BI:STRING
 PRINT "  Addr.  Dec.  Hex.  Bin            ASCII"
@@ -3532,7 +3532,7 @@ PUT INPUT,ARRAY$
 This procedure is a simple inventory data base. You type in the information for an item name, list cost, actual cost, and quantity. Using PUT, the procedure stores data in a file named Inventory.
 
 ```text
-PROCEDURE PUT
+PROCEDURE InventoryDatabase
 TYPE INV_ITEM=NAME:STRING[25]; LIST,COST:REAL; QTY:INTEGER
 DIM INV_ARRAY(100):INV_ITEM
 DIM WORK_REC:INV_ITEM
@@ -3592,7 +3592,7 @@ RAD
 This program calculates sine, cosine, and tangent for a value you supply. It calculates one set of results in degrees, using DEG, and the second set of results in radians using RAD.
 
 ```text
-PROCEDURE RAD
+PROCEDURE TrigCalculator
 DIM ANGLE:REAL
 DEG
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
@@ -3643,7 +3643,7 @@ DATA "SALL","MICKIE","FRED","MARV","WINNIE"
 This procedure puts random values between 1 and 10 into a disk file, then READS the values and uses asterisks to indicate how many times RND selected each value.
 
 ```text
-PROCEDURE READ
+PROCEDURE RandomDistributionFile
 DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
 BUCKET="************************'I
@@ -3698,7 +3698,7 @@ REM This is a comment
 This procedure uses the various forms of REM to explain its operations.
 
 ```text
-PROCEDURE REM
+PROCEDURE RemarksDemo
 REM Use this program with the
 (* GET sample program to *)
 (* create a file of directory *)
@@ -3847,7 +3847,7 @@ RESTORE 100
 This procedure draws a box on the screen. It uses RESTORE to repeat the data in line 20 to create the sides of the box.
 
 ```text
-PROCEDURE RESTORE
+PROCEDURE DrawBox
 DIM LINE:STRING
 READ LINE
 PRINT LINE
@@ -3883,7 +3883,7 @@ None
 This procedure draws a design of astgerisks down the display screen. It uses MOD to send execution to a series of PRINT USING routines over and over. Each PRINT USING routine sends execution back to the main routine with a RETURN statement.
 
 ```text
-PROCEDURE RETURN
+PROCEDURE AsteriskDesign
 DIM T:INTEGER
 SHELL "TMODE –PAUSE"
 FOR T=1 TO 100
@@ -3927,7 +3927,7 @@ PRINT right$(a$,6)
 ### Sample
 
 ```text
-PROCEDURE RIGHT$
+PROCEDURE ExtractLastName
 DIM NAMES:STRING: LASTNAME:STRING[10]
 PRINT "Here are the last names:"
 FOR T=1 TO 10
@@ -3973,7 +3973,7 @@ PRINT RND(A*5)
 This procedure presents addition problems for you to solve. It uses RND to select two numbers between 0 and 20.
 
 ```text
-PROCEDURE RND
+PROCEDURE AdditionQuiz
 DIM A,B,ANSWER,C:INTEGER
 FOR T=1 TO 5
   A=RND(20)
@@ -4021,7 +4021,7 @@ RUN PRINT(TEXT$)
 Makelist creates and displays a list of fruit. Next, it asks you to type a word to insert. After you type and enter a new word,Makelist uses RUN to call a second procedure names Insert to look through the list and insert the new word in alphabetical order. After each insertion, the procedure asks for another word. Press only [ENTER] to terminate the program.
 
 ```text
-PROCEDURE RUN
+PROCEDURE MakeList
 DIM LIST(25),NEWORD,TEMPWORD:STRING[15]
 DIM T,LAST:INTEGER
 LAST=10
@@ -4101,7 +4101,7 @@ SEEK #INDEX,LOCATION*SIZE(INVENTORY)
 This procedure creates a file named Test1, then writes 10 lines of data into it. Next, it reads the lines from the file and displays them. It uses SEEK to both store and extract the lines in blocks of 25 characters.
 
 ```text
-PROCEDURE SEEK
+PROCEDURE FileReadWrite
 DIM LENGTH:BYTE
 DIM LINE:STRING[25]
 DIM PATH:BYTE
@@ -4164,7 +4164,7 @@ PRINT SGN(44-A)
 This procedure uses SGN to create half sine waves down the screen. SGN tests when the SIN calculation results are positive.
 
 ```text
-PROCEDURE SGN
+PROCEDURE SineWaveSGN
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMUA=(PI+2)/15
@@ -4215,7 +4215,7 @@ SHELL "KILL "+STR$CN)
 You must use this procedure with the GET sample program. Using the two programs together enables you to copy all the files from one directory to another directory. The GET sample program reads the files in a directory and stores them in a file named Dirfile. This procedure reads the filenames from Dirfile and uses SHELL to copy them to the directory you specify.
 
 ```text
-PROCEDURE SHELL
+PROCEDURE CopyDirectory
 DIM PATH,T,COUNT:INTEGER; FILE,JOB,DIRNAME:STRING
 OPEN #PATH,"dirfi1e":READ
 INPUT "Name of new directory...",DIRNAME
@@ -4258,7 +4258,7 @@ PRINT SIN(4S
 This procedure calculates sine, cosine, and tangent values for a number you type.
 
 ```text
-PROCEDURE SIN
+PROCEDURE TrigValues
 DEG
 DIM ANGLE:REAL
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
@@ -4295,7 +4295,7 @@ PRINT "YOUR NAME IS STORED IN A "; SIZE(NAME$); " CHARACTER STRING."
 This procedure creates a simple inventory, stored in a file named Inventory. It uses SIZE to calculate the size of each element to be stored in the file, and to move the pointer to the beginning of each record's storage space
 
 ```text
-PROCEDURE SIZE
+PROCEDURE InventoryCreate
 TYPE INV_ITEM=NAME:STRING[25]; LIST,COST:REAL; QTY: INTEGER
 DIM INV_ARRAY(100):INV_ITEM
 DIM WORK_REC:INV_ITEM
@@ -4356,7 +4356,7 @@ PRINT PI·SQ(R)
 This procedure uses SQ in a formula that positions asterisks on the screen in a sine wave pattern.
 
 ```text
-PROCEDURE SQ
+PROCEDURE SineWaveSQ
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
@@ -4400,7 +4400,7 @@ PRINT PI*SQRT(R)
 This procedure uses SQRT in a formula to position asterisks on the screen in a sine wave pattern.
 
 ```text
-PROCEDURE SQR
+PROCEDURE SineWaveSQR
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=PI/15
@@ -4451,7 +4451,7 @@ NEXT TEST
 This procedure reverses the order of characters in a word or phrase you type. It uses STEP to decrement a counter that points to each character in the string in reverse order.
 
 ```text
-PROCEDURE STEP
+PROCEDURE CharacterReversal
 DIM PHRASE:STRING; T,BEGIN:INTEGER
 PRINT "Type a word or phrase you want to reverse:";
 PRINT
@@ -4521,7 +4521,7 @@ PRINT STR$(R)
 This procedure calculates an exponential value, then adds the necessary number of zeroes to convert it to standard notation. It uses STR$ to convert the number you type to a string type value so that it can use string functions to add the zeroes.
 
 ```text
-PROCEDURE STR$
+PROCEDURE ExponentialNotation
 DIM C,PLACES,H,SIGN:STRING; EX,COUNT,NEWCOUNT, DECIMAL:INTEGER
 DIM NEW,ZERO,NEWEST:STRING[100]
 COUNT=-1
@@ -4584,7 +4584,7 @@ X=SUBSTR(" ",FULLNAME$)
 This procedure selects the last name from a string containing both a first name and a last name. It uses SUBSTR to find the space between the two names in order to determine where the last name begins.
 
 ```text
-PROCEDURE SUBSTR
+PROCEDURE LastNameExtractor
 DIM NAMES:STRING; LASTNAME:STRING[10]
 PRINT "Here are the last names:"
 FOR T=1 TO 10
@@ -4683,7 +4683,7 @@ PRINT TAH(X);ITEMNUMBER;ITEM$
 This procedure uses asterisks to simulate a sine wave on the screen. It uses TAB to position each asterisk in the proper location.
 
 ```text
-PROCEDURE TAB
+PROCEDURE SineWaveDisplay
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
 FORMULA=(PI+2)/15
@@ -4723,7 +4723,7 @@ PRINT TAN(45)
 This procedure calculates sine, cosine, and tangent values for a number you type.
 
 ```text
-PROCEDURE TAN
+PROCEDURE TrigValuesTan
 DEG
 DIM ANGLE:REAL
 INPUT "Enter the angle of two sides of a triangle...",ANGLE
@@ -4761,7 +4761,7 @@ PRINT TRIM$(A$),TRIM$(B$),TRIM$(C$)
 This program takes names you type and puts them in a random access disk file. Because random access files use the same amount of storage for each item, short names are pfd with extra spaces. When reading the names back from the file, the procedure uses TRIM$ to remove these extra spaces.
 
 ```text
-PROCEDURE TRIM$
+PROCEDURE NameDatabase
 DIM NAMES,TEMP1,NAME(100):STRING[26]; FIRST,LAST: STRING[15];INITIAL:STRING[1]
 DIM PATH,T:INTEGER
 NAMES=""
@@ -4866,7 +4866,7 @@ TEST=TRUE
 This procedure asks five questions. If your answer is correct, it stores the Boolean value TRUE in a Boolean type variable. If your answer is incorrect,.it stores the Boolean value FALSE in the variable.
 
 ```text
-PROCEDURE TRUE
+PROCEDURE TrueValueQuiz
 DIM REPLY,VALUE:BOOLEAN; ANSWER:STRING[1]; QUESTION:STRING[80]
 FOR T=1 TO 5
   READ QUESTION,VALUE
@@ -4927,7 +4927,7 @@ DIM INVENTORY(1000):PARTS
 This procedure builds an array to contain a book reference list, including the book title, the author's name, the publisher, and a reference number. It does so by using TYPE to create a special data structure to store all the information for each book.
 
 ```text
-PROCEDURE TYPE
+PROCEDURE BookReference
 TYPE LIBRARY=TITLE,AUTHOR,PUBLISHER:STRING[30]; REFERENCE:INTEGER
 DIM BOOKS(100):LIBRARY
 T=0
@@ -5030,7 +5030,7 @@ PRINT VAL(A$)
 This procedure calculates an exponential value, then adds the necessary number of zeroes to convert it to standard notation. It uses STR$ to convert the original number to a string, then uses VAL to convert the exponent into a value to determine the correct decimal place.
 
 ```text
-PROCEDURE VAL
+PROCEDURE ExponentialNotationVal
 DIM C,PLACES,B,SIGN:STRING; EX,COUNT, NEWCOUNT, DECIMAL:INTEGER
 DIM NEW,ZERO,NEWEST:STRING[100]
 COUNT=-1
@@ -5096,7 +5096,7 @@ WHILE COUNT < 12 DO COUNT = COUNT+1 ENDWHILE
 You must create a file of directory names using the GET sample program before you can use the following procedure. Copyutil uses the filenames created by the GET sample program to copy a directoty's files to another directory you specify. You must specify a directory name that does not exist. Copyutil uses a WHILE/DO/ENDWHILE loop to continue copying until Basic09 reaches the end of the file.
 
 ```text
-PROCEDURE WHILE
+PROCEDURE DirectoryCopy
 DIM PATH,T,COUNT:INTEGER; FILE,JOB,DIRNAME:STRING
 OPEN #PATH,"dirfile":READ
 INPUT "Name of new directory...",DIRNAME
@@ -5154,7 +5154,7 @@ DATA "SALL","MICKIE","FRED","MARV","WINNIE"
 This procedure selects 100 random values between 1 and 10. It uses WRITE to place the values into a disk file. Next, it reads the values from the file and uses asterisks to indicate how many times RND selected each value.
 
 ```text
-PROCEDURE WRITE
+PROCEDURE RandomDistributionWrite
 DIM SHOW,BUCKET:STRING
 DIM T,PATH,SELECT(10),R:INTEGER
 BUCKET="************************"
@@ -5209,7 +5209,7 @@ PRINT A$="YES" XOR H$="YES"
 This procedure lets two people type numbers until one of them guesses the number that the computer picks. It uses XOR to determine that one of the numbers typed is the correct number, but not both.
 
 ```text
-PROCEDURE XOR
+PROCEDURE NumberGuessingGame
 DIM NUM1,NUM2,R:INTEGER; A:BOOLEAN
 PRINT "This program will help you pick"
 PRINT "between two people. Choose who will be"
