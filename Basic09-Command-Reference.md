@@ -1851,7 +1851,7 @@ END
 
 ### Syntax
 
-`INPUT [#path,] [promp4] variable [,variable...]`
+`INPUT [#path,] [prompt] variable [,variable...]`
 
 ### Overview
 
@@ -2239,7 +2239,7 @@ This procedure uses one byte (contained in the variable STORAGE) to indicate the
 ```text
 PROCEDURE BitMaskQuestions
 DIM QUESTION:STRING[60]; T:INTEGER; X,STORAGE:BYTE
-DIM ANSWER;STRING[1]
+DIM ANSWER:STRING[1]
 X=1
 FOR T=1 TO 8
   READ QUESTION
@@ -2390,7 +2390,7 @@ The program uses LOOP/ENDLOOP to keep operating until you run out of cash.
 
 ```text
 PROCEDURE FruitSlotMachine
-DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(10):STRING[G]
+DIM FRUIT1,FRUIT2,FRUIT3,STAKE:INTEGER; FRUIT(10):STRING[6]
 STAKE=25
 PRINT \ PRINT "You have $"; STAKE; " to play with."
 FOR T=1 TO 10
@@ -2413,7 +2413,7 @@ LOOP
   ENDIF
   EXITIF STAKE<1 THEN
     PRINT
-    PRINT "You're Busted...Hetter go home."
+    PRINT "You're Busted...Better go home."
 ```
 
 ```text
@@ -2425,7 +2425,7 @@ FOR T=1 TO 8
   READ QUESTION
   PRINT QUESTION; " (Y/N)? ";
   GET #O,ANSWER
-  ]PRINT
+  PRINT
   IF ANSWER="y" OR ANSWER="Y" THEN
     STORAGE=LOR(STORAGE,X)
   ELSE
@@ -3061,7 +3061,7 @@ The first procedure asks you to enter a decimal number. Then, it asks you to cho
 ```text
 PROCEDURE NumberConverter
 DIM NUMBER,CHOICE:INTEGER
-PRINT USING "S80^"; "Hexadecimal – Binary Conversion Program"
+PRINT USING "S80^"; "Hexadecimal - Binary Conversion Program"
 PRINT
 10 INPUT "Number to convert...",NUMBER
 IF NUMBER=0 THEN
@@ -3437,7 +3437,7 @@ PRINT USING "E18. 5>",1 23456789 1.23457E+08
 ```text
 PRINT USING "I4<",10 10
 PRINT USING "I4<",10 10
-PRINT USING "I4^",-10 –010
+PRINT USING "I4^",-10 -010
 PRINT USING "H4",100 0064
 PRINT USING "H4",-1 FFFF
 PRINT USING "H81%--,--ABC" 414243
@@ -3445,7 +3445,7 @@ PRINT USING "H81%--,--ABC" 414243
 
 - String: Use this format to display string data of any length. The field width specifies the total field size. If the string to display is shorter than the field size, PRINT USING pads it with spaces according to the justification mode. If the string to display is longer than the specified field width, PRINT USING truncates the right portion of the string. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces. ^ Center characters. Some examples and their results are:
 
-- BooleanL Use this format to display Boolean expression results. Basic09 converts the result of the expression to the strings "True" or "False." The format and results are identical to STRING formats. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justifcation indicator. > Right justify with leading spaces. ^ Center characters. If A = 5 and B = 6, some examples and their results are:
+- Boolean: Use this format to display Boolean expression results. Basic09 converts the result of the expression to the strings "True" or "False." The format and results are identical to STRING formats. The justification modes are: < Left justify with trailing spaces. This is the default if you omit a justification indicator. > Right justify with leading spaces. ^ Center characters. If A = 5 and B = 6, some examples and their results are:
 
 - Control Specifiers: You can also use control specifiers within PRINT USING formats. The three specifiers are: Tn Tab. n specifies a tab column at which to display the next data. Xn Spaces. n specifies a number of spaces to insert. `text' Constant string. text is a string that is constant to the format. An example and its result is:
 
@@ -4123,7 +4123,7 @@ FOR T=0 TO 9
 NEXT T
 CLOSE #PATH
 OPEN #PATH,"test1":READ
-FOR T=9 TO 0 STEP –1
+FOR T=9 TO 0 STEP -1
   SEEK #PATH,LENGTH*T
   GET #PATH,LINE
   PRINT LINE
@@ -4172,7 +4172,7 @@ This procedure uses SGN to create half sine waves down the screen. SGN tests whe
 PROCEDURE SineWaveSGN
 DIM FORMULA,CALCULATE,POSITION:REAL
 SHELL "DISPLAY 0C"
-FORMUA=(PI+2)/15
+FORMULA=(PI+2)/15
 CALCULATE=FORMULA
 SHELL "TMODE PAU=0"
 FOR T=0 TO 100
@@ -4309,12 +4309,12 @@ ON ERROR GOTO 10
 DELETE "inventory"
 10 ON ERROR
 CREATE #PATH,"inventory"
-WORK_REC.NAME="
+WORK_REC.NAME=""
 WORK_REC.LIST= 0
 WORK_REC.COST= 0
 WORK_REC.QTY=0
 FOR N=1 TO 100
-  PUT #PATH,WORK-REC
+  PUT #PATH,WORK_REC
 NEXT N
 LOOP
   INPUT "Record number? ",recnum
@@ -4353,7 +4353,7 @@ SQ raises a number to the power of 2 (squares it), returning the result as a rea
 
 ```text
 PRINT SQ(188)
-PRINT PI·SQ(R)
+PRINT PI*SQ(R)
 ```
 
 ### Sample
@@ -4440,7 +4440,7 @@ STEP specifies how much the loop variable changes after each iteration of a FOR/
 ### Examples
 
 ```text
-FOR COUNTER = 1 to 100 STEP.S
+FOR COUNTER = 1 to 100 STEP.5
   PRINT COUNTER
 NEXT COUNTER
 FOR X = 10 TO 1 STEP -1
@@ -4463,7 +4463,7 @@ PRINT
 INPUT PHRASE
 BEGIN=LEN(PHRASE)
 PRINT "This is how your phrase looks backwards:"
-FOR T=BEGIN TO 1 STEP –1
+FOR T=BEGIN TO 1 STEP -1
   PRINT MID$(PHRASE,T,1);
 NEXT T
 PRINT
@@ -4549,15 +4549,15 @@ FOR T=1 TO LEN(B)
   10 NEXT T
   100 NEWCOUNT=VAL(PLACES)-DECIMAL
   NEW=NEW+LEFT$(ZERO,NEWCOUNT+1)
-  FOR T=LEN(NEW) TO 1 STEP –1
+  FOR T=LEN(NEW) TO 1 STEP -1
     COUNT=COUNT+1
     NEWEST=MID$(NEW,T,1)+NEWEST
-    IF MOD(COUNT,3)=2 AND T>,1 THEN
+    IF MOD(COUNT,3)=2 AND T>1 THEN
       NEWEST=","+NEWEST
     ENDIF
   NEXT T
-  [  PRINT NUM; " to the power of 14 = "; a
-  PRINT "_ "; NEWEST
+  PRINT NUM; " to the power of 14 = "; A
+  PRINT "= "; NEWEST
   END
 ```
 
@@ -4842,10 +4842,10 @@ None
 ```text
 TRON
 H$="00000000000000000000"+B$
-N=1 +LEN(B$)
-FOR I=4 TO 1 STEP –1
+N=1+LEN(B$)
+FOR I=4 TO 1 STEP -1
   N=N-4
-  A(I)=VAL(MID$(B$,N,4)
+  A(I)=VAL(MID$(B$,N,4))
 NEXT I
 ```
 
@@ -4891,7 +4891,7 @@ FOR T=1 TO 5
   IF REPLY=VALUE THEN
     PRINT \ PRINT "That's Correct...Good Show!"
   ELSE
-    PRINT "Sorry, you're wrong...Hetter Luck next time."
+    PRINT "Sorry, you're wrong...Better Luck next time."
   ENDIF
   PRINT \ PRINT \ PRINT
 NEXT T
