@@ -4559,8 +4559,8 @@ OFFSET
 | **103F 3A** | F$AllImg | Allocate Image RAM blocks |  |
 | **103F 3B** | F$DelImg | Deallocate Image RAM blocks |  |
 | **103F 3C** | F$SetImg | Set process DAT Image |  |
-| **103F 3D** | F$FreeLB | get Free Low block |  |
-| **103F 3E** | F$FreeHB | get Free High block |  |
+| **103F 3D** | F$FreeLB | Get Free Low block |  |
+| **103F 3E** | F$FreeHB | Get Free High block |  |
 | **103F 3F** | F$AllTsk | Allocate process Task number |  |
 | **103F 40** | F$DelTsk | Deallocate process Task number |  |
 | **103F 41** | F$SetTsk | Set process Task DAT registers |  |
@@ -4978,7 +4978,7 @@ module name.
 | **ASSEMBLER CALL** | F$FreeHB |
 | **MACHINE CODE** | 103F 3E |
 | **INPUT** | (B) = Block count<br>(Y) = DAT image pointer |
-| **OUTPUT** | (A) High block number |
+| **OUTPUT** | (A) = High block number |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
 Searches the DAT image for the highest free block of given size.
