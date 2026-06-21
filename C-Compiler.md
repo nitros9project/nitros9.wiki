@@ -413,8 +413,13 @@ However, in order to avoid the dublication of memory requirements which would be
 were to be in the data area, they are placed in the TEXT (executable) section of the module. Putting
 the strings in the executable section implies that no attempt should be made by a C programmer to
 alter string literals. They should be copied out first. The exception that proves the rule is the
-initialization of an array of type char like this: char message[] = "Hello world\n"; The string will
-be found in the array 'message' in the data area and can be altered.
+initialization of an array of type char like this:
+
+```c
+char message[] = "Hello world\n";
+```
+
+The string will be found in the array 'message' in the data area and can be altered.
 
 #### Initializing Data and its Size
 
