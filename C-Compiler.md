@@ -420,7 +420,7 @@ be found in the array 'message' in the data area and can be altered.
 
 If a C program contains initializers, the data for the initial values of the variables is placed in
 this section. The definition of C states that all uninitialized global and static variables have the
-value zero when the program starts running, so the startuo rougtine of each C program first copies
+value zero when the program starts running, so the startup routine of each C program first copies
 the data from the module into the data area and then clears the rest of the data memory to nulls.
 
 #### Data References
@@ -431,23 +431,26 @@ that time. The startup routine uses the two data reference tables to locate the 
 alteration and adjusts them by the absolute values of the bases of the executable code and data
 respectively.
 
-For example, suppose there are the following statements in the program being compiled: char *p =
-"I'm a string!"; char **q = &p; These declarations tell the compiler that there is to be a char
-pointer variable, 'p', whose initial value is the address of the string and a pointer to a char
-pointer, 'q', whose initial value is the address of 'p'. The variables must be in the DATA section
+For example, suppose there are the following statements in the program being compiled:
+
+```c
+char *p = "I'm a string!";
+char **q = &p;
+```
+
+These declarations tell the compiler that there is to be a `char` pointer variable, `p`, whose initial value is the address of the string and a pointer to a `char` pointer, `q`, whose initial value is the address of `p`. The variables must be in the DATA section
 of memory at run time because they are potentially alterable, but absolute addresses are not known
-until run time, so the values that 'p' and 'q' must have are not known at compile time. The string
+until run time, so the values that `p` and `q` must have are not known at compile time. The string
 will be placed by the compiler in the TEXT section and will not be copied out to DATA memory by the
-startup routine. The initializing data section of the program module will contain entries for 'p'
-and 'q'. They will have as values the offsets of the string from the base of the TEXT section and
-the offset of the location of 'p' from the base of the DATA section respectively.
+startup routine. The initializing data section of the program module will contain entries for `p`
+and `q`. They will have as values the offsets of the string from the base of the TEXT section and
+the offset of the location of `p` from the base of the DATA section respectively.
 
 The startup routine will first copy all the entries in the initializing data section into their
 allotted places in the DATA section. Then it will scan the data-text reference table for the offsets
 of values that need to have the addresses of the base of the TEXT section added to them. Among these
 will be the "p" which, after updating, will point to the string which is in the TEXT section.
-Similarly, after a scan of the data-data references, "q" will point to (contain the absolute of)
-"p".
+Similarly, after a scan of the data-data references, "q" will point to (contain the absolute of) `p`.
 
 ### Memory Management
 
