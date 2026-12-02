@@ -1,6 +1,30 @@
 # The NitrOS-9 Windowing System
 
-## Chapter 1
+Reference documentation for device and overlay windows, graphics commands, and text control sequences.
+
+[Documentation home](Home) · [User guide](The-NitrOS‐9-User-Guide) · [System programmer’s guide](The-NitrOS‐9-System-Programmers-Guide)
+
+## Contents
+
+- [Chapter 1: Types of OS-9 Windows](#chapter-1)
+- [Chapter 2: Commands and parameters](#chapter-2)
+- [Chapter 3: General commands](#chapter-3)
+- [Chapter 4: Drawing commands](#chapter-4)
+- [Chapter 5: Text commands](#chapter-5)
+
+## Command index
+
+**General commands:** [Bcolor](#command-bcolor) · [BoldSW](#command-boldsw) · [Border](#command-border) · [CWArea](#command-cwarea) · [DefColr](#command-defcolr) · [DfnGPBuf](#command-dfngpbuf) · [DWEnd](#command-dwend) · [DWProtSW](#command-dwprotsw) · [DWSet](#command-dwset) · [Fcolor](#command-fcolor) · [Font](#command-font) · [GCSet](#command-gcset) · [GetBlk](#command-getblk) · [GPLoad](#command-gpload) · [KilBuf](#command-kilbuf) · [Lset](#command-lset) · [OWEnd](#command-owend) · [OWSet](#command-owset) · [Palette](#command-palette) · [PropSw](#command-propsw) · [Pset](#command-pset) · [PutBlk](#command-putblk) · [ScaleSw](#command-scalesw) · [Select](#command-select) · [TCharSW](#command-tcharsw)
+
+**Drawing commands:** [Arc3P](#command-arc3p) · [Bar](#command-bar) · [Rbar](#command-rbar) · [BOX](#command-box) · [RBOX](#command-rbox) · [Circle](#command-circle) · [Ellipse](#command-ellipse) · [FFill](#command-ffill) · [Line](#command-line) · [RLine](#command-rline) · [LineM](#command-linem) · [RLineM](#command-rlinem) · [Point](#command-point) · [RPoint](#command-rpoint) · [PutGC](#command-putgc) · [SetDPtr](#command-setdptr) · [RSetDPtr](#command-rsetdptr)
+
+[Text control codes](#chapter-5) · [Parameter abbreviations](#parameters)
+
+
+<a id="chapter-1"></a>
+## Chapter 1: Types of OS-9 Windows
+
+[Back to contents](#contents)
 
 ### Types of OS-9 Windows
 
@@ -58,7 +82,7 @@ If you do not send escape sequences, OS-9 uses default descriptors for the windo
 The defaults are:
 ```
 
-### Window     Screen Type    Starting Position           Size
+**Window     Screen Type    Starting Position           Size**
 Number (chars./line) (horiz., vert.) (columns, rows)
 ```text
 1           40 (text)         0,0              27,11
@@ -84,7 +108,10 @@ You now have a window that can run its own tasks. Information displayed in that 
 ### Opening an Overlay Window
 To open an overlay window, use the Overlay Window Set function. (See OWSet in Chapter 3, "General Commands.")
 
-## Chapter 2
+<a id="chapter-2"></a>
+## Chapter 2: Commands and parameters
+
+[Back to contents](#contents)
 
 ### Overview of Commands and Parameters
 
@@ -101,52 +128,56 @@ Each command description lists the command's name, code, and parameters. To call
 ### Parameters
 The following is a complete list of the parameter abbreviations used in Chapters 3, 4, and 5. All parameters represent a single byte of information.
 
-### Parameter    Description
+**Parameter    Description**
 HBX high order byte of x value LBX low order byte of x value HBY high order byte of y value LBX low order byte of y value HBXo high order byte of x-offset value (relative) LBXo low order byte of x-offset value (relative) HBYo high order byte of y-offset value (relative) LBYo low order byte of y-offset value (relative)
 
-### HBR         high order byte of radius
+**HBR         high order byte of radius**
 
-### LBR         low order byte of radius
+**LBR         low order byte of radius**
 
-### HBL         high order byte of length
+**HBL         high order byte of length**
 
-### LBL         low order byte of length
+**LBL         low order byte of length**
 HSX high order byte of size in x direction LSX low order byte of size in x direction HSY high order byte of size in y direction LSY low order byte of size in y direction HBRx high order byte of radius in x direction LBRx low order byte of radius in x direction
 
-### Parameter     Description
+**Parameter     Description**
 
-### GRP        GET/PUT buffer group number (1-254)
+**GRP        GET/PUT buffer group number (1-254)**
 
-### BFN         GET/PUT buffer number (1-255)
+**BFN         GET/PUT buffer number (1-255)**
 
-### LCD         logic code number
+**LCD         logic code number**
 PRN palette register number (0-15, wraps mod 15) CTN color table number (0-63, wraps mod 64)
 
-### FNM         font number
+**FNM         font number**
 
-### CPX         character position x (0-xmax)
+**CPX         character position x (0-xmax)**
 
-### CPY         character position y (0 -ymax)
+**CPY         character position y (0 -ymax)**
 
-### STY         screen type
+**STY         screen type**
 SVS save switch (0 = nosave, 1= save area under overlay)
 
-### SZX         size in x (columns)
+**SZX         size in x (columns)**
 
-### SZY         size in y (rows)
+**SZY         size in y (rows)**
 XDR dimension ratio x used with YDR as YDRl
 
-### XDR
+**XDR**
 
-### YDR         dimension ratio y
+**YDR         dimension ratio y**
 BSW binary switch (0 = off, 1= on)
 
-## Chapter 3
+<a id="chapter-3"></a>
+## Chapter 3: General commands
+
+[Back to contents](#contents)
 
 ### General Commands
 
 The general commands let you set up and customize windows. They also let you set up and access image buffers and select colors for the screen.
 
+<a id="command-bcolor"></a>
 ### Bcolor     Background Color
 Function: Lets you choose a color palette register to use as the background color. See the Palette command for setting up the actual colors.
 
@@ -154,6 +185,7 @@ Code: 1B 33
 
 Parameters: PRN
 
+<a id="command-boldsw"></a>
 ### BoldSW     Bold Switch
 Function: Enables or disables boldfacing for text on graphics screens. If boldface is on, the screen displays subsequent characters in bold. If boldface is off, the screen displays subsequent characters in the regular font.
 
@@ -166,6 +198,7 @@ Notes: - You can use BoldSw with any font.
 - Boldface is not supported on hardware text screens (Screen Types 1 and 2).
 ```
 
+<a id="command-border"></a>
 ### Border     Screen Color
 Function: Lets you change the palette register used for the screen border. See the Palette command for setting up the actual colors.
 
@@ -175,6 +208,7 @@ Parameters: PRN
 
 Notes: -You set the border by selecting a palette register to use for the border register. When the actual color is changed in the palette register selected by the command, the color of the screen border changes to the new color. In general, the border register usually matches the background palette register.
 
+<a id="command-cwarea"></a>
 ### CWArea     Change Working Area
 Function: Lets you alter the working area of the window. Normally, the system uses this call for high-level windowing, but you can use it to restrict output to a smaller area of the window.
 
@@ -189,6 +223,7 @@ Notes: - You cannot change a window's working area to be larger than the predefi
 ```
 the full window size. Functions which might be done by opening a non-saved overlay window to draw or clear an image and then closing the overlay can be accomplished by using this command to shorten execution time where an actual overlay window is not needed.
 
+<a id="command-defcolr"></a>
 ### DefColr     Default Color
 Function: Sets the palette registers back to their default values. The actual values of the palette registers depend on the type of monitor you are using. (See montype in OS-9 Level Two Commands.)
 
@@ -198,17 +233,18 @@ Parameters: None
 
 Notes: · The default color definitions apply only to high-resolution graphics and text displays. · The system sets the palette registers to a proper compatibility mode when switching to screens using the older VDG emulation modes. See the table below:
 
-### Window System VDG-Compatible Modes
+**Window System VDG-Compatible Modes**
 
-### Color Modes
+**Color Modes**
 
-### Palette        Color        Color        Color
+**Palette        Color        Color        Color**
 00 & 08 White 00 Green 08 Black 01 & 09 Blue 01 Yellow 09 Green 02 & 10 Black 02 Blue OA Black 03 & 11 Green 03 Red OB Buff 04 & 12 Red 04 Buff OC Black 05 & 13 Yellow 05 Cyan OD Green 06 & 14 Magenta 06 Magenta OE Black 07 & 15 Cyan 07 Orange OF Orange
 
 · The SetStat call lets you change the default color palette definition when using the windowing system. Default colors in the VDG-Compatible Mode cannot be changed. See the OS-9 Level Two Technical Reference manual for information on SetStat.
 
 · The system's default colors are used whenever you create a new window.
 
+<a id="command-dfngpbuf"></a>
 ### DfnGPBuf     Define GET/PUT Buffer
 Function: Lets you define the size of the GET/PUT buffers for the system. Once you allocate a GET/PUT buffer, it remains allocated until you use the Ki1Buf command to delete it.
 
@@ -220,7 +256,7 @@ Parameters: GRP BFN HBL LBL
 
 Technical: The buffer usage map is as follows:
 
-### Group        Buffer Number1    Number Use
+**Group        Buffer Number1    Number Use**
 0 1-255 Internal use only (returns errors) 1-199 1-255 General use by applications2 200-254 1-255 Reserved (Microware use only)3 255 1-255 Internal use only (returns errors)
 
 1. Buffer Number 0 is invalid and cannot be used.
@@ -247,13 +283,14 @@ hp=hit point, the coordinates of the actual point on the object at which the cur
 
 Grp-Pat2(203) = two color patterns Grp_Pat4(204) = four color patterns Grp_Pat6(205) = sixteen color patterns Pat_Dot(1) = dot pattern Pat_Vrt(2) = vertical line pattern Pat_Hrz(3) = horizontal line pattern Pat_XHtc(4) = cross hatch pattern Pat_LSnt(5) = left slanted lines Pat_RSnt(6) = right slanted lines Pat_SDot(7) = small dot pattern Pat_BDot(8) = large dot pattern Each pattern is found within each of the pattern groups.
 
-### Standard patterns are in the files
+**Standard patterns are in the files**
 SYS/StdPats_2, SYS/StdPats_4, and SYS/StdPats_16.
 
 All files have GPLoad commands imbedded in file, along with the data. To load fonts, pointers, or patterns, simply merge them to any window device: For example: merge SYS/StdFonts ENTER sends the standard font to standard output which may be redirected to another device if the current output device is not a window device (such as when term is a VDG screen).
 
 You only need to load fonts once for the entire system. Once a Get/Put buffer is loaded, it is available to all devices and processes in the system.
 
+<a id="command-dwend"></a>
 ### DWEnd     Device Window End
 Function: Ends a current device window. DWEnd closes the display window. If the window was the last device window on the screen, DWEnd also deallocates the memory used by the window. If the window is an interactive window, OS-9 automatically switches you to a new device window, if one is available.
 
@@ -267,6 +304,7 @@ system call. Non-attached windows have an implied DWEnd command that is executed
 ```
 you close the path.
 
+<a id="command-dwprotsw"></a>
 ### DWProtSW     Device Window Protect Switch
 Function: Disables and enables device window protection. By default, device windows are protected so that you cannot overlay them with other device windows. This type of protection helps avoid the possibility of destroying the contents of either or both windows.
 
@@ -278,6 +316,7 @@ BSW = switch 00=off 01 = on (Default)
 
 Notes: - We recommend that you not turn off device window protection. If you do, however, use extreme discretion because you might destroy the contents of the windows. OS-9 does not return an error if you request that a new window be placed over an area of the screen which is already in use by an unprotected window.
 
+<a id="command-dwset"></a>
 ### DWSet     Device Window Set
 Function: Lets you define a window's size and location on the physical screen. Use DWSet after opening a path to a device window.
 
@@ -300,9 +339,9 @@ the current background color. If the standard font is already in memory, OS-9 as
 ```
 the screen type code is zero, OS-9 opens the window on the process's currently selected screen. If the code is 01, OS-9 opens the window on the currently displayed screen. If the code is non-zero, OS-9 allocates a new screen for the window. The following describes the acceptable screen types:
 
-### Code    Screen Size    Colors    Memory    Type
+**Code    Screen Size    Colors    Memory    Type**
 
-### FF    Current Displayed Screen1
+**FF    Current Displayed Screen1**
 Process's Current Screen 01 40 x 24 8 & 8 2000 Text 02 80 x 24 8 & 8 4000 Text 05 640 x 192 2 16000 Graphics 06 320 x 192 4 16000 Graphics 07 640 x 192 4 32000 Graphics 08 320 x 192 16 32000 Graphics
 1. Use the Current Displayed Screen option only in procedure files to display several windows on the same physical screen. All programs should operate on that process's current screen.
 The location of the window on the physical screen is determined by the diagonal line defined by: (CPX,CPY) and (CPX + SZX, CPY + SZY). The foreground, background, and border register numbers (PRN1, PRN2, and PRN3) define the palette registers used for the foreground and background colors. See the Palette command in this chapter for more information.
@@ -315,6 +354,7 @@ Values in the palette register affect all windows on the screen. However, you ca
 
 OS-9 deallocates memory for a screen when you terminate the last window on that screen.
 
+<a id="command-fcolor"></a>
 ### Fcolor     Foreground Color
 Function: Lets you select a color palette register for the foreground color. See the Palette command for setting the actual colors.
 
@@ -322,6 +362,7 @@ Code: 1B 32
 
 Parameters: PRN
 
+<a id="command-font"></a>
 ### Font     Select Font
 $00-$1F $20-$7F Function: Lets you select/change the current font. Before you can use this command, the font must be loaded into the specified GET/PUT group and buffer (using GPLoad). See the GPLoad command for information on loading font buffers.
 
@@ -336,7 +377,7 @@ Notes: - You can select proportional spacing for the font by using PropSw.
 ```
 line, the second byte defines the second scan line, and so on. The high-order bit of each byte defines the first pixel of the scan line, the next bit defines the next pixel, and so on. For example, the letter "A" would be represented like this:
 
-### Byte Pixel Representation
+**Byte Pixel Representation**
 
 10 . . . #. 28 . . #. # 44 . #. . . #. 44 . #. . . #. 7c . #####. 44 . #. . . #. 44 . #. . . #. 00
 
@@ -344,14 +385,15 @@ Note that 6x8 fonts ignore the last 2 bits per byte.
 
 The fonts are ordered with characters in the following ranges:
 
-### International characters (see mapping below)
+**International characters (see mapping below)**
 
-### Standard ASCII characters
+**Standard ASCII characters**
 
 International characters or any characters in the font below character $20 (hex) are printed according to the following table:
 
 Character position Charl or Chart in font $00 a $C1 A $E1 $01 b $C2 B $E2 $02 c $C3 C $E3 $03 d $C4 D $E4 $04 e $C5 E $E5 $05 f $C6 F $E6 $06 a $C7 G $E7 $07 $C8 H $E8 $08 a $C9 I $E9 $09 a $CA J $EA $OA a $CB K $EB $OB i $CC L $EC $OC i $CD M $ED $OD 13 $CE N $EE $OE A $CF O $EF $OF _ $DO P $FO $10 o $D1 0 $F1 $11 ae $D2 R $F2 $12 lE $D3 S $F3 $13 6 $D4 T $F4 $14 0 $D5 U $F5 $15 0 $D6 V $F6 $16 a $D7 W $F7 $17 a $D8 x $F8 $18 0 $D9 y $F9 $19 0 $DA _z $FA $1A 0 $AA $BA $1B § $AB $BB $1C E $AC $BC $1D ± $AD $BD $1E ° $AE $BE $1F f $AF $BF
 
+<a id="command-gcset"></a>
 ### GCSet     Graphics Cursor Set
 
 Function: Creates a GET/PUT buffer for defining the graphics cursor that the system displays. You must use GCSet to display a graphic cursor.
@@ -365,6 +407,7 @@ Notes: - To turn off the graphics cursor specify GRP as 00.
 - A system standard buffer or a user-defined buffer can be used for the graphics cursor.
 ```
 
+<a id="command-getblk"></a>
 ### GetBlk   Get Block
 Function: Saves an area of the screen to a GET/PUT buffer. Once the block is saved, you can put it back in its original location or in another on the screen, using the PutBlk command.
 
@@ -376,6 +419,7 @@ Notes: The GET/PUT buffer maintains information on the size of the block stored 
 
 If the GET/PUT buffer is not already defined, GetBlk creates it. If the buffer is defined, the data must be equal to or smaller than the original size of the buffer.
 
+<a id="command-gpload"></a>
 ### GPLoad     GET/PUT Buffer Load
 Function: Preloads GET/PUT buffers with images that you can move to the screen later, using PutBlk.
 
@@ -400,6 +444,7 @@ GRP BFN STY HSX LSX HSY LSY HBL LBL (Data...) GRP = 254 STY = 5 HSX/LSX = x-dime
 
 See the Font command for more information on font data.
 
+<a id="command-kilbuf"></a>
 ### KilBuf     Kill GET/PUT Buffer
 Function: Deallocates the buffer specified by the group and buffer number. To deallocate the entire group of buffers, set the buffer number to 0.
 
@@ -409,6 +454,7 @@ Parameters: GRP BFN
 
 Notes: - Ki1Buf returns memory used by the buffer to a free list. When an entire block of memory has been put on the free list, the block is returned to the system.
 
+<a id="command-lset"></a>
 ### Lset     Logic Set
 Function: Lets you create special effects by specifying the type of logic used when storing data, which represents an image, to memory. The specified logic code is used by all draw commands until you either choose a new logic or turn off the logic operation. To turn off the logic function, set the logic code to 00.
 
@@ -420,25 +466,26 @@ LCN = logic code number 00 = No logic code; store new data on screen 01 = AND ne
 
 Notes: - The following tables summarize logic operations in bit manipulations:
 
-### AND     First     Second    Result
+**AND     First     Second    Result**
 
-### Operand Operand
+**Operand Operand**
 1 1 1 1 0 0 0 1 0 0 0 0
 
-### OR     First     Second    Result
+**OR     First     Second    Result**
 
-### Operand Operand
+**Operand Operand**
 1 1 1 1 0 1 0 1 1 0 0 0
 
-### XOR    First    Second    Result
+**XOR    First    Second    Result**
 
-### Operand Operand
+**Operand Operand**
 1 1 0 1 0 1 0 1 1 0 0 0
 
 Data items are represented as palette register numbers in memory. Since logic is performed on the palette register number and not the colors in the registers, you should choose colors for palette registers carefully so that you obtain the desired results. You may want to choose the colors for the palette registers so that LSet appears to and, or, and xor the colors rather than the register numbers. For example:
 
 Palette # Color Alternative Order 0 White Black 1 Blue Blue 2 Black Green 3 Green White
 
+<a id="command-owend"></a>
 ### OWEnd     Overlay Window End
 Function: Ends a current overlay window. OWEnd closes the overlay window and deallocates memory used by the window. If you opened the window with a save switch value of hexadecimal 01, OS-9 restores the area under the window. If you did not, OS-9 does not restore the area and any further output is sent to the next lower overlay window or to the device window, if no overlay window exists.
 
@@ -446,6 +493,7 @@ Code: 1B 23
 
 Parameters: None
 
+<a id="command-owset"></a>
 ### OWSet     Overlay Window Set
 Function: Use OWSet to create an overlay window on an existing device window. OS-9 reconfigures current device window paths to use a new area of the screen as the current logical device window.
 
@@ -461,6 +509,7 @@ Overlay windows can be created on top of other overlay windows; however, you can
 
 Stacked overlay windows do not need to reside directly on top of underlying overlay windows. However, all overlay windows must reside within the boundaries of the underlying device window.
 
+<a id="command-palette"></a>
 ### Palette change Palette
 
 Function: Lets you change the color associated with each of the 16 palette registers.
@@ -475,7 +524,7 @@ Notes: - Changing a palette register value causes all areas of the screen using 
 ```
 the palette register. The bits are laid out as follows:
 
-### Bit     Color
+**Bit     Color**
 0 Blue low 1 Green low 2 Red low 3 Blue high 4 Green high 5 Red high 6 unused 7 unused
 
 By using six bits for color (2 each for red, green and blue) there is a possibility of 64 from which to choose. Some of the colors are defined as shown:
@@ -486,6 +535,7 @@ Note: These colors are for RGB monitors. The composite monitors use a different 
 
 3- 27
 
+<a id="command-propsw"></a>
 ### PropSw     Proportional Switch
 Function: Enables and disables the automatic proportional spacing of characters. Normally, characters are not proportionally spaced.
 
@@ -498,6 +548,7 @@ Notes: - Any standard software font used in a graphics screen can be proportiona
 - Proportional spacing is not supported on hardware text screens.
 ```
 
+<a id="command-pset"></a>
 ### Pset     Pattern Set
 Function: Selects a preloaded GET/PUT buffer as a pattern RAM array. This pattern is used with all draw commands until you either change the pattern or turn it off by passing a parameter of 00 as GRP (Group Number).
 
@@ -513,9 +564,9 @@ consideration when creating a pattern array.
 ```
 following table are used:
 
-### Color
+**Color**
 
-### Mode     Size of Pattern Array
+**Mode     Size of Pattern Array**
 2 4 bytes x 8 = 32 bytes (1 bit per pixel) 4 8 bytes x 8 = 64 bytes (2 bits per pixel) 16 16 bytes x 8 = 128 bytes (4 bits per pixel)
 
 The buffer must contain at least the number of bytes required by the current color mode. If the buffer is larger than required, the extra bytes are ignored. To turn off patterning, set GRP to 00.
@@ -541,7 +592,7 @@ Display 1b 2b 02 01 00 20 00 08 00 20 55 55 … 55
 |  group number
 ```
 
-### GPLoad command
+**GPLoad command**
 
 When making a pattern using four colors, a pixel is made up of two bits instead of one. This means that the pattern consists of 64 bytes instead of 32. The diagram below shows the bit set pattern for the same vertical pattern using 4 colors:
 
@@ -561,6 +612,7 @@ When the binary for the 8x8 pixel data is compressed into byte data, the pattern
 
 To load the pattern in the system, use the GPLoad command and specify $80 (128) bytes as the size.
 
+<a id="command-putblk"></a>
 ### PutBlk     Put Block
 Function: Moves a GET/PUT buffer, previously copied from the screen or loaded with GPLoad, to an area of the screen.
 
@@ -574,6 +626,7 @@ The screen type conversion is automatically handled by the PutBlk routine in the
 
 GET/PUT buffers cannot be scaled. The image will be clipped if it does not fit within the window.
 
+<a id="command-scalesw"></a>
 ### ScaleSw     Scale Switch
 Function: Disables and enables automatic scaling. Normally, automatic scaling is enabled. When scaling is enabled, coordinates refer to a relative location in a window that is proportionate to the size of the window. When scaling is disabled, coordinates passed to a command will be the actual coordinates for that type of screen relative to the origin of the window.
 
@@ -597,6 +650,7 @@ Scaling disabled: y = 0-size of y - 1
 x = 0-size of x - 1
 ```
 
+<a id="command-select"></a>
 ### Select     Window Select
 Function: Causes the current process's window to become the active (display) window. You can select a different window by using the form: d i 5 p 1 ay 1 B 21 > lw number where number is the desired window number. If the process that executes the select is running on the current interactive (input/display) window, the selected window becomes the interactive window, and the other window becomes passive.
 
@@ -606,6 +660,7 @@ Parameters: None
 
 Notes: - The keyboard is attached to the process's selected window through the use of the CLEAR key. This lets you input data from the keyboard to different windows by using the CLEAR key to select the window. All display windows that occupy the same screen are also displayed. · The device window which owns the keyboard is the current interactive window. The interactive window is always the window being displayed. Only one process may receive input from the keyboard at a time. Many processes may be changing the output information on their own windows; however, you can only see the information that is displayed on the interactive window and any other window on the same screen as the interactive window.
 
+<a id="command-tcharsw"></a>
 ### TCharSW     Transparent Character Switch
 Function: Defines the character mode to be used when putting characters on the graphics screens. In the default mode (transparent off), the system uses block characters that draw the entire foreground and background for that cell. When in transparent mode, the only pixels that are changed are the ones where the character actually has pixels set in its font. When transparent mode is off, all pixels in the character block are set: foreground or font pixels in the foreground color and others in the background color.
 
@@ -613,7 +668,10 @@ Code: 1B 3C
 
 Parameters: BSW BSW = switch 00 = off (Default) 01 = on
 
-## Chapter 4
+<a id="chapter-4"></a>
+## Chapter 4: Drawing commands
+
+[Back to contents](#contents)
 
 ### Drawing Commands
 
@@ -625,6 +683,7 @@ Do not confuse the draw pointer with the graphics cursor. The graphics cursor is
 
 In this chapter, commands that use relative coordinates (offsets) are listed with their counterparts that use absolute coordinates. For example, RSetDPtr is listed under SetDPtr.,
 
+<a id="command-arc3p"></a>
 ### Arc3P     Draw Arc
 Function: Draws an arc with its midpoint at the current draw pointer position. You specify the curve by both the X and Y dimensions, as you do an ellipse. In this way, you can draw either elliptical or circular arcs. The arc is clipped by a line defined by the (XO1,Y01) - (X02,Y02) coordinates. These coordinates are signed 16 bit values and are relative to the center of the ellipse. The draw pointer remains in its original position.
 
@@ -632,7 +691,7 @@ Code: 1B 52
 
 Parameters: HBRx LBRx HBRy LBRy HX01 LX01 HY01
 
-### LY01 HX02 LX02 HY02 LY02
+**LY01 HX02 LX02 HY02 LY02**
 
 Notes: - The resulting arc depends on the order in which you specify the line coordinates. Arc3P first draws the line from Point 1 to Point 2 and then draws the ellipse in a clockwise direction.
 ```text
@@ -641,6 +700,7 @@ Notes: - The resulting arc depends on the order in which you specify the line co
 ```
 +Y
 
+<a id="command-bar"></a>
 ### Bar     Draw Bar
 Function: Draws and fills a rectangle that is defined by the diagonal line from the current draw pointer position to the specified position. The box is drawn in the current foreground color. The draw pointer returns to its original location.
 
@@ -648,6 +708,7 @@ Code: 1B 4A
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rbar"></a>
 ### Rbar     Relative Draw Bar
 Function: Draws and fills a rectangle that is defined by the diagonal line from the current draw pointer position to the point specified by the offsets. The box is drawn in the current foreground color. The draw pointer returns to its original location. This is a relative command.
 
@@ -655,6 +716,7 @@ Code: 1B 4B
 
 Parameters: HBXo LBXo HBYo LBYo
 
+<a id="command-box"></a>
 ### BOX     Draw Box
 Function: Draws a rectangle that is defined by the diagonal line from the current draw pointer position to the specified position. The box is drawn in the current foreground color. The draw pointer returns to its original location.
 
@@ -662,6 +724,7 @@ Code: 1B 48
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rbox"></a>
 ### RBOX     Relative Draw Box
 Function: Draws a rectangle that is defined by the diagonal line from the current draw pointer position to the point specified by the offsets. The box is drawn in the current foreground color. The draw pointer returns to its original location. This is a relative command.
 
@@ -669,6 +732,7 @@ Code: 1B 49
 
 Parameters: HBXo LBXo HBYo LBYo
 
+<a id="command-circle"></a>
 ### Circle     Draw Circle
 Function: Draws a circle of the specified radius with the center of the circle at the current draw pointer position. The circle is drawn in the current foreground color. The draw pointerremains in its original location.
 
@@ -678,6 +742,7 @@ Parameters: HBR LBR
 
 r
 
+<a id="command-ellipse"></a>
 ### Ellipse     Draw Ellipse
 Function: Draws an ellipse with its center at the current draw pointer position. The X value specifies the horizontal radius, and the Y value specifies the vertical radius. The ellipse is drawn in the current foreground color. The draw pointer remains in its original location. This is a relative command.
 
@@ -685,6 +750,7 @@ Code: 1B 51
 
 Parameters: HBRx LBRx HBRy LBRy
 
+<a id="command-ffill"></a>
 ### FFill     Flood Fill
 Function: Fills the area where the background is the same color as the draw pointer. Filling starts at the current draw pointer position, using the current foreground color. The draw pointer returns to its original location. This is a relative command.
 
@@ -692,6 +758,7 @@ Code: 1B 4F
 
 Parameters: None
 
+<a id="command-line"></a>
 ### Line     Draw Line
 Function: Draws a line from the current draw pointer position to the specified point, using the current foreground color. The draw pointer returns to its original location.
 
@@ -699,6 +766,7 @@ Code: 1B 44
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rline"></a>
 ### RLine     Relative Draw Line
 Function: Draws a line from the current draw pointer position to the point specified by the x,y offsets, using the current foreground color. The draw pointer returns to its original location. This is a relative command.
 
@@ -706,6 +774,7 @@ Code: 1B 45
 
 Parameters: HBXo LBXo HBYo LBYo
 
+<a id="command-linem"></a>
 ### LineM     Draw Line and Move
 Function: Draws a line from the current draw pointer position to the specified point, using the current foreground color. The draw pointer stays at the new location.
 
@@ -713,6 +782,7 @@ Code: 1B 46
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rlinem"></a>
 ### RLineM     Relative Draw Line and Move
 Function: Draws a line from the current draw pointer position to the point specified by the offsets, using the current fore ground color. The draw pointer stays at the new location. This is a relative command.
 
@@ -720,6 +790,7 @@ Code: 1B 47
 
 Parameters: HBXo LBXo HBYo LBYo
 
+<a id="command-point"></a>
 ### Point     Draw Point
 Function: Draws a pixel at the specified coordinates, using the current foreground color.
 
@@ -727,6 +798,7 @@ Code: 1B 42
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rpoint"></a>
 ### RPoint     Relative Draw Point
 Function: Draws a pixel at the location specified by the offsets, using the current foreground color. This is a relative command.
 
@@ -734,6 +806,7 @@ Code: 1B 43
 
 Parameters: HBXo LBXo HBYo LBYo
 
+<a id="command-putgc"></a>
 ### PutGC     Put Graphics Cursor
 Function: Puts and displays the graphics cursor at the specified location. The coordinates passed to this command are not window relative. The horizontal range is 0 to 639. The vertical range is 0 to 191. The default position is 0,0.
 
@@ -743,6 +816,7 @@ Code: iB 4E
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-setdptr"></a>
 ### SetDPtr     Set Draw Pointer
 Function: Sets the draw pointer to the specified coordinates. The new draw pointer position is used as the beginning point in the next draw command if other coordinates are not specified.
 
@@ -750,6 +824,7 @@ Code: 1B 40
 
 Parameters: HBX LBX HBY LBY
 
+<a id="command-rsetdptr"></a>
 ### RSetDPtr     Relative Set Draw Pointer
 Function: Sets the draw pointer to the point specified by the offsets. The new draw pointer position is used as the beginning point in the next draw command if other coordinates are not specified. This is a relative command.
 
@@ -757,13 +832,16 @@ Code: iB 41
 
 Parameters: HBXo LBXo HBYo LBYo
 
-## Chapter 5
+<a id="chapter-5"></a>
+## Chapter 5: Text commands
+
+[Back to contents](#contents)
 
 ### Text Commands
 
 The text commands let you control the cursor's position and movement and also the way text prints on the display. These commands can be used on either text or graphics windows. The text commands are:
 
-### Code        Description
+**Code        Description**
 01 Homes the cursor. 02 x y Positions cursor to x,y. Specify coordinates as (x + $20) and (y + $20). 03 Erases the current line. 04 Erases from the current character to the end of the line. 05 20 Turns off the cursor. 05 21 Turns on the cursor. 06 Moves the cursor right one character. 07 Rings the bell. 08 Moves the cursor left one character. 09 Moves the cursor up one line. OA Moves the cursor down one line. OB Erases from the current character to the end of the screen. OC Erases the entire screen and homes the cursor. OD Sends a carriage return. 1F 20 Turns on reverse video. 1F 21 Turns off reverse video. 1F 22 Turns on underlining. 1F 23 Turns off underlining. 1F 24 Turns on blinking.1 1F 25 Turns off blinking.1 1F 30 Inserts a line at the current cursor position. 1F 31 Deletes the current line. 1B 3C BSW See TCharSw in Chapter 3.2 1B 3D BSW See BoldSw in Chapter 3.2 1B 3F BSW See PropSw in Chapter 3.2
 
 1. Blink is not supported for text on graphics screens.
