@@ -1,3 +1,17 @@
+[Documentation home](https://github.com/nitros9project/nitros9/wiki) · [User Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-User-Guide) · [CMOC getting-started tutorial](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909)
+
+# Microware OS-9 C Compiler — Original Documentation
+
+This page preserves the **original Microware OS-9 C Compiler documentation**, including its legal notice, acknowledgements, examples, and descriptions of the compiler, runtime libraries, and related tools.
+
+> **Historical reference:** The language implementation, compiler options, library interfaces, and version references below describe the original Microware toolchain. They are not the current API or build instructions for CMOC, LLVM MC6809, or nitros9-c-libs. Refer to each current project's versioned documentation and source for its supported contracts.
+
+For a current introductory cross-compilation walkthrough, use [Writing your first C program for NitrOS-9](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909). For the shared C libraries and their current interfaces, see [nitros9-c-libs](https://github.com/nitros9project/nitros9-c-libs).
+
+The manual below is retained as a historical document; its original content has not been rewritten to describe newer compilers.
+
+---
+
 ## Legal Notice
 
 All rights reserved.

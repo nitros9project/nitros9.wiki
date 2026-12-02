@@ -13,7 +13,7 @@
 | Use NitrOS-9 | Write programs | Explore the system |
 | :--- | :--- | :--- |
 | Begin with the **[User Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-User-Guide)** for the essentials. | Follow **[Your first C program](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909)** for a practical introduction. | Open the **[System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide)** for system services and internals. |
-| New to OS-9? Try the [OS-9 Tutorial](https://github.com/nitros9project/nitros9/wiki/OS-9-Tutorial). | Look up [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference) or the [C compiler reference](https://github.com/nitros9project/nitros9/wiki/C-Compiler). | Learn how the [Windowing System](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-Windowing-System) works. |
+| New to OS-9? Try the [OS-9 Tutorial](https://github.com/nitros9project/nitros9/wiki/OS-9-Tutorial). | Look up [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference) or the [Original Microware C manual](https://github.com/nitros9project/nitros9/wiki/C-Compiler). | Learn how the [Windowing System](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-Windowing-System) works. |
 
 ## Platform guides
 
@@ -33,7 +33,7 @@ For the current source-tree target matrix, see [Supported ports](https://github.
 | :--- | :--- |
 | [System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide) | System-level programming and service reference. |
 | [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference) | BASIC09 commands, syntax, and examples. |
-| [C compiler reference](https://github.com/nitros9project/nitros9/wiki/C-Compiler) | The C compiler manual and reference material. |
+| [Original Microware C manual](https://github.com/nitros9project/nitros9/wiki/C-Compiler) | Historical Microware OS-9 C Compiler documentation. |
 | [Your first C program](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909) | A guided first program. |
 | [Writing OS-9 software](https://github.com/nitros9project/nitros9/wiki/OS-9-Software) | An introduction to writing OS-9 software. |
 | [Build DriveWire4 for Swift](https://github.com/nitros9project/nitros9/wiki/Building-DriveWire4-for-Swift) | Build instructions for DriveWire4 for Swift. |

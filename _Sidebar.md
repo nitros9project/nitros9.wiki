@@ -12,7 +12,7 @@
 
 - [System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide)
 - [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference)
-- [C compiler reference](https://github.com/nitros9project/nitros9/wiki/C-Compiler)
+- [Original Microware C manual](https://github.com/nitros9project/nitros9/wiki/C-Compiler)
 
 **Platforms**
 
