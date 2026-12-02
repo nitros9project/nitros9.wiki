@@ -1,49 +1,61 @@
-Welcome to the NitrOS-9 wiki!
+<div align="center">
+  <img src="https://avatars.githubusercontent.com/u/145166239?v=4&amp;s=192" alt="NitrOS-9 project logo" width="128" height="128">
+  <h1>NitrOS-9 Documentation</h1>
+  <p>User guides, programming references, and practical help for the 6809 and 6309.</p>
+</div>
 
-# Official Guides
+[Start here](#start-here) · [Platforms](#platform-guides) · [Programming](#programming-and-reference) · [Utilities](#utilities-and-troubleshooting) · [Development](#source-and-development)
 
-These are the official guides for NitrOS-9. Start with the users guide first; it has great introductory material.
+---
 
-- [[The NitrOS‐9 User Guide]]
-- [[The NitrOS‐9 System Programmers Guide]]
+## Start here
 
-# Programming Languages
+| Use NitrOS-9 | Write programs | Explore the system |
+| :--- | :--- | :--- |
+| Begin with the **[User Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-User-Guide)** for the essentials. | Follow **[Your first C program](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909)** for a practical introduction. | Open the **[System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide)** for system services and internals. |
+| New to OS-9? Try the [OS-9 Tutorial](https://github.com/nitros9project/nitros9/wiki/OS-9-Tutorial). | Look up [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference) or the [C compiler reference](https://github.com/nitros9project/nitros9/wiki/C-Compiler). | Learn how the [Windowing System](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-Windowing-System) works. |
 
-- [[Basic09 Command Reference]]
-- [[C Compiler]]
+## Platform guides
 
-# Platform-Specific Areas
+Choose your machine for platform-specific setup and usage.
 
-## Tandy Color Computer
+| Platform | Documentation |
+| :--- | :--- |
+| **Tandy Color Computer** | [NitrOS-9 on the Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer) — CoCo 1, CoCo 2, and CoCo 3. |
+| **CoCo windowing** | [Windowing System](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-Windowing-System) — the windowing environment and its interfaces. |
+| **Wildbits** | [NitrOS-9 on Wildbits](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Wildbits) — the dedicated 6809 platform guide. |
 
-The Color Computer (CoCo) platform encompasses three machines: the TRS-80 Color Computer (CoCo 1), Radio Shack Color Computer 2 (CoCo 2), and Tandy Color Computer 3 (CoCo 3). It was one of the earliest systems to gain OS-9 support.
+For the current source-tree target matrix, see [Supported ports](https://github.com/nitros9project/nitros9/blob/main/docs/supported-ports.md).
 
-- [NitrOS-9 on the Tandy Color Computer](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909--on-the-Tandy-Color-Computer)
-- [[The NitrOS‐9 Windowing System]]
+## Programming and reference
 
-## Wildbits
+| Guide | What you’ll find |
+| :--- | :--- |
+| [System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide) | System-level programming and service reference. |
+| [BASIC09 command reference](https://github.com/nitros9project/nitros9/wiki/Basic09-Command-Reference) | BASIC09 commands, syntax, and examples. |
+| [C compiler reference](https://github.com/nitros9project/nitros9/wiki/C-Compiler) | The C compiler manual and reference material. |
+| [Your first C program](https://github.com/nitros9project/nitros9/wiki/Writing-your-first-C-Program-for-NitrOS%E2%80%909) | A guided first program. |
+| [Writing OS-9 software](https://github.com/nitros9project/nitros9/wiki/OS-9-Software) | An introduction to writing OS-9 software. |
+| [Build DriveWire4 for Swift](https://github.com/nitros9project/nitros9/wiki/Building-DriveWire4-for-Swift) | Build instructions for DriveWire4 for Swift. |
 
-The Wildbits is a modern retro-computing platform that has support for the 6809 microprocessor. OS-9 supports this platform with its own dedicated port.
+## Utilities and troubleshooting
 
-- [NitrOS-9 on the Wildbits](https://github.com/nitros9project/nitros9/wiki/NitrOS%E2%80%909-on-the-Wildbits)
+| Guide | What it covers |
+| :--- | :--- |
+| [Shell Plus](https://github.com/nitros9project/nitros9/wiki/Shell-Plus) | Shell Plus features and behavior. |
+| [dEd](https://github.com/nitros9project/nitros9/wiki/dEd) | Screen-oriented disk and file editing. |
+| [VRN](https://github.com/nitros9project/nitros9/wiki/VRN) | VRN documentation and historical notes. |
+| [myram](https://github.com/nitros9project/nitros9/wiki/myram) | The NitrOS-9 Level 2 RAM disk driver. |
+| [Disk Crashes](https://github.com/nitros9project/nitros9/wiki/Disk-Crashes) | Disk troubleshooting and recovery notes. |
 
-# How To Documents
+## How NitrOS-9 works
 
-- [[Writing your first C Program for NitrOS‐9]]
-- [[Building DriveWire4 for Swift]]
+- **[The OS-9 boot process](https://github.com/nitros9project/nitros9/wiki/The-OS-9-Boot-Process-on-the-Color-Computer-and-Dragon)** — startup on the Color Computer and Dragon.
+- **[Extension modules](https://github.com/nitros9project/nitros9/wiki/Extension-Modules)** — a guided look at system extensions and P2 modules.
+- **[NitrOS-9’s history](https://github.com/nitros9project/nitros9/wiki/NitrOS-9%27s-History)** — the project’s background and development.
 
-# Utilities and Modules
+## Source and development
 
-- [[Shell Plus]]
-- [[dEd]]
-- [[VRN]]
-- [[myram]]
+Working on NitrOS-9 itself? Build instructions and technical notes live alongside the code.
 
-# Miscellaneous
-
-- [[The OS-9 Boot Process on the Color Computer and Dragon]]
-- [[Extension Modules]]
-- [[OS-9 Software]]
-- [[OS-9 Tutorial]]
-- [[Disk Crashes]]
-- [[NitrOS-9's History]]
+[Source code](https://github.com/nitros9project/nitros9) · [Build instructions](https://github.com/nitros9project/nitros9#building) · [Technical documentation](https://github.com/nitros9project/nitros9/tree/main/docs) · [Report an issue](https://github.com/nitros9project/nitros9/issues)
