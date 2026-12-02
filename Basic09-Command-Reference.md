@@ -1,4 +1,55 @@
+[Documentation home](https://github.com/nitros9project/nitros9/wiki) · [User Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-User-Guide) · [System Programmers Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-System-Programmers-Guide)
+
+# BASIC09 Command Reference
+
+Look up BASIC09 statements, functions, and operators. Each entry includes syntax and an explanation, with examples or sample procedures where provided.
+
+Use the [alphabetical index](#alphabetical-index) to find a name, or choose a common task below. Examples belong inside BASIC09 procedures unless an entry says otherwise; they are not OS-9 shell commands.
+
+## Browse by task
+
+| I want to… | Useful entries |
+| :--- | :--- |
+| Read input or display output | [`INPUT`](#input-get-data-from-a-device-path) · [`INKEY`](#inkey-read-a-keypress) · [`PRINT`](#print-displays-text) · [`PRINT USING`](#print-using-displays-formatted-text) · [`TAB`](#tab-causes-print-to-jump-to-the-specified-column) |
+| Work with files | [`CREATE`](#create-creates-a-file-on-disk) · [`OPEN`](#open-opens-a-path-to-a-device) · [`CLOSE`](#close-deallocate-file-or-device-path) · [`READ`](#read-reads-data-from-a-device-or-data-statement) · [`WRITE`](#write-writes-data-to-a-sequential-file-or-device) · [`GET`](#get-read-a-direct-access-file-record) · [`PUT`](#put-writes-to-a-direct-access-file) · [`SEEK`](#seek-resets-the-direct-access-file-pointer) · [`EOF`](#eof-test-for-end-of-file) |
+| Control repetition and branching | [`IF/THEN/ELSE/ENDIF`](#ifthenelseendif-test-a-boolean-expression) · [`FOR/NEXT/STEP`](#fornextstep-establish-a-loop) · [`WHILE/DO/ENDWHILE`](#whiledoendwhile-establishes-a-loop) · [`REPEAT/UNTIL`](#repeatuntil-establish-a-loopterminates-on-specific-condition) · [`LOOP/ENDLOOP`](#loopendloop-establish-or-close-a-loop) |
+| Manipulate strings | [`LEN`](#len-returns-the-length-of-a-string) · [`LEFT$`](#left-returns-characters-from-the-left-portion-of-a-string) · [`MID$`](#mid-returns-characters-from-within-a-string) · [`RIGHT$`](#right-returns-specified-rightmost-portion-of-a-string) · [`TRIM$`](#trim-removes-spaces-from-the-end-of-a-string) · [`SUBSTR`](#substr-searches-for-specified-characters-in-a-string) · [`STR$`](#str-converts-numeric-data-to-string-data) · [`VAL`](#val-converts-string-data-to-numeric-data) |
+| Use numbers and mathematics | [`ABS`](#abs-returns-the-absolute-value-of-a-number) · [`INT`](#int-convert-real-number-to-whole-number) · [`FIX`](#fix-round-a-real-number) · [`FLOAT`](#float-convert-from-integer-or-byte-to-real) · [`MOD`](#mod-returns-modulus-of-a-division) · [`SQR/SQRT`](#sqrsqrt-returns-the-square-root-of-a-number) · [`SIN`](#sin-returns-the-sine-of-a-number) · [`COS`](#cos-returns-the-cosine-of-a-number) |
+| Organize procedures and handle errors | [`DIM`](#dim-assign-variable-storage) · [`PARAM`](#param-establish-variables-to-receive-from-another-procedure) · [`RUN`](#run-execute-another-procedure) · [`CHAIN`](#chain-execute-another-module) · [`ON ERROR/GOTO`](#on-errorgoto-establish-an-error-trap) · [`ERR`](#err-returns-error-code) · [`ERROR`](#error-simulate-an-error) · [`TRON/TROFF`](#trontroff-turns-trace-function-on-or-off) |
+
+## Alphabetical index
+
+Select a name to jump to its full entry.
+
+| Letter | Statements, functions, and operators |
+| :--- | :--- |
+| **A** | [`ABS`](#abs-returns-the-absolute-value-of-a-number) · [`ACS`](#acs-returns-the-arccosine-of-a-number) · [`ADDR`](#addr-returns-the-location-of-a-variable-in-memory) · [`AND`](#and-performs-a-logical-and-operation-on-two-or-more-values) · [`ASC`](#asc-returns-the-ascii-code-of-the-first-character-of-a-string) · [`ASN`](#asn-returns-the-arcsine-of-a-number) · [`ATN`](#atn-returns-arctangent) |
+| **B** | [`BASE`](#base-set-array-base) · [`BYE`](#bye-ends-execution-of-a-procedure-and-terminates-basic09) |
+| **C** | [`CHAIN`](#chain-execute-another-module) · [`CHD`](#chd-change-data-directory) · [`CHR$`](#chr-returns-the-ascii-character-for-the-value-of-code) · [`CHX`](#chx-change-execution-directory) · [`CLOSE`](#close-deallocate-file-or-device-path) · [`COS`](#cos-returns-the-cosine-of-a-number) · [`CREATE`](#create-creates-a-file-on-disk) |
+| **D** | [`DATA`](#data-store-numeric-and-string-information) · [`DATE$`](#date-provide-date-and-time) · [`DEG`](#deg-returns-trigonometric-calculations-in-degrees) · [`DELETE`](#delete-erase-a-disk-file) · [`DIM`](#dim-assign-variable-storage) · [`DO`](#do-execute-procedure-lines-in-a-loop) |
+| **E** | [`ELSE`](#else-execute-alternate-action) · [`END`](#end-terminate-procedure-execution) · [`ENDEXIT`](#endexit-leave-loop-if-a-condition-is-true) · [`ENDIF`](#endif-close-if-statement) · [`ENDLOOP`](#endloop-close-loop-statement) · [`ENDWHILE`](#endwhile-close-while-statement) · [`EOF`](#eof-test-for-end-of-file) · [`ERR`](#err-returns-error-code) · [`ERROR`](#error-simulate-an-error) · [`EXITIF/THEN/ENDEXIT`](#exitifthenendexit-exit-from-loop-if-a-condition-is-true) · [`EXP`](#exp-returns-natural-exponent) |
+| **F** | [`FALSE`](#false-assign-boolean-value) · [`FIX`](#fix-round-a-real-number) · [`FLOAT`](#float-convert-from-integer-or-byte-to-real) · [`FOR/NEXT/STEP`](#fornextstep-establish-a-loop) |
+| **G** | [`GET`](#get-read-a-direct-access-file-record) · [`GOSUB/RETURN`](#gosubreturn-jump-to-subroutine--return-from-subroutine) |
+| **I** | [`IF/THEN/ELSE/ENDIF`](#ifthenelseendif-test-a-boolean-expression) · [`INKEY`](#inkey-read-a-keypress) · [`INPUT`](#input-get-data-from-a-device-path) · [`INT`](#int-convert-real-number-to-whole-number) |
+| **K** | [`KILL`](#kill-remove-a-procedure-from-memory) |
+| **L** | [`LAND`](#land-returns-the-logical-and-of-two-numbers) · [`LEFT$`](#left-returns-characters-from-the-left-portion-of-a-string) · [`LEN`](#len-returns-the-length-of-a-string) · [`LET`](#let-assigns-a-variables-value) · [`LNOT`](#lnot-performs-a-logical-not-on-a-number) · [`LOG`](#log-returns-natural-logarithm) · [`LOG10`](#log10-returns-base-10-logarithm) · [`LOOP/ENDLOOP`](#loopendloop-establish-or-close-a-loop) · [`LOR`](#lor-returns-logical-or-of-two-numbers) · [`LXOR`](#lxor-returns-logical-xor-of-two-numbers) |
+| **M** | [`MID$`](#mid-returns-characters-from-within-a-string) · [`MOD`](#mod-returns-modulus-of-a-division) |
+| **N** | [`NEXT`](#next-causes-repetition-in-a-for-loop) · [`NOT`](#not-returns-the-complement-of-a-value) |
+| **O** | [`ON ERROR/GOTO`](#on-errorgoto-establish-an-error-trap) · [`ON/GOSUB`](#ongosub-jump-to-subroutine-on-a-specified-condition) · [`ON/GOTO`](#ongoto-jump-to-line-number-on-a-specified-condition) · [`OPEN`](#open-opens-a-path-to-a-device) · [`OR`](#or-performs-a-boolean-or-operation) |
+| **P** | [`PARAM`](#param-establish-variables-to-receive-from-another-procedure) · [`PAUSE`](#pause-suspends-execution-and-enters-debug) · [`PEEK`](#peek-returns-the-value-in-a-memory-location) · [`PI`](#pi-returns-the-value-of-pi) · [`POKE`](#poke-stores-a-value-in-a-memory-location) · [`POS`](#pos-returns-cursors-column-position) · [`PRINT`](#print-displays-text) · [`PRINT USING`](#print-using-displays-formatted-text) · [`PUT`](#put-writes-to-a-direct-access-file) |
+| **R** | [`RAD`](#rad-returns-trigonometric-calculations-in-radians) · [`READ`](#read-reads-data-from-a-device-or-data-statement) · [`REM`](#rem-inserts-remarks-in-a-procedure) · [`REPEAT/UNTIL`](#repeatuntil-establish-a-loopterminates-on-specific-condition) · [`RESTORE`](#restore-resets-read-pointer) · [`RETURN`](#return-returns-from-subroutine) · [`RIGHT$`](#right-returns-specified-rightmost-portion-of-a-string) · [`RND`](#rnd-returns-a-random-value) · [`RUN`](#run-execute-another-procedure) |
+| **S** | [`SEEK`](#seek-resets-the-direct-access-file-pointer) · [`SGN`](#sgn-returns-a-values-sign) · [`SHELL`](#shell-forks-another-shell) · [`SIN`](#sin-returns-the-sine-of-a-number) · [`SIZE`](#size-returns-the-size-of-a-data-structure) · [`SQ`](#sq-returns-the-value-of-a-number-raised-to-the-power-of-2) · [`SQR/SQRT`](#sqrsqrt-returns-the-square-root-of-a-number) · [`STEP`](#step-establishes-the-size-of-increments-in-a-for-loop) · [`STOP`](#stop-terminates-a-procedure) · [`STR$`](#str-converts-numeric-data-to-string-data) · [`SUBSTR`](#substr-searches-for-specified-characters-in-a-string) · [`SYSCALL`](#syscall-executes-an-os-9-system-call) |
+| **T** | [`TAB`](#tab-causes-print-to-jump-to-the-specified-column) · [`TAN`](#tan-returns-the-tangent-of-a-value) · [`TRIM$`](#trim-removes-spaces-from-the-end-of-a-string) · [`TRON/TROFF`](#trontroff-turns-trace-function-on-or-off) · [`TRUE`](#true-returns-a-boolean-true-value) · [`TYPE`](#type-defines-a-data-type) |
+| **U** | [`UNTIL`](#until-terminates-a-repeat-loop-on-specified-condition) · [`USING`](#using-formats-print-output) |
+| **V** | [`VAL`](#val-converts-string-data-to-numeric-data) |
+| **W** | [`WHILE/DO/ENDWHILE`](#whiledoendwhile-establishes-a-loop) · [`WRITE`](#write-writes-data-to-a-sequential-file-or-device) |
+| **X** | [`XOR`](#xor-returns-the-exclusive-or-of-two-values) |
+
+---
+
 ## ABS: Returns the absolute value of a number
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -41,6 +92,8 @@ END
 
 ## ACS: Returns the arccosine of a number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ACS(number)`
@@ -74,6 +127,8 @@ END
 
 ## ADDR: Returns the location of a variable in memory
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ADDR(name)`
@@ -106,6 +161,8 @@ END
 ```
 
 ## AND: Performs a logical AND operation on two or more values
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -153,6 +210,8 @@ END
 
 ## ASC: Returns the ASCII code of the first character of a string
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ASC(string)`
@@ -194,6 +253,8 @@ END
 
 ## ASN: Returns the arcsine of a number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ASN(number)`
@@ -226,6 +287,8 @@ END
 ```
 
 ## ATN: Returns arctangent
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -269,6 +332,8 @@ END
 ```
 
 ## BASE: Set array base
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -317,6 +382,8 @@ END
 ```
 
 ## BYE: Ends execution of a procedure and terminates Basic09
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -370,6 +437,8 @@ END
 ```
 
 ## CHAIN: Execute another module
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -437,6 +506,8 @@ END
 
 ## CHD: Change data directory
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `CHD dirpath`
@@ -478,6 +549,8 @@ END
 ```
 
 ## CHR$: Returns the ASCII character for the value of code
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -525,6 +598,8 @@ END
 
 ## CHX: Change execution directory
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `CHX dirpath`
@@ -544,6 +619,8 @@ CHX "/D1/CMDS"
 ```
 
 ## CLOSE: Deallocate file or device path
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -586,6 +663,8 @@ END
 
 ## COS: Returns the cosine of a number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `COS(number)`
@@ -620,6 +699,8 @@ END
 ```
 
 ## CREATE: Creates a file on disk
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -671,6 +752,8 @@ END
 ```
 
 ## DATA: Store numeric and string information
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -743,6 +826,8 @@ END
 
 ## DATE$: Provide date and time
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `DATE$`
@@ -801,6 +886,8 @@ END
 
 ## DEG: Returns trigonometric calculations in degrees
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `DEG`
@@ -840,6 +927,8 @@ END
 
 ## DELETE: Erase a disk file
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `DELETE "pathname"`
@@ -878,6 +967,8 @@ END
 ```
 
 ## DIM: Assign variable storage
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -957,6 +1048,8 @@ END
 
 ## DO: Execute procedure lines in a loop
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -980,6 +1073,8 @@ Because the loop is tested at the top, the lines within the loop are never execu
 See WHILE/DO/ENDWHILE for more information.
 
 ## ELSE: Execute alternate action
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1006,6 +1101,8 @@ ENDIF
 - *secondary*: action One or more program statements. For more information, see IF/THEN/ELSE
 
 ## END: Terminate procedure execution
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1058,6 +1155,8 @@ END "Goodbye - I hope I helped you."
 
 ## ENDEXIT: Leave loop if a condition is True
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -1080,6 +1179,8 @@ For more information, see EXITIF/THEN/ENDEXIT
 
 ## ENDIF: Close IF statement
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `IF condition THEN action [ELSE secondary action]`
@@ -1101,6 +1202,8 @@ ENDIF
 
 ## ENDLOOP: Close LOOP statement
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `LOOP statement(s)`
@@ -1119,6 +1222,8 @@ ENDLOOP
 
 ## ENDWHILE: Close WHILE statement
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `WHILE condition DO proclines ENDWHILE`
@@ -1133,6 +1238,8 @@ Forms the bottom of a WHILE loop. WHILE causes the procedure lines between DO an
 - *proclines*: Program lines to execute if the expression is true. For more information, see WHILE/DO/ENDWHILE.
 
 ## EOF: Test for end-of-file
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1173,6 +1280,8 @@ END
 ```
 
 ## ERR: Returns error code
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1225,6 +1334,8 @@ END
 
 ## ERROR: Simulate an error
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ERROR code`
@@ -1272,6 +1383,8 @@ END
 ```
 
 ## EXITIF/THEN/ENDEXIT: Exit from loop if a condition is true
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1347,6 +1460,8 @@ DATA "PEAR", "PLUM","PEACH"
 
 ## EXP: Returns natural exponent
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `EXP(number)`
@@ -1379,6 +1494,8 @@ END
 ```
 
 ## FALSE: Assign Boolean value
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1434,6 +1551,8 @@ END
 
 ## FIX: Round a real number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `FIX(value)`
@@ -1471,6 +1590,8 @@ PRINT FIX(-9.99)
 ```
 
 ## FLOAT: Convert from integer or byte to real
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1511,6 +1632,8 @@ END
 ```
 
 ## FOR/NEXT/STEP: Establish a loop
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1570,6 +1693,8 @@ END
 ```
 
 ## GET: Read a direct-access file record
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1654,6 +1779,8 @@ end
 
 ## GOSUB/RETURN: Jump to subroutine / Return from subroutine
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `GOSUB linenumber`
@@ -1697,6 +1824,8 @@ IF NUM1 <0 THEN
 ```
 
 ## IF/THEN/ELSE/ENDIF: Test a Boolean expression
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1783,6 +1912,8 @@ FOR T=1 TO X
 
 ## INKEY: Read a keypress
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `RUN INKEY(string)`
@@ -1843,6 +1974,8 @@ END
 ```
 
 ## INPUT: Get data from a device path
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -1911,6 +2044,8 @@ END
 
 ## INT: Convert real number to whole number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `INT( value)`
@@ -1946,6 +2081,8 @@ END
 ```
 
 ## KILL: Remove a procedure from memory
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2004,6 +2141,8 @@ END
 ```
 
 ## LAND: Returns the logical AND of two numbers
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2068,6 +2207,8 @@ DATA "Do you share your Color Computer with others"
 
 ## LEFT$: Returns characters from the left portion of a string
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `LEFT$(stringlength)`
@@ -2109,6 +2250,8 @@ DATA "Susy Reetmore","Wilson Creding"
 ```
 
 ## LEN: Returns the length of a string
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2157,6 +2300,8 @@ DATA "Susy Reetmore","Wilson Creding"
 
 ## LET: Assigns a variable's value
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `[LET] variable = expression`
@@ -2197,6 +2342,8 @@ END
 ```
 
 ## LNOT: Performs a logical NOT on a number
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2263,6 +2410,8 @@ FOR T=1 TO 8
 
 ## LOG: Returns natural logarithm
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `LOG(number)`
@@ -2298,6 +2447,8 @@ END
 ```
 
 ## LOG10: Returns base 10 logarithm
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2335,6 +2486,8 @@ END
 ```
 
 ## LOOP/ENDLOOP: Establish or close a loop
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2443,6 +2596,8 @@ DATA "Do you share your Color Computer with others"
 
 ## LXOR: Returns logical XOR of two numbers
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `LXOR(value1, value2)`
@@ -2490,6 +2645,8 @@ DATA "PEAR", "PLUM","PEACH","GRAPE","APRICOT"
 ```
 
 ## LOR: Returns logical OR of two numbers
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2574,6 +2731,8 @@ DATA "Shares the computer with others"
 
 ## MID$: Returns characters from within a string
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `MID$(string,begin,length)`
@@ -2616,6 +2775,8 @@ END
 ```
 
 ## MOD: Returns modulus of a division
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2664,6 +2825,8 @@ END
 
 ## NEXT: Causes repetition in a FOR loop
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -2685,6 +2848,8 @@ NEXT marks the bottom of a FOR/NEXT loop and causes Basic09 to increment (or dec
 - *procedure*: statements Procedure lines you want to execute within the loop. For more information, see FOR/NEXT/STEP.
 
 ## NOT: Returns the complement of a value
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2727,6 +2892,8 @@ END
 ```
 
 ## ON ERROR/GOTO: Establish an error trap
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2800,6 +2967,8 @@ FOR T=1 TO X
 
 ## ON/GOSUB: Jump to subroutine on a specified condition
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `ON pos GOSUB linenum [,linenum,...]`
@@ -2847,6 +3016,8 @@ END
 ```
 
 ## ON/GOTO: Jump to line number on a specified condition
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -2919,6 +3090,8 @@ END
 
 ## OPEN: Opens a path to a device
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `OPEN #path,"pathlist" [access model][+ access model][+...]`
@@ -2968,6 +3141,8 @@ END
 
 ## OR: Performs a Boolean OR operation
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `operand l OR operand2`
@@ -3014,6 +3189,8 @@ END
 ```
 
 ## PARAM: Establish variables to receive from another procedure
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3128,6 +3305,8 @@ END
 
 ## PAUSE: Suspends execution and enters Debug
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `PAUSE text`
@@ -3151,6 +3330,8 @@ PAUSE: The array is now full.
 ```
 
 ## PEEK: Returns the value in a memory location
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3194,6 +3375,8 @@ END
 
 ## PI: Returns the value of pi
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `PI`
@@ -3233,6 +3416,8 @@ END
 ```
 
 ## POKE: Stores a value in a memory location
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3278,6 +3463,8 @@ END
 
 ## POS: Returns cursor's column position
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `POS`
@@ -3319,6 +3506,8 @@ END
 ```
 
 ## PRINT: Displays text
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3382,6 +3571,8 @@ END
 ```
 
 ## PRINT USING: Displays formatted text
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3503,6 +3694,8 @@ END
 
 ## PUT: Writes to a direct access file
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `PUT # path, data`
@@ -3565,6 +3758,8 @@ END
 
 ## RAD: Returns trigonometric calculations in radians
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `RAD`
@@ -3603,6 +3798,8 @@ END
 ```
 
 ## READ: Reads data from a device or DATA statement
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3672,6 +3869,8 @@ END
 
 ## REM: Inserts remarks in a procedure
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `REM [text]`
@@ -3722,6 +3921,8 @@ END
 ```
 
 ## REPEAT/UNTIL: Establish a loop/Terminates on specific condition
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3822,6 +4023,8 @@ END
 
 ## RESTORE: Resets READ pointer
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `RESTORE linenumber`
@@ -3866,6 +4069,8 @@ END
 
 ## RETURN: Returns from subroutine
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `RETURN`
@@ -3903,6 +4108,8 @@ END
 ```
 
 ## RIGHT$: Returns specified rightmost portion of a string
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3943,6 +4150,8 @@ END
 ```
 
 ## RND: Returns a random value
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -3994,6 +4203,8 @@ END
 ```
 
 ## RUN: Execute another procedure
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4073,6 +4284,8 @@ END
 
 ## SEEK: Resets the direct-access file pointer
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `SEEK #path,number`
@@ -4139,6 +4352,8 @@ DATA "This is a test line #10"
 
 ## SGN: Returns a value’s sign
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `SGN(number)`
@@ -4182,6 +4397,8 @@ END
 ```
 
 ## SHELL: Forks another shell
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4235,6 +4452,8 @@ END
 
 ## SIN: Returns the sine of a number
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `SIN(number)`
@@ -4269,6 +4488,8 @@ PRINT ANGLE,SIN(ANGLE),COS(ANGLE),TAN(ANGLE)
 ```
 
 ## SIZE: Returns the size of a data structure
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4332,6 +4553,8 @@ END
 
 ## SQ: Returns the value of a number raised to the power of 2
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `SQ(number)`
@@ -4372,6 +4595,8 @@ END
 ```
 
 ## SQR/SQRT: Returns the square root of a number
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4416,6 +4641,8 @@ END
 ```
 
 ## STEP: Establishes the size of increments in a FOR loop
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4467,6 +4694,8 @@ END
 
 ## STOP: Terminates a procedure
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `STOP ["string"]`
@@ -4488,6 +4717,8 @@ IF RESPONSE = "Y" THEN STOP "Program terminated at your request." ENDIF
 ```
 
 ## STR$: Converts numeric data to string data
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4558,6 +4789,8 @@ FOR T=1 TO LEN(B)
 
 ## SUBSTR: Searches for specified characters in a string
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `SUBSTR(targetstring,searchstring)`
@@ -4601,6 +4834,8 @@ END
 ```
 
 ## SYSCALL: Executes an OS-9 System Call
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4663,6 +4898,8 @@ END
 
 ## TAB: Causes PRINT to jump to the specified column
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `TAB(number)`
@@ -4704,6 +4941,8 @@ END
 
 ## TAN: Returns the tangent of a value
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `TAN(number)`
@@ -4739,6 +4978,8 @@ end
 ```
 
 ## TRIM$: Removes spaces from the end of a string
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4816,6 +5057,8 @@ END
 
 ## TRON/TROFF: Turns trace function on or off
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -4845,6 +5088,8 @@ NEXT I
 ```
 
 ## TRUE: Returns a Boolean TRUE value
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4899,6 +5144,8 @@ END
 ```
 
 ## TYPE: Defines a data type
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -4957,6 +5204,8 @@ END
 
 ## UNTIL: Terminates a REPEAT loop on specified condition
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -4991,6 +5240,8 @@ See REPEAT for more information.
 
 ## USING: Formats PRINT output
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 `PRINT [#path] USING [format,] data[;data...]`
@@ -5008,6 +5259,8 @@ USING is actually an extension of the PRINT statement. The same rules that apply
 - *data*: Any numeric or string constant or variable. Always enclose string constants within quotation marks. Separate all data items with semicolons or commas. See PRINT USING for more information.
 
 ## VAL: Converts string data to numeric data
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -5072,6 +5325,8 @@ FOR T=1 TO LEN(B)
 
 ## WHILE/DO/ENDWHILE: Establishes a loop
 
+[Back to the alphabetical index](#alphabetical-index)
+
 ### Syntax
 
 ```text
@@ -5119,6 +5374,8 @@ END
 ```
 
 ## WRITE: Writes data to a sequential file or device
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 
@@ -5186,6 +5443,8 @@ END
 ```
 
 ## XOR: Returns the exclusive OR of two values
+
+[Back to the alphabetical index](#alphabetical-index)
 
 ### Syntax
 

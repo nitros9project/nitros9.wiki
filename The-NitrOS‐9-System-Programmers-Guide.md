@@ -1,4 +1,92 @@
-# Introduction
+[Documentation home](https://github.com/nitros9project/nitros9/wiki) · [User Guide](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-User-Guide) · [Windowing System](https://github.com/nitros9project/nitros9/wiki/The-NitrOS%E2%80%909-Windowing-System)
+
+# NitrOS-9 System Programmers Guide
+
+Explore OS-9's architecture, memory modules, device interfaces, assembly-language conventions, and service requests. This reference assumes familiarity with the 6809 architecture and assembly language.
+
+| What are you working on? | Start here |
+| :--- | :--- |
+| **An assembly-language program** | [Programming techniques](#assembly-language-programming-techniques) and [calling OS-9 services](#os-9-service-request-descriptions). |
+| **A driver or file manager** | [Unified I/O](#the-os-9-unified-inputoutput-system), [RBF](#random-block-file-manager), or [SCF](#sequential-character-file-manager). |
+| **Modules or memory management** | [Memory modules](#memory-modules), [module diagrams](#memory-module-diagrams), and [Level Two services](#level-two-system-service-requests). |
+| **A particular system call** | Jump to the [service request index](#service-request-index), [request summary](#service-request-summary), or [error codes](#error-codes). |
+
+> **Reading the service contracts:** Kernel, I/O, and Level Two requests are indexed separately below. Some services require system state or a particular OS level; consult the individual entry and your target system's definitions when using them.
+
+## Contents
+
+| Chapter | What it covers |
+| :--- | :--- |
+| [Introduction](#introduction) | Scope, history, design, and hardware requirements. |
+| [Basic system organization](#basic-system-organization) | The components of an OS-9 system. |
+| [Basic functions of the kernel](#basic-functions-of-the-kernel) | Services, memory, processes, scheduling, signals, and interrupts. |
+| [Memory modules](#memory-modules) | Module structure, headers, executable modules, and ROM. |
+| [The OS-9 unified input/output system](#the-os-9-unified-inputoutput-system) | I/O managers, drivers, descriptors, and paths. |
+| [Random block file manager](#random-block-file-manager) | Disk organization and RBF driver interfaces. |
+| [Sequential character file manager](#sequential-character-file-manager) | Character I/O, line editing, and SCF driver interfaces. |
+| [Assembly language programming techniques](#assembly-language-programming-techniques) | Position-independent code, data, stacks, and a sample program. |
+| [Adapting OS-9 to a new system](#adapting-os-9-to-a-new-system) | Disk-based and ROM-based ports, initialization, and sysgo. |
+| [OS-9 service request descriptions](#os-9-service-request-descriptions) | Calling conventions and individual F$ / I$ service contracts. |
+| [Memory module diagrams](#memory-module-diagrams) | Layouts of the different memory module types. |
+| [Standard floppy disk formats](#standard-floppy-disk-formats) | Reference floppy disk layouts. |
+| [Service request summary](#service-request-summary) | A compact service request reference. |
+| [Error Codes](#error-codes) | System and device-driver error numbers. |
+| [Level Two system service requests](#level-two-system-service-requests) | Level Two memory, task, process, and module services. |
+
+## Service request index
+
+[Kernel services](#kernel-service-index) · [I/O services](#io-service-index) · [Level Two services](#level-two-service-index)
+
+### Kernel service index
+
+Kernel services (F$)
+
+| Request | Request | Request | Request |
+| :--- | :--- | :--- | :--- |
+| [`F$All64`](#fall64---allocate-a-64-byte-memory-block) | [`F$AllBit`](#fallbit---set-bits-in-an-allocation-bit-map) | [`F$AProc`](#faproc---insert-process-in-active-process-queue) | [`F$Chain`](#fchain---load-and-execute-a-new-primary-module) |
+| [`F$CmpNam`](#fcmpnam---compare-two-names) | [`F$CRC`](#fcrc---compute-crc) | [`F$DelBit`](#fdelbit---deallocate-in-a-bit-map) | [`F$Exit`](#fexit---terminate-the-calling-process) |
+| [`F$Find64`](#ffind64---find-a-64-byte-memory-block) | [`F$Fork`](#ffork---create-a-new-process) | [`F$Icpt`](#ficpt---set-up-a-signal-intercept-trap) | [`F$ID`](#fid---get-process-id--user-id) |
+| [`F$IODel`](#fiodel---delete-io-device-from-system) | [`F$IOQU`](#fioqu---enter-io-queue) | [`F$IRQ`](#firq---add-or-remove-device-from-irq-table) | [`F$LINK`](#flink---link-to-memory-module) |
+| [`F$LOAD`](#fload---load-modules-from-a-file) | [`F$Mem`](#fmem---resize-data-memory-area) | [`F$NProc`](#fnproc---start-next-process) | [`F$PErr`](#fperr---print-error-message) |
+| [`F$PrsNam`](#fprsnam---parse-a-path-name) | [`F$Ret64`](#fret64---deallocate-a-64-byte-memory-block) | [`F$SchBit`](#fschbit---search-bit-map-for-a-free-area) | [`F$Send`](#fsend---send-a-signal-to-another-process) |
+| [`F$Sleep`](#fsleep---put-calling-process-to-sleep) | [`F$SPrior`](#fsprior---set-process-priority) | [`F$SRqMem`](#fsrqmem---system-memory-request) | [`F$SRtMem`](#fsrtmem---return-system-memory) |
+| [`F$SSvc`](#fssvc---install-function-request) | [`F$SSWI`](#fsswi---set-swi-vector) | [`F$STime`](#fstime---set-system-date-and-time) | [`F$Time`](#ftime---get-system-date-and-time) |
+| [`F$Unlink`](#funlink---unlink-a-module) | [`F$VModul`](#fvmodul---verify-module) | [`F$Wait`](#fwait---wait-for-child-process-to-die) |  |
+
+### I/O service index
+
+I/O services (I$)
+
+| Request | Request | Request | Request |
+| :--- | :--- | :--- | :--- |
+| [`I$Attach`](#iattach---attach-a-new-device-to-the-system) | [`I$ChgDir`](#ichgdir---change-working-directory) | [`I$Close`](#iclose---close-a-path-to-a-filedevice) | [`I$Create`](#icreate---create-a-path-to-a-new-file) |
+| [`I$Delete`](#idelete---delete-a-file) | [`I$DeletX`](#ideletx---delete-a-file) | [`I$Detach`](#idetach---remove-a-device-from-the-system) | [`I$Dup`](#idup---duplicate-a-path) |
+| [`I$GetStt`](#igetstt---get-file-device-status) | [`I$MakDir`](#imakdir---make-a-new-directory) | [`I$Open`](#iopen---open-a-path-to-a-file-or-device) | [`I$Read`](#iread---read-data-from-a-file-or-device) |
+| [`I$ReadLn`](#ireadln---read-a-text-line-with-editing) | [`I$Seek`](#iseek---reposition-the-logical-file-pointer) | [`I$SetStt`](#isetstt---set-filedevice-status) | [`I$Write`](#iwrite---write-data-to-file-or-device) |
+| [`I$WritLn`](#iwritln---write-line-of-text-with-editing) |  |  |  |
+
+### Level Two service index
+
+Level Two services (F$)
+
+| Request | Request | Request | Request |
+| :--- | :--- | :--- | :--- |
+| [`F$AllImg`](#fallimg---allocate-image-ram-blocks) | [`F$AllPrc`](#fallprc---allocate-process-descriptor) | [`F$AllRAM`](#fallram---allocate-ram-blocks) | [`F$AllTsk`](#falltsk---allocate-process-task-number) |
+| [`F$Boot`](#fboot---bootstrap-system) | [`F$BtMem`](#fbtmem---bootstrap-memory-request) | [`F$ClrBlk`](#fclrblk---clear-specific-block) | [`F$CpyMem`](#fcpymem---copy-external-memory) |
+| [`F$DATLog`](#fdatlog---convert-dat-blockoffset-to-logical-address) | [`F$DATTmp`](#fdattmp---make-temporary-dat-image) | [`F$DelImg`](#fdelimg---deallocate-image-ram-blocks) | [`F$DelPrc`](#fdelprc---deallocate-process-descriptor) |
+| [`F$DelRam`](#fdelram---deallocate-ram-blocks) | [`F$DelTsk`](#fdeltsk---deallocate-process-task-number) | [`F$ELink`](#felink---link-using-module-directory-entry) | [`F$FModul`](#ffmodul---find-module-directory-entry) |
+| [`F$FreeHB`](#ffreehb---get-free-high-block) | [`F$FreeLB`](#ffreelb---get-free-low-block) | [`F$GBlkMp`](#fgblkmp---get-system-block-map-copy) | [`F$GModDr`](#fgmoddr---get-module-directory-copy) |
+| [`F$GPrDsc`](#fgprdsc---get-process-descriptor-copy) | [`F$GProcP`](#fgprocp---get-process-pointer) | [`F$LDABX`](#fldabx---load-a-from-01-in-task-b) | [`F$LDAXY`](#fldaxy---load-a-x-y-) |
+| [`F$LDAXYP`](#fldaxyp---load-a-x-y-) | [`F$LDDDXY`](#fldddxy---load-d-dx-y-) | [`F$MapBlk`](#fmapblk---map-specific-block) | [`F$Move`](#fmove---move-data-low-bound-first) |
+| [`F$RelTsk`](#freltsk---release-task-number) | [`F$ResTsk`](#frestsk---reserve-task-number) | [`F$SetImg`](#fsetimg---set-process-dat-image) | [`F$SetTsk`](#fsettsk---set-process-task-dat-registers) |
+| [`F$SLink`](#fslink---system-link) | [`F$SRqMem`](#fsrqmem---system-memory-request-1) | [`F$SRtMem`](#fsrtmem---system-memory-return) | [`F$STABX`](#fstabx---store-a-at-0x-in-task-b) |
+| [`F$SUser`](#fsuser---set-user-id-number) | [`F$UnLoad`](#funload---unlink-module-by-name) |  |  |
+
+---
+
+## Introduction
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 OS-9 is a versatile multiprogramming/multitasking operating
 system for computers utilizing the Motorola 6809 microprocessor. It's
@@ -18,7 +106,7 @@ maintain, expand, and develop assembly-language software for OS-9 systems.
 It assumes that the reader is familiar with the 6809 architecture,
 instruction set, and assembly language.
 
-## History and design philosophy
+### History and design philosophy
 
 OS-9 Level One is one of the products of the Basic09 Advanced 6809
 Programming Language development effort undertaken by Microware and
@@ -86,7 +174,7 @@ OS-9. Here are some of the main differences between the two systems:
 5.  Fork and execute calls are faster and more memory efficient than
     the UNIX equivalents.
 
-## System hardware requirements
+### System hardware requirements
 
 The OS-9 operating system consists of building blocks called memory
 modules, which are automatically located and linked together when the
@@ -124,7 +212,9 @@ maximize RAM expansion capability. Standard OS-9 packages for computers
 made by popular manufacturers usually conform to the system's customary
 memory map.
 
-# Basic system organization
+## Basic system organization
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 OS-9 is composed of a group of modules, each of which provides specific
 functions. When OS-9 is configured for a specific system various modules
@@ -133,7 +223,7 @@ small control computer without a disk does not need the disk-related
 OS-9 modules. Most examples in this manual describe a fully-configured
 OS-9 system.
 
-```
+```text
                  +---------------------+
 +----------+     !                     !     +----------+
 !          !     !                     !     !          !
@@ -220,7 +310,9 @@ kernel and `init` modules are ROMed in disk-based systems. All other
 modules are loaded into RAM during system startup by a disk bootstrap
 module (not shown on diagram) which is also resident in ROM.
 
-# Basic functions of the kernel
+## Basic functions of the kernel
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 The nucleus of OS-9 is the kernel, which serves as the system
 administrator, supervisor, and resource manager. It is about 3K bytes
@@ -252,7 +344,7 @@ bootstrap device, and running the system startup task (`sysgo`). The
 `init` module is a table used during startup to specify initial table
 sizes and system device names.
 
-## Kernel service request processing
+### Kernel service request processing
 
 Service requests (system calls) are used to communicate between OS-9 and
 assembly-language-level programs for such things as allocating memory,
@@ -285,7 +377,7 @@ Service requests are divided into two categories:
   miscellaneous functions. Most are processed by the kernel. The symbolic
   names for this category begins with `F$`.
 
-## Kernel memory management functions
+### Kernel memory management functions
 
 Memory management is an important operating system function. OS-9
 manages both the physical assignment of memory to programs *and* the
@@ -299,7 +391,7 @@ utility modules; automatic sharing of reentrant programs; replacement
 of small sections of large programs for update or correction (even when
 in ROM); etc.
 
-## Memory utilization
+### Memory utilization
 
 All usable RAM memory must be contiguous from address 0 upward. During
 the OS-9 start-up sequence the upper bound of RAM is determined by an
@@ -338,7 +430,7 @@ In general, memory is allocated for program modules and buffers from
 high addresses downward, and for process data areas from lower addresses
 upward.
 
-```
+```text
    TYPICAL MEMORY MAP
 
 
@@ -386,7 +478,7 @@ upward.
 The map above is for a typical system. Actual memory sizes and
 addresses may vary depending on the exact system configuration.
 
-## Overview of multiprogramming
+### Overview of multiprogramming
 
 OS-9 is a multiprogramming operating system, which allows several
 independent programs called **processes** can be executed simultaneously.
@@ -402,7 +494,7 @@ relative to the priority of all other active processes. Many OS-9
 service requests are available to create, terminate, and control
 processes.
 
-## Process creation
+### Process creation
 
 New processes are created when an existing process executes a
 [F$Fork](#ffork---create-a-new-process) service request. Its main argument is the name of the
@@ -445,7 +537,7 @@ service request, or when they receive fatal signals. The process
 termination closes any open paths, deallocates its memory, and unlinks
 its primary module.
 
-## Process states
+### Process states
 
 At any instant, a process can be in one of three states:
 
@@ -457,7 +549,7 @@ There is a queue for each process state. The queue is a linked list of
 the **process descriptors** of processes in the corresponding state. State
 changes are performed by moving a process descriptor to another queue.
 
-### The active state
+#### The active state
 
 This state includes all runnable processes, which are given time
 slices for execution according to their relative priority with respect
@@ -465,13 +557,13 @@ to all other active processes. The scheduler uses a pseudo-round-robin
 scheme that gives all active processes some CPU time, even if they have
 a very low relative priority.
 
-### The wait state
+#### The wait state
 
 This state is entered when a process executes a [F$Wait](#fwait---wait-for-child-process-to-die)
 system service request. The process remains suspended until the death of
 any of its descendant processes, or, until it receives a signal.
 
-### The sleeping state
+#### The sleeping state
 
 This state is entered when a process executes a [F$Sleep](#fsleep---put-calling-process-to-sleep)
 service request, which specifies a time interval. (a specific number of
@@ -479,7 +571,7 @@ ticks) for which the process is to remain suspended. The process remains
 asleep until the specified time has elapsed, or until a signal is
 received.
 
-## Execution scheduling
+### Execution scheduling
 
 The kernel contains a scheduler that is responsible for allocation of
 CPU time to active processes. OS-9 uses a scheduling algorithm that
@@ -509,7 +601,7 @@ When there are no active processes, the kernel will set itself up to
 handle the next interrupt and then execute a CWAI instruction, which
 decreases interrupt latency time.
 
-## Signals
+### Signals
 
 **Signals** are an asynchronous control mechanism used for interprocess
 communication and control. A signal behaves like a software interrupt in
@@ -562,7 +654,7 @@ should then execute a sleep service request for a few ticks before
 attempting to resend the signal, so the destination process has an
 opportunity to process the previously pending signal.
 
-## Interrupt processing
+### Interrupt processing
 
 Interrupt processing is another important function of the kernel. All
 hardware interrupts are vectored to specific processing routines. IRQ
@@ -575,7 +667,7 @@ each procedure, except that SWI2 is normally used for OS-9 service
 requests calls. The NMI and FIRQ interrupts are not normally used and
 are vectored through a RAM address to an RTI instruction.
 
-### Physical interrupt processing
+#### Physical interrupt processing
 
 The OS-9 kernel. ROMs contain the hardware vectors required by the 6809
 MPU at addresses $FFF0 through $FFFF. These vectors each point to
@@ -635,7 +727,7 @@ table to exit the substitute routine. The technique of altering the IRQ
 pointer is usually used by the clock service routines to reduce latency
 time of this frequent interrupt source.
 
-### Logical interrupt polling system
+#### Logical interrupt polling system
 
 In OS-9 systems, most I/O devices use IRQ-type interrupts, so OS-9
 includes a sophisticated polling system that automatically identifies
@@ -702,7 +794,9 @@ the case when device drivers are executed).
 > module. The `krn` and `krnp2` modules contain the physical interrupt
 > processing routines.
 
-# Memory modules
+## Memory modules
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 Any object to be loaded into the memory of an OS-9 system must use the
 memory module format and conventions. The memory module concept allows
@@ -737,7 +831,7 @@ they be position-independent so OS-9 can load or relocate them wherever
 memory space is available. In this respect, the module format is the
 OS-9 equivalent of load records used in older-style operating systems.
 
-## Memory module structure
+### Memory module structure
 
 At the beginning (lowest address) of the module is the module header,
 which can have several forms depending on the module's usage. OS-9
@@ -748,7 +842,7 @@ The module name string is included somewhere in this area. The last
 three bytes of the module are a three-byte Cyclic Redundancy Check (CRC)
 value used to verify the integrity of the module.
 
-```
+```text
   MODULE HEADER
 
   PROGRAM OR CONSTANTS
@@ -764,7 +858,7 @@ Because most OS-9 family software (such as the assembler) automatically
 generate the module header and CRC values, the programmer usually does
 not have to be concerned with writing routines to generate them.
 
-## Module header definitions
+### Module header definitions
 
 The first nine bytes of all module headers are identical:
 
@@ -777,13 +871,13 @@ The first nine bytes of all module headers are identical:
 | **$7** | Attributes/revision level. |
 | **$8** | Header Check. The one's complement of (the vertical parity (exclusive OR) of) the previous eight bytes. |
 
-### Type/language byte
+#### Type/language byte
 
 The module type is coded into the four most significant bits of byte 6
 of the module header. Eight types are pre-defined by convention, some of
 which are for OS-9's internal use only. The type codes are:
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$1** | Program module |
 | **$2** | Subroutine module |
@@ -806,9 +900,9 @@ more bytes in their headers defined as follows:
 | **$9,$A** | Execution Offset. The program or subroutine's starting address, relative to the first byte of the sync code. Modules having multiple entry points (cold start, warm start, etc.) may have a branch table starting at this address. |
 | **$B,$C** | Permanent Storage Requirement. This is the minimum number of bytes of data storage required to run. This is the number used by [F$Fork](#ffork---create-a-new-process) and [F$Chain](#fchain---load-and-execute-a-new-primary-module) to allocate a process' data area<br>If the module will not be directly executed by a [F$Chain](#fchain---load-and-execute-a-new-primary-module) or [F$Fork](#ffork---create-a-new-process) service request (for instance a subroutine package), this entry is not used by OS-9. It is commonly used to specify the maximum stack size required by reentrant subroutine modules. The calling program can check this value to determine if the subroutine has enough stack space. |
 
-## Executable memory module format
+### Executable memory module format
 
-```
+```text
 Relative            Usage                    Check Range
 Address
 
@@ -859,7 +953,7 @@ Address
         +------------------------------+  ------------+---
 ```
 
-## ROMed memory modules
+### ROMed memory modules
 
 When OS-9 starts after a system reset, it searches the entire memory
 space for ROMed modules. It detects them by looking for the module
@@ -886,7 +980,9 @@ ROMs containing non-system modules are also searched so any
 user-supplied software is located during the start-up process and
 entered into the module directory.
 
-# The OS-9 unified input/output system
+## The OS-9 unified input/output system
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 OS-9 has a unified I/O system that provides system-wide
 hardware-independent I/O services for user programs and OS-9 itself. All
@@ -901,7 +997,7 @@ used while the system is running.
 The structural organization of I/O-related modules in an OS-9 system is
 hierarchical, as illustrated below:
 
-```
+```text
                +-----------------------+
                !                       !
                ! Input/Output Manager  !
@@ -932,7 +1028,7 @@ hierarchical, as illustrated below:
  RBF Device Descriptors        SCF Device Descriptors
 ```
 
-## The input/output manager (`ioman`)
+### The input/output manager (`ioman`)
 
 The input/output Manager (`ioman`) module provides the first level of
 service for I/O system calls by routing data on I/O paths from processes
@@ -947,7 +1043,7 @@ device's descriptor, which contains the names of the device driver and
 file manager for the device. This information is saved by `ioman` so
 subsequent system calls can be routed to these modules.
 
-## File managers
+### File managers
 
 OS-9 systems can have any number of File Manager modules. The function
 of a file manager is to process the raw data stream to or from device
@@ -973,7 +1069,7 @@ block-structured devices such as disk systems, bubble memories, etc.
 single-character-oriented devices such as CRT or hardcopy terminals,
 printers, modems etc.
 
-## Device driver modules
+### Device driver modules
 
 The device driver modules are subroutine packages that perform basic,
 low-level I/O transfers to or from a specific type of I/O device
@@ -1003,7 +1099,7 @@ For a complete description of the parameters passed to these subroutines
 see the file manager descriptions. Also see the appendices on writing
 device drivers.
 
-## Device descriptor modules
+### Device descriptor modules
 
 Device descriptor modules are small, non-executable modules that provide
 information that associates a specific I/O device with its logical name,
@@ -1020,7 +1116,7 @@ and user (i.e. it is the device name given in pathlists}. Its format
 consists of a standard module header that has a type **device descriptor**
 (code $F). The rest of the device descriptor header consists of:
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$9,$A** | File manager name string relative address. |
 | **$B,$C** | Device driver name string relative address |
@@ -1048,7 +1144,7 @@ running.
 The diagram below illustrates the device descriptor module
 format.
 
-```
+```text
 MODULE     DEVICE DESCRIPTOR MODULE FORMAT
 OFFSET
 
@@ -1099,7 +1195,7 @@ $12,$12+N  |                             |              |
            +-----------------------------+  ------------+---
 ```
 
-## Path descriptors
+### Path descriptors
 
 Every open path is represented by a data structure called a path
 descriptor. It contains the information required by the file
@@ -1143,7 +1239,9 @@ and [I$SetStt](#isetstt---set-filedevice-status) system calls.
 These two sections are defined each file manager's in the assembly
 language equate file (`scfdefs` for `scf` and `rbfdefs` for `rbf`).
 
-# Random block file manager
+## Random block file manager
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 The Random Block File Manager (`rbf`) is a file manager module that
 supports random access block-oriented mass storage devices such as disk
@@ -1174,7 +1272,7 @@ information, particularly the physical parameters stored on sector 0.
 These parameters are written by the `format` program that initializes
 and tests the media.
 
-## Logical and physical disk organization
+### Logical and physical disk organization
 
 All mass storage volumes (disk media) used by OS-9 utilize the first few
 sectors of the volume to store basic identification structure, and
@@ -1189,7 +1287,7 @@ files.
 
 The volume's root directory usually starts at logical sector two.
 
-### Identification sector
+#### Identification sector
 
 Logical sector number zero contains a description of the physical and
 logical characteristics of the volume. These are established by the
@@ -1216,7 +1314,7 @@ each value stored in this sector.
 | **DD.NAM** | $1F | 32 | Volume name: last char has sign bit set |
 | **DD.OPT** | $3F | 32 | Option area |
 
-### Disk allocation map sector
+#### Disk allocation map sector
 
 One sector (usually LSN 1) of the disk is used for the **disk allocation
 map** that specifies which clusters on the disk are available for
@@ -1233,7 +1331,7 @@ the corresponding cluster is available for allocation, or set if the
 sector is already allocated, non-existent, or physically defective. The
 bitmap is initially created by the `format` utility program.
 
-### File descriptor sectors
+#### File descriptor sectors
 
 The first sector of every file is called a **file descriptor**, which
 contains the logical and physical description of the file.. The table
@@ -1279,7 +1377,7 @@ repeatedly closed, then opened and expanded at some later time. This can
 be avoided by writing a byte at the highest address to be used on a file
 before writing any other data.
 
-### Directory files
+#### Directory files
 
 Disk directories are files that have the `D` attribute set. Directory
 files contain an integral number of directory entries each of which can
@@ -1295,7 +1393,7 @@ Every mass-storage media must have a master directory called the "root
 directory". The beginning logical sector number of this directory is
 stored in the identification sector, as previously described.
 
-## `rbf` definitions of the path descriptor.
+### `rbf` definitions of the path descriptor.
 
 The table below describes the usage of the file-manager-reserved section
 of path descriptors used by `rbf`.
@@ -1367,7 +1465,7 @@ initialization table of the device descriptor into the option section of
 the path descriptor when a path to a device is opened. Any values not
 determined by this table will default to zero.
 
-## `rbf` device descriptor modules
+### `rbf` device descriptor modules
 
 This section describes the definitions and use of the initialization
 table contained in device descriptor modules for `rbf`-type devices.
@@ -1425,7 +1523,7 @@ Digital floppy disk controller IC:
 IT.SAS - This value specifies the minimum number of sectors to be
 allocated at any one time.
 
-## `rbf`-type device drivers
+### `rbf`-type device drivers
 
 An `rbf` type device driver module contains a package of subroutines that
 perform sector oriented I/O to or from a specific hardware controller.
@@ -1556,7 +1654,7 @@ is updated by the driver.
 disk allocation bit map is currently in use (0 = not in use). The disk
 driver routines must not alter this location.
 
-## `rbf` device drivers
+### `rbf` device drivers
 
 As with all device drivers, `rbf`-type device drivers use a standard
 executable memory module format with a module type of "device driver"
@@ -1580,7 +1678,7 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters, and its output
 parameters.
 
-### NAME: INIT
+#### NAME: INIT
 
 | **NAME** | INIT |
 | --- | --- |
@@ -1613,7 +1711,7 @@ parameters.
 > appropriately for the type of disk the driver expects to be used on the
 > corresponding drive.
 
-### NAME: READ
+#### NAME: READ
 
 | **NAME** | READ |
 | --- | --- |
@@ -1657,7 +1755,7 @@ to the corresponding drive table as follows:
     LEAX DRVBEG,U Get address of first table
     LEAX D,X           Compute address of table N
 
-### NAME: WRITE
+#### NAME: WRITE
 
 | **NAME** | WRITE |
 | --- | --- |
@@ -1696,7 +1794,7 @@ verified.
 NOTE 2: Use the drive number (`PD.DRV`) to compute the offset to the
 corresponding drive table as shown for the READ routine.
 
-### NAME: GETSTA/PUTSTA
+#### NAME: GETSTA/PUTSTA
 
 | **NAME** | GETSTA/PUTSTA |
 | --- | --- |
@@ -1728,7 +1826,7 @@ any particular value in the register stack:
 | **$8** | R$U         R | MB        2 | U | REGISTER |
 | **$A** | R$PC        R | MB        2 | P | ROGRAM COUNTER |
 
-### NAME: TERM
+#### NAME: TERM
 
 | **NAME** | TERM |
 | --- | --- |
@@ -1750,9 +1848,9 @@ module becomes zero). The TERM routine must:
 4\. If the INIT routine reserved a 256 byte buffer for verifying disk
 writes, return the memory with the [F$Mem](#fmem---resize-data-memory-area) service request.
 
-### NAME: IRQ SERVICE ROUTINE
+#### NAME: IRQ SERVICE ROUTINE
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **NAME:** | IRQ SERVICE ROUTINE |
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
@@ -1773,7 +1871,7 @@ indeed occurred.
 > When the IRQ service routine finishes servicing an interrupt it
 > must clear the carry and exit with an RTS instruction.
 
-### NAME: `BOOT` (Bootstrap Module)
+#### NAME: `BOOT` (Bootstrap Module)
 
 | **NAME** | BOOT |
 | --- | --- |
@@ -1819,7 +1917,9 @@ memory area where the boot file will be loaded into.
 
 6\. Return the size of the boot file and its location.
 
-# Sequential character file manager
+## Sequential character file manager
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 The Sequential Character File Manager (`scf`) is the OS-9 file manager
 module that supports devices that operate on a character-by-character
@@ -1835,7 +1935,7 @@ Standard OS-9 systems are supplied with `scf` and two `scf`-type device
 driver modules: ACIA, which run 6850 serial interfaces, and PIA, which
 drives a 6821-type parallel interface for printers.
 
-## `scf` line editing functions
+### `scf` line editing functions
 
 [I$Read](#iread---read-data-from-a-file-or-device) and [I$Write](#iwrite---write-data-to-file-or-device) service requests (which
 correspond to Basic09 GET and PUT statements) to `scf`-type devices
@@ -1928,7 +2028,7 @@ its input byte count without finding a `PD.EOR` character.
 Device descriptors may be inspected to determine the default settings
 for these values for specific devices.
 
-## `scf` definitions of the path descriptor
+### `scf` definitions of the path descriptor
 
 The table below describes the path descriptors used by `scf` and
 `scf`-type device drivers.
@@ -1997,7 +2097,7 @@ determined by this table will default to zero.
 Special editing functions may be disabled by setting the corresponding
 control character value to zero.
 
-## `scf` device descriptor modules
+### `scf` device descriptor modules
 
 Device descriptor modules for `scf`-type devices contain the device
 address and an initialization table which defines initial values for the
@@ -2040,7 +2140,7 @@ no end of file character.
 IT.PAR is typically used to initialize the device's control register
 when a path is opened to it.
 
-## `scf` device driver storage definitions
+### `scf` device driver storage definitions
 
 An `scf`-type device driver module contains a package of subroutines
 that perform raw I/O transfers to or from a specific hardware
@@ -2122,7 +2222,7 @@ from `PD.PSC` in the path descriptor.
 used by the IRQ service routine to record errors so that they may be
 reported later when `scf` calls one of the device driver routines.
 
-## `scf` device driver subroutines
+### `scf` device driver subroutines
 
 As with all device drivers. `scf` device drivers use a standard
 executable memory module format with a module type of "device driver"
@@ -2145,7 +2245,7 @@ appropriate error code returned in the B register. Below is a
 description of each subroutine, its input parameters and its output
 parameters.
 
-### NAME: INIT
+#### NAME: INIT
 
 | **NAME** | INIT |
 | --- | --- |
@@ -2165,7 +2265,7 @@ necessary).
 > [!NOTE]
 > Prior to being called, the device static storage will be cleared (set to zero) except for `V.PAGE` and `V.PORT` which will contain the 24 bit device address. There is no need to initialize the portion of static storage used by `ioman` and `SCFMAN`.
 
-### NAME: READ
+#### NAME: READ
 
 | **NAME** | READ |
 | --- | --- |
@@ -2187,7 +2287,7 @@ wakeup signal to it.
 > [!NOTE]
 > Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage area.
 
-### NAME: WRITE
+#### NAME: WRITE
 
 | **NAME** | WRITE |
 | --- | --- |
@@ -2212,7 +2312,7 @@ send a wake up signal to that process.
 > [!NOTE]
 > Data buffers are *not* automatically allocated. If any are used, they should be defined in the device's static storage.
 
-### NAME: GETSTA/SETSTA
+#### NAME: GETSTA/SETSTA
 
 | **NAME** | GETSTA/SETSTA |
 | --- | --- |
@@ -2244,7 +2344,7 @@ may be used to access any particular value in the register packet:
 | **$8** | R$U       R | MB        2 | U | REGISTER |
 | **$A** | R$PC      R | MB        2 | P | ROGRAM COUNTER |
 
-### NAME: TERM
+#### NAME: TERM
 
 | **NAME** | TERM |
 | --- | --- |
@@ -2267,9 +2367,9 @@ routine)
 > [!NOTE]
 > Static storage used by device drivers is never returned to the free memory pool. Therefore, it is desirable to NEVER terminate any device that might be used again. Modules contained in the bootfile will NEVER be terminated.
 
-### NAME: IRQ SERVICE ROUTINE
+#### NAME: IRQ SERVICE ROUTINE
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **NAME:** | IRQ SERVICE ROUTINE |
 | **FUNCTION:** | SERVICE DEVICE INTERRUPTS |
@@ -2296,7 +2396,9 @@ device drivers. The main things that it does are:
 When the IRQ service routine finishes servicing an interrupt, it must
 clear the carry and exit with an RTS instruction.
 
-# Assembly language programming techniques
+## Assembly language programming techniques
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 There are four key rules for programmers writing OS-9 assembly language
 programs:
@@ -2322,7 +2424,7 @@ easy to follow,. The OS-9 Assembler also helps because it has special
 capabilities to assist the programmer in creating programs and memory
 modules for the OS-9 execution environment.
 
-## How to write position-independent code
+### How to write position-independent code
 
 The 6809 instruction set was optimized to allow efficient use of
 Position Independent Code (PIC). The basic technique is to always use
@@ -2337,7 +2439,7 @@ RELATIVE, not absolute, addresses.
 | **JSR SUBR** | BSR SUBR or LBSR SUBR |
 | **JMP LABEL** | BRA LABEL or LBRA LABEL |
 
-## Addressing variables and data structures
+### Addressing variables and data structures
 
 Programs executed as processes (by [F$Fork](#ffork---create-a-new-process) and
 [F$Chain](#fchain---load-and-execute-a-new-primary-module) system calls or by the Shell) are assigned a RAM
@@ -2371,14 +2473,14 @@ loaded into registers quickly, using short instructions. This technique
 has advantages: it is faster than extended addressing, and the program
 is inherently reentrant.
 
-## Stack requirements
+### Stack requirements
 
 Because OS-9 uses interrupts extensively, and also because many
 reentrant 6809 programs use the MPU stack for local variable storage, a
 generous stack should be maintained at all times. The recommended
 minimum is approximately 200 bytes.
 
-## Interrupt masks
+### Interrupt masks
 
 User programs should keep the condition codes register F (FIRQ mask) and
 I (IRQ mask) bits off. They can be set during critical program sequences
@@ -2387,7 +2489,7 @@ minimum. If they are set for longer than a tick period, system
 timekeeping accuracy may be affected. Also, some Level Two systems will
 abort programs having a set IRQ mask.
 
-## Writing interrupt-driven device drivers
+### Writing interrupt-driven device drivers
 
 OS-9 programs do not use interrupts directly. Any interrupt-driven
 function should be implemented as a device driver module which should
@@ -2427,7 +2529,7 @@ Some time later, the device driver mainline routine is awakened by the
 signal, and can process the data or status returned by the interrupt
 service routine.
 
-## Using standard I/O paths
+### Using standard I/O paths
 
 Programs should be written to use standard I/O paths wherever practical.
 Usually, this involves I/O calls that are intended to communicate to the
@@ -2451,7 +2553,7 @@ Path 2 - Standard Error/Status. This path is provided so output messages
 which are not part of the actual program output can be kept separate.
 Many times paths 1 and 2 will be directed to the same device.
 
-## A sample program
+### A sample program
 
 The OS-9 `list` utility command program is shown on this and the next
 page as an example of assembly language programming.
@@ -2512,7 +2614,9 @@ page as an example of assembly language programming.
 
     004E            LSTEND   EQU   *
 
-# Adapting OS-9 to a new system
+## Adapting OS-9 to a new system
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 Thanks to OS-9's modular structure, it is easily portable to almost any
 6809-based computer, and in fact it has been installed on an incredible
@@ -2539,7 +2643,7 @@ available on the Internet. You can find source code to all modules, and a
 selection of utility commands which can be useful when moving OS-9 to a
 new target system.
 
-## Adapting OS-9 to disk-based systems
+### Adapting OS-9 to disk-based systems
 
 Usually, most of the work in moving OS-9 to a disk-based target system
 is writing a device driver module for the target system's disk
@@ -2557,7 +2661,7 @@ A `clock` module may be adapted from a standard version, or a new one may
 be created. All other component modules, such as `ioman`, `rbf`, `scf`,
 Shell, and utilities seldom require modification.
 
-## Using OS-9 in ROM-based systems
+### Using OS-9 in ROM-based systems
 
 One of OS-9's major features is its ability to reside in ROM memory and
 work effectively with ROMed applications programs written in assembler
@@ -2603,7 +2707,7 @@ f.  If the target system will receive commands manually, or if any
     `sysgo` modules, otherwise include a modified `sysgo` module which calls
     your application program instead of Shell.
 
-## Adapting the initialization module
+### Adapting the initialization module
 
 `init` is a module that contains system startup parameters. It *must* be
 in ROM in any OS-9 system (it usually resides in the same ROM as the
@@ -2622,7 +2726,7 @@ begins with the standard header followed by:
 | **$14,$15       O** | ffset to bootstrap module name string. If OS-9 does not find `ioman` in ROM during the start-up module search, it will execute the bootstrap module named to load additional modules from a file on a mass-storage device. |
 | **$16 to N** | All name strings referred to above go here. Each must have the sign bit (bit 7) of the last character set. |
 
-## Adapting the sysgo module
+### Adapting the sysgo module
 
 `sysgo` is a program which is the first process started after the system
 start-up sequence. Its function is threefold:
@@ -2647,13 +2751,15 @@ based systems unless it is modified to:
 3.  Possibly change the name of the first user program from Shell to the
     name of a applications program. Here are some example name strings:
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **fcs /userpgm/** | (object code module `userpgm`) |
 | **fcs /RunB userpgm/** | (compiled Basic09 program using RunB run-time-only system) |
 | **fcs /Basic09 userpgm/** | (compiled Basic09 program using Basic09) |
 
-# OS-9 service request descriptions
+## OS-9 service request descriptions
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 System calls are used to communicate between the OS-9 operating system
 and assembly-language-level programs. There are three general
@@ -2712,9 +2818,9 @@ Strings passed as parameters are normally terminated by having bit seven
 of the last character set, a space character, or an end of line
 character.
 
-## F$AllBit - Set bits in an allocation bit map
+### F$AllBit - Set bits in an allocation bit map
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AllBit |
 | **MACHINE CODE** | 103F 13 |
@@ -2728,9 +2834,9 @@ specified by the X register.
 Bit numbers range from 0..N-1, where N is the number of bits in the
 allocation bit map.
 
-## F$Chain - Load and execute a new primary module
+### F$Chain - Load and execute a new primary module
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Chain |
 | **MACHINE CODE** | 103F 05 |
@@ -2765,7 +2871,7 @@ new primary module's header.
 The diagram below shows how [F$Chain](#fchain---load-and-execute-a-new-primary-module) sets up the data memory
 area and registers for the new module.
 
-```
+```text
    +-----------------+  <--  Y          (highest address)
    !                 !
    !   Parameter     !
@@ -2803,9 +2909,9 @@ equal zero. The minimum overall data area size is one page (256 bytes).
 For more information, please see the [F$Fork](#ffork---create-a-new-process) service request
 description.
 
-## F$CmpNam - Compare two names
+### F$CmpNam - Compare two names
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$CmpNam |
 | **MACHINE CODE** | 103F 11 |
@@ -2819,9 +2925,9 @@ in conjunction with `parsename`.
 The second name must have the sign bit (bit 7) of the last character
 set.
 
-## F$CRC - Compute CRC
+### F$CRC - Compute CRC
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$CRC |
 | **MACHINE CODE** | 103F 17 |
@@ -2865,9 +2971,9 @@ Example C code of CRC algorithm (with 32-bit longs):
         return crc & 0xffffffL;
     }
 
-## F$DelBit - Deallocate in a bit map
+### F$DelBit - Deallocate in a bit map
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DelBit |
 | **MACHINE CODE** | 103F 14 |
@@ -2881,9 +2987,9 @@ bit map pointed to by X.
 Bit numbers range from 0..N-1, where N is the number of bits in the
 allocation bit map.
 
-## F$Exit - Terminate the calling process
+### F$Exit - Terminate the calling process
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Exit |
 | **MACHINE CODE** | 103F 06 |
@@ -2902,9 +3008,9 @@ parent process (the shell assumes this), or can be used to pass a
 user-defined status value. Processes to be called directly by the shell
 should only return an OS-9 error code or zero if no error occurred.
 
-## F$Fork - Create a new process
+### F$Fork - Create a new process
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Fork |
 | **MACHINE CODE** | 103F 03 |
@@ -2945,7 +3051,7 @@ is aborted and the caller is returned an error.
 The diagram below shows how [F$Fork](#ffork---create-a-new-process) sets up the data memory
 area and registers for a newly-created process.
 
-```
+```text
    +-----------------+  <--  Y          (highest address)
    !                 !
    !   Parameter     !
@@ -2976,9 +3082,9 @@ parameter area.
 > [!NOTE]
 > Both the child and parent process will execute concurrently. If the parent executes a [F$Wait](#fwait---wait-for-child-process-to-die) call immediately after the fork, it will wait until the child dies before it resumes execution. Caution should be exercised when recursively calling a program that uses the [F$Fork](#ffork---create-a-new-process) service request since another child may be created with each incarnation. This will continue until the process table becomes full.
 
-## F$Icpt - Set up a signal intercept trap
+### F$Icpt - Set up a signal intercept trap
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Icpt |
 | **MACHINE CODE** | 103F 09 |
@@ -3017,9 +3123,9 @@ takes some action based upon the value of the signal code such as
 setting a flag in the process' data area. After the signal has been
 processed, the handler routine should terminate with an RTI instruction.
 
-## F$ID - Get process ID / user ID
+### F$ID - Get process ID / user ID
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$ID |
 | **MACHINE CODE** | 103F 0C |
@@ -3034,9 +3140,9 @@ The user ID is defined in the system password file, and is used by the
 file security system and a few other functions. Several processes can
 have the same user ID.
 
-## F$LINK - Link to memory module
+### F$LINK - Link to memory module
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LINK |
 | **MACHINE CODE** | 103F 00 |
@@ -3063,9 +3169,9 @@ Possible errors:
 
 \(C\) Incorrect or defective module header.
 
-## F$LOAD - Load module(s) from a file
+### F$LOAD - Load module(s) from a file
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LOAD |
 | **MACHINE CODE** | 103F 01 |
@@ -3088,9 +3194,9 @@ Possible errors: module directory full; memory full; plus errors that
 occur on [I$Open](#iopen---open-a-path-to-a-file-or-device), [I$Read](#iread---read-data-from-a-file-or-device), [I$Close](#iclose---close-a-path-to-a-filedevice)
 and [F$LINK](#flink---link-to-memory-module) system calls.
 
-## F$Mem - Resize data memory area
+### F$Mem - Resize data memory area
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Mem |
 | **MACHINE CODE** | 103F 07 |
@@ -3115,9 +3221,9 @@ are not adjacent to the caller's present data area. Level Two systems
 do not have this restriction because of the availability of hardware for
 memory relocation, and because each process has its own address space.
 
-## F$PErr - Print error message
+### F$PErr - Print error message
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$PErr |
 | **MACHINE CODE** | 103F 0F |
@@ -3134,9 +3240,9 @@ by default. The error reporting routine is vectored and can be replaced
 with a more elaborate reporting module. To replace this routine use the
 [F$SSvc](#fssvc---install-function-request) service request.
 
-## F$PrsNam - Parse a path name
+### F$PrsNam - Parse a path name
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$PrsNam |
 | **MACHINE CODE** | 103F 10 |
@@ -3170,9 +3276,9 @@ After the `F$PrsNam` call:
           ^       ^
           X       Y      <br>(B) = 2
 
-## F$SchBit - Search bit map for a free area
+### F$SchBit - Search bit map for a free area
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SchBit |
 | **MACHINE CODE** | 103F 12 |
@@ -3186,9 +3292,9 @@ bits) of the required length.
 If no block of the specified size exists, it returns with the carry set,
 beginning bit number and size of the largest block.
 
-## F$Send - Send a signal to another process
+### F$Send - Send a signal to another process
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Send |
 | **MACHINE CODE** | 103F 08 |
@@ -3225,9 +3331,9 @@ for a few ticks before a retry to avoid wasting MPU time.
 For related information see the [F$Icpt](#ficpt---set-up-a-signal-intercept-trap), [F$Wait](#fwait---wait-for-child-process-to-die)
 and [F$Sleep](#fsleep---put-calling-process-to-sleep) service request descriptions.
 
-## F$Sleep - Put calling process to sleep
+### F$Sleep - Put calling process to sleep
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Sleep |
 | **MACHINE CODE** | 103F 0A |
@@ -3254,9 +3360,9 @@ the front of the queue. A sleep of two or more ticks causes the process
 to be inserted into the active process queue after N-1 ticks occur and
 will resume execution when it reaches the front of the queue.
 
-## F$SPrior - Set process priority
+### F$SPrior - Set process priority
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SPrior |
 | **MACHINE CODE** | 103F 0D |
@@ -3268,9 +3374,9 @@ Changes the process' priority to the new value given. $FF is the
 highest possible priority, $00 is the lowest. A process can change
 another process' priority only if it has the same user ID.
 
-## F$SSvc - Install function request
+### F$SSvc - Install function request
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SSvc |
 | **MACHINE CODE** | 103F 32 |
@@ -3315,7 +3421,7 @@ MPU registers (except for SP). The U register will pass the address of
 the register stack to the service request handler as shown in the
 following diagram:
 
-```
+```text
                          OFFSET   os9defs
                                   MNEMONIC
         +------+
@@ -3340,7 +3446,7 @@ U --->  !  CC  !            $0      R$CC
 Function request codes are broken into the two categories as shown
 below:
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$00 - $27** | User mode service request codes. |
 | **$29 - $34** | Privileged system mode service request codes. When installing these service request, the sign bit should be set if it is to be placed into the system table only. |
@@ -3351,9 +3457,9 @@ below:
 Codes $25..$27, and $70..$7F will not be used by the operating
 system and are free for user definition.
 
-## F$SSWI - Set SWI vector
+### F$SSWI - Set SWI vector
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SSWI |
 | **MACHINE CODE** | 103F 0E |
@@ -3377,9 +3483,9 @@ address of the OS-9 service call processor.
 > these programs will not work. If you change all three vectors, you will
 > not be able to call OS-9 at all.
 
-## F$STime - Set system date and time
+### F$STime - Set system date and time
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$STime |
 | **MACHINE CODE** | 103F 16 |
@@ -3400,9 +3506,9 @@ packet as follows:
 | **4** | minutes |
 | **5** | seconds |
 
-## F$Time - Get system date and time
+### F$Time - Get system date and time
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Time |
 | **MACHINE CODE** | 103F 15 |
@@ -3423,9 +3529,9 @@ packet looks like:
 | **4** | minutes |
 | **5** | seconds |
 
-## F$Unlink - Unlink a module
+### F$Unlink - Unlink a module
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Unlink |
 | **MACHINE CODE** | 103F 02 |
@@ -3444,9 +3550,9 @@ Device driver modules in use or certain system modules cannot he
 unlinked. ROMed modules can be unlinked but cannot be deleted from the
 module directory.
 
-## F$Wait - Wait for child process to die
+### F$Wait - Wait for child process to die
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Wait |
 | **MACHINE CODE** | 103F 04 |
@@ -3470,9 +3576,9 @@ if the caller has no children.
 
 See the [F$Exit](#fexit---terminate-the-calling-process) description for more related information.
 
-## F$All64 - Allocate a 64 byte memory block
+### F$All64 - Allocate a 64 byte memory block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$All64 |
 | **MACHINE CODE** | 103F 30 |
@@ -3491,7 +3597,7 @@ will automatically be executed. The first byte of each block contains
 the block number; routines using this service request should not alter
 it. Below is a diagram to show how 7 blocks might be allocated:
 
-```
+```text
                    ANY 256 BYTE            ANY 256 BYTE
                    MEMORY PAGE             MEMORY PAGE
 BASE PAGE  --->   +-------------+         +-------------+
@@ -3516,9 +3622,9 @@ BASE PAGE  --->   +-------------+         +-------------+
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$AProc - Insert process in active process queue
+### F$AProc - Insert process in active process queue
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AProc |
 | **MACHINE CODE** | 103F 2C |
@@ -3538,9 +3644,9 @@ state, it is inserted according to its age.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$Find64 - Find a 64 byte memory block
+### F$Find64 - Find a 64 byte memory block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Find64 |
 | **MACHINE CODE** | 103F 2F |
@@ -3558,9 +3664,9 @@ Block numbers range from 1..N
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$IODel - Delete I/O device from system
+### F$IODel - Delete I/O device from system
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$IODel |
 | **MACHINE CODE** | 103F 33 |
@@ -3581,9 +3687,9 @@ no use for other applications.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$IOQU - Enter I/O queue
+### F$IOQU - Enter I/O queue
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$IOQU |
 | **MACHINE CODE** | 103F 2B |
@@ -3599,9 +3705,9 @@ wakeup signal to the calling process.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$IRQ - Add or remove device from IRQ table
+### F$IRQ - Add or remove device from IRQ table
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$IRQ |
 | **MACHINE CODE** | 103F 2A |
@@ -3626,9 +3732,9 @@ PACKET DEFINITIONS:
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$NProc - Start next process
+### F$NProc - Start next process
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **ASSEMBLER CALL:** | F$NProc |
 | **MACHINE CODE:** | 103F 2D |
@@ -3643,9 +3749,9 @@ process queue again.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$Ret64 - Deallocate a 64 byte memory block
+### F$Ret64 - Deallocate a 64 byte memory block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Ret64 |
 | **MACHINE CODE** | 103F 31 |
@@ -3659,9 +3765,9 @@ as described in the [F$All64](#fall64---allocate-a-64-byte-memory-block) service
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRqMem - System memory request
+### F$SRqMem - System memory request
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SRqMem |
 | **MACHINE CODE** | 103F 28 |
@@ -3676,9 +3782,9 @@ rounded to the next 256 byte page boundary.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRtMem - Return system memory
+### F$SRtMem - Return system memory
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SRtMem |
 | **MACHINE CODE** | 103F 29 |
@@ -3693,9 +3799,9 @@ boundary.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$VModul - Verify module
+### F$VModul - Verify module
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$VModul |
 | **MACHINE CODE** | 103F 2E |
@@ -3713,9 +3819,9 @@ established module.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## I$Attach - Attach a new device to the system
+### I$Attach - Attach a new device to the system
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Attach |
 | **MACHINE CODE** | 103F 80 |
@@ -3754,9 +3860,9 @@ operations will be permitted as follows:
 
 3 = Both read and write.
 
-## I$ChgDir - Change working directory
+### I$ChgDir - Change working directory
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$ChgDir |
 | **MACHINE CODE** | 103F 86 |
@@ -3785,9 +3891,9 @@ If the access mode is read, write, or update the current data directory
 is changed. If the access mode is execute, the current execution
 directory is changed.
 
-## I$Close - Close a path to a file/device
+### I$Close - Close a path to a file/device
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Close |
 | **MACHINE CODE** | 103F 8F |
@@ -3810,9 +3916,9 @@ managed buffers and descriptors are deallocated.
 Standard I/O paths are not typically closed except when it is desired to
 change the files/devices they correspond to.
 
-## I$Create - Create a path to a new file
+### I$Create - Create a path to a new file
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Create |
 | **MACHINE CODE** | 103F 83 |
@@ -3859,9 +3965,9 @@ An error will occur if the file name already exists in the directory.
 [I$Create](#icreate---create-a-path-to-a-new-file) behaves the same as [I$Open](#iopen---open-a-path-to-a-file-or-device). Create
 cannot be used to make directory files (see [I$MakDir](#imakdir---make-a-new-directory)).
 
-## I$Delete - Delete a file
+### I$Delete - Delete a file
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Delete |
 | **MACHINE CODE** | 103F 87 |
@@ -3874,9 +3980,9 @@ file must have write permission attributes (public write if not the
 owner), and reside on a multifile mass storage device. Attempts to
 delete devices will result in an error.
 
-## I$DeletX - Delete a file
+### I$DeletX - Delete a file
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Deletx |
 | **MACHINE CODE** | 103F 90 |
@@ -3903,9 +4009,9 @@ ACCESS MODES:
     3 = Update (read or write)
     4 = Execute
 
-## I$Detach - Remove a device from the system
+### I$Detach - Remove a device from the system
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Detach |
 | **MACHINE CODE** | 103F 81 |
@@ -3926,9 +4032,9 @@ no use) to the typical user. `scf` also uses
 [I$Attach](#iattach---attach-a-new-device-to-the-system)/[I$Detach](#idetach---remove-a-device-from-the-system) to setup its second (echo)
 device.
 
-## I$Dup - Duplicate a path
+### I$Dup - Duplicate a path
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Dup |
 | **MACHINE CODE** | 103F 82 |
@@ -3944,9 +4050,9 @@ numbers operate on the same file or device.
 > [!NOTE]
 > This only increments the use count of a path descriptor and returns the synonymous path number. The path descriptor is not copied.
 
-## I$GetStt - Get file device status
+### I$GetStt - Get file device status
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$GetStt |
 | **MACHINE CODE** | 103F 8D |
@@ -4032,9 +4138,9 @@ the section of this manual on path descriptors.
 | **OUTPUT** | (X) = Width of screen in characters. Typically 32 or 80 |
 | **ERROR OUTPUT** | (CC) = C bit set<br>(B) = Appropriate error code |
 
-## I$MakDir - Make a new directory
+### I$MakDir - Make a new directory
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$MakDir |
 | **MACHINE CODE** | 103F 85 |
@@ -4063,9 +4169,9 @@ the B register, which has individual bits defined as follows:
     bit 6 = sharable file
     bit 7 = (don't care)
 
-## I$Open - Open a path to a file or device
+### I$Open - Open a path to a file or device
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Open |
 | **MACHINE CODE** | 103F 84 |
@@ -4107,9 +4213,9 @@ with OS-9 Level Two.
 Directory files may be read or written if the D bit (bit 7) is set in
 the access mode.
 
-## I$Read - Read data from a file or device
+### I$Read - Read data from a file or device
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Read |
 | **MACHINE CODE** | 103F 89 |
@@ -4139,9 +4245,9 @@ The number of bytes requested will be read unless:
     B. An end-of-record occurs (`scf` only)
     C. An error condition occurs.
 
-## I$ReadLn - Read a text line with editing
+### I$ReadLn - Read a text line with editing
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$ReadLn |
 | **MACHINE CODE** | 103F 8B |
@@ -4166,9 +4272,9 @@ After all data in the file has been read, the next
 > [!NOTE]
 > For more information on line editing, see the SCF Line Editing section.
 
-## I$Seek - Reposition the logical file pointer
+### I$Seek - Reposition the logical file pointer
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Seek |
 | **MACHINE CODE** | 103F 88 |
@@ -4189,9 +4295,9 @@ operation.
 Seeks to non-random access devices are usually ignored and return
 without error.
 
-## I$SetStt - Set file/device status
+### I$SetStt - Set file/device status
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$SetStt |
 | **MACHINE CODE** | 103F 8E |
@@ -4266,7 +4372,7 @@ For hard disks or floppy disks with a format entire disk command, this
 command should format the entire media only when the track number equals
 zero.
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **SS.FRZ (code $A):** | Freeze DD. Information |
 | **INPUT:** | none |
@@ -4275,14 +4381,14 @@ zero.
 Inhibits the reading of identification sector (LSN 0) to DD.xxx
 variables (that define disk formats) so non-standard disks may be read.
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **SS.SPT (code $B):** | Set Sectors Per Track |
 | **INPUT:** | X = new sectors per track |
 
-## I$Write - Write data to file or device
+### I$Write - Write data to file or device
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$Write |
 | **MACHINE CODE** | 103F 8A |
@@ -4298,9 +4404,9 @@ Data is written to the file or device without processing or editing. If
 data is written past the present end-of-file, the file is automatically
 expanded.
 
-## I$WritLn - Write line of text with editing
+### I$WritLn - Write line of text with editing
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | I$WritLn |
 | **MACHINE CODE** | 103F 8C |
@@ -4316,9 +4422,11 @@ at end of line, etc.
 
 For more information about line editing, see the SCF Line Editing section.
 
-# Memory module diagrams
+## Memory module diagrams
 
-```
+[Contents](#contents) · [Service request index](#service-request-index)
+
+```text
 MODULE          EXECUTABLE MEMORY MODULE FORMAT
 OFFSET
 
@@ -4369,7 +4477,7 @@ OFFSET
         +------------------------------+  ------------+---
 ```
 
-```
+```text
 MODULE     DEVICE DESCRIPTOR MODULE FORMAT
 OFFSET
            +-----------------------------+  ---+--------+---
@@ -4423,7 +4531,7 @@ $12,$12+N  |    (Option Table)           |              |
            +-----------------------------+  ------------+---
 ```
 
-```
+```text
 MODULE      CONFIGURATION MODULE FORMAT
 OFFSET
         +------------------------------+  ---+--------+---
@@ -4481,7 +4589,9 @@ OFFSET
         +------------------------------+  ------------+---
 ```
 
-# Standard floppy disk formats
+## Standard floppy disk formats
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 |  |  |  |
 | --- | --- | --- |
@@ -4501,7 +4611,9 @@ OFFSET
 | **BYTES/TRACK (UNFORMATTED)** | 6250 | 10,416 |
 
 
-# Service request summary
+## Service request summary
+
+[Contents](#contents) · [Service request index](#service-request-index)
 
 | **Code** | Mnemonic | Function | Page |
 | --- | --- | --- | --- |
@@ -4608,7 +4720,7 @@ OFFSET
   2 = Standard Error Output
 
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$1** | Program |
 | **$2** | Subroutine module |
@@ -4620,7 +4732,7 @@ OFFSET
 | **$F** | Device Descriptor |
 
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **READ** | $01 |
 | **WRITE** | $02 |
@@ -4633,7 +4745,7 @@ OFFSET
 | **DIR** | $80 |
 
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$0** | Data |
 | **$1** | 6809 Object code |
@@ -4645,14 +4757,16 @@ OFFSET
 | **$7** | 6309 Object code |
 
 
-|  |  |
+| Field | Details |
 | --- | --- |
 | **$8** | Reentrant |
 
 
-# Error Codes
+## Error Codes
 
-## OS-9 Error Codes
+[Contents](#contents) · [Service request index](#service-request-index)
+
+### OS-9 Error Codes
 
 The error codes are shown both in hexadecimal (first column) and decimal
 (second column). Error codes other than those listed are generated by
@@ -4700,7 +4814,7 @@ programming languages or user programs.
 | **$EE** | 238 | UNKNOWN PROCESS ID - incorrect process ID number |
 | **$EF** | 239 | NO TASK NUMBER AVAILABLE - all task numbers in use |
 
-## Device Driver/Hardware Errors
+### Device Driver/Hardware Errors
 
 The following error codes are generated by I/O device drivers, and are
 somewhat hardware dependent. Consult manufacturer's hardware manual for
@@ -4722,11 +4836,13 @@ more details.
 | **$FD** | 253 | NON-SHARABLE FILE BUSY - Another process is accessing the requested file. |
 | **$FE** | 254 | I/O DEADLOCK ERROR - Two processes are attempting to use the same two disk areas simultaneously. |
 
-# Level Two system service requests
+## Level Two system service requests
 
-## F$AllImg - Allocate image RAM blocks
+[Contents](#contents) · [Service request index](#service-request-index)
 
-|  |  |
+### F$AllImg - Allocate image RAM blocks
+
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AllImg |
 | **MACHINE CODE** | 103F 3A |
@@ -4740,9 +4856,9 @@ contiguous.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$AllPrc - Allocate process descriptor
+### F$AllPrc - Allocate process descriptor
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AllPrc |
 | **MACHINE CODE** | 103F 4B |
@@ -4755,9 +4871,9 @@ Allocates and initializes a 512-byte process descriptor.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$AllRAM - Allocate RAM blocks
+### F$AllRAM - Allocate RAM blocks
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AllRAM |
 | **MACHINE CODE** | 103F 39 |
@@ -4771,9 +4887,9 @@ RAM blocks.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$AllTsk - Allocate process task number
+### F$AllTsk - Allocate process task number
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$AllTsk |
 | **MACHINE CODE** | 103F 3F |
@@ -4786,9 +4902,9 @@ Allocates a Task number for the given process.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$Boot - Bootstrap system
+### F$Boot - Bootstrap system
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Boot |
 | **MACHINE CODE** | 103F 35 |
@@ -4803,9 +4919,9 @@ area which is then searched for new modules.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$BtMem - Bootstrap memory request
+### F$BtMem - Bootstrap memory request
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$BtMem |
 | **MACHINE CODE** | 103F 36 |
@@ -4819,9 +4935,9 @@ memory in the system's address space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$ClrBlk - Clear specific block
+### F$ClrBlk - Clear specific block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$ClrBlk |
 | **MACHINE CODE** | 103F 50 |
@@ -4834,9 +4950,9 @@ Marks blocks in process DAT image as unallocated.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$CpyMem - Copy external memory
+### F$CpyMem - Copy external memory
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$CpyMem |
 | **MACHINE CODE** | 103F 1B |
@@ -4847,9 +4963,9 @@ Marks blocks in process DAT image as unallocated.
 Reads external memory into the user's buffer for inspection. Any memory
 in the system may be viewed in this way.
 
-## F$DATLog - Convert DAT block/offset to logical address
+### F$DATLog - Convert DAT block/offset to logical address
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DATLog |
 | **MACHINE CODE** | 103F 44 |
@@ -4863,9 +4979,9 @@ logical address.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$DATTmp - Make temporary DAT image
+### F$DATTmp - Make temporary DAT image
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DATTmp |
 | **MACHINE CODE** | 103F 45 |
@@ -4878,9 +4994,9 @@ Builds a temporary DAT image to access the given memory block.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$DelImg - Deallocate image RAM blocks
+### F$DelImg - Deallocate image RAM blocks
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DelImg |
 | **MACHINE CODE** | 103F 3B |
@@ -4893,9 +5009,9 @@ Deallocates memory from the process' address space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$DelPrc - Deallocate process descriptor
+### F$DelPrc - Deallocate process descriptor
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DelPrc |
 | **MACHINE CODE** | 103F 4C |
@@ -4908,9 +5024,9 @@ Returns process descriptor memory to system free memory pool.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$DelRam - Deallocate RAM blocks
+### F$DelRam - Deallocate RAM blocks
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DelRam |
 | **MACHINE CODE** | 103F 51 |
@@ -4923,9 +5039,9 @@ Marks blocks in system memory block map as unallocated.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$DelTsk - Deallocate process task number
+### F$DelTsk - Deallocate process task number
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$DelTsk |
 | **MACHINE CODE** | 103F 40 |
@@ -4938,9 +5054,9 @@ Releases the Task number in use by the process.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$ELink - Link using module directory entry
+### F$ELink - Link using module directory entry
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$ELink |
 | **MACHINE CODE** | 103F 4D |
@@ -4955,9 +5071,9 @@ entry is supplied rather than a pointer to a module name.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$FModul - Find module directory entry
+### F$FModul - Find module directory entry
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$FModul |
 | **MACHINE CODE** | 103F 4E |
@@ -4971,9 +5087,9 @@ module name.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$FreeHB - Get free high block
+### F$FreeHB - Get free high block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$FreeHB |
 | **MACHINE CODE** | 103F 3E |
@@ -4986,9 +5102,9 @@ Searches the DAT image for the highest free block of given size.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$FreeLB - Get free low block
+### F$FreeLB - Get free low block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$FreeLB |
 | **MACHINE CODE** | 103F 3D |
@@ -5001,9 +5117,9 @@ Searches the DAT image for the lowest free block of given size.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$GBlkMp - Get system block map copy
+### F$GBlkMp - Get system block map copy
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$GBlkMp |
 | **MACHINE CODE** | 103F 19 |
@@ -5014,9 +5130,9 @@ Searches the DAT image for the lowest free block of given size.
 Copies the system's memory block map into the user's buffer for
 inspection.
 
-## F$GModDr - Get module directory copy
+### F$GModDr - Get module directory copy
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$GModDr |
 | **MACHINE CODE** | 103F 1A |
@@ -5026,9 +5142,9 @@ inspection.
 Copies the system's module directory into the user's buffer for
 inspection.
 
-## F$GPrDsc - Get process descriptor copy
+### F$GPrDsc - Get process descriptor copy
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$GPrDsc |
 | **MACHINE CODE** | 103F 18 |
@@ -5039,9 +5155,9 @@ inspection.
 Copies a process descriptor into the calling process' buffer for
 inspection. There is no way to change data in a process descriptor.
 
-## F$GProcP - Get process pointer
+### F$GProcP - Get process pointer
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$GProcP |
 | **MACHINE CODE** | 103F 37 |
@@ -5055,9 +5171,9 @@ in the system address space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$LDABX - Load A from 0,1 in task B
+### F$LDABX - Load A from 0,1 in task B
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LDABX |
 | **MACHINE CODE** | 103F 49 |
@@ -5072,9 +5188,9 @@ current process's memory in a system state routine.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$LDAXY - Load A \[X, \[Y\] \]
+### F$LDAXY - Load A \[X, \[Y\] \]
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LDAXY |
 | **MACHINE CODE** | 103F 46 |
@@ -5088,9 +5204,9 @@ Returns one data byte in the memory block specified by the DAT image in
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$LDAXYP - Load A \[X+, \[Y\] \]
+### F$LDAXYP - Load A \[X+, \[Y\] \]
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LDAXYP |
 | **MACHINE CODE** | 103F 47 |
@@ -5104,9 +5220,9 @@ an offset in the memory block described by the DAT image at (Y).
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$LDDDXY - Load D \[D+X, \[Y\] \]
+### F$LDDDXY - Load D \[D+X, \[Y\] \]
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$LDDDXY |
 | **MACHINE CODE** | 103F 48 |
@@ -5120,9 +5236,9 @@ to by (Y). The bytes loaded are at the offset (D+X) in the memory block.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$MapBlk - Map specific block
+### F$MapBlk - Map specific block
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$MapBlk |
 | **MACHINE CODE** | 103F 4F |
@@ -5136,9 +5252,9 @@ space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$Move - Move data (low bound first)
+### F$Move - Move data (low bound first)
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$Move |
 | **MACHINE CODE** | 103F 38 |
@@ -5152,9 +5268,9 @@ System's to User's, or vice-versa.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$RelTsk - Release task number
+### F$RelTsk - Release task number
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$RelTsk |
 | **MACHINE CODE** | 103F 43 |
@@ -5167,9 +5283,9 @@ Releases the specified DAT Task number.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$ResTsk - Reserve task number
+### F$ResTsk - Reserve task number
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$ResTsk |
 | **MACHINE CODE** | 103F 42 |
@@ -5182,9 +5298,9 @@ Finds a free DAT task number.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SetImg - Set process DAT image
+### F$SetImg - Set process DAT image
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SetImg |
 | **MACHINE CODE** | 103F 3C |
@@ -5197,9 +5313,9 @@ Copies a DAT image into the process descriptor.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SetTsk - Set process task DAT registers
+### F$SetTsk - Set process task DAT registers
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SetTsk |
 | **MACHINE CODE** | 103F 41 |
@@ -5212,9 +5328,9 @@ Sets the process Task DAT registers.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SLink - System link
+### F$SLink - System link
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SLink |
 | **MACHINE CODE** | 103F 34 |
@@ -5228,9 +5344,9 @@ address space into the Address space that contains its name.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRqMem - System memory request
+### F$SRqMem - System memory request
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SRqMem |
 | **MACHINE CODE** | 103F 28 |
@@ -5245,9 +5361,9 @@ semi-permanent system memory.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SRtMem - System memory return
+### F$SRtMem - System memory return
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SRtMem |
 | **MACHINE CODE** | 103F 29 |
@@ -5260,9 +5376,9 @@ it is no longer needed.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$STABX - Store A at 0,X in task B
+### F$STABX - Store A at 0,X in task B
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$STABX |
 | **MACHINE CODE** | 103F 4A |
@@ -5277,9 +5393,9 @@ current address space.
 > [!NOTE]
 > This is a privileged system mode service request.
 
-## F$SUser - Set user ID number
+### F$SUser - Set user ID number
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$SUser |
 | **MACHINE CODE** | 103F 1C |
@@ -5289,9 +5405,9 @@ current address space.
 
 Alters the current user ID to that specified, without error checking.
 
-## F$UnLoad - Unlink module by name
+### F$UnLoad - Unlink module by name
 
-|  |  |
+| Field | Details |
 | :--- | :--- |
 | **ASSEMBLER CALL** | F$UnLoad |
 | **MACHINE CODE** | 103F 1D |
