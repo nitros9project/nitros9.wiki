@@ -613,7 +613,7 @@ readable programs.
 ### `Abort`: stop the program and produce a core dump
 
 ```c
-`abort`()
+abort()
 ```
 
 #### Description
@@ -624,7 +624,7 @@ then the program exits with a status of 1.
 ### `Abs`: Absolute value
 
 ```c
-`abs`(int `i`)
+abs(int i)
 ```
 
 #### Description
@@ -638,7 +638,7 @@ You get what the hardware gives on the largest negative number.
 ### `Access`: give file accessibility
 
 ```c
-`access`(char *`fname`, int `perm`)
+access(char *fname, int perm)
 ```
 
 #### Description
@@ -660,7 +660,7 @@ The appropiate error indication, if a value of -1 is returned, may be found in "
 ### `Chain`: load and execute a new program
 
 ```c
-`chain`(char *`modname`, int `paramsize`, char *`paramptr`, int `type`, int `lang`, int `datasize`)
+chain(char *modname, int paramsize, char *paramptr, int type, int lang, int datasize)
 ```
 
 #### Assembler Equivalent
@@ -685,8 +685,8 @@ process as initial allocation of data memory.
 ### `Chdir`: change directory
 
 ```c
-`chdir`(char *`dirname`)
-`chxdir`(char *`dirname`)
+chdir(char *dirname)
+chxdir(char *dirname)
 ```
 
 #### Assembler Equivalent
@@ -710,7 +710,7 @@ OS-9 shell commands "chd" and "chx".
 ### `Chmod`: change access permissions of a file
 
 ```c
-`chmod`(char *`fname`, int `perm`)
+chmod(char *fname, int perm)
 ```
 
 #### Description
@@ -746,7 +746,7 @@ OS-9 command "attr"
 ### `Chown`: change the ownership of a file
 
 ```c
-`chown`(char *`fname`, int `ownerid`)
+chown(char *fname, int ownerid)
 ```
 
 #### Description
@@ -761,7 +761,7 @@ Zero is returned from a successful call. -1 is returned from on error.
 ### `Close`: close a file
 
 ```c
-`close`(int `pn`)
+close(int pn)
 ```
 
 #### Assembler Equivalent
@@ -784,7 +784,7 @@ creat(), open(), dup()
 ### `Crc`: compute a cyclic redundancy count
 
 ```c
-`crc`(char *`start`, int `count`, char `accum`[3])
+crc(char *start, int count, char accum[3])
 ```
 
 #### Assembler Equivalent
@@ -802,7 +802,7 @@ module.
 ### `Creat`: create a file
 
 ```c
-`creat`(char *`fname`, int `perm`)
+creat(char *fname, int perm)
 ```
 
 #### Assembler Equivalent
@@ -848,7 +848,7 @@ write(), close(), chmod()
 ### `Defdrive`: get default system drive
 
 ```c
-char *`defdrive`()
+char *defdrive()
 ```
 
 #### Description
@@ -864,7 +864,7 @@ to a static data area and a pointer to it is returned.
 ### `Dup`: duplicate an open path number
 
 ```c
-`dup`(int `pn`)
+dup(int pn)
 ```
 
 #### Assembler Equivalent
@@ -888,8 +888,8 @@ open(), creat(), close()
 ### `Exit`: task termination
 
 ```c
-`exit`(int `status`)
-`_exit`(int `status`)
+exit(int status)
+_exit(int status)
 ```
 
 #### Assembler Equivalent
@@ -912,7 +912,7 @@ wait()
 ### `Getpid`: get the task id
 
 ```c
-`getpid`()
+getpid()
 ```
 
 #### Assembler Equivalent
@@ -931,10 +931,10 @@ os9fork(), Standard Library function mktemp.
 ### `Getstat`: get file status
 
 ```c
-`getstat`(int `code`, int `filenum`, char *`buffer`)
-`getstat`(int `code`, int `filenum`)
-`getstat`(int `code`, int `filenum`, long *`size`)
-`getstat`(int `code`, int `filenum`, long *`pos`)
+getstat(int code, int filenum, char *buffer)
+getstat(int code, int filenum)
+getstat(int code, int filenum, long *size)
+getstat(int code, int filenum, long *pos)
 ```
 
 #### Assembler Equivalent
@@ -962,7 +962,7 @@ NOTE that when one of the previous calls returns -1, then actual error is return
 ### `Getuid`: return user id
 
 ```c
-`getuid`()
+getuid()
 ```
 
 #### Assembler Equivalent
@@ -976,7 +976,7 @@ Getuid returns the real user id of the current task (as maintained in the passwo
 ### `Intercept`: set function for interrupt processing
 
 ```c
-`intercept`(int `(* func)` int)
+intercept(int (* func) int)
 ```
 
 #### Assembler Equivalent
@@ -1014,7 +1014,7 @@ signal()
 ### `Kill`: send an interrupt to a task
 
 ```c
-`kill`(int `tid`, int `interrupt`)
+kill(int tid, int interrupt)
 ```
 
 #### Description
@@ -1040,7 +1040,7 @@ signal(), OS-9 shell command "kill"
 ### `Lseek`: position in file
 
 ```c
-`lseek`(int `pn`, long `position`, int `type`)
+lseek(int pn, long position, int type)
 ```
 
 #### Assembler Equivalent
@@ -1078,7 +1078,7 @@ creat(), open(), Standard Library function "fseek"
 ### `Mknod`: create a directory
 
 ```c
-`mknod`(char *`fname`, int `desc`)
+mknod(char *fname, int desc)
 ```
 
 #### Assembler Equivalent
@@ -1114,8 +1114,8 @@ OS-9 command "makdir"
 ### `Modload`: return a pointer to a module structure
 
 ```c
-mod_exec *`modlink`(char *`modname`, int `type`, int `language`)
-mod_exec *`modload`(char *`modname`, int `type`, int `language`)
+mod_exec *modlink(char *modname, int type, int language)
+mod_exec *modload(char *modname, int type, int language)
 ```
 
 #### Assembler Equivalent
@@ -1149,7 +1149,7 @@ munlink()
 ### `Munlink`: unlink a module
 
 ```c
-`munlink`(mod_exec *`mod`)
+munlink(mod_exec *mod)
 ```
 
 #### Assembler Equivalent
@@ -1169,7 +1169,7 @@ modlink(), modload()
 ### `_os9`: system call interface from C programs
 
 ```c
-`_os9`(char `code`, struct registers *`reg`)
+_os9(char code, struct registers *reg)
 ```
 
 #### Description
@@ -1236,7 +1236,7 @@ register struct registers *r;
 ### `Open`: open a file for read/write access
 
 ```c
-`open`(char *`fname`, int `mode`)
+open(char *fname, int mode)
 ```
 
 #### Assembler Equivalent
@@ -1266,7 +1266,7 @@ creat(), read(), write(), dup(), close()
 ### `Os9fork`: create a process
 
 ```c
-`os9fork`(char *`modname`, int `paramsize`, char *`paramptr`, int `type`, int `lang`, int `datasize`)
+os9fork(char *modname, int paramsize, char *paramptr, int type, int lang, int datasize)
 ```
 
 #### Assembler Equivalent
@@ -1293,7 +1293,7 @@ initial allocation of memory.
 ### `Pause`: halt and wait for interrupt
 
 ```c
-`pause`()
+pause()
 ```
 
 #### Assembler Equivalent
@@ -1313,7 +1313,7 @@ kill(), signal(), OS-9 shell command "kill"
 ### `Prerr`: print error message
 
 ```c
-`prerr`(int `filnum`, int `errcode`)
+prerr(int filnum, int errcode)
 ```
 
 #### Assembler Equivalent
@@ -1329,8 +1329,8 @@ error code.
 ### `Read`: read from a file
 
 ```c
-`read`(int `pn`, char *`buffer`, int `count`)
-`readln`(int `pn`, char *`buffer`, int `count`)
+read(int pn, char *buffer, int count)
+readln(int pn, char *buffer, int count)
 ```
 
 #### Assembler Equivalent
@@ -1372,8 +1372,8 @@ open(), creat(), dup()
 ### `Sbrk`: request additional working memory
 
 ```c
-char *`sbrk`(int `increase`)
-char *`ibrk`(int `increase`)
+char *sbrk(int increase)
+char *ibrk(int increase)
 ```
 
 #### Description
@@ -1394,7 +1394,7 @@ Sbrk and ibrk return -1 if the requested amount of contiguous memory is unavaila
 ### `Setpr`: set process priority
 
 ```c
-`setpr`(int `pid`, int `priority`)
+setpr(int pid, int priority)
 ```
 
 #### Assembler Equivalent
@@ -1413,8 +1413,8 @@ The call will return -1 if the process does not have the same user id as the cal
 ### `Setime`: set and get system time
 
 ```c
-`setime`(struct sgtbuf *`buffer`)
-`getime`(struct sgtbuf *`buffer`)
+setime(struct sgtbuf *buffer)
+getime(struct sgtbuf *buffer)
 ```
 
 #### Assembler Equivalent
@@ -1430,7 +1430,7 @@ GETIME returns system time in buffer. SETIME sets system time from buffer.
 ### `Setuid`: set user id
 
 ```c
-`setuid`(int `uid`)
+setuid(int uid)
 ```
 
 #### Assembler Equivalent
@@ -1453,8 +1453,8 @@ getuid()
 ### `Setstat`: set file status
 
 ```c
-`setstat`(int `code`, int `filenum`, char *`buffer`)
-`setstat`(int `code`, int `filenum`, long `size`)
+setstat(int code, int filenum, char *buffer)
+setstat(int code, int filenum, long size)
 ```
 
 #### Assembler Equivalent
@@ -1474,7 +1474,7 @@ definitions of various structures maintained by OS-9 for use by the programmer. 
 ### `Signal`: catch or ignore interrupts
 
 ```c
-sighandler_t `signal`(int `interrupt`, sighandler_t `address`)
+sighandler_t signal(int interrupt, sighandler_t address)
 ```
 
 #### Description
@@ -1537,8 +1537,8 @@ intercept(), OS-9 shell command "kill", kill()
 ### `Stacksize`: obtain stack reservation size
 
 ```c
-`stacksize`()
-`freemem`()
+stacksize()
+freemem()
 ```
 
 #### Description
@@ -1559,7 +1559,7 @@ ibrk(), sbrk(), Global variable "memend" and value "end".
 ### `Strass`: byte by byte copy
 
 ```c
-`_strass`(char *`s1`, char *`s2`, int `count`)
+_strass(char *s1, char *s2, int count)
 ```
 
 #### Description
@@ -1572,7 +1572,7 @@ copying one structure to another.
 ### `Tsleep`: put process to sleep
 
 ```c
-`tsleep`(int `ticks`)
+tsleep(int ticks)
 ```
 
 #### Assembler Equivalent
@@ -1589,7 +1589,7 @@ For a fuller description of this call, see the OS-9 System Programmer's Manual.
 ### `Unlink`: remove directory entry
 
 ```c
-`unlink`(char *`fname`)
+unlink(char *fname)
 ```
 
 #### Assembler Equivalent
@@ -1615,8 +1615,8 @@ OS-9 command "kill"
 ### `Wait`: wait for task termination
 
 ```c
-`wait`(int *`status`)
-`wait`(`0`)
+wait(int *status)
+wait(0)
 ```
 
 #### Assembler Equivalent
@@ -1650,8 +1650,8 @@ os9fork(), signal(), exit(),_exit()
 ### `Write`: write to a file or device
 
 ```c
-`write`(int `pn`, char *`buffer`, int `count`)
-`writeln`(int `pn`, char *`buffer`, int `count`)
+write(int pn, char *buffer, int count)
+writeln(int pn, char *buffer, int count)
 ```
 
 #### Assembler Equivalent
@@ -1726,9 +1726,9 @@ pre-declared for you in the header. An example of this is "ftell()" which is pre
 ### `Atof`: ASCII to number conversions
 
 ```c
-double `atof`(char *`ptr`)
-long `atol`(char *`ptr`)
-int `atoi`(char *`ptr`)
+double atof(char *ptr)
+long atol(char *ptr)
+int atoi(char *ptr)
 ```
 
 #### Description
@@ -1747,8 +1747,8 @@ Overflow causes unpredictable results. There are no error indications.
 ### `Fclose`: flush or close a file
 
 ```c
-`fclose`(FILE *`fp`)
-`fflush`(FILE *`fp`)
+fclose(FILE *fp)
+fflush(FILE *fp)
 ```
 
 #### Description
@@ -1777,10 +1777,10 @@ EOF is returned if "fp" does not refer to an output file or there is an error wr
 ### `Feof`: return status information of files
 
 ```c
-`feof`(FILE *`fp`)
-`ferror`(FILE *`fp`)
-`clearerr`(FILE *`fp`)
-`fileno`(FILE *`fp`)
+feof(FILE *fp)
+ferror(FILE *fp)
+clearerr(FILE *fp)
+fileno(FILE *fp)
 ```
 
 #### Description
@@ -1807,8 +1807,8 @@ System call open(), fopen().
 ### `Findstr`: string search
 
 ```c
-`findstr`(int `pos`, char *`string`, char *`pattern`)
-`findnstr`(int `pos`, char *`string`, char *`pattern`, int `size`)
+findstr(int pos, char *string, char *pattern)
+findnstr(int pos, char *string, char *pattern, int size)
 ```
 
 #### Description
@@ -1834,9 +1834,9 @@ index(), rindex()
 ### `Fopen`: open a file and return a file pointer
 
 ```c
-FILE *`fopen`(char *`filename`, char *`action`)
-FILE *`freopen`(char *`filename`, char *`action`, FILE *`streak`)
-FILE *`fdopen`(FILE *`filedes`, char *`action`)
+FILE *fopen(char *filename, char *action)
+FILE *freopen(char *filename, char *action, FILE *streak)
+FILE *fdopen(FILE *filedes, char *action)
 ```
 
 #### Description
@@ -1890,8 +1890,8 @@ System call open(), fclose()
 ### `Fread`: read/write binary data
 
 ```c
-`fread`(char *`ptr`, int `size`, int `number`, FILE *`fp`)
-`fwrite`(char *`ptr`, int `size`, int `number`, FILE *`fp`)
+fread(char *ptr, int size, int number, FILE *fp)
+fwrite(char *ptr, int size, int number, FILE *fp)
 ```
 
 #### Description
@@ -1914,9 +1914,9 @@ System calls read(), write(). Fopen(), getc(), putc(), printf().
 ### `Fseek`: position in a file or report current position
 
 ```c
-`fseek`(FILE *`fp`, long `offset`, int `place`)
-`rewind`(FILE *`fp`)
-long `ftell`(FILE *`fp`)
+fseek(FILE *fp, long offset, int place)
+rewind(FILE *fp)
+long ftell(FILE *fp)
 ```
 
 #### Description
@@ -1943,9 +1943,9 @@ System call lseek().
 ### `Getc`: return next character to be read from a file
 
 ```c
-int `getc`(FILE *`fp`)
-int `getchar`()
-int `getw`(FILE *`fp`)
+int getc(FILE *fp)
+int getchar()
+int getw(FILE *fp)
 ```
 
 #### Description
@@ -1986,8 +1986,8 @@ Putc(), fread(), fopen(), gets(), ungetc()
 ### `Gets`: input a string
 
 ```c
-char *`gets`(char *`s`)
-char *`fgets`(char *`s`, int `n`, FILE *`fp`)
+char *gets(char *s)
+char *fgets(char *s, int n, FILE *fp)
 ```
 
 #### Description
@@ -2016,7 +2016,7 @@ puts(), getc(), scanf(), fread()
 ### `Isalpha`: character classification
 
 ```c
-`isalpha`(int `c`)
+isalpha(int c)
 ```
 
 #### Description
@@ -2047,8 +2047,8 @@ The truth tested by each function is a follows:
 ### `L3tol`: convert between long integers and 3-byte integers
 
 ```c
-`l3tol`(long *`lp`, char *`cp`, int `n`)
-`ltol3`(char *`cp`, long *`lp`, int `n`)
+l3tol(long *lp, char *cp, int n)
+ltol3(char *cp, long *lp, int n)
 ```
 
 #### Description
@@ -2064,8 +2064,8 @@ Ltol3 does the opposite.
 ### `Longjmp`: jump to another function
 
 ```c
-`setjmp`(jmp_buf `env`)
-`longjmp`(jmp_buf `env`, int `val`)
+setjmp(jmp_buf env)
+longjmp(jmp_buf env, int val)
 ```
 
 #### Description
@@ -2096,9 +2096,9 @@ the environment buffer must be declared *globally*.
 ### `Malloc`: memory allocation
 
 ```c
-char *`malloc`(unsigned `size`)
-`free`(char *`ptr`)
-char *`calloc`(unsigned`nel`, unsigned`elsize`)
+char *malloc(unsigned size)
+free(char *ptr)
+char *calloc(unsigned nel, unsigned elsize)
 ```
 
 #### Description
@@ -2118,7 +2118,7 @@ Malloc, free, and calloc return NULL(0) if no free memory can be found or if the
 ### `Mktemp`: create unique temporary file name
 
 ```c
-char *`mktemp`(char *`name`)
+char *mktemp(char *name)
 ```
 
 #### Description
@@ -2139,9 +2139,9 @@ System call getpid()
 ### `Printf`: formatted output
 
 ```c
-`printf`(char *`control`, ...)
-`fprintf`(FILE *`fp`, char *`control`, ...)
-`sprintf`(char *`string`, char *`control`, ...)
+printf(char *control, ...)
+fprintf(FILE *fp, char *control, ...)
+sprintf(char *string, char *control, ...)
 ```
 
 #### Description
@@ -2204,9 +2204,9 @@ Kernighan & Ritchie pages 145-147. putc(), scanf()
 ### `Putc`: put character or word in a file
 
 ```c
-`putc`(char `ch`, FILE *`fp`)
-`putchar`(char `ch`)
-`putw`(int `n`, FILE *`fp`)
+putc(char ch, FILE *fp)
+putchar(char ch)
+putw(int n, FILE *fp)
 ```
 
 #### Description
@@ -2234,8 +2234,8 @@ fopen(), fclose(), fflush(), getc(), puts(), printf(), fread()
 ### `Puts`: put a string on a file
 
 ```c
-`puts`(char *`s`)
-`fputs`(char *`s`, FILE *`fp`)
+puts(char *s)
+fputs(char *s, FILE *fp)
 ```
 
 #### Description
@@ -2254,7 +2254,7 @@ the desire for compatibility.
 ### `Qsort`: quick sort
 
 ```c
-`qsort`(char *`base`, int `n`, int `size`, int `(* compfunc)` void *, void *)
+qsort(char *base, int n, int size, int (* compfunc) void *, void *)
 ```
 
 #### Description
@@ -2269,9 +2269,9 @@ the array for comparison and should return an integer which is less than, equal 
 ### `Scanf`: input string interpretation
 
 ```c
-`fscanf`(FILE *`fp`, char *`control`, char *`pointer...`)
-`scanf`(char *`control`, char *`pointer...`)
-`sscanf`(char *`string`, char *`control`, char *`pointer...`)
+fscanf(FILE *fp, char *control, char *pointer...)
+scanf(char *control, char *pointer...)
+sscanf(char *string, char *control, char *pointer...)
 ```
 
 #### Description
@@ -2326,7 +2326,7 @@ Atoi(), atof(), getc(), printf() Kernighan and Ritchie pp 147-150
 ### `Setbuf`: fix file buffer
 
 ```c
-`setbuf`(FILE *`fp`, char *`buffer`)
+setbuf(FILE *fp, char *buffer)
 ```
 
 #### Description
@@ -2352,7 +2352,7 @@ fopen(), getc(), putc()
 ### `Sleep`: stop execution for a time
 
 ```c
-`sleep`(int `seconds`)
+sleep(int seconds)
 ```
 
 #### Description
@@ -2364,16 +2364,16 @@ If "seconds" is zero, the task will sleep for one tick.
 ### `Strcat`: string functions
 
 ```c
-char *`strcat`(char *`s1`, char *`s2`)
-char *`strncat`(char *`s1`, char *`s2`, int `n`)
-int `strcmp`(char *`s1`, char *`s2`)
-char *`strhcpy`(char *`s1`, char *`s2`)
-int `strncmp`(char *`s1`, char *`s2`, int `n`)
-char *`strcpy`(char *`s1`, char *`s2`)
-char *`strncpy`(char *`s1`, char *`s2`, int `n`)
-int `strlen`(char *`s`)
-char *`index`(char *`s`, char `ch`)
-char *`rindex`(char *`s`, char`ch`)
+char *strcat(char *s1, char *s2)
+char *strncat(char *s1, char *s2, int n)
+int strcmp(char *s1, char *s2)
+char *strhcpy(char *s1, char *s2)
+int strncmp(char *s1, char *s2, int n)
+char *strcpy(char *s1, char *s2)
+char *strncpy(char *s1, char *s2, int n)
+int strlen(char *s)
+char *index(char *s, char ch)
+char *rindex(char *s, char ch)
 ```
 
 #### Description
@@ -2412,7 +2412,7 @@ findstr().
 ### `System`: shell command interpreter
 
 ```c
-`system`(char *`string`)
+system(char *string)
 ```
 
 #### Description
@@ -2428,10 +2428,10 @@ System calls os9fork(), wait().
 ### `Toupper`: character translation
 
 ```c
-`toupper`(int `c`)
-`tolower`(int `c`)
-`_toupper`(int `c`)
-`_tolower`(int `c`)
+toupper(int c)
+tolower(int c)
+_toupper(int c)
+_tolower(int c)
 ```
 
 #### Description
@@ -2448,7 +2448,7 @@ passing a lower-case to _tolower, yield garbage results.
 ### `Ungetc`: put character back on input
 
 ```c
-`ungetc`(char `ch`, FILE *`fp`)
+ungetc(char ch, FILE *fp)
 ```
 
 #### Description
